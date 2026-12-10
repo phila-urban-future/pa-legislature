@@ -9,7 +9,7 @@ fetch
     cached. Everything lands in build/cache/bill_texts/<session>/ (git-ignored).
     Requests are spaced --delay seconds apart; palegis's older site asks for a
     5-second crawl delay, so the default is 6. A PN that returns an error is
-    logged to missing.txt in the cache and skipped, not retried in a loop.
+    logged to missing-v2.txt in the cache and skipped, not retried in a loop.
     Re-running picks up where it stopped.
 
 parse
@@ -45,7 +45,11 @@ def cache_dir(session):
 
 
 def pdf_url(session, bill_id, pn):
-    return f"{BASE}/legislation/bills/text/PDF/{session}/0/{bill_id.upper()}/PN{pn}"
+    # palegis wants the bill number zero-padded to 4 digits (HB0104, not HB104);
+    # the unpadded form 404s for any bill numbered below 1000.
+    m = re.match(r"([a-z]+)(\d+)$", bill_id)
+    padded = f"{m.group(1).upper()}{int(m.group(2)):04d}" if m else bill_id.upper()
+    return f"{BASE}/legislation/bills/text/PDF/{session}/0/{padded}/PN{pn}"
 
 
 def prints(session, kinds):
@@ -68,7 +72,7 @@ def fetch(args):
     kinds = args.kinds.split(",")
     todo = [(b, p) for b, p in prints(args.session, kinds)
             if not os.path.exists(os.path.join(d, f"{b}-pn{p}.pdf"))]
-    skip_file = os.path.join(d, "missing.txt")
+    skip_file = os.path.join(d, "missing-v2.txt")
     known_missing = set(open(skip_file).read().split()) if os.path.exists(skip_file) else set()
     todo = [(b, p) for b, p in todo if f"{b}-pn{p}" not in known_missing]
     print(f"{len(todo)} prints to fetch", file=sys.stderr)
