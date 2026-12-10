@@ -1,0 +1,42 @@
+bill_id = "hb1957"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2468"
+print_style = "introduced"
+session_year = "2025"
+text = """
+as follows:
+Section 1. The following amendment to the Constitution of
+Pennsylvania is proposed in accordance with Article XI:
+That Article I be amended by adding a section to read:
+{+§ 30. Personal reproductive liberty.
+Every individual has the fundamental right to exercise
+personal reproductive liberty and make and effectuate decisions
+regarding the individual's own reproduction, including the
+ability to choose or refuse to prevent, continue or end the
+individual's pregnancy, the right to choose or refuse
+contraceptives and the right to choose or refuse fertility care,
+all without discrimination on the basis of race, age,
+disability, sex, sexual orientation, gender identity, religion
+or relationship status. The Commonwealth may not deny, burden,
+infringe upon or abridge this right unless justified by a
+compelling State interest achieved by the least restrictive
+means.+}
+Section 2. The following procedure applies to the proposed
+constitutional amendment in this joint resolution:
+(1) Upon the first passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania.
+(2) Upon the second passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania. The Secretary of the Commonwealth shall
+submit the amendment to the qualified electors of this
+Commonwealth at the first general or municipal election which
+meets the requirements of section 1 of Article XI of the
+Constitution of Pennsylvania."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1957/PN2468"

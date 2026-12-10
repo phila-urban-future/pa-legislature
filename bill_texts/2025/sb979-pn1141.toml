@@ -1,0 +1,39 @@
+bill_id = "sb979"
+n_additions = 4
+n_deletions = 0
+pages = 2
+pn = "1141"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8817(a) of Title 53 of the Pennsylvania
+Consolidated Statutes is amended and the section is amended by
+adding a subsection to read:
+§ 8817. Changes in assessed valuation.
+(a) General rule.--[In] {+Subject to subsection (a.1), in+}
+addition to other authorization provided in this chapter, the
+assessors may change the assessed valuation on real property
+when a parcel of land is subdivided into smaller parcels or when
+improvements {+exceeding 20% of the most recent assessed value of
+real property+} are made to real property or existing improvements
+are removed from real property or are destroyed. The recording
+of a subdivision plan shall not constitute grounds for
+assessment increases until lots are sold or improvements
+{+exceeding 20% of the most recent assessed value of real property+}
+are installed. The painting of a building or the normal regular
+repairs to a building shall not be deemed cause for a change in
+valuation by the assessors under the authority of this section.
+{+(a.1) Limitation.--Assessors may not assess real property
+when improvements are made to real property if:
+(1) the improvements are equal to or less than 20% of
+the most recent assessed value of the real property;
+(2) the real property is the primary residence of the
+owner of the real property for a period of at least five
+years from the date improvements were installed; and
+(3) this is the only time during the real property
+owner's ownership of the real property when improvements
+equal to or less than 20% of the most recent assessed value
+of the real property are made.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0979/PN1141"

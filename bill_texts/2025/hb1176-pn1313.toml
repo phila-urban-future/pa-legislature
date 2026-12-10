@@ -1,0 +1,27 @@
+bill_id = "hb1176"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1313"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3101(e)(1)(i) of Title 20 of the
+Pennsylvania Consolidated Statutes, amended July 17, 2024
+(P.L.805, No.65), is amended to read:
+§ 3101. Payments to family and funeral directors.
+* * *
+(e) Unclaimed property.--
+(1) In any case where property or funds owned by an
+individual who has died a resident of this Commonwealth have
+been reported to the Commonwealth and are in the custody of
+the State Treasurer as unclaimed or abandoned property, the
+State Treasurer, at any time after the death of the
+individual, shall only be authorized under this section to
+distribute the property or to pay the amount being held in
+custody where all of the following conditions are present:
+(i) The amount of the funds or the value of the
+property is [$11,000] {+$20,000+} or less.
+* * *
+Section 2. This act shall take effect in 180 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1176/PN1313"

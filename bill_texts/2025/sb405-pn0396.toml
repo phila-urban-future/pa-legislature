@@ -1,0 +1,36 @@
+bill_id = "sb405"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0396"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "drug" in section 2(b) of the
+act of April 14, 1972 (P.L.233, No.64), known as The Controlled
+Substance, Drug, Device and Cosmetic Act, is amended and the
+subsection is amended by adding a definition to read:
+Section 2. Definitions.--* * *
+(b) As used in this act:
+* * *
+"Drug" means: (i) substances recognized in the official
+United States Pharmacopeia, or official National Formulary, or
+any supplement to either of them; and (ii) substances intended
+for use in the diagnosis, cure, mitigation, treatment or
+prevention of disease in man or other animals; and (iii)
+substances (other than food) intended to affect the structure or
+any function of the human body or other animal body; and (iv)
+{+food that contains a vaccine or vaccine material; and (v)+}
+substances intended for use as a component of any article
+specified in clause (i), (ii) or (iii), but not including
+devices or their components, parts or accessories.
+* * *
+{+"Vaccine or vaccine material" means a substance intended for
+use in humans to stimulate the production of antibodies and
+provide immunity against disease, prepared from the causative
+agent of a disease, its products or a synthetic substitute,
+treated to act as an antigen without inducing the disease, that
+is authorized or approved by the United States Food and Drug
+Administration.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0405/PN0396"

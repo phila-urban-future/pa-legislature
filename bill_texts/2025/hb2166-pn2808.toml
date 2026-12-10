@@ -1,0 +1,19 @@
+bill_id = "hb2166"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "2808"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1 of the act of August 5, 1932 (Sp.Sess.,
+P.L.45, No.45), referred to as the Sterling Act, is amended by
+adding a subsection to read:
+Section 1. * * *
+{+(d) A city of the first class that imposes a nonresident
+wage tax shall remit to the nonresident's resident municipality
+and school district an amount equal to the amount of tax imposed
+on earned income and net profits by the nonresident's resident
+municipality and school district.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2166/PN2808"

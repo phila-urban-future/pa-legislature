@@ -1,0 +1,31 @@
+bill_id = "sb1045"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1255"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of December 17, 1959 (P.L.1913, No.694),
+known as the Equal Pay Law, is amended by adding a section to
+read:
+{+Section 3.1. Pay Ranges.--(a) An employer shall provide the
+pay range and the factors the employer considers in setting pay
+ranges to:
+(1) An applicant for a position offered in a job posting.
+(2) An employe who is a candidate for a position offered as
+an internal transfer or promotion.
+(b) If no pay range exists, an employer shall provide the
+minimum wage or salary set by the employer before the employer
+posted the position or offered an internal transfer or
+promotion.
+(c) Upon hiring an employe, and annually thereafter, an
+employer shall provide the employe, in writing, the pay range
+for the employe's job title and for jobs within the employer's
+business that are substantially similar with respect to the
+skill, effort and responsibility required to perform the jobs
+and the conditions under which the jobs are performed.
+(d) This section applies to employers with fifteen or more
+employes.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1045/PN1255"

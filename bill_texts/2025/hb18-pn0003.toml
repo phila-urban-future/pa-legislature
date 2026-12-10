@@ -1,0 +1,32 @@
+bill_id = "hb18"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0003"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5512.2(a.1) of Title 20 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 5512.2. Review hearing.
+* * *
+(a.1) Petition for review.--At any time following the
+issuance of the order establishing guardianship, any interested
+person may file a petition with the court to terminate or modify
+the guardianship. [The court shall promptly schedule a hearing
+or hold a review hearing at any time it shall direct.] {+The court
+shall, within 30 days of the filing of the petition to terminate
+or modify the guardianship, schedule a hearing or hold a review
+hearing.+} The hearing shall be held in the presence of the
+incapacitated person and the incapacitated person's attorney,
+and the court shall adhere to the procedures and standards as
+outlined in section 5512.1(a). If, following the presentation of
+evidence and testimony from all parties, the court finds that
+guardianship continues to be necessary and that no less
+restrictive alternatives exist, the court may order that the
+guardianship continue. If the court finds that guardianship is
+no longer necessary or a less restrictive alternative exists,
+the court shall discharge the guardianship.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0018/PN0003"

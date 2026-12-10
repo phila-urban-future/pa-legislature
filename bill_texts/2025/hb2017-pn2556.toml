@@ -1,0 +1,53 @@
+bill_id = "hb2017"
+n_additions = 3
+n_deletions = 0
+pages = 3
+pn = "2556"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 103 of the act of July 10, 1984 (P.L.688,
+No.147), known as the Radiation Protection Act, is amended by
+adding definitions to read:
+Section 103. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+{+"Microreactor." An advanced nuclear reactor with a rated
+nameplate capacity of 100 electrical megawatts or less that can
+be constructed and operated in combination with similar reactors
+at a single site.+}
+* * *
+{+"Small modular reactor." An advanced nuclear reactor with a
+rated nameplate capacity of 400 electrical megawatts or less
+that can be constructed and operated in combination with similar
+reactors at a single site.+}
+* * *
+Section 2. Section 402 of the act is amended by adding a
+subsection to read:
+Section 402. Nuclear facility and transport fees.
+* * *
+{+(d.1) Small modular reactor and microreactor fees.--
+(1) The department may, at the department's discretion,
+lower the fee amounts under subsections (b.1)(1), (c)(1.1)(i)
+and (i.1) for small modular reactor and microreactor sites
+located within this Commonwealth. The fees shall be in an
+amount sufficient to cover the department's costs of
+administering the act regarding the activities conducted at
+the sites, including environmental monitoring, end-of-life
+decommissioning oversight and administrative oversight
+associated with small modular reactor and microreactor
+activities under this act.
+(2) Payments collected under this subsection shall be
+deposited into the Radiation Protection Fund.
+(3) The department may exempt small modular reactor or
+microreactor sites from any fee required under this section
+that is not applicable to the site's activities.
+(4) Each person that holds a construction permit or
+operating license from the NRC for a small modular reactor or
+microreactor at a site within this Commonwealth shall be
+subject to the regulations and orders issued under this act.+}
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2017/PN2556"

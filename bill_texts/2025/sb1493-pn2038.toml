@@ -1,0 +1,20 @@
+bill_id = "sb1493"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "2038"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 66 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1512.1. Electricity outage responses.
+(a) Plans.--Following an electrical outage, each public
+utility company supplying electric service shall prioritize
+restoration of service to any facility or entity providing for
+the health and safety of individuals in a 24-hour care setting.
+(b) Penalties.--A public utility that fails to comply with
+subsection (a) may be subject to an enforcement action by the
+commission.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1493/PN2038"

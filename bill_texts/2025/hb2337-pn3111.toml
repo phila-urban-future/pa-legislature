@@ -1,0 +1,31 @@
+bill_id = "hb2337"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3111"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3722(f) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 3722. Off-road vehicles in urban municipalities.
+* * *
+(f) Construction.--Nothing contained in this section shall
+be construed {+to:
+(1)+} allow the operation of an all-terrain vehicle or
+dirt bike outside of the boundaries of an urban municipality
+in a manner that is inconsistent with this title or other law
+of this {+Commonwealth[.];
+(2) prevent an urban municipality from enacting or
+enforcing an ordinance that prohibits, permits or regulates
+the operation of an all-terrain vehicle or dirt bike inside
+of the boundaries of the urban municipality; or
+(3)
+supersede or preempt an ordinance enacted prior to
+the effective date of this paragraph by an urban municipality
+that prohibits, permits or regulates the operation of an all-
+terrain vehicle or dirt bike inside of the boundaries of the
+urban municipality.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2337/PN3111"

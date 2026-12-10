@@ -1,0 +1,28 @@
+bill_id = "sb1301"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1639"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4(l)(4) of the act of December 5, 1936
+(2nd Sp.Sess., 1937 P.L.2897, No.1), known as the Unemployment
+Compensation Law, is amended by adding a subparagraph to read:
+Section 4. Definitions.--The following words and phrases, as
+used in this act, shall have the following meanings, unless the
+context clearly requires otherwise.
+* * *
+(l) * * *
+(4) The word "employment" shall not include--
+* * *
+{+(22) Services performed by an alien who is admitted to the
+United States to perform temporary, seasonal labor pursuant to 8
+U.S.C. §§ 1101(a)(15)(H)(i)(b) (relating to definitions) and
+1184(c) (relating to admission of nonimmigrants) of the
+Immigration and Nationality Act.+}
+* * *
+Section 2. This act shall apply to services performed on or
+after the effective date of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1301/PN1639"

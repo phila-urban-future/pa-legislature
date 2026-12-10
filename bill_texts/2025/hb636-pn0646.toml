@@ -1,0 +1,21 @@
+bill_id = "hb636"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0646"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8904(3) of Title 51 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 8904. Duty of commission.
+The commission shall:
+* * *
+(3) Review at least once every [five] {+10+} years all
+determinations of need for exemptions from the payment of
+real estate taxes which have been granted in order to
+determine any changes in the economic status of applicants
+bearing upon the question of need.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0636/PN0646"

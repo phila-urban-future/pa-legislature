@@ -1,0 +1,26 @@
+bill_id = "sb108"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0061"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5703(b)(2) of Title 3 of the Pennsylvania
+Consolidated Statutes is amended by adding subparagraphs to
+read:
+§ 5703. License required.
+* * *
+(b) Exempt retail food facilities.--
+* * *
+(2) A licensor shall exempt the following retail food
+facilities from the license requirements of this section:
+* * *
+{+(iv) A retail food facility owned by a charitable
+nonprofit entity that operates on no more than 12 days
+each calendar year.
+(v) A retail food facility under paragraph (1)(vii)
+that operates on no more than 12 days each calendar year.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0108/PN0061"

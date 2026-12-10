@@ -1,0 +1,22 @@
+bill_id = "sb924"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1040"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3362(a) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 3362. Maximum speed limits.
+(a) General rule.--Except when a special hazard exists that
+requires lower speed for compliance with section 3361 (relating
+to driving vehicle at safe speed), the limits specified in this
+section or established under this subchapter shall be maximum
+lawful speeds and no person shall drive a vehicle at a speed in
+excess of the following maximum limits:
+* * *
+{+(1.3) 35 miles per hour on a dirt and gravel road.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0924/PN1040"

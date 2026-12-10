@@ -1,0 +1,26 @@
+bill_id = "sb1158"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1457"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of March 1, 1974 (P.L.90, No.24), known
+as the Pennsylvania Pesticide Control Act of 1973, is amended by
+adding a section to read:
+{+Section 27.1. Prohibited Pesticides.--(a) It shall be
+unlawful to use, or cause the use of, paraquat as a pesticide
+in this Commonwealth.
+(b) As used in this section:
+"CAS number" means the unique accession number assigned by
+the Chemical Abstracts Service, a division of the American
+Chemical Society, as of the effective date of this section, to a
+substance.
+"Paraquat" means the chemical with CAS number 4685-14-7 and
+any salt of that chemical, including methyl viologen (CAS number
+1910-42-5) and paraquat bismethylsulfate (CAS number 2074-50-2).+}
+Section 2. All regulations are abrogated to the extent of
+any inconsistency with this act.
+Section 3. This act shall take effect in one year."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1158/PN1457"

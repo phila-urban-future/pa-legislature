@@ -1,0 +1,31 @@
+bill_id = "hb2378"
+n_additions = 4
+n_deletions = 0
+pages = 2
+pn = "3181"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The title and section 1 of the act of July 15,
+2004 (P.L.731, No.85), known as the Elderly Immunization Act,
+are amended to read:
+AN ACT
+Providing for immunization against the influenza virus and
+pneumococcal disease for elderly {+and high risk+} persons.
+Section 1. Short title.
+This act shall be known and may be cited as the Elderly {+and
+High Risk+} Immunization Act.
+Section 2. The definition of "eligible person" in section 2
+of the act is amended to read:
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Eligible person." A {+person:
+(1)+} 65 years of age or older[.] {+for pneumococcal
+vaccination.
+(2) 50 years of age or older for influenza vaccination.+}
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2378/PN3181"

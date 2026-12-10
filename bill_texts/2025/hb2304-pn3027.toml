@@ -1,0 +1,23 @@
+bill_id = "hb2304"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3027"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1510 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 1510. Issuance and content of driver's license.
+* * *
+{+(b.1) Identification card renewal fee exemption.--Upon the
+issuance of an identification card under subsection (b) to a
+person that is 65 years of age or older who has surrendered
+their driver's license due to a physical or mental condition, as
+diagnosed by a health care provider, the department shall exempt
+the person from any fees required for the renewal of the
+identification card. The department may require evidence of the
+person's diagnosis from a health care provider.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2304/PN3027"

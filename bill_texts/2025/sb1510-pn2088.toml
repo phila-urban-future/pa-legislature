@@ -1,0 +1,46 @@
+bill_id = "sb1510"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2088"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6221(d) of Title 12 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 6221. Requirements.
+* * *
+(d) Equal periods and amounts.--An installment sale contract
+shall provide for payment of the time balance in substantially
+equal periods and amounts except in the following instances:
+* * *
+{+(5)
+The buyer affirmatively declines an offer by the
+installment seller of an installment sale contract providing
+for payment of the time balance in substantially equal
+periods and amounts and instead elects a
+simple finance
+charge transaction offered by the installment seller under
+which the scheduled payments are not substantially equal but
+the scheduled payments
+fully amortize the principal amount
+financed and no scheduled payment is
+more than 40%
+greater
+than any other scheduled payment. The installment seller
+shall provide
+the
+disclosures required
+under
+15 U.S.C. Ch. 41
+Subch. I (relating to consumer credit cost disclosure)
+regarding the timing and amount of each payment. For a
+contract with a scheduled change to a periodic payment, the
+holder shall give the buyer clear written notice
+no later
+than 60 days before
+the payment increase, stating the current
+payment, the new payment and the effective date.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1510/PN2088"

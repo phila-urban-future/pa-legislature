@@ -1,0 +1,31 @@
+bill_id = "hb56"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "0046"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2706(d) of Title 18 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 2706. Terroristic threats.
+* * *
+(d) Grading.--[An]
+{+(1) Except as otherwise provided in paragraph (2), an+}
+offense under subsection (a) constitutes a misdemeanor of the
+first degree [unless {+the].
+(2) An offense under subsection (a) constitutes a felony
+of the third degree if:
+(i) the+} threat causes the occupants of the building,
+place of assembly or facility of public transportation to
+be diverted from their normal or customary operations[,
+in which case the offense constitutes a felony of the
+third {+degree.]; or
+(ii) the threat relates to a church, synagogue or
+other facility or place used for religious worship or
+other religious purpose, school, educational facility,
+community center, municipal building, courthouse facility
+or State or local government building.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0056/PN0046"

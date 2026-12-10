@@ -1,0 +1,28 @@
+bill_id = "sb1294"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1611"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 15(b)(1) of the act of December 15, 1986
+(P.L.1585, No.174), known as the Private Licensed Schools Act,
+is amended to read:
+Section 15. Penalties.
+* * *
+(b) Civil penalty.--
+(1) Subject to paragraph (2), in addition to any other
+penalty provided in this act, the board may, by a majority
+vote of its statutorily authorized membership, levy a civil
+penalty of up to [$2,500] {+$25,000+} on any licensee who
+violates any provision of this act or any person who operates
+a private licensed school without being properly licensed
+under this act. A civil penalty may only be assessed once per
+violation. Prior to the collection of the penalty, the
+licensee or person shall have access to the hearing procedure
+provided in Title 2 of the Pennsylvania Consolidated Statutes
+(relating to administrative law and procedure).
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1294/PN1611"

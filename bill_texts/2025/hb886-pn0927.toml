@@ -1,0 +1,18 @@
+bill_id = "hb886"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0927"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 61 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1107. Prerelease briefings on veterans benefits.
+Prior to the release from a State correctional institution of
+an inmate who is a veteran, the department shall conduct a
+briefing with the inmate to explain and share information
+relating to Federal and State benefits available to veterans and
+veterans' families and how to apply for the benefits.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0886/PN0927"

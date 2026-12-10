@@ -1,0 +1,49 @@
+bill_id = "hb1497"
+n_additions = 4
+n_deletions = 0
+pages = 2
+pn = "1754"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1799.2(a) and (c) of Title 75 of the
+Pennsylvania Consolidated Statutes are amended to read:
+§ 1799.2. Driver improvement course discounts.
+(a) Motor vehicle driver improvement course.--All insurance
+companies authorized to write private passenger automobile
+insurance within this Commonwealth shall provide a premium
+discount for each motor vehicle on a policy under which all
+named insureds are 55 years of age or older and have
+successfully completed a motor vehicle driver improvement course
+meeting the standards of the Department of Transportation. This
+discount shall apply to all coverages for all policy periods
+beginning within the [three-year] {+five-year+} period immediately
+following the successful completion of the course and shall be
+approved by the commissioner as part of the insurer's rate
+filing, provided that such discount shall not be less than 5%.
+The successful completion of more than one course within a
+[three-year] {+five-year+} period does not qualify the insured for
+additional discounts. The premium discount required by this
+subsection may be omitted upon demonstration to the commissioner
+in an insurer's rate filing that the discount is duplicative of
+a driver improvement course discount provided by the insurer.
+* * *
+(c) Continuing eligibility.--Each participant shall take an
+approved course every [three] {+five+} years to continue to be
+eligible for the discount on insurance. Each insurer may
+require, as a condition of providing and maintaining the
+discount, that the insured for a [three-year] {+five-year+} period
+after course completion:
+(1) not be involved in an accident for which the insured
+is chargeable;
+(2) not be convicted of an offense enumerated in section
+1535 (relating to schedule of convictions and points); and
+(3) not be convicted or have accepted Accelerated
+Rehabilitative Disposition (ARD) for driving under the
+influence of alcohol or a controlled substance.
+* * *
+Section 2. This act shall apply to insurance policies issued
+or renewed in this Commonwealth after the effective date of this
+section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1497/PN1754"

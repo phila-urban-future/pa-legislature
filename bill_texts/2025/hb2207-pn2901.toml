@@ -1,0 +1,29 @@
+bill_id = "hb2207"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2901"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2306(c)(1)(i) of Title 12 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 2306. Capital development loans.
+* * *
+(c) Authority review.--
+(1) Within 30 days of receiving a recommendation and a
+completed application, the authority shall review the
+application. If the authority is satisfied that all
+requirements have been met, the authority may approve the
+loan request in accordance with the following:
+(i) A loan for land, buildings and machinery and
+equipment may not exceed [$400,000] {+$2,000,000+} or 50% of
+the total capital development project costs, whichever is
+less. For the purposes of this subparagraph, capital
+development project costs incurred during the 12-month
+period prior to the date of submission of the application
+to the authority shall be considered part of the total
+capital development project costs.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2207/PN2901"

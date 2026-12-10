@@ -1,0 +1,23 @@
+bill_id = "hb906"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0947"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of March 10, 1949 (P.L.30, No.14), known
+as the Public School Code of 1949, is amended by adding a
+section to read:
+{+Section 604-B. Notice of financial information to resident
+taxpayers.
+Beginning
+with the financial information posted on the
+department's publicly accessible Internet website under section
+603-B(a) pertaining to the 2024-2025 fiscal year and each fiscal
+year thereafter, a
+public school entity shall provide a notice,
+via first class mail, of the financial information posted for
+the public school entity to each resident taxpayer.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0906/PN0947"

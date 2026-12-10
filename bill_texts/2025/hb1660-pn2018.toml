@@ -1,0 +1,28 @@
+bill_id = "hb1660"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2018"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3 of the act of May 1, 1984 (P.L.206,
+No.43), known as the Pennsylvania Safe Drinking Water Act, is
+amended by adding a definition to read:
+Section 3. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+{+"Fluoride-containing chemicals." A chemical or compound
+containing fluoride and used with the intent of raising the
+fluoride levels of water, including sodium fluoride,
+fluorosilicic acid and sodium fluorosilicate.+}
+* * *
+Section 2. The act is amended by adding a section to read:
+{+Section 12.1. Prohibition of water fluoridation.
+It shall be a violation of this act for any supplier of water
+to add fluoride-containing chemicals to water provided by a
+public water system that the supplier of water owns or operates.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1660/PN2018"

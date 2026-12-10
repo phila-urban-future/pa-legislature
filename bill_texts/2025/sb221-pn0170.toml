@@ -1,0 +1,31 @@
+bill_id = "sb221"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0170"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 13A07(f) of Title 65 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 13A07. Prohibited activities.
+* * *
+(f) Unlawful acts.--
+* * *
+{+(1.1) A lobbyist may not be appointed, serve or be
+employed as:
+(i) A public official or employee of a Commonwealth
+agency as defined in 2 Pa.C.S. § 101 (relating to
+definitions).
+(ii) A public officer or employee of the
+Commonwealth government as defined in 2 Pa.C.S. § 101.
+(iii) A member of the Board of Governors of the
+State System of Higher Education.
+(iv) A member of the board of trustees of a State-
+related institution.+}
+* * *
+Section 2. This act shall not apply to a term of
+appointment, service or employment that commences prior to the
+effective date of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0221/PN0170"

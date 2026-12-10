@@ -1,0 +1,110 @@
+bill_id = "hb129"
+n_additions = 1
+n_deletions = 0
+pages = 4
+pn = "0110"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2(4) of the act of December 17, 1968
+(P.L.1224, No.387), known as the Unfair Trade Practices and
+Consumer Protection Law, is amended by adding a subclause to
+read:
+Section 2. Definitions.--As used in this act.
+* * *
+(4) "Unfair methods of competition" and "unfair or deceptive
+acts or practices" mean any one or more of the following:
+* * *
+{+(xx.1) Using a form or other document related to a consumer
+transaction that contains an automatic renewal provision or a
+provision creating any other form of negative option plan. For
+purposes of this subclause,
+the following shall apply:
+(A) The term "negative option plan" means a transaction that
+involves a seller and a consumer and includes the sending of
+goods or performance of services not actually ordered or
+requested by the consumer or that the consumer must opt out from
+ordering or receiving, unless:
+(I)
+The provision regarding the transaction is specified in
+a clear and conspicuous manner, is in at least twelve-point
+type, is boldfaced and includes all of the following:
+(a)
+The specific procedure by which the consumer may cancel
+at the end of the initial term and the terms of the automatic
+renewal.
+(b)
+An acknowledgment that includes the automatic renewal
+offer terms and information regarding how to cancel in a manner
+that is capable of being retained by the consumer.
+(c)
+A guarantee that the seller will notify the consumer
+before the automatic renewal occurs:
+(i)
+Not more than fifteen days before a renewal period of
+less than three months.
+(ii)
+Not more than thirty days before a renewal period of
+three months or more.
+(iii)
+Using means of communication chosen by the consumer.
+(II)
+The renewal period does not exceed twelve months.
+(III)
+If the offer includes a free, discounted or otherwise
+different introductory trial, all of the following apply:
+(a)
+The seller discloses in the acknowledgment required
+under
+subunit (I)(b)
+how to cancel and allow the consumer to
+cancel before the consumer pays the full amount for the goods or
+services.
+(b)
+At the initiation of an introductory trial period, the
+seller discloses a description of all charges that will be
+imposed after the introductory trial period ends, including
+whether billing will include charges for shipping and handling
+and the amount of the shipping and handling charges.
+(IV)
+The means of cancellation available to the consumer are
+identical to the means by which the consumer may agree to the
+provision.
+(V)
+The seller does not make or submit a charge to the
+consumer's credit card, debit card, bank account, account with a
+third party or other financial account, unless the seller has
+complied with the requirements of this subclause and obtained
+the consumer's affirmative consent to the agreement containing
+the terms of the automatic renewal. As used in this
+subunit
+, the
+term "affirmative consent":
+(a)
+Means a clear, affirmative act signifying the consumer's
+freely given, specific, informed and unambiguous agreement to
+the automatic renewal or continuous service terms.
+(b)
+Includes a written statement, including a statement
+written by electronic means, or an unambiguous affirmative
+action.
+(B) This subclause shall not apply to any of the following:
+(I) A business entity that is subject to the act of December
+21, 1989 (P.L.672, No.87), known as the "Health Club Act."
+(II) A service provided by a business entity or its
+affiliate in accordance with a franchise issued by a political
+subdivision.
+(III) A service provided by a business entity or its
+affiliate for which the business entity or its affiliate is
+regulated by the Federal Communications Commission, the Federal
+Energy Regulatory Commission or the Pennsylvania Public Utility
+Commission.
+(IV) A business-to-business or business-to-government
+enterprise for products or software.
+(V) An entity regulated by the Insurance Department.
+(VI) A contract subject to 66 Pa.C.S. Ch. 22 (relating to
+natural gas competition) or 28 (relating to restructuring of
+electric utility industry).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0129/PN0110"

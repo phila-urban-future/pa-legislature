@@ -1,0 +1,43 @@
+bill_id = "hb246"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0196"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of March 10, 1949 (P.L.30, No.14), known
+as the Public School Code of 1949, is amended by adding a
+section to read:
+{+Section 2005-I. Diversity training or course prohibited.
+(a) Prohibition.--An institution of higher education may not
+require a student to complete any of the following in order to
+graduate, receive a degree or receive credit hours:
+(1) Diversity training.
+(2) A diversity course.
+(b) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Diversity course." A program of study that is based on
+theories that systemic racism, sexism, oppression or privilege
+are inherent in the institutions of the United States and were
+created to maintain social, political or economic inequities.
+The term includes elements of a course that utilize diversity-
+focused pedagogy.
+"Diversity training." Training that is based on theories
+that systemic racism, sexism, oppression or privilege are
+inherent in the institutions of the United States and were
+created to maintain social, political or economic inequities.
+The term includes elements of training that utilize diversity-
+focused pedagogy.
+"Institution of higher education." Any of the following:
+(1) A community college operating under Article XIX-A.
+(2) A rural regional college established under Article
+XIX-G.
+(3) A university within the State System of Higher
+Education.
+(4) An institution that is designated as "State-related"
+by the Commonwealth.
+(5) The Thaddeus Stevens College of Technology.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0246/PN0196"

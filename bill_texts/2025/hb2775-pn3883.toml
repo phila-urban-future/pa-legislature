@@ -1,0 +1,48 @@
+bill_id = "hb2775"
+n_additions = 3
+n_deletions = 0
+pages = 3
+pn = "3883"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 107(a) of the act of July 31, 1968
+(P.L.805, No.247), known as the Pennsylvania Municipalities
+Planning Code, is amended by adding definitions to read:
+Section 107. Definitions.--(a) The following words and
+phrases when used in this act shall have the meanings given to
+them in this subsection unless the context clearly indicates
+otherwise:
+* * *
+{+"Electric service," interconnection service and other service
+or facilities required for the transmission and distribution of
+electricity. The term shall be construed, as applied to a public
+utility, in a manner consistent with the definition of "service"
+in 66 Pa.C.S. § 102 (relating to definitions).+}
+* * *
+{+"Large load facility," a facility, campus of facilities or
+interconnected array of facilities, whether under common or
+separate ownership or tenancy, that has a peak electric demand
+of at least 10 megawatts.+}
+* * *
+Section 2. Section 603 of the act is amended by adding a
+subsection to read:
+Section 603. Ordinance Provisions.--* * *
+{+(m) The following shall apply to a large load facility:
+(1) A zoning ordinance may permit a large load facility as a
+use permitted by right, conditional use or special exception in
+any zoning district of the municipality only if, as a condition
+of approval, the applicant provides the appropriate municipal
+officer, agency or body with documentation evidencing all of the
+following:
+(i) The applicant has filed an application for electric
+service for the large load facility with the public utility or
+other provider from which the applicant proposes to obtain
+electric service.
+(ii) The applicant has paid all fees and costs imposed by
+the public utility or other provider in connection with the
+application under subclause (i).
+(2) This subsection shall apply to an application for
+development filed on or after the effective date of this clause.+}
+Section 3. This act shall take effect in 30 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2775/PN3883"

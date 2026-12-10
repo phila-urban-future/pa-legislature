@@ -1,0 +1,36 @@
+bill_id = "hb1635"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1985"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 302 of the act of August 26, 1971
+(P.L.351, No.91), known as the State Lottery Law, is amended by
+adding a definition to read:
+Section 302. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+{+"Department." The Department of Revenue of the Commonwealth.+}
+* * *
+Section 2. The act is amended by adding a section to read:
+{+Section 316. Disclosure of
+certain
+prizewinner identities.
+(a) General rule.--Except as provided under subsection (b),
+the name, address and any other personal information of a
+prizewinner awarded a lottery prize of $1,000,000 or more shall
+remain confidential and may not be considered a public record.
+(b) Exception.--The city, township or borough of residence,
+county of residence and prize amount payable to a prizewinner
+shall remain a public record.
+(c) Waiver of confidentiality.--A prizewinner under
+subsection (a) may voluntarily waive confidentiality provided
+under subsection (a) in a form and manner prescribed by the
+secretary.
+(d) Regulations.--The department may promulgate rules and
+regulations to implement the provisions of this section.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1635/PN1985"

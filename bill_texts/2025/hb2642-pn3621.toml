@@ -1,0 +1,22 @@
+bill_id = "hb2642"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "3621"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6501(a)(1) of Title 18 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 6501. Scattering rubbish.
+(a) Offense defined.--A person is guilty of an offense if
+he:
+(1) causes any waste paper, sweepings, ashes, household
+waste, {+grass clippings or other landscaping matter,+} glass,
+metal, refuse or rubbish, or any dangerous or detrimental
+substance to be deposited into or upon any road, street,
+highway, alley or railroad right-of-way, or upon the land of
+another or into the waters of this Commonwealth;
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2642/PN3621"

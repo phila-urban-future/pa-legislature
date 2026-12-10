@@ -1,0 +1,18 @@
+bill_id = "sb789"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0867"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.177, No.175), known
+as The Administrative Code of 1929, is amended by adding a
+section to read:
+{+Section 613.1. General Appropriation Bill.--If the general
+appropriation bill is not enacted by the constitutional deadline
+of June 30 in any year, the Commonwealth shall maintain State
+appropriations at 80% of the amounts specified in the general
+appropriation act for the most recent fiscal year.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0789/PN0867"

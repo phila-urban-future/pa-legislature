@@ -1,0 +1,70 @@
+bill_id = "hb2856"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "4038"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5701 of Title 42 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 5701. Right to bail.
+{+(a) Bail.--All+} prisoners shall be bailable by sufficient
+sureties, unless:
+(1) for capital offenses or for offenses for which the
+maximum sentence is life imprisonment; or
+(2) no condition or combination of conditions other than
+imprisonment will reasonably assure the safety of any person
+and the community when the proof is evident or presumption
+great.
+{+(b) Public safety factors.--In determining whether
+subsection (a)(2) applies to a defendant charged with a felony,
+the court shall consider, in addition to any other relevant
+factor, whether the defendant:
+(1) Has previously been convicted of a crime of violence
+as defined in section 9714(g) (relating to sentences for
+second and subsequent offenses) or an offense under 18
+Pa.C.S. § 3502 (relating to burglary).
+(2) Has previously been convicted of an offense under
+any of the following provisions of 18 Pa.C.S. (relating to
+crimes and offenses):
+(i) Section 2701(a)(2) (relating to simple assault).
+(ii) Section 4952 (relating to intimidation of
+witnesses or victims).
+(iii) Section 4953 (relating to retaliation against
+witness, victim or party).
+(iv) Section 4953.1 (relating to retaliation against
+prosecutor or judicial official).
+(v) Section 4958 (relating to intimidation,
+retaliation or obstruction in child abuse cases).
+(3) Has previously been convicted of any other offense
+that resulted in death or serious bodily injury as defined in
+18 Pa.C.S. § 2301 (relating to definitions).
+(4) Has one or more criminal charges pending, including,
+but not limited to, charges involving violence, threats of
+violence, possession of a weapon or violations of court
+orders.
+(5) Is currently subject to or has previously been
+subject to an order issued under 23 Pa.C.S. Ch. 61 (relating
+to protection from abuse).
+(c) Rebuttable presumption.--If the court finds that a
+defendant meets two of the criteria specified in subsection (b)
+and each criterion arises from a separate incident, there shall
+be a rebuttable presumption that no condition or combination of
+conditions other than imprisonment will reasonably assure the
+safety of any person or the community.
+(d) Written findings.--If the court denies bail under
+subsection (a)(2), the court shall make written findings on the
+record that include all of the following:
+(1) A statement of the evidence supporting the
+determination that the proof is evident or presumption great.
+(2) A statement of the evidence supporting the
+determination that no condition or combination of conditions
+other than imprisonment will reasonably assure the safety of
+any person and the community.
+(e) Construction.--Nothing in this section shall be
+construed to modify the presumption of innocence or prevent a
+defendant from petitioning for review of a bail determination
+under applicable law.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2856/PN4038"

@@ -1,0 +1,32 @@
+bill_id = "sb1146"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1397"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 75 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1354.2. Flagship Niagara commemorative registration plate.
+(a) Plate.--The department, in consultation with the
+Pennsylvania Historical and Museum Commission, shall replicate
+the Flagship Niagara commemorative registration plate that was
+released under former section 1354 (relating to Flagship Niagara
+commemorative registration plate). Upon application of any
+person, accompanied by a fee of $45 which shall be in addition
+to the registration fee, the department shall issue the plate
+for a passenger car, motor home, motorcycle, trailer or truck
+with a registered gross weight of not more than 14,000 pounds.
+(b) Use of fee.--Of each fee paid under subsection (a), $15
+shall be deposited into the Flagship Niagara Account, which is
+established as a special account in the Historical Preservation
+Fund of the Pennsylvania Historical and Museum Commission. The
+commission shall administer the account as follows:
+(1) To preserve, maintain and operate the Flagship
+Niagara.
+(2) After making a determination that there has been
+compliance with paragraph (1) for a fiscal year, to
+contribute to the fund.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1146/PN1397"

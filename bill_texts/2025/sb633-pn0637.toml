@@ -1,0 +1,25 @@
+bill_id = "sb633"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0637"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8158 of Title 35 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 8158. Injured police animals.
+* * *
+{+(b.1) Communication centers.--Each communications center
+dispatching EMS resources shall compile and maintain accurate
+information regarding police animal care capabilities and any
+other information deemed necessary by the communications center
+dispatching EMS resources for the following to assist in the
+timely transport and care of an injured police animal:
+(1) V
+eterinary clinics.
+(2) Hospital emergency departments.
+(3) Similar facilities.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0633/PN0637"

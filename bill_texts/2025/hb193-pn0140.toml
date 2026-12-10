@@ -1,0 +1,38 @@
+bill_id = "hb193"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0140"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.177, No.175), known
+as The Administrative Code of 1929, is amended by adding a
+section to read:
+{+Section 2422. Automated External Defibrillators in State
+Buildings.--(a) The Department of General Services shall
+install and maintain in each State building at least one
+functioning automated external defibrillator
+per State building,
+plus at least one additional automated external defibrillator
+for every 70,000 square feet
+, which shall be conspicuously
+placed and easily accessible.
+(b) Subsection (a) shall not apply to State buildings that
+are not regularly occupied or in use, such as:
+(1) Salt storage facilities.
+(2) Unoccupied storage buildings.
+(3) Maintenance sheds.
+(4) Temporary structures.
+(c) The Department of General Services may adopt guidelines
+as necessary to administer this section.
+(d)
+As used in this section:
+"Automated external defibrillator" means a portable device
+that uses electric shock to restore a stable heart rhythm to an
+individual in cardiac arrest.
+"State building" means a building owned by the Commonwealth
+and maintained by the Department of General Services
+.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0193/PN0140"

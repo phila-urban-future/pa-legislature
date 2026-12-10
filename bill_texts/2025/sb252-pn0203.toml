@@ -1,0 +1,36 @@
+bill_id = "sb252"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0203"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 304 of the act of March 4, 1971 (P.L.6,
+No.2), known as the Tax Reform Code of 1971, is amended by
+adding a subsection to read:
+Section 304. Special Tax Provisions for Poverty.--* * *
+{+(e) (1) A taxpayer who is sixty-five years of age or older
+and would otherwise qualify for one hundred per cent tax
+forgiveness under subsection (d)(1) in a taxable year shall not
+be required to file a tax return under this article for that
+taxable year.
+(2) A taxpayer and a taxpayer's spouse who are sixty-five
+years of age or older and would otherwise qualify for one
+hundred per cent tax forgiveness under subsection (d)(1) in a
+taxable year shall not be required to file a tax return under
+this article for that taxable year.+}
+Section 2. Section 330(a) of the act is amended to read:
+Section 330. Returns and Liability.--(a) On or before the
+date when the taxpayer's Federal income tax return is due or
+would be due if the taxpayer were required to file a Federal
+income tax return, under the Internal Revenue Code of 1954, a
+tax return under this article shall be made and filed by or for
+every taxpayer having income for the taxable {+year, except as
+otherwise provided for under section 304(e).+}
+* * *
+Section 3. The amendment or addition of sections 304(e) and
+330(a) of the act shall apply to taxable years beginning after
+December 31, 2025.
+Section 4. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0252/PN0203"

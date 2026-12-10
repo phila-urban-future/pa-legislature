@@ -1,0 +1,33 @@
+bill_id = "hb2315"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3072"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 14 of the act of December 29, 1972
+(P.L.1701, No.364), known as the Health Maintenance Organization
+Act, is amended to read:
+Section 14. Rules and {+Regulations.--(a)+} The commissioner
+and the secretary are authorized and directed to promulgate such
+reasonable rules and regulations as deemed necessary to
+effectuate the purposes and provisions of this act.
+{+(b) No later than one year after the effective date of this
+subsection, the commissioner and the secretary shall promulgate
+regulations that require a health maintenance organization to
+not deny payment for basic health services or physicians'
+services covered under an enrollee's contract solely because the
+referral was made by a direct primary care provider who is not a
+participating provider under the health maintenance
+organization's provider network.
+(c) As used in this section, the term "direct primary care
+provider" means an individual who is a licensed allopathic
+physician, osteopathic physician or other advanced health care
+practitioner who is authorized to engage in independent medical
+practice in this Commonwealth and who provides direct health
+care by entering into a direct health care service agreement
+with a patient. The term includes an individual health care
+provider or a group of health care providers.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2315/PN3072"

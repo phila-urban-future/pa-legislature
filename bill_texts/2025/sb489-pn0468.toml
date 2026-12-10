@@ -1,0 +1,39 @@
+bill_id = "sb489"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0468"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6120(a) of Title 18 of the Pennsylvania
+Consolidated Statutes is amended and the section is amended by
+adding a subsection to read:
+§ 6120. Limitation on the regulation of firearms and
+ammunition.
+(a) General rule.--[No county, municipality or township]
+{+Except as provided in subsection (a.4), no political subdivision+}
+may in any manner regulate the lawful ownership, possession,
+transfer or transportation of firearms, ammunition or ammunition
+components when carried or transported for purposes not
+prohibited by the laws of this Commonwealth.
+* * *
+{+(a.4) Exception.--A political subdivision may, by ordinance,
+regulate the possession, transfer or transportation of firearms,
+ammunition or ammunition components when carried or transported
+on any property owned, operated or maintained by the political
+subdivision, including, but not limited to:
+(1) Buildings.
+(2) Parks.
+(3) Conveyances or vehicles.+}
+* * *
+Section 2. Section 2962(g) of Title 53 is repealed:
+§ 2962. Limitation on municipal powers.
+* * *
+[(g) Regulation of firearms.--A municipality shall not enact
+any ordinance or take any other action dealing with the
+regulation of the transfer, ownership, transportation or
+possession of firearms.]
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0489/PN0468"

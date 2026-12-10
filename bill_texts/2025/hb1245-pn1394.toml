@@ -1,0 +1,42 @@
+bill_id = "hb1245"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "1394"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.177, No.175), known
+as The Administrative Code of 1929, is amended by adding a
+section to read:
+{+Section 2120.1. Pelvic Floor Dysfunction Education.--The
+Department of Health shall have the power, and its duty shall
+be, to:
+(1) Enter into partnerships with health care providers,
+including obstetricians, gynecologists and urologists and
+community-based health centers and hospitals to educate
+individuals on the symptoms, processes and other issues
+surrounding pelvic floor dysfunction and linked or related
+conditions.
+(2) Create informational materials in electronic and
+physical form, in coordination with the partners described in
+paragraph (1), which may be distributed to or accessed by
+individuals who are determined by a health care provider to be
+experiencing or will soon be experiencing pelvic floor
+dysfunction and linked or related conditions, including women
+who are postpartum. Informational materials under this section
+must include:
+(i) Symptoms of and treatments for pelvic floor dysfunction
+and linked or related conditions.
+(ii) Symptoms of pelvic floor dysfunction and linked or
+related conditions for which an individual would consult a
+health care provider.
+(iii) The biological processes behind pelvic floor
+dysfunction and linked or related conditions.
+(iv) Recommendations for women who have given birth to
+receive a postpartum pelvic floor assessment.
+(v) Other information that the Department of Health deems
+necessary to prepare and educate individuals regarding pelvic
+floor dysfunction and linked or related conditions.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1245/PN1394"

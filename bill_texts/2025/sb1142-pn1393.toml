@@ -1,0 +1,25 @@
+bill_id = "sb1142"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1393"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2706 of Title 34 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 2706. Resident license and fee exemptions.
+* * *
+{+(i) Complimentary antlerless deer license.--
+(1)
+Notwithstanding any other provision of this title,
+an individual who successfully completes a hunter education
+program provided by the commission under section 2704(b)
+shall be eligible to receive one antlerless deer license from
+the commission.
+(2) An antlerless deer license issued under this
+subsection shall be valid only for the license year in which
+the hunter education program was completed or the immediately
+subsequent license year.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1142/PN1393"

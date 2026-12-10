@@ -1,0 +1,41 @@
+bill_id = "hb165"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0617"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3204 of Title 18 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 3204. Medical consultation and judgment.
+* * *
+{+(b.1) Pain relief medication.--No abortion shall be
+performed without providing pain relief medication to the unborn
+child who is more than 15 weeks' gestational age prior to the
+abortion procedure unless:
+(1) the physician has prior knowledge of an adverse
+reaction to pain relief medication by the pregnant woman; or
+(2) there is a medical emergency where there is
+insufficient time to provide pain relief medication before
+the abortion is performed.+}
+◄
+◄
+◄
+◄
+◄
+◄
+◄
+◄
+{+◄+}
+◄
+◄
+◄
+◄
+◄
+◄
+◄
+* * *
+Section 2. This act shall take effect in 60 days.
+◄"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0165/PN0617"

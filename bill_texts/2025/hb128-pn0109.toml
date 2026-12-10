@@ -1,0 +1,19 @@
+bill_id = "hb128"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0109"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4503(a) of Title 42 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 4503. Exemptions from jury duty.
+(a) General rule.--No person shall be exempt or excused from
+jury duty except the following:
+* * *
+{+(9) Emergency service personnel who request to be
+excused.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0128/PN0109"

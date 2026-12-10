@@ -1,0 +1,29 @@
+bill_id = "sb111"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1279"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Title 61 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1107. Residency of corrections officers.
+(A) RESIDENCY.--
+Notwithstanding 71 Pa.C.S. § 2301(b)
+(relating to examinations requisite for appointment and
+promotion), the department may hire an applicant or promote an
+individual as a corrections officer at a State correctional
+institution who resides outside this Commonwealth.
+(B) PREFERENCE.--A COMMONWEALTH RESIDENT SHALL RECEIVE
+RESIDENTIAL PREFERENCE AS AN APPLICANT OR AN INDIVIDUAL SEEKING
+A PROMOTION AS A CORRECTIONS OFFICER AT A STATE CORRECTIONAL
+INSTITUTION. TO DETERMINE STANDING ON EACH CERTIFIED ELIGIBILITY
+LIST, AN ADDITIONAL FIVE POINTS SHALL BE APPLIED TO THE FINAL+}
+<--
+<--
+{+EXAMINATION SCORE OBTAINED BY A COMMONWEALTH RESIDENT WHO IS AN
+APPLICANT OR SEEKING A PROMOTION AS A CORRECTIONS OFFICER AT A
+STATE CORRECTIONAL INSTITUTION.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0111/PN1279"

@@ -1,0 +1,44 @@
+bill_id = "hb2854"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "4036"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 508 of the act of May 17, 1921 (P.L.682,
+No.284), known as The Insurance Company Law of 1921, is amended
+by adding a subsection to read:
+Section 508. Municipal Certificate Required Prior to Payment
+of Fire Loss Claims.--* * *
+{+(d.1) (1) Except as otherwise provided in this subsection,
+if, with respect to a loss of buildings or other structure to
+which subsection (c) of this section applies, the designated
+officer of the municipality fails to receive reasonable proof,
+no later than one hundred twenty (120) days after the proceeds
+are received by the municipality, that repairs, removal or
+securing of the buildings or other structure have been
+completed, the municipality shall use the proceeds to repair,
+remove or secure the buildings or other structure in order for
+the buildings or other structure to comply with municipal code
+requirements and applicable ordinances of the municipality.
+(2) The municipality may extend the one hundred twenty-day
+time period under paragraph (1) of this subsection for up to two
+hundred forty-five (245) days.
+(3) If the municipality received the proceeds on or before
+the effective date of this paragraph, the time period for
+receipt of reasonable proof under paragraph (1) shall be one
+year after the municipality received the proceeds.
+(4) The municipality shall return to the named insured any
+portion of the proceeds not used in accordance with this
+subsection.
+(5) If the municipality fails to return the proceeds as
+required under this section, the named insured may file a civil
+action against the municipality for the return of the proceeds.
+(6) An action under this subsection must be filed no later
+than three years after the municipality received the proceeds or
+one year after the effective date of this paragraph, whichever
+is later.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2854/PN4036"

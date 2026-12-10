@@ -1,0 +1,34 @@
+bill_id = "sb641"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0648"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 205(b) of the act of April 9, 1929
+(P.L.177, No.175), known as The Administrative Code of 1929, is
+amended to read:
+Section 205. Pennsylvania State Police.--* * *
+(b) The Pennsylvania State Police shall consist of such
+number of officers and enlisted members, and shall be organized
+in such manner, as the Commissioner of Pennsylvania State
+Police, with the approval of the Governor, shall from time to
+time {+determine.[:+} Provided, however, That the number of officers
+and enlisted members shall not exceed in the aggregate at any
+time four thousand three hundred ten persons. State police
+officers and enlisted members, assigned to duty with the
+Pennsylvania Turnpike Commission, Delaware River Joint Toll
+Bridge Commission, Gaming Enforcement and Liquor Control
+Enforcement shall not be counted in determining the total number
+of officers and enlisted members in the Pennsylvania State
+Police.]
+* * *
+Section 2. Repeals are as follows:
+(1) The General Assembly declares that the repeal under
+paragraph (2) is necessary to effectuate the amendment of
+section 205(b) of the act.
+(2) Section 1733-E(3) of the act of April 9, 1929
+(P.L.343, No.176), known as The Fiscal Code, is repealed.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0641/PN0648"

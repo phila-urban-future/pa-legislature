@@ -1,0 +1,74 @@
+bill_id = "hb1434"
+n_additions = 8
+n_deletions = 4
+pages = 3
+pn = "3978"
+print_style = "amended"
+session_year = "2025"
+text = """
+[-Section 1. Section 6305(b)(2) introductory paragraph of
+Title 18 of the Pennsylvania Consolidated Statutes is amended,
+subsection (b) is amended by adding a paragraph and subsection
+(h) is amended by adding an introductory paragraph to read:-]
+SECTION 1. SECTION 6305(B)(2) INTRODUCTORY PARAGRAPH AND (C)
+(2) OF TITLE 18 OF THE PENNSYLVANIA CONSOLIDATED STATUTES ARE
+AMENDED, SUBSECTIONS (B) AND (H) ARE AMENDED BY ADDING
+PARAGRAPHS AND SUBSECTION (K) IS AMENDED BY ADDING A DEFINITION
+TO READ:
+§ 6305. Sale of tobacco products.
+* * *
+(b) Penalty.--
+<--
+<--
+* * *
+(2) [A] {+Except as provided in paragraph (4), a+} retailer
+that violates subsection (a) shall be sentenced as follows:
+* * *
+{+(4) A retailer that violates subsection (a) by selling
+an electronic nicotine delivery system shall be sentenced as
+follows:
+(i) for a first or second offense, to pay a fine of
+$5,000; or
+(ii) for a third offense, to pay a fine of $5,000
+and permanent revocation of the
+tobacco
+products+}
+[-tax-]
+{+license.+}
+* * *
+(C) NOTIFICATION.--
+* * *
+(2) UPON IMPOSING A SENTENCE UNDER SUBSECTION (B)(1)
+{+[OR],+} (2) {+OR (4),+} A COURT SHALL NOTIFY THE DEPARTMENT OF THE
+VIOLATION COMMITTED BY THE PERSON IF THE PERSON IS A RETAILER
+OR AN EMPLOYEE OF A RETAILER AND THE PERSON COMMITTED THE
+VIOLATION IN THE COURSE OF THE PERSON'S EMPLOYMENT.
+* * *
+(h) Administrative [-action.--Except as provided in subsection
+(b)(4):-]
+* * *
+{+(3) UPON RECEIVING NOTICE, IN ACCORDANCE WITH SUBSECTION
+(C) OR OTHERWISE, OF A THIRD CONVICTION OF A RETAILER AND A
+PENALTY IS IMPOSED UNDER SUBSECTION (B)(4), THE DEPARTMENT
+SHALL, AFTER AN OPPORTUNITY FOR A HEARING, PERMANENTLY REVOKE
+THE RETAILER'S TOBACCO PRODUCTS LICENSE. THE DEPARTMENT, IN A
+HEARING HELD PURSUANT TO THIS PARAGRAPH, HAS JURISDICTION
+<--+}
+[-<---]
+<--
+<--
+{+ONLY TO DETERMINE WHETHER OR NOT THE RETAILER WAS CONVICTED
+OF A VIOLATION OF SUBSECTION (A). THE INTRODUCTION OF A
+CERTIFIED COPY OF A CONVICTION FOR A VIOLATION OF SUBSECTION
+(A) SHALL BE SUFFICIENT EVIDENCE FOR THE REVOCATION OF THE
+TOBACCO PRODUCTS LICENSE.+}
+* * *
+(K) DEFINITIONS.--AS USED IN THIS SECTION, THE FOLLOWING
+WORDS AND PHRASES SHALL HAVE THE MEANINGS GIVEN TO THEM IN THIS
+SUBSECTION:
+* * *
+{+"TOBACCO PRODUCTS LICENSE." A RETAILER LICENSE ISSUED UNDER
+SECTION 1223-A OF THE TAX REFORM CODE OF 1971.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1434/PN3978"

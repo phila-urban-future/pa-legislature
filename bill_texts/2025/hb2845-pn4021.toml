@@ -1,0 +1,121 @@
+bill_id = "hb2845"
+n_additions = 9
+n_deletions = 0
+pages = 5
+pn = "4021"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "fantasy contest" in section
+302 of Title 4 of the Pennsylvania Consolidated Statutes is
+amended and the section is amended by adding a definition to
+read:
+§ 302. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+{+"Accumulated statistical results." The collective or
+compiled athletic performance data of two or more individual
+athletes. This includes:
+(1) composite statistical categories such as a 'fantasy
+score';
+(2) separate individual statistical categories for each
+individual athlete; and
+(3) the determination of whether each individual
+athlete's statistical performance in one or more sports
+events meets, exceeds or falls short of a preestablished
+statistical threshold, provided that the overall winning
+outcome is determined by the aggregate of the determinations
+across two or more individual athletes.+}
+* * *
+"Fantasy contest." As follows:
+(1) An online fantasy or simulated game or contest with
+an entry fee and a prize or award in which:
+(i) The value of all prizes or awards offered to
+winning participants is established and made known to
+participants in advance of the contest and the value is
+not determined by the number of participants or the
+amount of [any] {+total+} fees paid {+collectively+} by those
+participants. {+Multiple winning participants in the same
+contest may share a single established prize or award.
+Participants may pay different entry fee amounts to
+participate in the same contest. Prizes or awards may be
+determined in relation to the fixed entry fee paid by a
+participant.+}
+(ii) All winning outcomes reflect the relative
+knowledge and skill of participants and are determined by
+accumulated statistical results of the performance of
+individuals, including athletes in the case of sports
+events. {+The exercise of skill and knowledge among
+competing participants in predicting whether each
+individual athlete's performance will meet, exceed or
+fall short of a statistical threshold constitutes the
+application of relative knowledge and skill within the
+meaning of this chapter and does not constitute a
+proposition bet, proposition wager or any form of betting
+or wagering within the meaning of section 1103, 18
+Pa.C.S. § 5512 (relating to lotteries, etc.), 5513
+(relating to gambling devices, gambling, etc.) or 5514
+(relating to pool selling and bookmaking) or any other
+provision prohibiting gambling.+}
+(iii) No winning outcome is based on the score,
+point spread or performance of a single actual team or
+combination of teams or solely on a single performance of
+an individual athlete or player in a single actual event.
+(2) The term does not include social fantasy contests.
+{+(3) A fantasy contest between multiple participants
+shall not be considered exchange wagering, pool betting,
+mutual wagering or any other form of sports wagering or
+gambling so long as:
+(i) each prize is funded in part from entry fees;
+and
+(ii) the contest otherwise satisfies the remaining
+provisions of this definition.+}
+* * *
+Section 2. Sections 325(2) and 326(a)(1) and (12) of Title 4
+are amended to read:
+§ 325. Conditions of licensure.
+As a condition of licensure, the board shall require each
+licensed operator to establish and implement procedures to
+govern the conduct of fantasy contests in this Commonwealth. The
+procedures, at a minimum, shall:
+* * *
+(2) Verify the age, location and identity of any
+participant prior to making a deposit into a fantasy contest
+account for a participant located in this Commonwealth
+according to regulations established by the board. No
+participant under [18] {+21+} years of age may be permitted to
+establish a fantasy contest account with a licensed operator.
+* * *
+§ 326. Prohibitions.
+(a) General rule.--No licensed operator may:
+(1) accept an entry fee from or permit a natural person
+under [18] {+21+} years of age to become a participant in a
+fantasy contest;
+* * *
+(12) offer a fantasy contest [where:] {+that fails to meet
+the requirements outlined in 31 U.S.C. § 5362(1)(E)(ix)
+(relating to definitions);+}
+[(i) the value of all prizes or awards offered to
+winning participants is not established and made known to
+participants in advance of the fantasy contest;
+(ii) the value of the prize or award is determined
+by the number of participants or the amount of any fees
+paid by those participants;
+(iii) the winning outcome does not reflect the
+relative knowledge and skill of participants;
+(iv) the winning outcome is based on the score,
+point spread or performance of a single actual team or
+combination of teams or solely on a single performance of
+an individual athlete or player in a single actual event;
+or
+(v) the winning outcome is not based on statistical
+results accumulated from fully completed athletic sports
+contests or events, except that participants may be
+credited for statistical results accumulated in a
+suspended or shortened sports event which has been
+partially completed on account of weather or other
+natural or unforeseen event;]
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2845/PN4021"

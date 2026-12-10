@@ -1,0 +1,47 @@
+bill_id = "hb736"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "0760"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8812(a)(3) and (11) of Title 53 of the
+Pennsylvania Consolidated Statutes are amended to read:
+§ 8812. Exemptions from taxation.
+(a) General rule.--The following property shall be exempt
+from all county, city, borough, town, township, road, poor,
+county institution district and school real estate taxes:
+* * *
+(3) All hospitals, universities, colleges, seminaries,
+academies, associations and institutions of learning,
+benevolence or charity, including fire and rescue stations,
+with the grounds annexed and necessary for their occupancy
+and use, founded, endowed and maintained by public or private
+charity as long as [all of the following apply:
+(i) The] {+the+} entire revenue derived by the entity is
+applied to support the entity and to increase the
+efficiency and facilities of the entity, the repair and
+the necessary increase of grounds and buildings of the
+entity and for no other purpose.
+[(ii) The property of purely public charities is
+necessary to and actually used for the principal purposes
+of the institution and not used in such a manner as to
+compete with commercial enterprise.] {+Any portion of real
+property of an entity that is used in a commercial manner
+or that is not necessary to, or actually and regularly
+used for, the principal purposes of the entity shall not
+be exempt from taxation.+}
+* * *
+(11) All real property owned by one or more institutions
+of purely public charity, used and occupied partly by the
+owner or owners and partly by other institutions of purely
+public charity and necessary for the occupancy and use of the
+institutions so using {+it[.], except that there shall be no
+exemption for any portion of real property of the
+institution that is used for a commercial purpose or that is
+not actually and regularly used for the principal purposes of
+the institution.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0736/PN0760"

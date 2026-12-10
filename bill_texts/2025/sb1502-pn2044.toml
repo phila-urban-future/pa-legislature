@@ -1,0 +1,79 @@
+bill_id = "sb1502"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "2044"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 603 of the act of May 1, 1933 (P.L.103,
+No.69), known as The Second Class Township Code, is amended to
+read:
+Section 603. Monthly Meetings; Quorum; and {+Voting.--(a)+} The
+board of supervisors shall meet for the transaction of business
+at least once each month at a time and place determined by the
+board of supervisors. [A quorum is two members of a three-member
+board of supervisors or three members of a five-member board of
+supervisors. An affirmative vote of a majority of the entire
+board of supervisors at a public meeting is necessary in order
+to transact any business. A member of the board shall not be
+disqualified from voting on any issue before the board solely
+because the member has previously expressed an opinion on the
+issue in either an official or unofficial capacity.]
+{+(b) A majority of the members of the board of supervisors
+shall constitute a quorum. Except as provided in subsection (c),
+only members of the board of supervisors physically present at a
+meeting place within the township shall be counted in
+establishing a quorum.
+(c) (1) The board of supervisors may, under an established
+telecommunications policy and under paragraph (2), provide for
+the participation of members of the board in township meetings
+by means of telecommunication devices, including telephones or
+computer terminals, which permit, at a minimum, audio
+communication between locations, if the following apply:
+(i) A majority of the members of the board is physically
+present at the advertised meeting place within the township and
+a quorum is established at the convening or reconvening of the
+meeting. If, after the convening or reconvening of a meeting, a
+member of the board has been disqualified from voting as a
+matter of law, and is still physically present, members of the
+board participating by telecommunication device in accordance
+with this section shall be counted to maintain a quorum.
+(ii) The telecommunication device used permits the member or
+members of the board not physically present at the meeting to:
+(A) speak to and hear the comments and votes, if any, of the
+members of the board who are physically present, as well as
+other members of the board who may not be physically present and
+are also using a telecommunication device to participate in the
+meeting; and
+(B) speak to and hear the comments of the public who are
+physically present at the meeting.
+(iii) The telecommunication device used permits the members
+of the board and the members of the public who are physically
+present at the meeting to speak to and hear the comments and the
+votes, if any, of the member or members of the board who are not
+physically present at the meeting.
+(iv) The board of supervisors may only authorize
+participation by telecommunication device for one or more of the
+following reasons:
+(A) illness or disability of the member of council;
+(B) to care for the ill or newborn in the member's immediate
+family;
+(C) an emergency; and
+(D) family or business travel.
+(2) A
+ny changes to the board of supervisors' established
+telecommunications policy shall become effective no sooner than
+thirty days following the vote to change the policy.
+(3) Nothing in this subsection shall be construed to limit
+the protections and prohibitions contained in any law or
+regulation relating to the rights of the disabled.
+(d) An affirmative vote of a majority of the entire board of
+supervisors at a public meeting is necessary in order to
+transact any business. A member of the board of supervisors
+shall not be disqualified from voting on any issue before the
+board solely because the member has previously expressed an
+opinion on the issue in either an official or unofficial
+capacity.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1502/PN2044"

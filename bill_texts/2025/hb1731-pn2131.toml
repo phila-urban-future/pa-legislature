@@ -1,0 +1,66 @@
+bill_id = "hb1731"
+n_additions = 0
+n_deletions = 0
+pages = 3
+pn = "2131"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Short title.
+This act shall be known and may be cited as the Consumer Debt
+Collection Fairness Act.
+Section 2. Legislative findings.
+The General Assembly finds that:
+(1) Many debt collection lawsuits are filed without
+sufficient documentation of the underlying debt, resulting in
+default judgments against consumers who may not owe the debt.
+(2) Pennsylvania consumers deserve clear notice and fair
+opportunity to contest debts alleged in court.
+(3) Stronger protections, modeled after those in the
+State of New York, are necessary to prevent abusive debt
+collection practices and ensure integrity in court
+proceedings.
+Section 3. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Consumer debt." Any obligation or alleged obligation of a
+natural person to pay money arising out of a transaction in
+which the money, property or services are primarily for
+personal, family or household purposes.
+"Debt buyer." A person or entity that is regularly engaged
+in the business of purchasing charged-off consumer debt for
+collection purposes.
+Section 4. Required documentation for collection actions.
+A debt collector or debt buyer may not commence a legal
+action to collect a consumer debt unless the complaint includes:
+(1) The name of the original creditor and the last four
+digits of the original account number.
+(2) An itemization of the amount owed, including:
+(i) Charge-off balance.
+(ii) Post-charge-off interest or fees.
+(iii) Payments or credits applied.
+(3) Proof of ownership of the debt, including a chain of
+title if the debt has been sold.
+(4) A copy of the original contract or charge-off
+statement demonstrating the consumer's liability.
+Section 5. Statute of limitations.
+Any legal action to collect a consumer debt must be commenced
+within three years of the date of the last payment or charge by
+the consumer.
+Section 6. Prohibition of default judgments without proof.
+No court may enter a default judgment in a consumer debt
+action unless the plaintiff files:
+(1) An affidavit of facts based on personal knowledge.
+(2) All required documentation under section 4.
+(3) Proof that the consumer was properly served and
+notified of the consumer's rights.
+Section 7. Notice to consumer.
+Each consumer debt lawsuit must include a separate "Notice of
+Consumer Rights" stating:
+(1) The consumer's right to dispute the debt.
+(2) The right to request documentation.
+(3) Where to seek legal help or assistance.
+Section 8. Effective date.
+This act shall take effect in 90 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1731/PN2131"

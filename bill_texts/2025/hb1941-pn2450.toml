@@ -1,0 +1,19 @@
+bill_id = "hb1941"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "2450"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3102(1) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 3102. Obedience to authorized persons directing traffic.
+No person shall willfully fail or refuse to comply with any
+lawful order or direction of:
+(1) any uniformed police officer, sheriff or constable
+or, in an emergency, {+a uniformed firefighter, uniformed fire
+police or+} a railroad or street railway police officer;
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1941/PN2450"

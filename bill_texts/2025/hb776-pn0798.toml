@@ -1,0 +1,27 @@
+bill_id = "hb776"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0798"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1605.1(c) of the act of March 10, 1949
+(P.L.30, No.14), known as the Public School Code of 1949, is
+amended and the section is amended by adding a subsection to
+read:
+Section 1605.1. Assessment of Civic Knowledge.--* * *
+{+(a.1) Beginning in the 2028-2029 school year and each school
+year thereafter, in order to graduate from high school or obtain
+a general equivalency diploma, a student shall correctly answer
+at least sixty per centum (60%) of the questions on the
+assessment under subsection (a)(1).+}
+* * *
+(c) A student with an individualized education program shall
+not be required to take the assessment administered under
+subsection (a)(1) {+or meet the graduation requirement under
+subsection (a.1)+} if the provisions of the student's
+individualized education program indicate otherwise.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0776/PN0798"

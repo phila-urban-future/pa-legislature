@@ -1,0 +1,108 @@
+bill_id = "hb2184"
+n_additions = 5
+n_deletions = 0
+pages = 4
+pn = "2840"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 102 of Title 66 of the Pennsylvania
+Consolidated Statutes is amended by adding a definition to read:
+§ 102. Definitions.
+Subject to additional definitions contained in subsequent
+provisions of this part which are applicable to specific
+provisions of this part, the following words and phrases when
+used in this part shall have, unless the context clearly
+indicates otherwise, the meanings given to them in this section:
+* * *
+{+"Public interest." Factors used to determine public interest
+by the commission under section 531 (relating to public
+interest).+}
+* * *
+Section 2. Title 66 is amended by adding a section to read:
+{+§ 531. Public interest.
+(a) Public interest findings.--When making a decision
+regarding a utility, the commission shall use the following to
+determine whether the decision is in the public interest:
+(1) The affordability of utility rates for current and
+future residential customers.
+(2) The utility's plans for use of an all-of-the-above
+energy strategy, including:
+(i) development of distributed generation resources;
+(ii) development of renewable energy and storage
+resources;
+(iii) generation resources with little or no
+volatility in fuel prices; and
+(iv) demand-side resources, including energy
+efficiency, to insulate customers from future rate
+increases and bill increases.
+(3) Modernization and improvement of the reliability of
+Pennsylvania's electric grid, if applicable, including both
+the transmission and distribution grid.
+(4) Protection of public health and the environment,
+including reduction of air emissions, water withdrawals,
+water consumption and water discharges.
+(5) The potential for economic growth, including:
+(i) jobs;
+(ii) economic output; and
+(iii) State and local tax revenues.
+(6) Improvement of utility reliability and resiliency.
+(7) Improvements in energy efficiency.
+(8) Environmental justice considerations.
+(b) Documentation.--The commission shall include public
+interest findings under subsection (a) in all decisions relating
+to public utilities.+}
+Section 3. Sections 1301(a), 1308(a) and 1309(a) of Title 66
+are amended to read:
+§ 1301. Rates to be just and reasonable.
+(a) Regulation.--Every rate made, demanded, or received by
+any public utility, or by any two or more public utilities
+jointly, shall be just and reasonable, {+consistent with the
+public interest+} and in conformity with regulations or orders of
+the commission. Only public utility service being furnished or
+rendered by a municipal corporation, or by the operating
+agencies of any municipal corporation, beyond its corporate
+limits, shall be subject to regulation and control by the
+commission as to rates, with the same force, and in like manner,
+as if such service were rendered by a public utility.
+* * *
+§ 1308. Voluntary changes in rates.
+(a) General rule.--Unless the commission otherwise orders,
+no public utility shall make any change in any existing and duly
+established rate, except after 60 days notice to the commission,
+which notice shall plainly state the changes proposed to be made
+in the rates then in force, {+how the changes proposed are
+consistent with the public interest+} and the time when the
+changed rates will go into effect. The public utility shall also
+give such notice of the proposed changes to other interested
+persons as the commission in its discretion may direct. Such
+notices regarding the proposed changes which are provided to the
+utility's customers shall be in plain understandable language as
+the commission shall prescribe. All proposed changes shall be
+shown by filing new tariffs, or supplements to existing tariffs
+filed and in force at the time. The commission, for good cause
+shown, may allow changes in rates, without requiring the 60 days
+notice, under such conditions as it may prescribe.
+* * *
+§ 1309. Rates fixed on complaint; investigation of costs of
+production.
+(a) General rule.--Whenever the commission, after reasonable
+notice and hearing, upon its own motion or upon complaint, finds
+that the existing rates of any public utility for any service
+are unjust, unreasonable, {+inconsistent with the public interest,+}
+or in anywise in violation of any provision of law, the
+commission shall determine the just and reasonable rates,
+including maximum or minimum rates, to be thereafter observed
+and in force, and shall fix the same by order to be served upon
+the public utility, and such rates shall constitute the legal
+rates of the public utility until changed as provided in this
+part. Whenever a public utility does not itself produce or
+generate that which it distributes, transmits, or furnishes to
+the public for compensation, but obtains the same from another
+source, the commission shall have the power and authority to
+investigate the cost of such production or generation in any
+investigation of the reasonableness of the rates of such public
+utility.
+* * *
+Section 4. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2184/PN2840"

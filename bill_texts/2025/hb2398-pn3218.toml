@@ -1,0 +1,49 @@
+bill_id = "hb2398"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3218"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1144. Flood evacuation plans for organized camps.
+(a) Evacuation plans.--The governing body of each
+municipality shall require the operator of an organized camp
+located within 500 feet of a special flood hazard area to
+prepare and maintain a written flood evacuation plan for the
+camp premises.
+(b) Filing and review.--The operator of an organized camp
+shall file a copy of the flood evacuation plan with the
+municipality and the county emergency management agency and
+shall review and update the plan annually before the camp opens
+for the camp season.
+(c) Posting and distribution.--The operator of an organized
+camp shall have the following duties:
+(1) Post a diagram or summary of evacuation routes and
+safe locations in each sleeping or dining facility within the
+camp premises.
+(2) Provide a copy or summary of the flood evacuation
+plan to adult campers or parents or guardians of children and
+youth campers before each camp season.
+(d) Enforcement.--A municipality may condition the issuance
+or renewal of any license, permit or zoning approval for an
+organized camp on compliance with this section.
+(e) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Operator." A person who owns or manages an organized camp.
+"Organized camp." A
+s defined in section 1 of the act of
+November 10, 1959 (P.L.1400, No.497), entitled "An act providing
+for the annual registration of organized camps for children,
+youth and adults; defining the duties of the Department of
+Health of the Commonwealth of Pennsylvania; and prescribing
+penalties."
+"Special flood hazard area." Land in a floodplain having a
+1% or greater annual probability of flooding as identified by
+the Federal Emergency Management Agency on a Flood Insurance
+Rate Map or Digital Flood Insurance Rate Map.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2398/PN3218"

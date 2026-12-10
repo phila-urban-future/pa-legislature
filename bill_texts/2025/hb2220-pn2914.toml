@@ -1,0 +1,62 @@
+bill_id = "hb2220"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "2914"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 12 of the Pennsylvania Consolidated
+Statutes is amended by adding a chapter to read:
+{+CHAPTER 99
+VIDEO STREAMING SERVICES
+Sec.
+9901. Commercial audio equalizing.
+§ 9901. Commercial audio equalizing.
+(a) Prohibition.--A video streaming service may not transmit
+the audio of an advertisement at a decibel level exceeding the
+decibel level of the video content that accompanies the
+advertisement, consistent with the guidelines established under
+47 U.S.C. § 621 (relating to rulemaking on loud commercials
+required).
+(b) Complaints.--A consumer may file a complaint with the
+Bureau of Consumer Protection in the Office of Attorney General
+alleging a violation of subsection (a).
+(c) Enforcement.--The Bureau of Consumer Protection in the
+Office of Attorney General shall investigate a complaint filed
+under subsection (b). If, after investigating a complaint, the
+Attorney General finds that a video streaming service has
+violated this section, the Attorney General may:
+(1) bring an action to impose a civil penalty up to
+$5,000 for each violation; and
+(2) seek injunctive relief, restitution, costs and other
+relief under the act of December 17, 1968 (P.L.1224, No.387),
+known as the Unfair Trade Practices and Consumer Protection
+Law.
+(d) Exclusive remedy.--
+(1) The civil penalty under subsection (c) shall be the
+sole penalty for conduct in violation of this section.
+(2) Nothing in this subsection shall be construed to
+create or imply a private cause of action for a violation of
+this section.
+(e) Implementation.--The Attorney General may promulgate
+rules and regulations for the implementation, administration and
+enforcement of this section.
+(f) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Advertisement." A communication designed to create public
+interest in a product or service or to induce the public to
+purchase a product or service.
+"Consumer." An individual residing in this Commonwealth.
+"Video programming." The term has the same meaning as
+defined in 47 U.S.C. § 613(h) (relating to video programming
+accessibility).
+"Video streaming service." An entity that makes available
+directly to a consumer, through a distribution method that uses
+Internet protocol, either of the following:
+(1) Video programming.
+(2) Video content the entity makes available for users
+to view.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2220/PN2914"

@@ -1,0 +1,24 @@
+bill_id = "hb786"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0807"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8703(a) of Title 51 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 8703. Eligibility and qualification requirements.
+(a) Eligibility standards.--The following requirements shall
+be used to determine the eligibility of applicants for
+educational gratuity payments. The applicant shall be:
+(1) Not less than 16 years of age nor more than 23 years
+of age.
+(2) The child of an eligible disabled or deceased
+veteran.
+(3) A resident of this Commonwealth for a period of
+[five years] {+one year+} immediately preceding the date the
+application was filed.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0786/PN0807"

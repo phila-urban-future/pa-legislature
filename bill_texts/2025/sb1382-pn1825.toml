@@ -1,0 +1,66 @@
+bill_id = "sb1382"
+n_additions = 5
+n_deletions = 0
+pages = 4
+pn = "1825"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "applicable percent" in section
+1602-W of the act of April 9, 1929 (P.L.343, No.176), known as
+The Fiscal Code, is amended to read:
+Section 1602-W. Definitions.
+The following words and phrases when used in this article
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Applicable percent." [As]
+{+(1) For taxable years ending before January 1, 2026, as+}
+defined in section 21(a)(2) of the Internal Revenue Code of
+1986 in effect for the taxable year beginning after December
+31, 2021, and ending before January 1, 2023.
+{+(2) For taxable years beginning after December 31, 2025,
+as defined in section 21(a)(2) of the Internal Revenue Code
+of 1986 in effect for the taxable year beginning after
+December 31, 2025, and ending before January 1, 2027.+}
+* * *
+Section 2. Section 1603-W(c) of the act is amended and the
+section is amended by adding a subsection to read:
+Section 1603-W. Credit for child and dependent care employment-
+related expenses.
+* * *
+(c) Amount of tax credit in subsequent taxable years {+ending
+before January 1, 2026.--The+} amount of the tax credit under
+subsection (a) for taxable years beginning after December 31,
+2022, and [for each taxable year thereafter] {+ending before
+January 1, 2026,+} shall be equal to 100% of:
+(1) the actual amount of employment-related expenses
+incurred by the taxpayer and claimed for the Federal tax
+credit under section 21 of the Internal Revenue Code of 1986
+during the prior taxable year or the following, as
+applicable, whichever is less:
+(i) $3,000 for one qualifying individual with
+respect to the taxpayer; or
+(ii) $6,000 for two or more qualifying individuals
+with respect to the taxpayer; multiplied by
+(2) the applicable percent, with respect to the
+taxpayer, in effect for the taxable year beginning after
+December 31, 2021, and ending before January 1, 2023.
+{+(c.1) Amount of tax credit for taxable years after December
+31, 2025.--The amount of the tax credit under subsection (a) for
+taxable years beginning after December 31, 2025, and for each
+taxable year thereafter, shall be equal to 100% of:
+(1) the actual amount of employment-related expenses
+incurred by the taxpayer and claimed for the Federal tax
+credit under section 21 of the Internal Revenue Code of 1986
+during the prior taxable year or the following, as
+applicable, whichever is less:
+(i) $3,000 for one qualifying individual with
+respect to the taxpayer; or
+(ii) $6,000 for two or more qualifying individuals
+with respect to the taxpayer; multiplied by
+(2) the applicable percent, with respect to the
+taxpayer, in effect for the taxable year beginning after
+December 31, 2025, and ending before January 1, 2027.+}
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1382/PN1825"

@@ -1,0 +1,22 @@
+bill_id = "hb236"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0189"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5903(j) of Title 18 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 5903. Obscene and other sexual materials and performances.
+* * *
+(j) Exemptions.--Nothing in this section shall apply to any
+recognized historical society or museum accorded charitable
+status by the Federal Government, any county, city, borough,
+township or town library, any public library, any library of any
+[school,] college or university or any archive or library under
+the supervision and control of the Commonwealth or a [political
+subdivision] {+municipality.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0236/PN0189"

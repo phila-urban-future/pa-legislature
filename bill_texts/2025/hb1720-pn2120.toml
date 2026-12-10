@@ -1,0 +1,45 @@
+bill_id = "hb1720"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "2120"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 904(a), (b) and (e) of the act of May 1,
+1933 (P.L.103, No.69), known as The Second Class Township Code,
+are amended to read:
+Section 904. Completion, Filing and Publication of Annual
+Township Report and Financial Statement.--(a) The board of
+auditors shall complete their audit, settlement and adjustment
+before the [first day of April] {+last day of June+} of each year.
+(b) The board of auditors shall make a report of the affairs
+of the township, executed copies of which report shall be filed
+not later than [ninety days after the close of the fiscal year]
+{+the last day of June of each year+} by the secretary of the board
+of auditors with the township secretary, the clerk of the court
+of the county or the prothonotary under local rules of court,
+the Department of Community Affairs and the Department of
+Transportation. Each copy of the report shall be signed by at
+least a majority of the board of auditors and duly verified by
+the oath of the secretary of the board of auditors. Any
+secretary of the board of auditors who fails to file the
+township report or to publish the required financial statement
+commits a summary offense.
+* * *
+(e) On or before the fifteenth day of [April] {+July+} of each
+year, the secretary of the township shall publish, once in one
+newspaper of general circulation in the township, concise
+financial information prepared or approved by the auditors and
+consistent with the audited financial statements, for total
+assets, total liabilities and total net position at year end and
+total revenue, expenses and changes in net position for the year
+just ended and a reference to a place within the township where
+copies of the financial statements and accompanying auditor's
+report may be examined. If the full financial statements and
+accompanying auditor's report are not published, copies shall be
+supplied to the publishing newspaper when the request for
+publication is submitted.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1720/PN2120"

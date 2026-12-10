@@ -1,0 +1,28 @@
+bill_id = "hb558"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0562"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 6, 1951 (P.L.69, No.20), known
+as The Landlord and Tenant Act of 1951, is amended by adding a
+section to read:
+{+Section 207. Rental Applications.
+--(
+a) A landlord or the
+landlord's agent may not charge a rental application fee of more
+than twenty dollars ($20) to apply to enter into a rental
+agreement for a residential dwelling unit.
+(b)
+A landlord or the landlord's agent may only use a rental
+application fee to conduct a background check on the applicant.
+A background check under this subsection shall include a check
+of the applicant's criminal history record and credit score.
+(c) Nothing in this section shall be construed to prohibit a
+person from charging a rental application fee to apply to enter
+into a rental agreement for commercial or nonresidential
+property.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0558/PN0562"

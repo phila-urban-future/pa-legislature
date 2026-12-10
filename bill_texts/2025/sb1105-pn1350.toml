@@ -1,0 +1,60 @@
+bill_id = "sb1105"
+n_additions = 5
+n_deletions = 0
+pages = 3
+pn = "1350"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 17507(k) of Title 16 of the Pennsylvania
+Consolidated Statutes is amended by adding definitions and the
+section is amended by adding a subsection to read:
+§ 17507. Hotel room rental tax in third through eighth class
+counties.
+* * *
+{+(c.1) Information accompanying return.--
+(1) A county may, by ordinance, require an operator,
+including a booking agent required to remit taxes under
+section 210 of the act of March 4, 1971 (P.L.6, No.2), known
+as the Tax Reform Code of 1971, to report transaction
+information on a monthly or quarterly basis for purposes of
+verifying the accurate and timely collection and remittance
+of the tax authorized by this section.
+(2) In addition to any penalty under subsection (j), a
+county may impose a penalty, not to exceed $250 per day, on
+an operator, including a booking agent required to remit
+taxes under section 210 of the Tax Reform Code of 1971, for
+failure to fully and timely report transaction information in
+violation of an ordinance requiring the report of the
+information.+}
+* * *
+(k) Definitions.--The following words and phrases when used
+in this section shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+{+"Accommodation fee." As the term is defined in section 209
+of the Tax Reform Code of 1971.+}
+* * *
+{+"Discount room charge." As the term is defined in section
+209 of the Tax Reform Code of 1971.+}
+* * *
+{+"Rent." As the term is defined in section 209 of the Tax
+Reform Code of 1971.+}
+* * *
+{+"Transaction information." Any material information relating
+to the consummation of a transaction, including, but not limited
+to:
+(1) Disclosure of each hotel for which rents were
+collected.
+(2) The accommodation fee, discount room charge and
+amount of taxes remitted on each operator's behalf.
+(3) The name, address and dates of occupancy of any
+patron or transient.
+(4) The monetary value of the consideration given by a
+patron or transient in return for occupancy.
+(5) Identification of the category of any special tax
+classification or exemption applied to a patron or tenant as
+may be permitted under a county ordinance imposing a tax
+under this section.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1105/PN1350"

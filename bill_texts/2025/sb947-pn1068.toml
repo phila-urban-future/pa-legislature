@@ -1,0 +1,37 @@
+bill_id = "sb947"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1068"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of October 30, 1987 (P.L.375, No.75),
+entitled "An act providing for the designation of certain trees
+and land on the grounds of the State Capitol in Harrisburg as
+'Soldiers' Grove' in honor of war veterans; imposing duties upon
+the Department of General Services; and making an
+appropriation," is amended by adding a section to read:
+{+Section 4.3. Protection of hallowed ground.
+(a) Prohibition.--A festival, celebration, gathering or
+demonstration within the area designated as "Soldiers' Grove" is
+prohibited except if the event is held exclusively for any of
+the following:
+(1) Veterans or their families to honor or support
+veterans.
+(2) First responders or their families to honor or
+support first responders.
+(b) Prevention of permit licensure.--A government entity may
+not issue a permit to hold a festival, celebration, gathering or
+demonstration within the area designated as "Soldiers' Grove."
+(c) Penalty.--A person who violates subsection (a) commits a
+misdemeanor of the third degree and shall, upon conviction, be
+sentenced to pay a fine of not more than $2,500 or to
+imprisonment for not more than one year.
+(d) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"First responder." As defined in 35 Pa.C.S. § 79C11
+(relating to definitions).+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0947/PN1068"

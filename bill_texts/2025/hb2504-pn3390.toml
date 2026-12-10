@@ -1,0 +1,27 @@
+bill_id = "hb2504"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3390"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 402(c) of the act of June 22, 1937
+(P.L.1987, No.394), known as The Clean Streams Law, is amended
+by adding a paragraph to read:
+Section 402. Potential Pollution.--* * *
+(c) * * *
+{+(3)
+A residential construction site that results in land
+disturbance of
+more than one acre and less than three acres may
+apply to waive
+the otherwise applicable requirements for a
+National Pollutant
+Discharge Elimination System permit in
+accordance with 40 CFR
+122.26(b)(15)(i) (relating to storm water
+discharges (applicable
+to State NPDES programs, see § 123.25)).+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2504/PN3390"

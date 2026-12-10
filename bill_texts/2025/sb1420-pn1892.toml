@@ -1,0 +1,59 @@
+bill_id = "sb1420"
+n_additions = 3
+n_deletions = 0
+pages = 3
+pn = "1892"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3505(a) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended and the section is amended by
+adding a subsection to read:
+§ 3505. Riding on roadways and pedalcycle paths.
+(a) General rule.--Except as provided in subsections (b)
+{+[and],+} (c) {+and (c.1),+} every person operating a pedalcycle upon a
+highway shall obey the applicable rules of the road as contained
+in this title.
+* * *
+{+(c.1) Stop as yield.--A person operating a pedalcycle upon a
+highway with a traffic-control signal or stop sign may abide by
+the following:
+(1) For an intersection controlled by a traffic-control
+signal, a pedalcycler:
+(i) Approaching an intersection that is controlled
+by a traffic-control signal may proceed with caution
+through the intersection on a steady red light only if
+the pedalcycler:
+(A) makes a complete stop at the steady red
+traffic-control light before entering the
+intersection; and
+(B) yields the right-of-way to all pedestrians
+within any marked or unmarked crosswalk and oncoming
+traffic that constitutes an immediate hazard during
+the time that the pedalcycler is moving across or
+within the intersection.
+(ii) May make a:
+(A) right turn at a steady red traffic-control
+light without stopping after slowing to a reasonable
+speed and yielding the right-of-way to all
+pedestrians within any marked or unmarked crosswalk
+and oncoming traffic that constitutes an immediate
+hazard; or
+(B) left turn onto a one-way roadway at a steady
+red traffic-control light after stopping and yielding
+the right-of-way to all pedestrians within any marked
+or unmarked crosswalk and oncoming traffic that
+constitutes an immediate hazard.
+(2) A pedalcycler approaching a stop sign must slow down
+and may cautiously make a right or left turn, or proceed
+through the intersection without stopping at the stop sign,
+except when:
+(i) required to avoid an immediate hazard, the
+pedalcycler must stop at the stop sign before entering
+the intersection; and
+(ii) the pedalcycler must yield the right-of-way to
+pedestrians within any marked or unmarked crosswalk and
+to other traffic lawfully using the intersection.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1420/PN1892"

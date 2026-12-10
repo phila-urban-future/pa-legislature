@@ -1,0 +1,54 @@
+bill_id = "hb2102"
+n_additions = 7
+n_deletions = 0
+pages = 3
+pn = "2705"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The title of the act of November 24, 2004
+(P.L.1270, No.153), referred to as the Pennsylvania Amber Alert
+System Law, is amended to read:
+AN ACT
+Providing for the Pennsylvania Amber Alert {+System, the Missing
+Endangered Person Advisory System and the Pennsylvania Purple
+Alert System;+} authorizing and directing the Pennsylvania
+State Police to establish and maintain [the Pennsylvania
+Amber Alert System] {+Pennsylvania's alert systems;+} assessing
+costs; and providing for immunity and penalties.
+Section 2. Section 1 heading of the act is amended and the
+section is amended by adding a subsection to read:
+Section 1. Pennsylvania Amber Alert System {+[and],+} Missing
+Endangered Person Advisory System (MEPAS) {+and
+Pennsylvania Purple Alert System+} established.
+* * *
+{+(c) Pennsylvania Purple Alert System.--
+(1) The Pennsylvania State Police shall establish and
+maintain the Pennsylvania Purple Alert System to assist in
+the recovery of a missing qualifying individual who is at
+special risk of harm or injury, through prompt notification
+to the general public, appropriate law enforcement
+authorities and other public agencies.
+(2) For purposes of paragraph (1), the term "qualifying
+individual" means an individual with a diagnosed
+intellectual, developmental, cognitive or neurological
+condition, including autism spectrum disorder, Alzheimer's
+disease when the individual is under the age of 60, dementia
+when the individual is under the age of 60, a traumatic brain
+injury or similar impairments.+}
+Section 3. Section 5(b) of the act is amended to read:
+Section 5. Immunity.
+* * *
+(b) Good Samaritan immunity.--Any person who provides,
+obtains or attempts to provide or obtain assistance for a child
+who is the subject of a Pennsylvania Amber Alert System notice
+{+[or],+} a person who is the subject of a Missing Endangered Person
+Advisory {+or a person who is the subject of a Pennsylvania Purple
+Alert System notice+} shall be immune from civil liability for
+acts or omissions in providing or obtaining or attempting to
+provide or obtain assistance except for acts or omissions
+intended to cause harm and for which the law does not recognize
+justification or that constitute gross negligence or willful,
+wanton or reckless conduct.
+Section 4. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2102/PN2705"

@@ -1,0 +1,22 @@
+bill_id = "hb415"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0391"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 28, 1995 (P.L.89, No.18), known
+as the Conservation and Natural Resources Act, is amended by
+adding a section to read:
+{+Section 323. Suicide prevention.
+The department shall prominently post signage in all State
+parks and State forests
+in visitor entrances, parking lots and
+highly trafficked areas
+providing for information regarding
+suicide awareness and the
+988 Suicide and Crisis Lifeline
+.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0415/PN0391"

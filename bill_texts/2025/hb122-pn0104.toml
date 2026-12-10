@@ -1,0 +1,22 @@
+bill_id = "hb122"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0104"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Subchapter B of Chapter 53 of Title 42 of the
+Pennsylvania Consolidated Statutes is amended by adding a
+section to read:
+{+§ 5329.1. Jurisdiction of certain international organizations.
+The World Health Organization, United Nations and the World
+Economic Forum shall have no jurisdiction or power within this
+Commonwealth. A rule, regulation, fee, tax, policy or mandate of
+any kind of the World Health Organization, United Nations or the
+World Economic Forum may not be enforced or implemented by this
+Commonwealth or any agency, department, board, commission,
+political subdivision, governmental entity of this Commonwealth,
+municipality or any other political entity.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0122/PN0104"

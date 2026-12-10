@@ -1,0 +1,30 @@
+bill_id = "sb43"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0016"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6102 of Title 18 of the Pennsylvania
+Consolidated Statutes is amended by adding a definition to read:
+§ 6102. Definitions.
+Subject to additional definitions contained in subsequent
+provisions of this subchapter which are applicable to specific
+provisions of this subchapter, the following words and phrases,
+when used in this subchapter shall have, unless the context
+clearly indicates otherwise, the meanings given to them in this
+section:
+* * *
+{+"Frame or receiver." Any of the following:
+(1) A part of a firearm which provides housing for
+components, including the hammer, bolt or breechblock, firing
+pin, ejector or extractor.
+(2) A partially manufactured blank, casting or machined
+body intended, designed or advertised for the purpose of
+being turned into a fully operable part of a firearm which
+provides housing for components, including the hammer, bolt
+or breechblock, firing pin, ejector or extractor.+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0043/PN0016"

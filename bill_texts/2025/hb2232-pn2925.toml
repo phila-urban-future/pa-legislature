@@ -1,0 +1,22 @@
+bill_id = "hb2232"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "2925"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 7308(c) of Title 44 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 7308. Maintenance of records.
+* * *
+(c) Disagreement with record accuracy.--
+* * *
+{+(1.1) If the law enforcement agency refuses to correct
+or remove a portion of the separation record under paragraph
+(1), the law enforcement officer may file an appeal of the
+law enforcement agency's determination in accordance with 2
+Pa.C.S. Ch. 7 (relating to judicial review).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2232/PN2925"

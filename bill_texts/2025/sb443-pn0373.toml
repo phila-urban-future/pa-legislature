@@ -1,0 +1,19 @@
+bill_id = "sb443"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0373"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 3, 1937 (P.L.1333, No.320), known
+as the Pennsylvania Election Code, is amended by adding a
+section to read:
+{+Section 1210.1. Employment Leave for Voters.--An employer in
+this Commonwealth shall permit an employe who is qualified and
+registered to vote in an election time off necessary to vote,
+not to exceed two hours' absence from work, on the day of the
+election. The employer may specify the hours during which the
+employe may be absent to vote.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0443/PN0373"

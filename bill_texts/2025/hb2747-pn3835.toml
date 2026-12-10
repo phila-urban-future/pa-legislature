@@ -1,0 +1,46 @@
+bill_id = "hb2747"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3835"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4(1) of the act of April 14, 1972
+(P.L.233, No.64), known as The Controlled Substance, Drug,
+Device and Cosmetic Act, is amended by adding a subclause to
+read:
+Section 4. Schedules of Controlled Substances.--The
+following schedules include the controlled substances listed or
+to be listed by whatever official name, common or usual name,
+chemical name, or trade name designated.
+(1) Schedule I--In determining that a substance comes within
+this schedule, the secretary shall find: a high potential for
+abuse, no currently accepted medical use in the United States,
+and a lack of accepted safety for use under medical supervision.
+The following controlled substances are included in this
+schedule:
+* * *
+{+(ix) Any of the following synthetic benzimidazole-opioid
+(Nitazenes) substances, including their isomers, esters, ethers,
+salts, and salts of isomers, esters and ethers whenever the
+existence of the isomers, esters, ethers and salts is possible:
+1. 2-(2-(4-butoxybenzyl)-5-nitro-1Hbenzimidazol-1-yl)-N,N-
+diethylethan-1-amine (butonitazene).
+2. 2-(2-(4-ethoxybenzyl)-1Hbenzimidazol-1-yl)-
+N,Ndiethylethan-1-amine (etodesnitazene; etazene).
+3. N,N-diethyl-2-(2-(4-fluorobenzyl)-5-nitro-1H-
+benzimidazol-1-yl)ethan-1-amine) (flunitazene).
+4. N,N-diethyl-2-(2-(4-methoxybenzyl)-1H-benzimidazol-1-
+yl)ethan-1-amine (metodesnitazene).
+5. N,N-diethyl-2-(2-(4-methoxybenzyl)-5-nitro-1H
+benzimidazol-1-yl)ethan-1-amine (metonitazene).
+6. 2-(4-ethoxybenzyl)-5-nitro-1-(2-(pyrrolidin-1-yl)ethyl)-
+1Hbenzimidazole (N-pyrrolidino etonitazene; etonitazepyne).
+7. N,N-diethyl-2-(5-nitro-2-(4-propoxybenzyl)-1H-
+benzimidazol-1-yl)ethan-1-amine (protonitazene).
+8. N,N-diethyl-2-(2-(4-isopropoxybenzyl)-5-nitro-1H-
+benzimidazol-1-yl)ethan-1-amine (isotonitazene).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2747/PN3835"

@@ -1,0 +1,37 @@
+bill_id = "hb2020"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2579"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1341.1(b) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 1341.1. Personal organization registration plates.
+* * *
+(b) Additional fee.--
+* * *
+{+(3) For any personal plate issued under section 1365
+(relating to Gold Star Family plate), the department may not
+collect an additional fee.+}
+Section 2. Section 1365(a) of Title 75 is amended to read:
+§ 1365. Gold Star Family plate.
+(a) General rule.--Upon application of a family member of a
+person who was killed while serving on active duty in the
+military, accompanied by [a fee of $20 which shall be in
+addition to the annual registration fee and by] such
+documentation as the department shall require, the department
+shall issue to the family member a special registration plate
+designating the vehicle so licensed as belonging to a family
+member of a person who was killed while serving on active duty
+in the military. The department shall design and produce the
+special registration plate carrying the Service Flag Gold Star
+rimmed with blue which represents sacrifice to the cause of
+liberty and freedom. The words "Gold Star Family" shall be
+clearly displayed along the bottom of the plate. The special
+registration plate may be used only on a passenger car or truck
+with a registered gross weight of not more than 14,000 pounds.
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2020/PN2579"

@@ -1,0 +1,25 @@
+bill_id = "hb1685"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2070"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 10 introductory paragraph of the act of
+August 24, 1951 (P.L.1304, No.315), known as the Local Health
+Administration Law, is amended to read:
+Section 10. Powers and Duties of County Departments of
+Health.--[After] {+Except as provided in section 10.1, after+} it
+has been established, the county department of health--
+* * *
+Section 2. The act is amended by adding a section to read:
+{+Section 10.1. Exception for abatement of asbestos or other
+similar material.--A rule, regulation, standard or penalty
+implemented by a county department of health regarding the
+abatement of asbestos or other similar material in a building or
+structure shall not be applicable to a municipality within the
+county whose governing body chooses to opt out of the rule,
+regulation or standard.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1685/PN2070"

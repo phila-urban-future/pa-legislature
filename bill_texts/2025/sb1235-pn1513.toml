@@ -1,0 +1,33 @@
+bill_id = "sb1235"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1513"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6111(b) and (c)(2) of Title 61 of the
+Pennsylvania Consolidated Statutes are amended to read:
+§ 6111. Pennsylvania Parole Board.
+* * *
+(b) Membership.--The board shall consist of nine members who
+shall be appointed by the Governor, by and with the advice and
+consent of a majority of the members of the Senate, and each of
+whom shall hold office for a term of six years or until that
+person's successor shall have been duly appointed and qualified,
+but in no event more than [90 days] {+six months+} beyond the
+expiration of that person's appointed term.
+(c) Vacancies.--
+* * *
+(2) Whenever a board member's term expires, that
+member's position shall be immediately deemed a vacancy, and
+the Governor shall nominate a person to fill that membership
+position on the board [within 90 days of] {+not later than six
+months after+} the date of expiration, even if the member
+continues to remain on the board.
+* * *
+Section 2. This act shall apply to members of the
+Pennsylvania Parole Board who hold that office on or after the
+effective date of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1235/PN1513"

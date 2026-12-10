@@ -1,0 +1,38 @@
+bill_id = "sb327"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0297"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2168 of Title 53 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 2168. Automatic certification.
+* * *
+{+(f) Fort Indiantown Gap police officer certification.--An
+installation police officer at Fort Indiantown Gap under 51
+Pa.C.S.
+§ 711 (relating
+to i
+nstallation of police officers for
+Fort Indiantown Gap and other designated Commonwealth military
+installations and facilities)
+shall be eligible to maintain
+certification if the installation police officer meets the
+following:
+(1) Satisfactorily completed the basic educational and
+training requirements established under this subchapter.
+(2) Satisfactorily completed the minimum number of in-
+service training hours established by the commission and
+required to maintain certification.
+(3) Either:
+(i) has an active certification on or after the
+effective date of this subsection; or
+(ii) was previously certified as a police officer by
+the commission, which certification lapsed within the
+last two years, and has been employed, with no lapse in
+service, as an installation police officer at Fort
+Indiantown Gap.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0327/PN0297"

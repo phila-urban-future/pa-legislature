@@ -1,0 +1,23 @@
+bill_id = "hb189"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0136"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1302(17) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 1302. Vehicles exempt from registration.
+The following types of vehicles are exempt from registration:
+* * *
+(17) Any multipurpose agricultural vehicle. Vehicles
+exempt from registration under this paragraph shall be used
+exclusively upon a farm or farms owned or operated by the
+owner of the vehicles or upon highways between:
+(i) Parts of one such farm.
+(ii) Such farms located not more than [five] {+ten+}
+miles apart.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0189/PN0136"

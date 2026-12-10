@@ -1,0 +1,31 @@
+bill_id = "sb367"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0315"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1908-B of the act of March 4, 1971
+(P.L.6, No.2), known as the Tax Reform Code of 1971, is amended
+to read:
+Section 1908-B. Confidentiality.
+Notwithstanding any law providing for the confidentiality of
+tax records, the contracting authority and the local taxing
+authorities shall have access to any reports and certifications
+filed under this article, and the contracting authority shall
+have access to any State or local tax {+information, including
+taxpayer identification numbers of a qualified business located
+in the neighborhood improvement zone,+} filed by a qualified
+business in the neighborhood improvement zone solely for the
+purpose of documenting the certifications required by this
+article or determining the amount allocated to any uses
+specified under section 1904-B(e)(1). {+The independent auditing
+firm hired under section 1904-B(h) shall have access to any
+State or local tax information filed by a qualified business
+located in the neighborhood improvement zone, including taxpayer
+identification numbers, solely for the purpose of performing an
+audit required by section 1904-B(h).+} Any other use of the tax
+information shall be prohibited as provided under law.
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0367/PN0315"

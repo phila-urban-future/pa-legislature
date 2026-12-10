@@ -1,0 +1,31 @@
+bill_id = "sb250"
+n_additions = 0
+n_deletions = 0
+pages = 2
+pn = "0610"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Short title.
+This act shall be known and may be cited as the Display of
+the Preamble of the Constitution of Pennsylvania Act.
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"School entity." A school district, joint school district,
+area career and technical school, intermediate unit, charter
+school, regional charter school or cyber charter school.
+Section 3. Display of the Preamble of the Constitution of
+Pennsylvania.
+(a) Duties.--The governing board of each school entity in
+this Commonwealth shall display the Preamble of the Constitution
+of Pennsylvania at the entranceway of each school building.
+(b) Forms.--The display under subsection (a) shall take the
+form of, but is not limited to, a mounted plaque. The display
+under subsection (a) may include artwork as a result of a
+student contest, which may be prominently displayed in each
+school building.
+Section 4. Effective date.
+This act shall take effect in 90 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0250/PN0610"

@@ -1,0 +1,21 @@
+bill_id = "sb1072"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1267"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3117(t)(2) of Title 75 of the
+Pennsylvania Consolidated Statutes is amended by adding a
+subparagraph to read:
+§ 3117. Automated red light enforcement systems in certain
+municipalities.
+* * *
+(t) Definitions.--As used in this section:
+* * *
+(2) The term "municipality" means:
+* * *
+{+(iv) A county of the second class.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1072/PN1267"

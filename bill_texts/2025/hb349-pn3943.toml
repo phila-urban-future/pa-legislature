@@ -1,0 +1,61 @@
+bill_id = "hb349"
+n_additions = 4
+n_deletions = 2
+pages = 2
+pn = "3943"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 5102 of Title 71 of the Pennsylvania
+Consolidated Statutes is amended by adding a definition to read:
+§ 5102. Definitions.
+The following words and phrases as used in this part, unless
+a different meaning is plainly required by the context, shall
+have the following meanings:
+* * *
+{+" Municipal police officer.
+" An individual employed as a
+police officer who is+}
+[-certified-]
+{+A MUNICIPAL POLICEMAN
+under the
+act of February 1,
+1974 (P.L.34, No.15), known as the
+Pennsylvania Municipal
+Retirement Law
+, WITHOUT REGARD TO WHETHER
+<--+}
+<--
+{+THE INDIVIDUAL WAS A MEMBER OF THE PENNSYLVANIA MUNICIPAL
+RETIREMENT SYSTEM FOR SUCH SERVICE
+.+}
+* * *
+Section 2. Section 5304(c)(7) and (8) of Title 71 are
+amended and the subsection is amended by adding a paragraph to
+read:
+§ 5304. Creditable nonstate service.
+* * *
+(c) Limitations on nonstate service.--Creditable nonstate
+service credit shall be limited to:
+* * *
+(7) service prior to July 1, 1971, at a community
+college established under the act of August 24, 1963
+(P.L.1132, No.484), known as the Community College Act of
+1963; [or]
+(8) service as a justice of the peace prior to January
+{+1970[.]; or
+(9) service as a municipal police officer within this
+Commonwealth by a member of the Pennsylvania State Police,
+the credit for such service not to exceed five years.+}
+* * *
+[-Section 3. This act shall take effect in 60 days.-]
+SECTION 3. NOTHING IN THIS ACT SHALL BE DEEMED TO PERMIT THE
+RESTORATION OF SERVICE CREDIT OR RETIREMENT BENEFITS WHICH WERE
+THE SUBJECT OF AN ORDER OF FORFEITURE UNDER THE ACT OF JULY 8,
+1978 (P.L.752, NO.140), KNOWN AS THE PUBLIC EMPLOYEE PENSION
+FORFEITURE ACT, OR SUBJECT TO SECTION 16 OF ARTICLE V OF THE
+CONSTITUTION OF PENNSYLVANIA OR 42 PA.C.S. § 3352.
+SECTION 4. THIS ACT SHALL TAKE EFFECT IN 60 DAYS.
+<--
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0349/PN3943"

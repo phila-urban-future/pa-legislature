@@ -1,0 +1,19 @@
+bill_id = "hb2468"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3301"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1607-Z of the act of April 9, 1929
+(P.L.343, No.176), known as The Fiscal Code, is amended by
+adding a paragraph to read:
+Section 1607-Z. Funding.
+The department shall accept funds from the following sources:
+* * *
+{+(3) For fiscal year 2026-2027, the sum of not less than
+$19,000,000 to the extent appropriated by the General
+Assembly to the department for the purposes of this article.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2468/PN3301"

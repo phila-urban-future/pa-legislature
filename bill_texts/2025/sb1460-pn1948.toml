@@ -1,0 +1,32 @@
+bill_id = "sb1460"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1948"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of July 31, 1968 (P.L.805, No.247), known
+as the Pennsylvania Municipalities Planning Code, is amended by
+adding a section to read:
+{+Section 622. Prohibiting the Location of Data Centers.--(a)
+A data center may not be established or operated within a
+residential zoning area.
+(b) A hyperscale and major data center shall only be located
+in an industrial and mining zone.
+(c) As used in this section, the following words and phrases
+shall have the meanings given to them in this subsection unless
+the context clearly indicates otherwise:
+"Data center." A facility or group of facilities that is
+used to house and operate equipment that:
+(1) receives, stores, aggregates, manages, processes,
+transforms, retrieves, researches or transmits data; or
+(2) is necessary for the proper operation of equipment
+that receives, stores, aggregates, manages, processes,
+transforms, retrieves, researches or transmits data.
+"Hyperscale and major data center." A facility, either one
+building on the same plot of land or multiple buildings, in
+which there are at least 5,000 servers and 100,000 square feet
+of physical space combined.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1460/PN1948"

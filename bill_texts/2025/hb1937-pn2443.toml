@@ -1,0 +1,23 @@
+bill_id = "hb1937"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2443"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1325(a) introductory paragraph of Title
+25 of the Pennsylvania Consolidated Statutes is amended to read:
+§ 1325. Government agencies.
+(a) General rule.--The secretary shall administer a system
+whereby all offices in this Commonwealth that provide public
+assistance, each county clerk of orphans' court, including each
+marriage license bureau, all offices in this Commonwealth that
+provide State-funded programs primarily engaged in providing
+services to persons with {+disabilities, all offices in this
+Commonwealth that provide applications for hunting and fishing
+licenses+} and all armed forces recruitment centers do all of the
+following:
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1937/PN2443"

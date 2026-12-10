@@ -1,0 +1,143 @@
+bill_id = "hb2892"
+n_additions = 1
+n_deletions = 0
+pages = 6
+pn = "4124"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 66 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1513. Medical customer registries.
+(a) Purpose.--The purpose of a medical customer registry
+shall be to protect residents of this Commonwealth by requiring
+notification of emergencies, prohibiting utility shutoff for
+residents with life-sustaining equipment powered by electricity
+and providing grants for generators and battery packs.
+(b) Creation of medical customer registries.--
+(1) A public utility shall request from every
+residential customer, on a quarterly basis, information,
+determined by the commission, as to whether the residential
+customer or any individual living at the residential
+customer's address uses life-sustaining equipment powered by
+electricity at the residential customer's address. If a
+residential customer responds to the public utility's request
+for information indicating that the residential customer or
+an individual living at the residential customer's address
+uses life-sustaining equipment powered by electricity, the
+public utility shall designate that residential customer as a
+medical customer through the use of a medical certificate.
+(2) A public utility shall accept a medical certificate
+that may be written or orally provided by a physician, nurse
+practitioner or physician assistant that includes:
+(i) The name and address of the customer in whose
+name the account is registered.
+(ii) The name and address of the afflicted
+individual and the relationship to the customer.
+(iii) The anticipated length of the affliction.
+(iv) The name, office address and telephone number
+of the certifying physician, nurse practitioner or
+physician assistant.
+(v) If a written certificate is provided, the
+signature of the certifying physician, nurse practitioner
+or physician assistant.
+(3) A public utility shall maintain a registry and
+record every residential customer that provides a medical
+certificate.
+(4) In the event of an emergency, a public utility shall
+notify medical customers on the registry if the medical
+customer will be without electricity for
+two or more hours
+and make every effort to return electricity to a medical
+customer as soon as possible.
+(c) Prohibition of utility shutoffs for medical customers.--
+(1) A public utility may not discontinue service to a
+medical customer for utility bill nonpayment if a medical
+customer's condition would be aggravated by a discontinuance
+of electric service. The commission shall establish
+conditions that shall apply to the prohibition on a
+discontinuance of electric service to a medical customer that
+shall include provisions requiring a medical customer to:
+(i) provide reasonable proof of an inability to pay
+a utility bill on or before the bill's due date; and
+(ii) quarterly submit a written physician's
+statement to the utility stating:
+(A) the existence of the medical customer's use
+of life-sustaining equipment powered by electricity
+at the medical customer's premises and the probable
+duration of that use;
+(B) the nature of the condition of the medical
+customer and its probable duration, only if the
+disclosure of the information is not otherwise
+prohibited by law; and
+(C) that the discontinuance of service to the
+medical customer will aggravate the condition of the
+medical customer.
+(2) A medical customer who does not pay in full a public
+utility bill on or before the date the bill is due shall be
+liable for any bill payment balance for service rendered by
+the public utility, in accordance with a public utility's
+tariff. A public utility shall be compensated through rates
+for revenues lost in association with unpaid customer
+balances.
+(3) The commission shall direct each public utility to
+develop a customer outreach plan, subject to commission
+approval, that shall inform customers of the process for
+qualifying as a medical customer.
+(d) Generator Grant Program for Medical Customers.--The
+Generator Grant Program for Medical Customers is established
+within the department for the purpose of reimbursing medical
+customers for the purchase of generators and battery packs to
+ensure that the medical customer's life-sustaining equipment can
+function during an emergency. The following shall apply:
+(1) The department shall develop an application process
+for the grant program.
+(2) Grants shall be awarded on a first-come, first-
+served basis.
+(3) Medical customers shall be eligible for a grant
+under the grant program. Grant applications shall include the
+following:
+(i) The name of the medical customer.
+(ii) The address of the medical customer and where
+an electric generator or battery pack was installed.
+(iii) The name of the public utility and proof that
+the medical customer is a customer of the public utility.
+(iv) Proof of a medical certificate that has been
+provided to a public utility.
+(v) Proof that a medical customer has been recorded
+on a registry with a public utility.
+(vi) Receipts for an electric generator or battery
+pack that was purchased during the previous 12 months.
+(vii) Receipts for the installation of an electric
+generator or battery pack that was installed by a
+contractor or public utility during the previous 12
+months.
+(viii) Any other information deemed necessary by the
+department.
+(4) A medical customer may use the grant as a
+reimbursement for the purchase or installation of electric
+generators or battery packs that are intended to maintain
+life-sustaining equipment during an emergency.
+(5) The grant amount may not exceed $2,000 per medical
+customer.
+(e) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Department." The Department of Community and Economic
+Development of the Commonwealth.
+"Emergency." A condition constituting a potential danger to
+life, health or property requiring a public utility to
+immediately discontinue or interrupt service or that results in
+an unscheduled discontinuance or interruption in electric
+service.
+"Grant program." The Generator Grant Program for Medical
+Customers established under subsection (d).
+"Life-sustaining equipment." Equipment prescribed by an
+authorized health care professional that mechanically sustains,
+restores or supplants a vital bodily function.
+"Medical customer." A residential public utility customer
+designated under subsection (b)(1).
+"Registry." A medical customer registry established by a
+public utility under this section.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2892/PN4124"

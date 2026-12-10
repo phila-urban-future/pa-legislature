@@ -1,0 +1,24 @@
+bill_id = "sb540"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0559"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4(a)(1) of the act of October 17, 2008
+(P.L.1645, No.132), known as the Home Improvement Consumer
+Protection Act, is amended by adding a subparagraph to read:
+Section 4. Procedures for registration as a contractor.
+(a) Application.--
+(1) A person shall apply to the bureau in writing or
+electronically via a secure Internet connection, if permitted
+by the bureau, on a form provided by the bureau. The
+application shall include the following information:
+* * *
+{+(x) Proof of workers' compensation coverage in
+compliance with the act of June 2, 1915 (P.L.736,
+No.338), known as the Workers' Compensation Act.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0540/PN0559"

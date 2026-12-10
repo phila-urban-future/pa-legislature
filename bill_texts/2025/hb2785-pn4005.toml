@@ -1,0 +1,234 @@
+bill_id = "hb2785"
+n_additions = 21
+n_deletions = 14
+pages = 7
+pn = "4005"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. The act of March 10, 1949 (P.L.30, No.14), known
+as the Public School Code of 1949, is amended by adding a
+section to read:
+{+Section 807.2. Procurement and Technology Requirements.--(a)
+If a school entity chooses to contract with a third party+}
+[-that
+provides-]
+{+F OR
+artificial intelligence-related technology,
+programs or platforms, the school entity shall require the
+following provisions in the contract:
+(1) Requirements for a third party to comply with all
+applicable Federal and State privacy and security laws,
+including, but not limited to:+}
+<--
+<--
+{+(i) the Family Educational Rights and Privacy Act of 1974
+(Public Law 90-247, 20 U.S.C. § 1232g);
+(ii) the Children's Internet Protection Act (Public Law 106-
+554, 114 Stat. 2763A-335); and
+(iii) the Children's Online Privacy Protection Act of 1998
+(Public Law 105-277, 15 U.S.C. § 6501 et seq.).+}
+[-(2) Requirements prohibiting the collection and storage of
+data containing personally identifiable information of a student
+or school employe.
+(3)-]
+{+(2)
+Requirements prohibiting the sale and rental of data
+containing personally identifiable information of a student or
+school employe.+}
+[-(4)-]
+{+(3)
+Requirements prohibiting the use or disclosure of
+data containing personally identifiable information of a student
+or school employe to train, refine or build foundation models.+}
+[-(5)-]
+{+(4)
+Requirements of a school entity and a third party to
+effect security measures to reasonably prevent the unauthorized
+collection, disclosure and retention of data containing
+personally identifiable information of a student or school
+employe.+}
+[-(6)-]
+{+(5)
+A prohibition on the collection of a student's
+biometric information through the third party's artificial
+intelligence-related technology, programs or platforms, except
+as may be required by law.+}
+[-(7)-]
+{+(6)
+Procedures for a third party to permanently delete
+all+}
+[-covered-]
+{+SENSITIVE
+data within 90 days of contract
+termination or request by a school entity.+}
+[-(8)-]
+{+(7)
+Procedures for a third party to notify a school
+entity in the case of a breach of the security of data.+}
+[-(b) A school entity that contracts with a third party that-]
+<--
+<--
+<--
+<--
+<--
+{+<--+}
+<--
+<--
+{+<--+}
+[-provides artificial intelligence-related technology, programs or
+platforms shall submit a copy of the contract to the department
+upon the department's request.
+(c)-]
+{+(B)
+No later than 180 days from the effective date of
+this subsection, the department shall establish and post on the
+department's publicly accessible Internet website guidelines for
+use by a school entity and third party to implement this
+section. The following shall apply:
+(1) Guidelines shall, at a minimum, include the information
+listed in subsection (a).
+(2) The department shall review and update the guidelines
+annually and notify school entities when guidelines are updated.+}
+[-(d)-]
+{+(C)
+All third parties that provide artificial
+intelligence-related technology, programs and platforms procured
+by school entities shall report the following to the department:
+(1) The primary contact information of the third party.
+(2) The name of each school entity in which the third party
+is operating pursuant to a contract.
+(3) The name and brief description of each artificial
+intelligence-related program, platform or other piece of
+technology that the third party is providing a school entity,
+including:
+(i) Whether the technology is explicitly designed for
+educational use or for use by a school entity.
+(ii) Whether the technology utilizes generative artificial
+intelligence, synthetic content, artificial intelligence
+chatbots or other artificial intelligence systems.
+(4) An attestation that each program, platform or other
+piece of technology provided by the third party to a school
+entity pursuant to a contract meets requirements in subsection+}
+<--
+<--
+{+(a).
+(5) Any other information required by the department.+}
+[-(e)-]
+{+(D)
+This section shall apply to contracts entered into
+on or after the effective date of this subsection.
+(E) NOTHING IN THIS SECTION SHALL BE CONSTRUED TO SUPERSEDE
+OR PREEMPT THE RIGHTS, REMEDIES AND PROCEDURES AFFORDED TO
+SCHOOL EMPLOYES OR LABOR ORGANIZATIONS UNDER FEDERAL OR STATE
+LAW, INCLUDING THE ACT OF JULY 23, 1970 (P.L.563, NO.195), KNOWN
+AS THE PUBLIC EMPLOYE RELATIONS ACT, OR ANY PROVISION OF A
+COLLECTIVE BARGAINING AGREEMENT NEGOTIATED BETWEEN A SCHOOL
+EMPLOYER AND AN EXCLUSIVE REPRESENTATIVE OF THE EMPLOYES IN
+ACCORDANCE WITH THE PUBLIC EMPLOYE RELATIONS ACT.
+(f) As used in this section, the following words and phrases
+shall have the meanings given to them in this subsection unless
+the context clearly indicates otherwise:
+"Artificial intelligence." All of the following:
+(1) A machine-based system that can, for a given set of
+human-defined objectives, make predictions, recommendations or
+decisions influencing real or virtual environments, including
+the ability to:
+(i) perceive real and virtual environments;
+(ii) abstract perceptions made under this paragraph into
+artificial intelligence models through analysis in an automated
+manner; or
+(iii) use model inference to formulate options for
+information or action based on outcomes under subparagraphs (i)
+and (ii).
+(2) The term includes generative artificial intelligence.
+"Artificial intelligence chatbot." Artificial intelligence
+technology that uses generative artificial intelligence to+}
+<--
+<--
+{+simulate or engage in an interactive conversation with a user.
+The term does not include artificial intelligence technology
+that provides only scripted, prewritten or predetermined output.
+"Biometric information." Any information that is collected
+through an identification process for an individual based on
+their unique behavioral or physiological characteristics,
+including fingerprint, hand geometry, voice, facial recognition
+or iris or retinal scans.+}
+[-"Covered data." Personally identifiable information or
+information that is linked to personally identifiable
+information, in any media or format, that is not publicly
+available and is:
+(1) created by or provided to a third party by a student or
+the student's parent or guardian in the course of the use of the
+third party's technology, programs or platforms for a school
+purpose;
+(2) created by or provided to a third party by a school
+entity for a school purpose; or
+(3) gathered by a third party through the operation of the
+third party's technology, program or platform for a school
+purpose and personally identifies a student.-]
+{+"Department." The Department of Education of the
+Commonwealth.
+"Foundation model." An artificial intelligence model that
+is:
+(1) Trained on a broad data set.
+(2) Designed for generality of output.
+(3) Adaptable to a wide range of distinctive tasks.
+"Generative artificial intelligence." The class of
+artificial intelligence models that emulate the structure and+}
+<--
+{+characteristics of input data in order to generate synthetic
+content.
+"Personally identifiable information." The term includes,
+but is not limited to:
+(1) a student's name;
+(2) the name of a student's parent or other family members;
+(3) the address of a student or student's family;
+(4) a personal identifier, such as a student's Social
+Security number, student number or biometric record;
+(5) other indirect identifiers, such as a student's date of
+birth, place of birth and mother's maiden name;
+(6) other information that, alone or in combination, is
+linked or linkable to a specific student that would allow a
+reasonable person in the school community, who does not have
+personal knowledge of the relevant circumstances, to identify a
+student with reasonable certainty; or
+(7) information requested by a person who an educational
+agency or institution reasonably believes knows the identity of
+the student to whom the education record relates.
+"School entity." A school district, area career and
+technical school, intermediate unit, cyber charter school,
+charter school or regional charter school.
+"SENSITIVE DATA." PERSONALLY IDENTIFIABLE INFORMATION OR
+INFORMATION THAT IS LINKED TO PERSONALLY IDENTIFIABLE
+INFORMATION, IN ANY MEDIA OR FORMAT, THAT IS NOT PUBLICLY
+AVAILABLE AND IS:
+(1) CREATED BY OR PROVIDED TO A THIRD PARTY BY A STUDENT OR
+THE STUDENT'S PARENT OR GUARDIAN IN THE COURSE OF THE USE OF THE
+THIRD PARTY'S TECHNOLOGY, PROGRAMS OR PLATFORMS FOR A SCHOOL
+PURPOSE;+}
+<--
+{+(2) CREATED BY OR PROVIDED TO A THIRD PARTY BY A SCHOOL
+ENTITY FOR A SCHOOL PURPOSE; OR
+(3) GATHERED BY A THIRD PARTY THROUGH THE OPERATION OF THE
+THIRD PARTY'S TECHNOLOGY, PROGRAM OR PLATFORM FOR A SCHOOL
+PURPOSE AND PERSONALLY IDENTIFIES A STUDENT.
+"Synthetic content." Information, including images, videos,
+audio clips or text, that has been significantly modified or
+generated by algorithms, including by artificial intelligence.
+"Third party." A for-profit or not-for-profit service
+provider, including a business or corporation, that contracts
+with a school+}
+[-employer-]
+{+ENTITY
+to provide instructional or
+noninstructional services
+BUT SHALL NOT SUPPLANT THE PROVISION
+OF INSTRUCTIONAL OR NONINSTRUCTIONAL SERVICES BY A NATURAL
+PERSON WHO IS A SCHOOL EMPLOYE
+. The term shall not include an
+individual.+}
+Section 2. This act shall take effect immediately.
+<--
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2785/PN4005"

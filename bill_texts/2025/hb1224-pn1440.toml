@@ -1,0 +1,21 @@
+bill_id = "hb1224"
+n_additions = 0
+n_deletions = 0
+pages = 1
+pn = "1440"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3(a)(1) of the act of September 27, 1961
+(P.L.1700, No.699), known as the Pharmacy Act, is amended to
+read:
+Section 3. Licensing of Pharmacists.--(a) The State Board
+of Pharmacy may license as a pharmacist any person who has filed
+an application therefor, subscribed by the person under oath or
+affirmation, containing such information as the board may by
+regulation require, and who--
+(1) Is not less than twenty-one years of age [and is a
+citizen of the United States];
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1224/PN1440"

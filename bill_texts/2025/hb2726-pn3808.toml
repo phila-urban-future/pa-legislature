@@ -1,0 +1,23 @@
+bill_id = "hb2726"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3808"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 42 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 7104. Indemnification.
+A provision or a term in a contract in which a party shall be
+indemnified or held harmless from any claims, legal actions,
+damages, losses or expenses arising out of bodily injury to
+persons, damage to property or economic loss caused by or
+resulting from the party's negligence, strict liability or
+intentional or reckless wrongdoing, in whole or in part, shall
+be void as against public policy and unenforceable.+}
+Section 2. The addition of 42 Pa.C.S. § 7104 shall apply to
+contracts entered into on or after the effective date of this
+section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2726/PN3808"

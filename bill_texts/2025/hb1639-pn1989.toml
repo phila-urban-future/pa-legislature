@@ -1,0 +1,25 @@
+bill_id = "hb1639"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1989"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8504(b) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 8504. Certificate of compliance required.
+* * *
+(b) Applicability.--Subsection (a) shall not apply to:
+* * *
+{+(4) A highly automated vehicle that has been purchased
+or leased by a person and requires the presence of a human
+driver who is able to resume all or part of the dynamic
+driving task or respond to a request to intervene.
+Notwithstanding any other provision of law, the operation on
+a highway of this Commonwealth of a motor vehicle equipped
+with an automated driving system capable of performing the
+entire dynamic driving task within its operational design
+domain while a human driver is present is lawful.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1639/PN1989"

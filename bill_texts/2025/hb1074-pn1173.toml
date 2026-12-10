@@ -1,0 +1,39 @@
+bill_id = "hb1074"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1173"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of December 7, 1982 (P.L.784, No.225),
+known as the Dog Law, is amended by adding a section to read:
+{+Section 604. Contracts for sale of dogs and cats.
+(a) General rule.--Except as provided in subsection (b), a
+contract to transfer ownership of a dog or cat in which
+ownership or repossession of the dog or cat is contingent upon
+the making of payments over a period of time subsequent to the
+transfer of possession of the dog or cat is void as against
+public policy.
+(b) Exception.--Subsection (a) shall not apply to payments
+to repay an unsecured loan for the purchase of a dog or cat.
+(c) Leases.--A contract entered into for the lease of a dog
+or cat that provides for or offers the option of transferring
+ownership of the dog or cat at the end of the lease term is void
+as against public policy.
+(d) Remedy.--In addition to any other remedies provided by
+law, the consumer taking possession of a dog or cat transferred
+under a contract or lease described in subsection (a) or (c)
+shall be deemed the owner of the dog or cat and shall also be
+entitled to the return of all amounts the consumer paid under
+the contract or lease.
+(e) Construction.--Nothing in this section shall be
+construed to limit the enforcement of any other provision of
+this act.
+(f) Definition.--As used in this section, the term
+"consumer" shall mean an individual.+}
+Section 2. The addition of section 604 of the act shall
+apply to contracts entered into on or after the effective date
+of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1074/PN1173"

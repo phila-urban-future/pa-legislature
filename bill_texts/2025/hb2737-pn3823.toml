@@ -1,0 +1,32 @@
+bill_id = "hb2737"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3823"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1803.1 and 1850.1(b) of the act of March
+10, 1949 (P.L.30, No.14), known as the Public School Code of
+1949, are amended by adding clauses to read:
+Section 1803.1. Duty of Secretary to Report Annually.--The
+Secretary of Education shall report annually, to the Standing
+Committees on Education of the Senate and House of
+Representatives, the following information for each area career
+and technical school:
+* * *
+{+(7) Number of students on the wait list for each career and
+technical school, disaggregated by program.+}
+Section 1850.1. Organization and Operation of Schools and
+Institutes.--* * *
+(b) The area career and technical board shall have authority
+and its duty shall be:
+* * *
+{+(27) To report the number of students on a wait list for
+enrollment in each program by instructional program code
+classification to the Department of Education through the Career
+and Technical Education Information System or its successor no
+later than July 1 of each year.+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2737/PN3823"

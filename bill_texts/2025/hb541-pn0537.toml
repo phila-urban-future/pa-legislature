@@ -1,0 +1,24 @@
+bill_id = "hb541"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0537"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1333(b.1) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 1333. Lost, stolen, damaged or illegible registration plate.
+* * *
+(b.1) Illegible registration plate.--
+* * *
+{+(3) An individual employed as a staff person in a
+district office of a member of the Senate or House of
+Representatives of the Commonwealth shall be an authorized
+representative of the department for purposes of paragraph
+(1) if the individual has completed a training program,
+approved by the department, for making the determination
+required by paragraph (1).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0541/PN0537"

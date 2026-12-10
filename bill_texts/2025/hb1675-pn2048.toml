@@ -1,0 +1,25 @@
+bill_id = "hb1675"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2048"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1364.1(b) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 1364.1. Special plates for current members of the armed
+forces of the United States.
+* * *
+(b) Eligibility.--A plate issued under subsection (a) shall
+be for members of the Pennsylvania National Guard and the
+following branches of the armed forces of the United States:
+(1) Army.
+(2) Navy.
+(3) Air Force.
+(4) Marine Corps.
+(5) Coast Guard.
+{+(6) Space Force.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1675/PN2048"

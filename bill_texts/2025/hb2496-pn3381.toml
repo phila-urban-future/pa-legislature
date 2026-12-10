@@ -1,0 +1,35 @@
+bill_id = "hb2496"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3381"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of July 31, 1968 (P.L.805, No.247), known
+as the Pennsylvania Municipalities Planning Code, is amended by
+adding a section to read:
+{+Section 607.1. Pause on Data Center Proposals.--(a) The
+governing body of a municipality may adopt a resolution at a
+public meeting to impose a pause on the submission to the
+municipality of applications for data center developments under
+a zoning ordinance.
+(b) The duration of the pause may not exceed 180 days and
+shall be retroactive to the time at which the governing body of
+the municipality gave public notice of the meeting as required
+under 65 Pa.C.S. § 709 (relating to public notice).
+(c) During the pause, the municipality may adopt, amend or
+repeal provisions of a zoning ordinance relating to data center
+developments in accordance with law. An application for a data
+center development submitted during the pause shall be subject
+to the zoning ordinance provisions as adopted, amended or
+repealed by the municipality under this subsection.
+(d) As used in this section, the term "data center" shall
+mean a facility or group of facilities, including ancillary uses
+or associated structures located on the same tract or parcel of
+land, that are predominantly used to house working servers or
+similar data storage systems and that have an uninterruptible
+energy supply or generator backup power, or both, cooling
+systems, towers and other temperature control infrastructure.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2496/PN3381"

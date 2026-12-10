@@ -1,0 +1,23 @@
+bill_id = "hb620"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0631"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 701(a) of the act of July 28, 1988
+(P.L.556, No.101), known as the Municipal Waste Planning,
+Recycling and Waste Reduction Act, is amended to read:
+Section 701. Recycling fee for municipal waste landfills and
+resource recovery facilities.
+(a) Imposition.--There is imposed a recycling fee of [$2] {+$5+}
+per ton for all solid waste processed at resource recovery
+facilities and for all solid waste except process residue and
+nonprocessible waste from a resource recovery facility that is
+disposed of at municipal waste landfills. Such fee shall be paid
+by the operator of each municipal waste landfill and resource
+recovery facility.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0620/PN0631"

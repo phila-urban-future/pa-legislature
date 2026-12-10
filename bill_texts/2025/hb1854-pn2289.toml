@@ -1,0 +1,39 @@
+bill_id = "hb1854"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "2289"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 7722(a) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended and the section is amended by
+adding a subsection to read:
+§ 7722. Designation of snowmobile and ATV roads.
+(a) [General rule] {+Authority of department.--The+} Department
+of Transportation [on State-designated highways and local
+authorities on any highway, road or street within its
+jurisdiction] may designate any {+State-designated+} highway[, road
+or street within its jurisdiction] as a snowmobile road, an ATV
+road, or both, and may, in its discretion, determine whether
+such road shall be closed to vehicular traffic or whether
+snowmobiles and ATVs may share this designated road with
+vehicular traffic.
+{+(a.1) Authority of local authorities.--A local authority may
+designate any highway, including a State-designated highway,
+within the physical boundaries of the local authority as a
+snowmobile road, an ATV road, or both, and may, in the local
+authority's discretion, determine whether such road shall be
+closed to vehicular traffic or whether snowmobiles and ATVs may
+share this designated road with vehicular traffic, subject to
+the following:
+(1) A local authority may not designate a limited access
+highway as a snowmobile road, an ATV road, or both, unless
+such designation is approved by the Department of
+Transportation.
+(2) A local authority may not close a State-designated
+highway to vehicular traffic unless the closure is approved
+by the Department of Transportation.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1854/PN2289"

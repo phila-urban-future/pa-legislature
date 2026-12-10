@@ -1,0 +1,32 @@
+bill_id = "hb1926"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2406"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3505(b)(1) of Title 18 of the
+Pennsylvania Consolidated Statutes is amended and subsection (a)
+is amended by adding a paragraph to read:
+§ 3505. Unlawful use of unmanned aircraft.
+(a) Offense defined.--A person commits the offense of
+unlawful use of unmanned aircraft if the person uses an unmanned
+aircraft intentionally or knowingly to:
+* * *
+{+(4) Cause the unmanned aircraft to enter or remain over
+the property of another person:
+(i) to coerce, intimidate, harass or cause annoyance
+to any person;
+(ii) to cause damage to any property; or
+(iii) in defiance of an order to leave or not enter
+the property given by actual communication to the
+offender by the owner of the property, another authorized
+person or a law enforcement officer.+}
+(b) Grading.--The offense of unlawful use of unmanned
+aircraft shall be graded as follows:
+(1) An offense under subsection (a)(1) [or {+(2)], (2) or
+(4)+} is a summary offense punishable by a fine of up to $300.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1926/PN2406"

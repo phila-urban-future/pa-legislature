@@ -1,0 +1,24 @@
+bill_id = "hb2320"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3094"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 806 of Title 8 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 806. Officers elected.
+* * *
+{+(c) Newly elected officers training.--Notwithstanding
+subsection (b), a borough may pay the necessary expenses for a
+newly elected borough officer to attend educational training
+provided prior to the beginning of the newly elected officer's
+term.+}
+Section 2. Title 11 is amended by adding a section to read:
+{+§ 10705. Newly elected officer training.
+A city may pay the necessary expenses for a newly elected
+officer to attend educational training provided prior to the
+beginning of the newly elected officer's term.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2320/PN3094"

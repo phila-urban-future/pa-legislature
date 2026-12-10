@@ -1,0 +1,25 @@
+bill_id = "sb398"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0345"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of December 19, 1988 (P.L.1262, No.156),
+known as the Local Option Small Games of Chance Act, is amended
+by adding a section to read:
+{+Section 309. Online raffles by fire companies.
+(a) Online raffles.--A fire company that has a valid small
+games of chance license issued under section 307 may conduct
+raffles over the Internet subject to the following:
+(1) An individual
+may purchase
+a ticket for the raffles
+only by means of a debit or credit card.
+(2) The fire company may not conduct more than two
+raffles per year under this section.
+(b) Expiration.--This section shall expire December 31,
+2026.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0398/PN0345"

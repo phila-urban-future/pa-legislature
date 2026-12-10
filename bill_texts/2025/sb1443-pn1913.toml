@@ -1,0 +1,33 @@
+bill_id = "sb1443"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1913"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5704 of Title 18 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 5704. Exceptions to prohibition of interception and
+disclosure of communications.
+It shall not be unlawful and no prior court approval shall be
+required under this chapter for:
+* * *
+{+(20) A person to intercept an electronic or oral
+conversation where the conversation was intercepted via an
+electronic home security system installed on the premises of
+the person's home. The following shall apply:
+(i) A person who intercepts an electronic or oral
+conversation under this paragraph may not disseminate the
+conversation unless the dissemination is to a law
+enforcement agency for the purpose of an investigation.
+(ii) An electronic home security system under this
+paragraph shall contain reasonable parameters that take
+into account the density of the neighborhood and the
+structure of housing, including whether the neighboring
+homes share walls, porches, roofs or other structural
+features that make privacy difficult to address and
+secure, to ensure the privacy of individuals not on the
+premises of the person's home.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1443/PN1913"

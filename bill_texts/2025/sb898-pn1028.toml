@@ -1,0 +1,57 @@
+bill_id = "sb898"
+n_additions = 9
+n_deletions = 0
+pages = 3
+pn = "1028"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1704-K(c) of the act of March 4, 1971
+(P.L.6, No.2), known as the Tax Reform Code of 1971, is amended
+and the section is amended by adding a subsection to read:
+Section 1704-K. Waterfront development organizations.
+* * *
+(c) Approval {+timeline.--No+} later than 60 days after [a
+waterfront development organization has submitted] {+submission of+}
+an application under [this section] {+subsections (a) and (b),+} the
+department shall notify a waterfront development organization if
+the organization meets the requirements of [this section]
+{+subsections (a) and (b)+} for the current fiscal year.
+* * *
+{+(e) Renewal timeline.--No later than 60 days after a
+waterfront development organization files a renewal application
+under subsection (d), the department shall notify the waterfront
+development organization if the organization meets the
+requirements of subsection (d) for the current fiscal year.+}
+Section 2. Sections 1705-K(b) introductory paragraph, 1706-
+K(c) and 1708-K(1) and (4) of the act are amended to read:
+Section 1705-K. Waterfront development projects.
+* * *
+(b) Submission.--After approval of a waterfront development
+organization's application under section 1704-K(c) {+or
+simultaneous with the filing of a waterfront development
+organization's renewal application under section 1704-K(d),+} the
+organization may submit, on a form and in a manner required by
+the department, waterfront development projects for approval by
+the department. The submission shall include for each waterfront
+development project:
+* * *
+Section 1706-K. Tax credit.
+* * *
+(c) Availability of tax credits.--Tax credits shall be made
+available by the department [on a first-come, first-served
+basis] {+based on criteria developed by the department and
+transmitted to the Legislative Reference Bureau for publication
+in the next available issue of the Pennsylvania Bulletin,+} within
+the limitation established under section 1708-K.
+* * *
+Section 1708-K. Limitations.
+The following limitations shall apply to the tax credits:
+(1) No tax credit may exceed [75%] {+90%+} of the total
+contribution made by a business firm during a taxable year.
+* * *
+(4) The total amount of all tax credits shall not exceed
+[$5,000,000] {+$10,000,000+} in any one fiscal year.
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0898/PN1028"

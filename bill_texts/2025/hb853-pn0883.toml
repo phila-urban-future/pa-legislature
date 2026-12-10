@@ -1,0 +1,45 @@
+bill_id = "hb853"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0883"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of May 25, 1945 (P.L.1050, No.394), known
+as the Local Tax Collection Law, is amended by adding a section
+to read:
+{+Section 20.2. Imposition of Fees for Collection of
+Delinquent Per Capita, Poll and Occupation Taxes.--(a) The tax
+collector, a taxing district or a private entity designated by a
+governing body of the taxing district to impose and collect per
+capita, poll or occupation taxes under this act may impose and
+collect a reasonable fee for the costs incurred to provide a
+notice of delinquency or to implement similar procedures for the
+purpose of collecting taxes from a delinquent taxpayer as
+approved by the governing body of the taxing district. The tax
+collector may retain the fees collected under this subsection.
+On an annual basis, the tax collector, a taxing district or a
+private entity designated by a governing body of the taxing
+district shall maintain an itemized accounting of all fees
+collected under this subsection.
+(b) The tax collector, a taxing district or a private entity
+designated by a governing body of the taxing district may only
+impose and collect the fee authorized under subsection (a) for
+costs incurred during the five-year period commencing after the
+last day of the calendar year when the per capita, poll or
+occupation taxes were due.
+(c) A delinquent taxpayer may not bring a civil action
+seeking a reimbursement, refund or elimination of fees imposed
+on the delinquent taxpayer for the costs incurred to collect
+per capita, poll or occupation taxes from the delinquent
+taxpayer before the effective date of this subsection. Nothing
+in this section shall be construed to authorize the tax
+collector, a taxing district or a private entity designated by a
+governing body of the taxing district to impose an additional
+fee for the costs incurred for the collection of taxes before
+the effective date of this subsection.
+(d) The collection of delinquent per capita, poll or
+occupation taxes shall not be subject to a contingent fee audit.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0853/PN0883"

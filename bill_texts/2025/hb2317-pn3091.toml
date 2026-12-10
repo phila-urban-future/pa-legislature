@@ -1,0 +1,32 @@
+bill_id = "hb2317"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3091"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 613-A(c) of the act of April 9, 1929
+(P.L.177, No.175), known as The Administrative Code of 1929, is
+amended to read:
+Section 613-A. Department of Labor and Industry to Collect
+Fees.--* * *
+(c) {+The following apply:
+(1)+} Beginning one year after the effective date of this
+section, and annually thereafter, all fees listed in this
+section shall increase at the rate of inflation as outlined in
+the Consumer Price Index for All Urban Consumers in the
+Northeast Region for the most recent 12-month period for which
+the figures have been reported by the United States Department
+of Labor, Bureau of Labor Statistics. If the rate of inflation
+does not increase, all fees shall remain the same as they were
+for the previous year. The department shall publish fee
+increases in the Pennsylvania Bulletin.
+{+(2) Paragraph (1) shall expire upon the effective date of
+this paragraph. The fees specified in the Bureau of Occupational
+and Industrial Safety Fee Schedule Update of the department,
+published at 55 Pa.B. 7826 (November 8, 2025), shall remain in
+effect after the expiration of paragraph (1).+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2317/PN3091"

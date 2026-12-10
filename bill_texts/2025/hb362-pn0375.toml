@@ -1,0 +1,33 @@
+bill_id = "hb362"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0375"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.177, No.175), known
+as The Administrative Code of 1929, is amended by adding a
+section to read:
+{+Section 2814-C.
+Federal Money for Solar for All Program.--
+(a) The authority shall administer and distribute money
+appropriated by the Inflation Reduction Act of 2022 (Public Law
+117-169, 136 Stat. 1818) for the Solar for All Program. The
+money in this section shall be appropriated in accordance with
+and satisfy the authorization requirements of section 1724-H of
+the
+act of April 9, 1929 (P.L.343, No.176), known as The Fiscal
+Code.
+(b) Distribution under subsection (a) shall be subject to
+the following:
+(1) The authority shall encumber, commit or expend to enable
+residential solar, storage and related upgrades for qualifying
+households consistent with Federal guidelines or rules
+established by the Solar for All Program.
+(2) The money shall be disbursed in rural, suburban and
+urban communities and shall be expended reasonably across all
+counties in a manner consistent with the number of qualifying
+households.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0362/PN0375"

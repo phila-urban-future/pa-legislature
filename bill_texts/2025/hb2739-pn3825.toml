@@ -1,0 +1,42 @@
+bill_id = "hb2739"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "3825"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Sections 1308 and 1703 of Title 66 of the
+Pennsylvania Consolidated Statutes are amended by adding
+subsections to read:
+§ 1308. Voluntary changes in rates.
+* * *
+{+(d.2) Depreciation procedure.--
+(1) All rate filings made under this section shall
+include depreciation expense and accumulated depreciation
+calculated in accordance with section 1703(a.1) (relating to
+depreciation accounts; reports). No public utility may
+propose any depreciation procedure inconsistent with section
+1703(a.1).
+(2) The commission may not:
+(i) substitute an alternative depreciation
+procedure; or
+(ii) adjust depreciation expense or accumulated
+depreciation in a manner that effectively results in the
+use of a different depreciation procedure.+}
+* * *
+§ 1703. Depreciation accounts; reports.
+* * *
+{+(a.1) Required depreciation procedure.--All depreciation for
+public utility property for ratemaking purposes shall be
+determined using the Average Life Group depreciation procedure.+}
+* * *
+{+(c.1) Review.--The commission's review of depreciation shall
+be limited to verification that the Average Life Group procedure
+under subsection (a.1) has been utilized for all
+plant
+accounts
+and a reasonableness determination for all inputs and
+assumptions.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2739/PN3825"

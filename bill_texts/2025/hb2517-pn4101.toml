@@ -1,0 +1,46 @@
+bill_id = "hb2517"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "4101"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2718(d) of Title 18 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 2718. Strangulation.
+* * *
+(d) Grading.--
+(1) Except as provided in paragraph [(2) or] (3), a
+violation of this section shall constitute [a misdemeanor of
+the second degree.
+(2) A violation of this section shall constitute] a
+felony of the second {+degree.+} [if committed:
+(i) against a family or household member as defined
+in 23 Pa.C.S. § 6102 (relating to definitions);
+(ii) by a caretaker against a care-dependent person;
+or
+(iii) in conjunction with sexual violence as defined
+in 42 Pa.C.S. § 62A03 (relating to definitions) or
+conduct constituting a crime under section 2709.1
+(relating to stalking) or Subchapter B of Chapter 30
+(relating to prosecution of human trafficking).]
+(3) A violation of this section shall constitute a
+felony of the first degree if:
+(i) at the time of commission of the offense, the
+defendant is subject to an active protection from abuse
+order under 23 Pa.C.S. Ch. 61 (relating to protection
+from abuse) or a sexual violence or intimidation
+protection order under 42 Pa.C.S. Ch. 62A (relating to
+protection of victims of sexual violence or intimidation)
+that covers the victim;
+(ii) the defendant uses an instrument of crime as
+defined in section 907 (relating to possessing
+instruments of crime) in commission of the offense under
+this section; or
+(iii) the defendant has previously been convicted of
+an offense under paragraph [(2)] {+(1)+} or a substantially
+similar offense in another jurisdiction.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2517/PN4101"

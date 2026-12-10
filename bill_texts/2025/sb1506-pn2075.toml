@@ -1,0 +1,134 @@
+bill_id = "sb1506"
+n_additions = 0
+n_deletions = 0
+pages = 6
+pn = "2075"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Short title.
+This act shall be known and may be cited as the Protect Our
+Games Act.
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Digital game." A game that a person accesses and
+manipulates using a specialized electronic gaming device,
+computer, mobile device, tablet or other device with a display
+screen, including any add-on or additional content for the game.
+"Digital game operator." A publisher, developer or other
+person that controls whether a purchaser of a digital game can
+make ordinary use of the digital game, including, but not
+limited to, controlling authentication systems, server access,
+digital rights management or required software updates. The term
+does not include a person that provides general-purpose hosting,
+cloud computing, storage, network services or an online platform
+or marketplace for the distribution of a digital game but does
+not control whether a purchaser may make ordinary use of the
+digital game.
+"Ordinary use." A purchaser's ability to use the core
+features of a digital game consistent with the reasonable
+expectations of a purchaser based on how the digital game was
+advertised, marketed or otherwise described by the digital game
+operator at the time of purchase.
+Section 3. Notice, continued use and refund requirements.
+(a) Notice.--The following shall apply to a digital game
+first available for purchase or rereleased for purchase on or
+after January 1, 2028:
+(1) Sixty days before a digital game operator ceases to
+provide services necessary for the ordinary use of the
+digital game, the operator shall communicate the following to
+each purchaser or prospective purchaser of the digital game:
+(i) The date on which services necessary for the
+ordinary use of the digital game will cease.
+(ii) Any services that will no longer be provided by
+the operator.
+(iii) Any game features that will no longer be
+available to the purchaser.
+(iv) Any known security risks that may result from
+the cessation of services.
+(v) How the purchaser can continue to use the
+digital game or obtain a refund in accordance with
+subsection (b)(3).
+(2) A digital game operator shall communicate the
+information required under paragraph (1) by:
+(i) notifying purchasers directly through the
+operator's digital game; or
+(ii) posting the information on the operator's
+publicly accessible Internet website.
+(b) Requirement for continued use.--Beginning on the date
+that a digital game operator ceases to provide services
+necessary for the ordinary use of a digital game, the operator
+shall provide a purchaser with one or more of the following:
+(1) A version of the digital game that can be used by a
+purchaser independent of services controlled by the operator.
+(2) A patch or update to the purchaser's version of the
+digital game that enables continued use of the digital game
+independent of services controlled by the operator.
+(3) A refund in an amount equal to the highest price of
+the digital game offered by the digital game operator within
+the 12 months before the digital game operator has ceased
+providing services necessary for the ordinary use of the
+digital game. The refund amount must be equal to or more than
+25% of the initial sale price on the game's release date.
+(4) All necessary documentation to allow the purchaser
+to host a private or community server with which the
+purchaser could make ordinary use of the game independent of
+services controlled by the operator.
+(5) A version of server software that the game may
+connect to in order to make ordinary use of the game
+independent of other ongoing services if:
+(i) the operator has communicated to a purchaser
+that the server software contains additional hardware or
+software requirements beyond what was necessary for the
+original game; and
+(ii) the additional hardware or software
+requirements are reasonably attainable at the time
+services by the digital game operator cease.
+(c) Limitation on cessation of service.--Beginning on the
+date a digital game operator has ceased to provide services
+necessary for the ordinary use of the digital game, the operator
+may not sell, lease or otherwise distribute a version of the
+game that cannot be used by a purchaser independent of services
+controlled by the operator.
+(d) Nonapplicability.--This section does not apply to the
+following:
+(1) Any subscription-based service that advertises or
+offers for sale access to any digital game solely for the
+duration of the subscription.
+(2) Any digital game that is advertised or offered to a
+person for no monetary consideration, unless the person has
+made purchases or invested money to upgrade characters or
+unlock features within the game. If a consumer has spent $50
+or more on upgrades or features for a game offered for no
+monetary consideration, the gaming operator shall follow the
+conditions of subsection (b).
+(3) Any digital game that is advertised or offered to a
+person to whom the seller cannot revoke access after the
+transaction, including a digital game that has been made
+available at the time of purchase for permanent offline
+download to an external storage source to be used without a
+connection to the Internet.
+Section 4. Penalty.
+A violation of this act shall be subject to a civil penalty
+of $1,000 for a first violation, $5,000 for a second violation
+and $10,000 for a third or subsequent violation. The violator
+shall pay attorney fees and investigative costs of the Attorney
+General or district attorney that brings an action under this
+act.
+Section 5. Enforcement.
+Actions for relief under this act may be prosecuted
+exclusively in a court of competent jurisdiction in a civil
+action brought by the Attorney General or by any district
+attorney in this Commonwealth.
+Section 6. Severability.
+If any provision of this act, including the application of
+the act to any person or circumstance, is held invalid, the
+invalidity shall not affect other provisions or applications of
+this act that can be given effect without the invalid provision
+or application, and, to this end, the provisions of this act are
+severable.
+Section 7. Effective date.
+This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1506/PN2075"

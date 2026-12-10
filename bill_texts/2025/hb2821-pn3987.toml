@@ -1,0 +1,90 @@
+bill_id = "hb2821"
+n_additions = 3
+n_deletions = 0
+pages = 4
+pn = "3987"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 107(a) of the act of July 31, 1968
+(P.L.805, No.247), known as the Pennsylvania Municipalities
+Planning Code, is amended by adding definitions to read:
+Section 107. Definitions.--(a) The following words and
+phrases when used in this act shall have the meanings given to
+them in this subsection unless the context clearly indicates
+otherwise:
+* * *
+{+"Data center," a facility or group of facilities that is used
+to house and operate equipment that:
+(1)
+r eceives, stores, aggregates, manages, processes,
+transforms, retrieves, researches or transmits data; or
+(2)
+i s necessary for the proper operation of equipment
+that receives, stores, aggregates, manages, processes,
+transforms, retrieves, researches or transmits data.+}
+* * *
+{+"High impact data center," a facility or group of facilities
+that satisfies all of the following:
+(1)
+Is a data center.
+(2)
+Consists of one or more parcels of land in this
+Commonwealth, along with buildings, substations and other
+infrastructure, fixtures and personal property located on the
+parcels.
+(3)
+Is owned, operated or leased by an entity or
+affiliated group of entities.
+(4)
+Has a peak demand of 25 megawatts or greater.+}
+* * *
+Section 2. The act is amended by adding a section to read:
+{+Section 508.2. Local Option for High Impact Data
+Centers.--
+(a) A decision of a governing body or the planning agency under
+section 508 that approves an application for a plat containing a
+high impact data center shall not be final unless the electorate
+of the municipality through a local option at an election
+approve the proposed high impact data center in accordance with
+this section.
+(b) An election under this section shall be held on the date
+of the next election which occurs at least 100 days after a
+decision of a governing body or planning agency under subsection
+(a), to determine the will of the electors with respect to
+approval of the proposed high impact data center within the
+limits of the municipality under the provisions of this act.
+(c) When the governing body of the municipality adopts, by a
+majority vote, a resolution to place a question on the ballot
+and files a copy of the resolution with the board of elections
+of the county for a referendum on the question of approving a
+specific high impact data center, the county board of elections
+shall place a question on the ballot or on the voting machine
+board and submit the question to the electors at the applicable
+election.
+(d) On the ballot and immediately preceding the question
+shall appear a sentence describing the details of the proposed
+high impact data center use, including the:
+(1) Total acreage.
+(2) Proposed building size.
+(3) Estimated peak demand of electricity, measured in
+megawatts.
+(4) Estimated water usage, measured in gallons.
+(5) Estimated noise pollution, measured in decibels.
+(e) The question shall be in the following form:
+Do you favor (name of municipality) approving the high
+impact data center at (location) whose application was
+submitted on (month) of (year)?
+(f)
+If a majority of the electors voting on the question
+vote "yes," the application filed under section 508 is finally
+approved in the municipality. If a majority of the electors
+voting on the question vote "no," the application for the
+proposed high impact data center is denied.
+(g)
+Except as otherwise provided in this section,
+proceedings under this section shall be in accordance with the
+act of June 3, 1937 (P.L.1333, No.320), known as the
+"Pennsylvania Election Code."+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2821/PN3987"

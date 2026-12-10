@@ -1,0 +1,29 @@
+bill_id = "hb2869"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "4107"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 303(a.7) of the act of March 4, 1971
+(P.L.6, No.2), known as the Tax Reform Code of 1971, is amended
+by adding a paragraph to read:
+Section 303. Classes of Income.--* * *
+(a.7) The following apply:
+* * *
+{+(1.1) An amount paid as a contribution into a Trump account
+established under section 530A of the Internal Revenue Code of
+1986 shall be deductible from taxable income on the annual
+personal income tax return. The amount paid as a contribution to
+a Trump account allowable as a deduction under this subsection
+shall be subject to an annual limitation not to exceed the
+threshold for exclusion from gifts as provided in section
+2503(b) of the Internal Revenue Code of 1986, as amended, per
+designated beneficiary. The deduction shall not result in
+taxable income being less than zero.+}
+* * *
+Section 2. The addition of section 303(a.7)(1.1) of the act
+shall apply to taxable years commencing after December 31, 2026.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2869/PN4107"

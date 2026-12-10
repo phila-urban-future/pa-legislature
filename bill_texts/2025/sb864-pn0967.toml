@@ -1,0 +1,33 @@
+bill_id = "sb864"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0967"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1786(d) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph and the
+section is amended by adding a subsection to read:
+§ 1786. Required financial responsibility.
+* * *
+(d) Suspension of registration and operating privilege.--
+* * *
+{+(1.2)
+The department may not impose the penalties under
+this subsection if the owner of a motor vehicle or the
+insurer of the motor vehicle furnishes proof of the required
+financial responsibility to the department within ten days of
+the alleged violation.+}
+* * *
+{+(e.1) Obligations upon issuance of new policy.--An insurer
+that has issued a new contract of motor vehicle liability
+insurance and knows or has reason to believe that the new
+contract is for the purpose of providing proof of financial
+responsibility shall notify the department that the new contract
+has been issued. The insurer shall notify the department not
+later than ten days after the effective date of the policy of
+insurance.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0864/PN0967"

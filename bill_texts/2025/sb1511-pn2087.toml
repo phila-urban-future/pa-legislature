@@ -1,0 +1,118 @@
+bill_id = "sb1511"
+n_additions = 15
+n_deletions = 0
+pages = 5
+pn = "2087"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Sections 1310(a), 1313 and 1316 of the act of
+March 10, 1949 (P.L.30, No.14), known as the Public School Code
+of 1949, are amended to read:
+Section 1310. Assignment of Pupils to Schools.--(a) The
+board of school directors of every school district or joint
+school shall, for the purpose of designating the schools to be
+attended by the several pupils in the district or area served by
+the joint board, subdivide the district or joint school in such
+manner that all the pupils in the district shall be assigned to,
+and reasonably accommodated in, one of the public schools in the
+district or joint school. The board of school directors [may,
+upon cause shown,] {+shall+} permit any pupil or pupils in any
+school district to attend such other school in the district as
+the board may deem proper, or may classify and assign the pupils
+in the district to any school or schools therein as it may deem
+best, in order to properly educate them. [Whenever any child or
+children of compulsory school age have their residence more than
+two (2) miles by the nearest public highway from the school
+within the district to which they have been assigned, and free
+transportation for such child or children to a school within the
+district is not provided, and there is a school in session in
+some other district in the Commonwealth within two (2) miles by
+the nearest public highway of the residence of such child or
+children, the board of school directors shall, with the consent
+of the board of school directors of such other district,
+reassign such child or children to such school in the other
+district, and shall pay to said district the tuition charge
+provided for by this act. This provision shall include in like
+manner assignment to high schools in the case of pupils of
+compulsory school age who are qualified to be enrolled in such
+high schools.] {+A parent or guardian of a pupil may apply to a
+board of school directors for the child of the parent or
+guardian to enroll in, or be assigned to, any school in the
+State.+} It shall be unlawful for any school directors,
+superintendent, or teacher to make any distinction whatever, on
+account of, or by reason of, the race {+[or],+} color {+or residential
+address+} of any pupil or scholar who may be in attendance upon,
+or seeking admission to, any public school maintained wholly or
+in part under the school laws of the Commonwealth.
+* * *
+Section 1313. Attendance in Other Districts.--[Where any]
+{+(a) Except as otherwise provided in this section, any+} pupil in
+any school district [resides one and one-half miles, or more, by
+the public road, from the nearest public elementary school in
+the district, such pupil, unless proper free transportation is
+furnished to a suitable school in the district,] may attend any
+public [elementary] school in another school district [more
+convenient of access, on obtaining the consent of the board of
+school directors of such other school district, and] without the
+consent of the board of school directors of the district where
+[such] {+the+} pupil resides. The district where [such] {+the+} pupil
+resides shall promptly pay, to the district where [such] {+the+}
+pupil attends, the {+Federal and State portion of any+} tuition
+charge provided for by this act. {+Any local tax revenue generated
+by the district of residence shall remain with the school
+district of residence and shall not be transferred to the
+receiving school district.+} The board of school directors of any
+district [may, on account of convenience of access, or other
+reasons,] {+shall+} permit any pupils to attend the schools of
+another district.
+{+(b) Whenever a parent or guardian of a pupil wishes to have
+the child attend a school under the provisions of this section,
+the parent or guardian shall apply to the board of school
+directors where the pupil wishes to attend. The board of school
+directors shall approve the request unless there is no capacity
+at the requested school in the requested grade level. If a board
+of school directors rejects a non-resident pupil's attendance
+application, a parent or guardian may appeal the board of school
+directors' decision to the State Board of Education, which must
+review the appeal at the board's next scheduled meeting.
+(c) A receiving school district shall not be required to
+provide transportation to a non-resident pupil under this
+section. Nothing in this section shall prohibit a school
+district from providing transportation for non-resident pupils.+}
+Section 1316. Permitting Attendance of Non-resident
+{+Pupils.--(a)+} The board of school directors of any school
+district [may] {+shall+} permit any non-resident pupils to attend
+the public schools in its district [upon such terms as it may
+determine,] subject to [the provisions of this act.] {+available
+capacity in each grade level. The board of school directors
+shall annually publish the capacity for each grade level within
+each school on its publicly accessible Internet website and
+shall report to the Department of Education the number of
+available seats in each grade level. Each school district in the
+State shall report annually to the Department of Education the
+number of transfer applications, acceptances, denials, the
+reason for each denial and the number of resident pupils
+transferring to another school. The Department of Education
+shall publish this data annually on its publicly accessible
+Internet website.
+(b) All schools shall accept open enrollment applications
+from students who live outside of the district and students who
+live within the district but are not zoned to attend that
+school.
+(c) By March 1 of each year, all schools shall post on the
+publicly accessible Internet website of the school the open
+enrollment application procedures and their number of open seats
+by grade level for the preceding school year. Schools shall
+accept open enrollment applications from students who live
+outside the district or are not zoned to attend that school from
+April 1 through May 1 of each year. If a school receives more
+applications than open seats, the school shall approve
+enrollment applications using a randomized lottery process.
+Schools shall notify parents about whether open enrollment
+applications of the parent are accepted or denied by June 1 of
+each year. Parents who are offered seats through the open
+enrollment application process shall accept or decline the
+enrollment offer by June 15 of each year.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1511/PN2087"

@@ -1,0 +1,25 @@
+bill_id = "sb445"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0374"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1323(d) of Title 25 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 1323. Application with driver's license application.
+* * *
+(d) Prohibition {+and subsequent notice.--
+(1)+} An individual who is not a qualified elector is
+ineligible to register to vote under this section.
+{+(2) The department shall keep a record of individuals
+ineligible to register under paragraph (1) due to failure to
+meet the age requirement under section 1301(a) (relating to
+qualifications to register). The department shall provide
+notice of the eligibility to vote and voter registration
+materials to those individuals at the time an individual
+reaches 18 years of age.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0445/PN0374"

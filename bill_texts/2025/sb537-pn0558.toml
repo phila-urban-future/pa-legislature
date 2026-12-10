@@ -1,0 +1,33 @@
+bill_id = "sb537"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0558"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 13, 1967 (P.L.31, No.21), known
+as the Human Services Code, is amended by adding a section to
+read:
+{+Section 443.16. Medical Assistance Payments for Orthotics
+and Prosthetics.--
+(a) The department shall set a rate of
+reimbursement under
+the medical assistance fee-for-service
+program
+for custom prosthetic and orthotic items and services at
+a rate no less than the current quarter's Medicare Durable
+Medical Equipment, Prosthetics, Orthotics and Supplies Fee
+Schedule established by the Centers for Medicare and Medicaid
+Services for these items and services in this Commonwealth.
+(b) The department shall update the medical assistance fee-
+for-service program to include all codes for custom prosthetic
+and orthotic items and services listed in the current quarter's
+Medicare Durable Medical Equipment, Prosthetics, Orthotics and
+Supplies Fee Schedule established by the Centers for Medicare
+and Medicaid Services.
+(c) Nothing in this section shall be construed to supersede
+the provisions of section 443.6 or the act of December 20, 1985
+(P.L.457, No.112), known as the "Medical Practice Act of 1985."+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0537/PN0558"

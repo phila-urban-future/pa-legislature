@@ -1,0 +1,57 @@
+bill_id = "sb1473"
+n_additions = 3
+n_deletions = 0
+pages = 3
+pn = "1953"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2803 of Title 66 of the Pennsylvania
+Consolidated Statutes is amended by adding definitions to read:
+§ 2803. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+{+"Data center." A facility or group of facilities, including
+an ancillary use or associated structure located on the same
+tract or parcel of land, that:
+(1) is predominantly used to house working servers or
+similar data storage systems; and
+(2) has an uninterruptible energy supply or generator
+backup power, or both, cooling systems, towers and other
+temperature control infrastructure.+}
+* * *
+{+"Hyperscale data center." A data center whose peak load is
+equal to or more than:
+(1) 25 megawatts for a single facility; or
+(2) 50 megawatts in the aggregate for multiple
+facilities.+}
+* * *
+Section 2. Section 2804(1) of Title 66 is amended by adding
+a subparagraph to read:
+§ 2804. Standards for restructuring of electric industry.
+The following interdependent standards shall govern the
+commission's assessment and approval of each public utility's
+restructuring plan, oversight of the transition process and
+regulation of the restructured electric utility industry:
+(1) The commission shall ensure continuation of safe and
+reliable electric service to all consumers in the
+Commonwealth, including:
+* * *
+{+(iii) That hyperscale data centers built after the
+effective date of this subparagraph in this Commonwealth
+shall:
+(A) Provide their own baseload generation that
+shall:
+(I) be built in this Commonwealth; and
+(II) consist of new generation build or
+repurposing previously retired generation assets
+that may be refitted to comply with existing law.
+(B) Pay the costs for interconnecting with
+transmission and distribution systems regardless of
+the proximity of those systems to the data center and
+the generation facility.+}
+* * *
+Section 3. This act shall take effect in two years."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1473/PN1953"

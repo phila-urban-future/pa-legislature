@@ -1,0 +1,40 @@
+bill_id = "sb1461"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "1955"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 107(a) of the act of July 31, 1968
+(P.L.805, No.247), known as the Pennsylvania Municipalities
+Planning Code, is amended by adding definitions to read:
+Section 107. Definitions.--(a) The following words and
+phrases when used in this act shall have the meanings given to
+them in this subsection unless the context clearly indicates
+otherwise:
+* * *
+{+"Data center," a facility or group of facilities, including
+an ancillary use or associated structure located on the same
+tract or parcel of land, that:
+(1) is predominantly used to house working servers or
+similar data storage systems; and
+(2) has an uninterruptible energy supply or generator
+backup power, or both, cooling systems, towers and other
+temperature control infrastructure.+}
+* * *
+{+"Hyperscale data center," a data center whose peak load is
+equal to or more than:
+(1) 25 megawatts for a single facility; or
+(2) 50 megawatts in the aggregate for multiple
+facilities.+}
+* * *
+Section 2. The act is amended by adding a section to read:
+{+Section 603.2. Hyperscale Data Centers and Public Input.--In
+addition to any other applicable provision of law, a zoning
+hearing board must hold at least two meetings for the purpose of
+soliciting public comments before approval of a hyperscale data
+center application. The meetings shall be advertised by public
+notice.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1461/PN1955"

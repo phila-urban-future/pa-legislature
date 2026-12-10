@@ -1,0 +1,34 @@
+bill_id = "sb85"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0040"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 13, 1967 (P.L.31, No.21), known
+as the Human Services Code, is amended by adding a section to
+read:
+{+Section 476. Distribution of SNAP Benefits.--
+(a) Within
+one
+year
+of the effective date of this section, the department shall
+develop and implement guidelines that require each county
+assistance office to distribute SNAP benefits on a monthly basis
+using a uniform
+twenty-day
+distribution schedule.
+(b) The department may implement a tiered distribution
+schedule in order to deter any hardships as a result of the
+change in the distribution date under this section for an
+individual receiving the benefits.
+(c) The guidelines under this section shall utilize a method
+which is uniform throughout this Commonwealth so that the
+distribution date for benefits does not change if an individual
+receiving benefits moves to a different county of residence in
+this Commonwealth, including using the first letter of the last
+name of an individual receiving benefits to set the date of
+distribution.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0085/PN0040"

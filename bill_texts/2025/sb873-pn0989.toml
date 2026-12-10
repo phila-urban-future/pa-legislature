@@ -1,0 +1,31 @@
+bill_id = "sb873"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0989"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "local agency" in section 102
+of the act of February 14, 2008 (P.L.6, No.3), known as the
+Right-to-Know Law, is amended to read:
+Section 102. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Local agency." Any of the following:
+(1) Any political subdivision, intermediate unit,
+charter school, cyber charter school or public trade or
+vocational school.
+(2) Any local, intergovernmental, regional or municipal
+agency, authority, council, board, commission or similar
+governmental entity.
+{+(3)
+An
+association
+as defined in 68 Pa.C.S. § 5103
+(relating to definitions).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0873/PN0989"

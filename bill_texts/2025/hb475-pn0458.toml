@@ -1,0 +1,36 @@
+bill_id = "hb475"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0458"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of July 19, 1979 (P.L.130, No.48), known
+as the Health Care Facilities Act, is amended by adding a
+section to read:
+{+Section 823. Dialysis centers.
+(a) Ratios.--A facility in this Commonwealth that is
+licensed by the Centers for Medicare and Medicaid Services
+offering dialysis services on an inpatient or outpatient basis,
+whether or not owned by a hospital or the Commonwealth, shall
+maintain a minimum of one dialysis caregiver for every four
+patients actively receiving dialysis services, and shall provide
+sufficient care to meet the needs of each patient.
+(b) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Dialysis caregiver." Any of the following individuals
+trained in dialysis procedures and direct patient care during
+treatment, including initiation of treatment, termination of
+treatment and monitoring vital signs:
+(1) A physician.
+(2) A physician assistant.
+(3) A nurse practitioner.
+(4) A registered nurse.
+(5) A licensed practical nurse.
+(6) A dialysis technician.
+"Dialysis services." Hemodialysis or peritoneal dialysis
+used to treat end-stage renal disease.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0475/PN0458"

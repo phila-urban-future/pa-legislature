@@ -1,0 +1,46 @@
+bill_id = "hb1304"
+n_additions = 4
+n_deletions = 0
+pages = 2
+pn = "1498"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8510(a) and (b) of Title 24 of the
+Pennsylvania Consolidated Statutes are amended to read:
+§ 8510. Stress test of system.
+(a) General rule.--The board shall conduct an annual stress
+test of the system and submit the results of the stress test to
+the Governor, the General Assembly and the Independent Fiscal
+Office no later than [January] {+April+} 1 of each year. The stress
+test shall include a scenario analysis, simulation analysis and
+sensitivity analysis. The board shall disclose in the report of
+the stress test results which industry standards were used and
+whether any changes to industry standards have been made.
+(b) Report by Independent Fiscal Office.--No later than
+[March] {+June+} 1 of each year, the Independent Fiscal Office shall
+produce a report summarizing the results of the stress test,
+including a calculation of the ratio of projected employer
+pension contributions to projected State revenues under a
+scenario analysis.
+* * *
+Section 2. Section 5909(a) and (b) of Title 71 are amended
+to read:
+§ 5909. Stress test of system.
+(a) General rule.--The board shall conduct an annual stress
+test of the system and submit the results of the stress test to
+the Governor, the General Assembly and the Independent Fiscal
+Office no later than [July 1] {+October 1+} of each year. The stress
+test shall include a scenario analysis, simulation analysis and
+sensitivity analysis. The board shall disclose in the report of
+the stress test results which industry standards were used and
+whether any changes to industry standards have been made.
+(b) Report by Independent Fiscal Office.--No later than
+[September 1] {+December 1+} of each year, the Independent Fiscal
+Office shall produce a report summarizing the results of the
+stress test, including a calculation of the ratio of projected
+employer pension contributions to projected State revenues under
+a scenario analysis.
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1304/PN1498"

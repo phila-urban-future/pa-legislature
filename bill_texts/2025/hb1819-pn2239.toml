@@ -1,0 +1,29 @@
+bill_id = "hb1819"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2239"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4702(g) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 4702. Requirement for periodic inspection of vehicles.
+* * *
+(g) Exceptions.--The following are exceptions to subsection
+(f):
+* * *
+{+(5) Emissions inspection criteria for subject vehicles
+that are driven less than 5,000 miles.--A subject vehicle
+that is driven less than 5,000 miles in the previous 12
+months as indicated by the mileage on the vehicle's safety
+inspection certificate or by the mileage record on the
+vehicle inspection database and has not been transferred to
+another individual during the previous 12 months shall be
+exempt from the requirements for emission inspection. Nothing
+in this paragraph shall be construed to prohibit a subject
+vehicle from receiving an emissions exemption after 11 months
+have expired from issuance of the previous safety inspection
+certificate.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1819/PN2239"

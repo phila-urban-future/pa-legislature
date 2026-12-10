@@ -1,0 +1,42 @@
+bill_id = "hb1368"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1562"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6303(a) of Title 23 of the Pennsylvania
+Consolidated Statutes is amended by adding definitions to read:
+§ 6303. Definitions.
+(a) General rule.--The following words and phrases when used
+in this chapter shall have the meanings given to them in this
+section unless the context clearly indicates otherwise:
+* * *
+{+"General protective services report." A report asserting
+that a child may be at risk of harm or of harming others due to
+conditions or circumstances other than abuse.+}
+* * *
+{+"Valid." In relation to a general protective services
+report, a determination that there is substantial evidence that
+a child:
+(1) i
+s without proper parental care or control,
+subsistence, education as required by law or other care or
+control necessary for the child's morals or physical, mental
+or emotional health;
+(2) has been placed for care or adoption in violation of
+law;
+(3) has been abandoned by or is otherwise without a
+parent, guardian or legal custodian;
+(4) is habitually and without justification truant from
+school;
+(5) is ungovernable and is at risk of harm or is
+creating a risk of harm to others due to habitual disregard
+for the reasonable and lawful commands of the child's parent,
+guardian or other custodian; or
+(6) is under 10 years of age and has committed an act
+designated as a crime under the laws of this Commonwealth.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1368/PN1562"

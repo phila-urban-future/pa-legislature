@@ -1,0 +1,20 @@
+bill_id = "hb717"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0736"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 531(b) of Title 62 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 531. Debarment or suspension.
+* * *
+(b) Causes for debarment or suspension.--The causes for
+debarment or suspension include:
+* * *
+{+(6.1) Violation of the act of July 14, 1961 (P.L.637,
+No.329), known as the Wage Payment and Collection Law.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0717/PN0736"

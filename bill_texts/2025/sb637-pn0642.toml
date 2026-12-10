@@ -1,0 +1,20 @@
+bill_id = "sb637"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0642"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3059 of Title 53 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 3059. Qualifications of municipal manager.
+The municipal manager shall be chosen by the council on the
+basis of [his] executive and administrative qualifications. At
+the time of [his appointment, he] {+the appointment and during the
+tenure of the municipal manager, the municipal manager+} need not
+be a resident of the municipality or this Commonwealth. The
+municipal manager shall not hold any elective governmental
+office.
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0637/PN0642"

@@ -1,0 +1,32 @@
+bill_id = "sb661"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0691"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 42 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 3576. Animal Cruelty Investigation Fund.
+(a) Establishment.--
+(1) The Animal Cruelty Investigation Fund is established
+in the State Treasury.
+(2) Money in the fund and the interest accruing on the
+money in the fund are appropriated on a continuing basis to
+the Attorney General for training and equipping humane
+society police officers, development of animal cruelty
+investigation materials, salary and benefits for attorneys to
+prosecute and train other prosecutors in animal cruelty cases
+and grants to animal shelters to fund animal cruelty
+investigations or other expenses permissible under this
+section.
+(b) Assessment.--In addition to any other costs that may be
+imposed for a violation of 18 Pa.C.S. Ch. 55 Subch. B (relating
+to cruelty to animals), an assessment of $25 shall be imposed.
+Money collected from the assessment shall be transmitted to the
+Department of Revenue for deposit into the fund.
+(c) Definition.--As used in this section, the term "fund"
+means the Animal Cruelty Investigation Fund.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0661/PN0691"

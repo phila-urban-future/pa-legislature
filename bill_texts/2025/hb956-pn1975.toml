@@ -1,0 +1,28 @@
+bill_id = "hb956"
+n_additions = 3
+n_deletions = 1
+pages = 2
+pn = "1975"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 2702(c) of Title 18 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 2702. Aggravated assault.
+* * *
+(c) Officers, employees, etc., enumerated.--The officers,
+agents, employees and other persons referred to in subsection
+(a) shall be as follows:
+* * *
+{+(40) An employee of any county, city, borough,
+incorporated town, township, home rule municipality, optional
+plan municipality+}
+[-or-]
+{+, optional charter municipality
+OR+}
+<--
+{+MUNICIPAL AUTHORITY
+.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0956/PN1975"

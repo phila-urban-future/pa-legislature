@@ -1,0 +1,32 @@
+bill_id = "hb2638"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3603"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 66 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 3020. Telecommunications line repair and tree limb removal.
+(a) Duty.--Upon receiving notice from a municipality or
+Commonwealth agency that a telecommunications line has been
+damaged, broken, cut or is in direct contact with a tree limb
+and the condition interferes with or endangers vehicle or
+pedestrian traffic, a telecommunications carrier shall, as soon
+as practicable based on the severity of the condition, take any
+of the following actions as applicable:
+(1) Remove the tree limb.
+(2) Remediate or repair the telecommunications line.
+(b) Cost recovery.--A telecommunications carrier may not
+recover the cost of removal, remediation or repair under
+subsection (a) from a customer or rate class that does not
+utilize the specific type of infrastructure that necessitated
+the removal, remediation or repair.
+(c) Enforcement.--A telecommunications carrier that violates
+this section shall be subject to Chapter 33 (relating to
+violations and penalties).
+(d) Regulations.--The commission shall adopt regulations as
+necessary to implement and enforce this section.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2638/PN3603"

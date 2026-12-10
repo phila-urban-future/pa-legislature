@@ -1,0 +1,90 @@
+bill_id = "sb1439"
+n_additions = 4
+n_deletions = 0
+pages = 4
+pn = "1907"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "enrollee" in section 9103 of
+Title 40 of the Pennsylvania Consolidated Statutes is amended to
+read:
+§ 9103. Definitions.
+Subject to additional definitions contained in subsequent
+provisions of this part which are applicable to specific
+provisions of this part, the following words and phrases when
+used in this part shall have the meanings given to them in this
+section unless the context clearly indicates otherwise:
+* * *
+"Enrollee." A policyholder, certificate holder, subscriber,
+covered person or other individual {+who:
+(1)+} is enrolled to receive health care services pursuant
+to a health insurance {+policy[.]; and
+(2) has provided documentary evidence of the following
+to the exchange authority:
+(i) Residency in this Commonwealth.
+(ii) Citizenship, lawful presence in the United
+States or other eligibility to purchase a health
+reimbursement arrangement under Federal law.+}
+* * *
+Section 2. Sections 9305 and 9311 of Title 40 are amended by
+adding subsections to read:
+§ 9305. Powers and duties of exchange authority.
+* * *
+{+(d) Insurer rescission requests.--Upon receiving a request
+for rescission from an insurer, the exchange authority shall:
+(1) respond to the request within one business day of
+receiving the request; and
+(2) make a final determination on the request within
+five business days.
+(e) Office of Fraud Prevention.--
+No later than 180 days
+after the effective date of this subsection, the board shall
+establish within the exchange authority the Office of Fraud
+Prevention, which shall:
+(1) Receive and investigate reports and complaints of
+suspected fraud.
+(2) Create a standardized form by which an insurer shall
+report suspected fraud to the exchange authority.
+(3) Develop policies and procedures by which the
+exchange authority shall:
+(i) report and resolve allegations of fraud,
+including any required referral of suspected fraud to the
+appropriate law enforcement agency, including the Office
+of Attorney General, the United States Department of
+Justice and the Internal Revenue Service; and
+(ii) certify that each employee of the exchange
+authority has received anti-fraud training during the
+prior calendar year.+}
+§ 9311. Reports.
+* * *
+{+(d) Fraud report.--By November 30, 2026, and by November 30
+of each subsequent year, the exchange authority shall submit an
+annual report to the President pro tempore of the Senate and the
+Speaker of the House of Representatives, which shall include the
+following:
+(1) The following data relating to suspected
+fraud:
+(i) For the prior calendar year, the number of
+suspected fraud reports received and the total dollar
+amount of the suspected fraud.
+(ii) For the prior calendar year, the number of
+confirmed fraud reports and the total dollar amount of
+the confirmed fraud.
+(iii) The total dollar amount of advance premium tax
+credits provided to rescinded policies during the prior
+calendar year.
+(2) A copy of the standardized form created under
+section 9305(e)(2) (relating to powers and duties of exchange
+authority).
+(3) A copy of any policy or procedure adopted to
+implement the requirements related to rescission requests
+under section 9305(d).
+(4) A copy of any policy or procedure developed and
+adopted under section 9305(e)(3).
+(5)
+A copy of any procedure that has been implemented to
+address suspected fraud and fraud prevention during the prior
+calendar year.+}
+Section 3. This act shall take effect in 30 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1439/PN1907"

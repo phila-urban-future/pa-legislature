@@ -1,0 +1,43 @@
+bill_id = "hb2492"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3376"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 13, 1967 (P.L.31, No.21), known
+as the Human Services Code, is amended by adding a section to
+read:
+{+Section 1004. Power of Department to Require Insurance.--The
+department may, as to a child care center, prescribe, by
+regulation or order, such requirements as it may deem necessary
+to ensure that a child care center is able to operate for the
+period under section 1090, including the filing of surety bonds,
+the carrying of insurance or a requirement to hold financial
+reserves. A child care center shall hold coverage or reserves in
+such amounts as the department may prescribe, but not less than
+an amount to cover thirty days of operations, including wages
+and other operating costs.+}
+Section 2. Article X of the act is amended by adding a
+subarticle to read:
+{+(e) Miscellaneous Provisions
+Section 1091. Notification of Child Care Closure.--(a) A
+child care center or family child care home that intends to
+close or cease its operations shall provide notification in
+writing to the department, employees and parents and guardians
+of children in the care of the child care center or family child
+care home no less than thirty days prior to the anticipated
+closing. The notice shall include a plan for the storage and
+preservation of all required records.
+(b) If a child care center or family child care home
+violates subsection (a), the child care center or family child
+care home shall be liable to a parent or guardian of a child in
+its care for child care expenses or lost wages incurred during
+each day of the violation.
+(c) This section does not apply if the reason for the
+closure is a disaster emergency, as declared by the Governor
+under section 20 of Article IV of the Constitution of
+Pennsylvania.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2492/PN3376"

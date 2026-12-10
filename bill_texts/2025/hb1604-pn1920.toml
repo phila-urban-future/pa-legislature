@@ -1,0 +1,45 @@
+bill_id = "hb1604"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1920"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 2173. Mandatory firearms training for certain officers.
+(a) Requirement.--An officer shall attend and complete
+mandatory in-service firearms training courses conducted by a
+certified law enforcement firearms instructor at least four
+times each year.
+(b) Documentation.--
+(1) A certified law enforcement firearms instructor and
+a law enforcement agency's chief officer must produce and
+maintain a record of any in-service firearms training courses
+an officer completes, including the number of rounds fired,
+the officer's scores and the firearms used in training.
+(2) The record shall be documented in the commission's
+training and certification system within 30 days of the end
+of each calendar year, including an officer's primary duty
+weapon qualification to maintain certification as an officer.
+(c) Penalty.--An officer who fails to complete the training
+required under this section shall be placed by the law
+enforcement agency on administrative leave until the training is
+completed.
+(d) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Certified law enforcement firearms instructor." A firearms
+instructor authorized by the commission to conduct firearms
+training to a police officer within this Commonwealth.
+"Law enforcement agency." A public agency of a municipality
+or county having general police powers and charged with making
+arrests in connection with the enforcement of criminal or
+traffic laws.
+"Officer." A police officer employed by a law enforcement
+agency in a county of the second class A with a population
+between 565,000 and 600,000 according to the 2020 Federal
+decennial census.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1604/PN1920"

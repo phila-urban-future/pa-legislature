@@ -1,0 +1,22 @@
+bill_id = "hb1034"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1118"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 6, 1951 (P.L.69, No.20), known
+as The Landlord and Tenant Act of 1951, is amended by adding a
+section to read:
+{+Section 207. Payments for Utility Services.--A landlord that
+requires a tenant to make payments for water, sewer, gas or
+electric utility services directly to the landlord shall:
+(1) Use a written lease that provides notice that the tenant
+is responsible for making payments for water, sewer, gas or
+electric utility services directly to the landlord.
+(2) Within five days of a request by the tenant, provide a
+copy of the bill for water, sewer, gas or electric utility
+services to the tenant.+}
+Section 2. This act shall take effect in 90 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1034/PN1118"

@@ -1,0 +1,22 @@
+bill_id = "hb2444"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3254"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1 of the act of June 24, 1976 (P.L.424,
+No.101), referred to as the Emergency and Law Enforcement
+Personnel Death Benefits Act, is amended by adding a subsection
+to read:
+Section 1. * * *
+{+(a.2) A firefighter who has served four or more years in
+continuous firefighting, who had direct exposure to a carcinogen
+and who, prior to engaging in firefighting duties, passed a
+physical examination that failed to reveal any evidence of
+cancer is presumed to have died as a result of the performance
+of the firefighter's duties for purposes of this act.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2444/PN3254"

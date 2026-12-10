@@ -1,0 +1,48 @@
+bill_id = "sb1431"
+n_additions = 3
+n_deletions = 4
+pages = 2
+pn = "2062"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 303(c) of Title 34 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 303. Game Commission officers and employees.
+* * *
+[(c) Power and authority.--Every officer, employee or
+representative of the commission in the exercise of their powers
+and duties shall have the right and [-authority, with a valid
+warrant
+,-] to go upon or enter any property, posted or otherwise,
+outside of buildings.] {+(C) POWERS AND DUTIES.--AN OFFICER,
+EMPLOYEE OR REPRESENTATIVE OF THE COMMISSION MAY, IN THE
+EXERCISE OF THEIR POWERS AND DUTIES, ENTER UPON A PROPERTY,+}
+<--
+<--
+<--
+{+OUTSIDE OF BUILDINGS, IN ACCORDANCE WITH SECTION 8 OF ARTICLE I
+OF THE CONSTITUTION OF PENNSYLVANIA.+}
+Section 2. Section [-901-] 901(A)(2) of Title 34 is amended [-by
+adding a subsection-] to read:
+§ 901. Powers and duties of enforcement officers.
+[-* * *
+(b.2) Warrant requirement.--An officer shall obtain a valid
+warrant before entering any property, posted or otherwise.
+* * *-]
+(A) POWERS.--ANY OFFICER WHOSE DUTY IT IS TO ENFORCE THIS
+TITLE OR ANY OFFICER INVESTIGATING ANY ALLEGED VIOLATION OF THIS
+TITLE SHALL HAVE THE POWER AND DUTY TO:
+* * *
+(2) [GO UPON ANY LAND OR WATER OUTSIDE OF BUILDINGS,
+EXCEPT CURTILAGE, POSTED OR OTHERWISE, IN THE PERFORMANCE OF
+THE OFFICER'S DUTY.] {+ENTER UPON A PROPERTY, OUTSIDE OF
+BUILDINGS, IN THE PERFORMANCE OF THE OFFICER'S DUTY
+AS
+PROVIDED UNDER SECTION 303(C).+}
+* * *
+Section 3. This act shall take effect in 60 days.
+<--
+<--
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1431/PN2062"

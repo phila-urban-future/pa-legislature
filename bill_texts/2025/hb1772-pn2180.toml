@@ -1,0 +1,20 @@
+bill_id = "hb1772"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2180"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 204 of the act of March 4, 1971 (P.L.6,
+No.2), known as the Tax Reform Code of 1971, is amended by
+adding a clause to read:
+Section 204. Exclusions from Tax.--The tax imposed by
+section 202 shall not be imposed upon any of the following:
+* * *
+{+(77)
+The sale at retail or use of fruit seeds, vegetable
+seeds, fruit plants, vegetable plants, fruit trees or other
+seeds, plants or trees that can be grown for human consumption.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1772/PN2180"

@@ -1,0 +1,102 @@
+bill_id = "sb481"
+n_additions = 6
+n_deletions = 0
+pages = 4
+pn = "0439"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 75 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 4910. Milk hauling during inclement weather and emergency
+declaration.
+(a) Movement upon highways.--A combination up to 80,000
+pounds, combination consistent with section 4968(a.2)(4)
+(relating to permit for movement during course of manufacture)
+or farm vehicle which is hauling a milk product to or from a
+milk plant or to or from a dairy farm, or is traveling to a
+dairy farm to pick up a milk product, shall be allowed by the
+department, local authorities and law enforcement to move upon
+highways within their respective jurisdiction 24 hours a day,
+seven days a week during:
+(1) Inclement weather as defined in department
+regulations when the department restricts the operation of a
+combination or farm vehicle.
+(2) A declared national, State or local emergency when
+the Governor issues a proclamation or executive order
+impeding the operation of a combination or farm vehicle.
+(b) Decal.--A one-time decal, designed and issued by the
+board, that identifies the combination or farm vehicle as a
+licensed milk hauler shall be placed on the driver's side of the
+cab of the combination or farm vehicle. The board shall charge a
+fee for the issuance of the decal, the amount of which fee may
+not exceed the administrative costs of producing and issuing the
+decal and may impose the same fee to replace a decal that has
+been lost, stolen, damaged or become illegible.
+(c) Penalty prohibited.--A penalty may not be imposed on the
+driver of a combination or farm vehicle if the operation of the
+vehicle complies with this section.
+(d) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Board." The Pennsylvania Milk Board.
+"Dairy farm." As defined in section 1 of the act of July 2,
+1935 (P.L.589, No.210), referred to as the Milk Sanitation Law.
+"Milk plant." As defined in section 1 of the Milk Sanitation
+Law.+}
+Section 2. Section 4968(a.2)(4) and (b) of Title 75 are
+amended to read:
+§ 4968. Permit for movement during course of manufacture.
+* * *
+(a.2) Specifications.--
+* * *
+(4) A combination [of vehicles] which is hauling milk to
+or from a [manufacturer] {+milk plant or to or from a dairy
+farm, or is traveling to a dairy farm to pick up milk,+}
+may be permitted by the department and local authorities
+to move upon highways within their respective
+jurisdictions 24 hours a day, seven days a week, [except
+during inclement weather as defined in department
+regulations,] {+consistent with section 4910 (relating to
+milk hauling during inclement weather and emergency
+declaration)+} if the gross weight does not exceed 95,000
+pounds and the weight of any nonsteering axle does not
+exceed 21,000 pounds. A permit may be issued for this
+type of movement upon an interstate highway. An
+application to the department for the movement of milk,
+except for raw milk, shall designate the route the
+applicant requests to use.
+* * *
+(b) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection:
+"Bulk milk." The term shall mean milk, as defined in section
+1 of the act of July 2, 1935 (P.L.589, No.210), referred to as
+the Milk Sanitation Law, which is not transported in packages.
+"Condensed milk" and "evaporated milk." The term shall mean
+manufactured dairy products as defined in section 1 of the act
+of July 2, 1935 (P.L.589, No.210), referred to as the Milk
+Sanitation Law, which is not transported in packages.
+{+"Dairy farm." As defined in section 1 of the act of July 2,
+1935 (P.L.589, No.210), referred to as the Milk Sanitation Law.+}
+"Hot box." Consists of an enclosure consisting of welded
+steel plate chained to a semitrailer with a removable lid lined
+with refraction for purposes of insulation and retention of
+heat.
+"Milk." The term shall mean any of the following:
+(1) Bulk milk.
+(2) Evaporated milk.
+(3) Raw milk.
+(4) Condensed milk.
+{+"Milk plant."
+As defined in section 1 of the act of July 2,
+1935 (P.L.589, No.210), referred to as the Milk Sanitation Law.+}
+"Raw milk." [Has the meaning given to it in] {+As defined in
+section 8(a) of+} the act of July 2, 1935 (P.L.589, No.210),
+referred to as the Milk Sanitation Law.
+"Sugar." The term shall refer to granulated raw, semi-
+refined or refined sugar derived from the processing of sugar
+cane or sugar beets, requiring further processing and not
+intended for direct consumption or retail sale.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0481/PN0439"

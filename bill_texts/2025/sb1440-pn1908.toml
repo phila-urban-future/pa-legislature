@@ -1,0 +1,30 @@
+bill_id = "sb1440"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1908"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 35 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 8159. Laryngectomy patient care QR code.
+(a) Placement.--An ambulance or QRS vehicle shall display a
+clearly visible quick response (QR) code in the patient care
+area. The QR code shall link to a department-approved digital
+resource that includes:
+(1) Emergency airway management protocols for
+laryngectomy patients.
+(2) Visual guides for identifying stomas and
+contraindicated procedures.
+(3) Contact information for regional medical control or
+laryngectomy support services.
+(b) Maintenance.--EMS agencies shall ensure that the QR code
+is functional, up to date and accessible without requiring login
+credentials.
+(c) Implementation.--The department shall promulgate
+regulations within 180 days of the effective date of this
+subsection to establish standards for QR code content, placement
+and training.+}
+Section 2. This act shall take effect in 180 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1440/PN1908"

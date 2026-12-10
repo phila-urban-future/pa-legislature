@@ -1,0 +1,64 @@
+bill_id = "sb1206"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "1554"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "virtual manufacturer" in
+section 3 of the act of December 14, 1992 (P.L.1116, No.145),
+known as the Wholesale Prescription Drug Distributors License
+Act, added October 16, 2024 (P.L.988, No.101), is amended to
+read:
+Section 3. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Virtual manufacturer." A person with a place of business
+located in this Commonwealth in the business of manufacturing
+and distributing a drug or medical device that:
+(1) Holds the drug or device approval and label code or
+is otherwise identified on the product label from the United
+States Food and Drug Administration[.] {+or
+has submitted an
+application to the United States Food and Drug Administration
+for approval of the drug or device or intends to submit an
+application for approval within 12 months.+}
+(2) At no time takes physical possession of any drug or
+device in this Commonwealth.
+* * *
+Section 2. Section 5(a) of the act is amended by adding
+paragraphs to read:
+Section 5. License application.
+(a) Information on application.--An applicant for a license
+shall provide the following information on a license application
+form approved by the department:
+* * *
+{+(6.2)
+If the applicant is a manufacturer of a
+prescription drug that has not been approved by the United
+States Food and Drug Administration, a statement that the
+applicant has submitted an application to the United States
+Food and Drug Administration for approval of the prescription
+drug or that the applicant intends to submit an application
+for approval within 12 months. The department may not require
+approval of a prescription drug by the United States Food and
+Drug Administration as a condition of licensure under this
+act.
+(6.3)
+If the applicant is a virtual manufacturer that
+does not hold the drug or device approval and label code or
+is not otherwise identified on the product label from the
+United States Food and Drug Administration, a statement that
+the applicant has submitted an application to the United
+States Food and Drug Administration for approval of the drug
+or device or that the applicant intends to submit an
+application for approval within 12 months. The department may
+not require approval of a drug or medical device by the
+United States Food and Drug Administration as a condition of
+licensure under this act.+}
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1206/PN1554"

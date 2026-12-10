@@ -1,0 +1,60 @@
+bill_id = "hb2639"
+n_additions = 5
+n_deletions = 1
+pages = 3
+pn = "3967"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section [-5603(d)-] 5603(A), (D) and (e)(3) of Title
+35 of the Pennsylvania Consolidated Statutes are amended to
+read:
+§ 5603. Administration.
+(A) APPLICATIONS.--
+{+(1)+} AN APPLICATION FOR A GRANT UNDER THIS CHAPTER SHALL
+BE SUBMITTED BY AN ELIGIBLE APPLICANT IN THE FORM AND MANNER
+PRESCRIBED BY THE COMMISSION.
+{+(2)
+IN THE CASE OF AN APPLICANT MAKING SECURITY
+ENHANCEMENTS TO A LEASED PROPERTY, THE APPLICATION SHALL
+INCLUDE A SIGNED AGREEMENT BETWEEN THE APPLICANT AND THE
+LANDLORD THAT STATES THAT NOTHING IN THE AGREEMENT SHALL MAKE+}
+<--
+<--
+{+THE LANDLORD RESPONSIBLE FOR REIMBURSING THE APPLICANT FOR
+SECURITY ENHANCEMENTS THAT ARE PURCHASED THROUGH A GRANT
+AWARDED UNDER THIS CHAPTER AND THAT INCLUDES AN AGREEMENT
+THAT:
+(I) ANY SECURITY ENHANCEMENTS MADE TO THE LEASED
+PROPERTY WILL REMAIN AFTER THE LEASE IS TERMINATED; OR
+(II) THE
+NONPROFIT ORGANIZATION WILL BE RESPONSIBLE
+FOR RETURNING THE LEASED PROPERTY TO ITS ORIGINAL STATUS
+SHOULD THE NONPROFIT ORGANIZATION TAKE ANY SECURITY
+ENHANCEMENTS AT THE TERMINATION OF THE LEASE.+}
+* * *
+(d) Review process.--The commission shall review
+applications and make awards subject to subsection (e) on a
+rolling basis. No later than 90 days after a completed
+application is received from an eligible applicant, the
+commission, in consultation with the Governor's Office of
+Homeland Security and the Pennsylvania State Police, shall
+review and approve or deny the application. {+An eligible
+applicant's exemption from providing non-State financial
+participation, as provided for in subsection (e)(3), may not be
+a determining factor in approval or denial of the application.+}
+An eligible applicant may revise and resubmit a denied
+application to the commission.
+(e) Allocation.--An eligible applicant may not receive more
+than the following amounts in any fiscal year:
+* * *
+(3) The commission may award a grant between $25,001 and
+$75,000 if the eligible applicant provides non-State
+financial participation equal to 33% of the requested grant
+amount. {+An eligible applicant may not be required to provide
+any amount of non-State financial participation if the
+eligible applicant had annual gross revenue of less than
+$250,000 during the prior calendar year.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2639/PN3967"

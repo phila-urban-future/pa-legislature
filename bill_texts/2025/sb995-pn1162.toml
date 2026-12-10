@@ -1,0 +1,19 @@
+bill_id = "sb995"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1162"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 302(b) of the act of December 19, 1988
+(P.L.1262, No.156), known as the Local Option Small Games of
+Chance Act, is amended to read:
+Section 302. Prize limits.
+* * *
+(b) Aggregate prize limit.--No more than [$35,000] {+$60,000+}
+in prizes shall be awarded from games of chance by a licensed
+eligible organization in any seven-day period.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0995/PN1162"

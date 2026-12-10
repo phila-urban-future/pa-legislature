@@ -1,0 +1,23 @@
+bill_id = "hb2713"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3795"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5533(a) of Title 18 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 5533. Cruelty to animal.
+(a) Offense defined.--A person commits an offense if the
+person intentionally, knowingly or recklessly {+[illtreats,]:
+(1) illtreats,+} overloads, beats, abandons or abuses an
+{+animal[.]; or
+(2) utilizes an animal to draw, push or pull a carriage
+in the course of business or for monetary gain within the
+limits of a municipality located in this Commonwealth with a
+population of 100,000 or greater based on the most recent
+Federal decennial census.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2713/PN3795"

@@ -1,0 +1,32 @@
+bill_id = "hb58"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0048"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of May 3, 1933 (P.L.242, No.86), referred
+to as the Cosmetology Law, is amended by adding a section to
+read:
+{+Section 4.5. Change of Cosmetology Salon Location.--(a) The
+board shall immediately approve an application for a change of a
+salon location subm
+itted by a
+cosmetology salon that holds an
+existing salon license and has not been found by the board to
+have committed a violation of the provisions of this act if the
+salon owner provides the following information to the board:
+(1) A sketch plan showing the layout of the new location of
+the salon, including the position of the doors, windows,
+partitions, shampoo basins, lavatories, adjustable chairs and
+other floor equipment.
+(2) The name and license number of the person who will be
+the designated person in charge of the salon in the owner's
+absence.
+(b) A bureau inspector shall perform an inspection of a new
+salon location for compliance with facility requirements within
+ten days of the board's approval of an application under
+subsection (a).+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0058/PN0048"

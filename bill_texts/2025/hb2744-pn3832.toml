@@ -1,0 +1,34 @@
+bill_id = "hb2744"
+n_additions = 6
+n_deletions = 0
+pages = 2
+pn = "3832"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9771(c)(2)(i), (ii) and (iii) of Title 42
+of the Pennsylvania Consolidated Statutes are amended to read:
+§ 9771. Modification or revocation of order of probation.
+* * *
+(c) Limitation on sentence of total confinement.--There is a
+presumption against total confinement for technical violations
+of probation. The following shall apply:
+* * *
+(2) If a court imposes a sentence of total confinement
+following a revocation, the basis of which is for one or more
+technical violations under paragraph (1)(ii) or (iii), the
+court shall consider the employment status of the defendant.
+The defendant shall be sentenced as follows:
+(i) For a first {+hearing in which one or more+}
+technical [violation,] {+violations are found,+} a maximum
+period of 14 days.
+(ii) For a second {+hearing in which one or more+}
+technical [violation,] {+violations are found,+} a maximum
+period of 30 days.
+(iii) For a third or subsequent {+hearing in which one
+or more+} technical [violation,] {+violations are found,+} the
+court may impose any sentencing alternatives available at
+the time of initial sentencing.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2744/PN3832"

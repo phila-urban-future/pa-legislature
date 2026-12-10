@@ -1,0 +1,34 @@
+bill_id = "sb1492"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2032"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6 of the act of October 27, 1955
+(P.L.744, No.222), known as the Pennsylvania Human Relations
+Act, is amended by adding a subsection to read:
+Section 6. Pennsylvania Human Relations Commission.--* * *
+{+(h) The administrative office of the Commission shall be
+headed by an executive director who must be appointed by a
+majority vote of the members of the Commission, with the advice
+and consent of two-thirds of the members elected to the Senate.
+In the performance of the functions as executive director and
+the administration of the office, the executive director shall
+be directly responsible to the Commission. The functions of the
+executive director may not be delegated to any person not
+directly responsible, both with respect to program operation and
+administration, to the executive director. The executive
+director may not participate in the adjudication of any case
+before the Commission.+}
+Section 2. The individual serving as executive director of
+the Pennsylvania Human Relations Commission on the effective
+date of this section must receive advice and consent of two-
+thirds of the members elected to the Senate no later than six
+months after the effective date of this section. If the
+individual does not receive the advice and consent within that
+period, the individual may not continue to serve as executive
+director unless the advice and consent is obtained.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1492/PN2032"

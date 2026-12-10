@@ -1,0 +1,27 @@
+bill_id = "hb2281"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3638"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 4502(a)(3) of Title 42 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 4502. Qualifications of jurors.
+(a) General rule.--Every citizen of this Commonwealth who is
+of the required minimum age for voting for State or local
+officials and who resides in the county shall be qualified to
+serve as a juror therein unless such citizen:
+* * *
+(3) [has been convicted of] {+is serving a sentence
+,
+INCLUDING A TERM OF PROBATION OR PAROLE,
+for+}
+a crime
+punishable by imprisonment for more than one year [and has
+not been granted a pardon or amnesty therefor].
+<--
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2281/PN3638"

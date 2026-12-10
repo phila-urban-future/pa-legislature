@@ -1,0 +1,42 @@
+bill_id = "hb1203"
+n_additions = 9
+n_deletions = 0
+pages = 2
+pn = "1351"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1102-C.3(6) of the act of March 4, 1971
+(P.L.6, No.2), known as the Tax Reform Code of 1971, is amended
+to read:
+Section 1102-C.3. Excluded Transactions.--The tax imposed by
+section 1102-C shall not be imposed upon:
+* * *
+(6) [A] {+As follows:
+(i) Except as provided under subclause (ii), a+} transfer
+between {+all of the following:
+(A) Between+} husband and wife[, {+between].
+(B) Between+} persons who were previously husband and wife who
+have since been divorced, provided the property or interest
+therein subject to such transfer was acquired by the husband and
+wife or husband or wife prior to the granting of the final
+decree in divorce[, {+between].
+(C) Between+} parent and child or the spouse of such child[,
+{+between].
+(D) Between the estate of a deceased parent or child and a
+parent or child of such deceased parent or child.
+(E) Between+} a stepparent and a stepchild or the spouse of
+the stepchild[, {+between].
+(F) Between+} brother or sister or spouse of a brother or
+sister and brother or sister or the spouse of a brother or
+sister [and {+between].
+(G) Between+} a grandparent and grandchild or the spouse of
+such grandchild[, except that {+a].
+(ii) A+} subsequent transfer by the grantee {+under subclause
+(i)+} within one year shall be subject to tax as if the grantor
+were making such transfer.
+* * *
+Section 2. The amendment of section 1102-C.3(6) of the act
+shall apply to transactions that occur after December 31, 2025.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1203/PN1351"

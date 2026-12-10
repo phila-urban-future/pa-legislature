@@ -1,0 +1,23 @@
+bill_id = "hb2842"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "4010"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 509(b)(4) of the act of March 20, 2002
+(P.L.154, No.13), known as the Medical Care Availability and
+Reduction of Error (Mcare) Act, is amended to read:
+Section 509. Payment of damages.
+* * *
+(b) Future damages.--
+* * *
+(4) [Interest does] {+Prejudgment interest, postjudgment
+interest and delay damages do+} not accrue on a periodic
+payment before payment is due. If the payment is not made on
+or before the due date, the legal rate of interest accrues as
+of that date.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2842/PN4010"

@@ -1,0 +1,21 @@
+bill_id = "hb2513"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3400"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "school entity" in section
+1753.2-E(n) of the act of April 9, 1929 (P.L.343, No.176), known
+as The Fiscal Code, is amended to read:
+Section 1753.2-E. Commonwealth Financing Authority.
+* * *
+(n) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+* * *
+"School entity." A school {+district, intermediate unit+} or
+area career and technical school.
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2513/PN3400"

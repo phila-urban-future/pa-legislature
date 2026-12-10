@@ -1,0 +1,40 @@
+bill_id = "hb37"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0016"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Sections 1308(g)(1.1) and 1602-A(j)(1) of the act
+of June 3, 1937 (P.L.1333, No.320), known as the Pennsylvania
+Election Code, are amended to read:
+Section 1308. Canvassing of Official Absentee Ballots and
+Mail-in Ballots.--* * *
+(g) * * *
+(1.1) The county board of elections shall meet no earlier
+than [seven o'clock A.M. on] {+seven (7) days prior to+} election
+day to pre-canvass all ballots received prior to the meeting. A
+county board of elections shall provide at least forty-eight
+hours' notice of a pre-canvass meeting by publicly posting a
+notice of a pre-canvass meeting on its publicly accessible
+Internet website. One authorized representative of each
+candidate in an election and one representative from each
+political party shall be permitted to remain in the room in
+which the absentee ballots and mail-in ballots are pre-
+canvassed. No person observing, attending or participating in a
+pre-canvass meeting may disclose the results of any portion of
+any pre-canvass meeting prior to the close of the polls.
+* * *
+Section 1602-A. Funding for elections.
+* * *
+(j) Grant agreement.--The grant agreement between the
+department and the county under this section shall include the
+following requirements for counties:
+[(1) The county shall begin pre-canvassing at 7 a.m. on
+election day and shall continue without interruption until
+each mail-in ballot and absentee ballot received by 7 a.m. on
+election day is pre-canvassed.]
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0037/PN0016"

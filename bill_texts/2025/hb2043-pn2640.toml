@@ -1,0 +1,99 @@
+bill_id = "hb2043"
+n_additions = 1
+n_deletions = 0
+pages = 4
+pn = "2640"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 18 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 6121.1. Certain assault weapons prohibited.
+(a) Offense defined.--Except as provided in subsection (b),
+a person may not:
+(1) Possess, use, control, sell, deliver, transfer or
+manufacture an assault weapon.
+(2) Obtain a license for an act under paragraph (1).
+(b) Exception.--Subsection (a) shall not apply to:
+(1) A member of the armed forces of the United States,
+including National Guard and reserve components, a law
+enforcement officer or other public safety officer while
+performing official duties or traveling to or from an
+authorized place of duty if possession of the assault weapon
+is authorized under applicable statute, regulation or
+military or law enforcement policy.
+(2) A person authorized under applicable statute,
+regulation or military or law enforcement policy to perform
+an act under subsection (a)(1) for the purpose of ensuring
+that an individual under paragraph (1) obtains an assault
+weapon.
+(3) A person lawfully owning or otherwise possessing an
+assault weapon before the effective date of this section.
+(c) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Assault weapon." Any of the following, but not including
+any firearm modified to render it permanently inoperable:
+(1) A selective-fire firearm capable of fully automatic,
+semiautomatic or burst fire at the option of the user or a
+firearm that has the ability to accept a large-capacity
+magazine.
+(2) A semiautomatic firearm that meets any of the
+following criteria:
+(i) The firearm is a semiautomatic rifle that has
+the ability to accept a detachable magazine and has at
+least two of the following:
+(A) A folding or telescoping stock.
+(B) A pistol grip that protrudes conspicuously
+beneath the action of the weapon.
+(C) A bayonet mount.
+(D) A flash suppressor or threaded barrel
+designed to accommodate a flash suppressor.
+(E) A grenade launcher.
+(ii) The firearm is a semiautomatic pistol that has
+the ability to accept a detachable magazine and has at
+least two of the following:
+(A) An ammunition magazine that attaches to the
+pistol outside of the pistol grip.
+(B) A threaded barrel capable of accepting a
+barrel extender, flash suppressor, forward handgrip
+or silencer.
+(C) A shroud that is attached to, or partially
+or completely encircles, the barrel and that permits
+the shooter to hold the firearm with the nontrigger
+hand without being burned.
+(D) A manufactured weight of 50 ounces or more
+when the pistol is unloaded.
+(E) A semiautomatic version of an automatic
+firearm.
+(iii) The firearm is a semiautomatic shotgun that
+has at least two of the following:
+(A) A folding or telescoping stock.
+(B) A pistol grip that protrudes conspicuously
+beneath the action of the weapon.
+(C) A fixed magazine capacity in excess of five
+rounds.
+(D) An ability to accept a detachable magazine.
+(3)
+A part or combination of parts designed or intended
+to convert a firearm into an assault weapon or any
+combination of parts from which an assault weapon may be
+rapidly assembled if those parts are in possession or under
+the control of the same person. This paragraph shall not
+apply to unassembled parts or a combination of parts
+possessed by a dealer licensed under this chapter or a person
+employed by that dealer, which are used to repair or service
+a lawfully possessed firearm.
+"Large-capacity magazine." A firearm magazine, belt, drum,
+feed strip or similar device that has the capacity of, or can be
+readily restored or converted to accept, more than 10 rounds of
+ammunition but does not include:
+(1) A feeding device that has been permanently altered
+so that it cannot accommodate more than 10 rounds of
+ammunition.
+(2) A .22 caliber tube ammunition feeding device.
+(3) A tubular magazine that is contained in a lever-
+action firearm.
+(4) A magazine that is permanently inoperable.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2043/PN2640"

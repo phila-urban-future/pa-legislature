@@ -1,0 +1,25 @@
+bill_id = "hb1381"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2029"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "delinquent child" in section
+6302 of Title 42 of the Pennsylvania Consolidated Statutes is
+amended to read:
+§ 6302. Definitions.
+The following words and phrases when used in this chapter
+shall have, unless the context clearly indicates otherwise, the
+meanings given to them in this section:
+* * *
+"Delinquent child." A child [ten] {+13+} years of age or older
+whom the court has found to have committed a delinquent act and
+is in need of treatment, supervision or rehabilitation.
+* * *
+Section 2. This act shall apply to proceedings that commence
+or transfers that occur on or after the effective date of this
+section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1381/PN2029"

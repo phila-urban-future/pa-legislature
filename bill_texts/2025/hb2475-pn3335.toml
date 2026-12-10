@@ -1,0 +1,38 @@
+bill_id = "hb2475"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3335"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 6, 1951 (P.L.69, No.20), known
+as The Landlord and Tenant Act of 1951, is amended by adding a
+section to read:
+{+Section 515. Pet Fees.--(a) A landlord shall not charge a
+tenant an ongoing or upfront fee or rent for the tenant to
+maintain one or more common household pets. This section does
+not prohibit a landlord from charging a monthly pet deposit to
+be deposited in escrow for the payment of damages to the
+leasehold premises during the duration of a lease. A monthly pet
+deposit must be equivalent to no more than one per cent of the
+monthly rent, not to exceed five hundred dollars ($500) over the
+term of the lease. The deposit shall be assessed on a per unit
+basis subject to the requirements set forth in sections 511 and
+512.
+(b) This section shall not be construed to limit or
+otherwise affect applicable State and local laws or government
+ordinances related to public health, animal control and animal
+anticruelty, or other statutes or laws that require reasonable
+accommodations to be made for an individual with a disability
+who maintains an animal to provide assistance, service or
+support.
+(c) As used in this section, the term "common household pet"
+means a dog, cat, bird, rodent, fish, turtle or other domestic
+animal that is traditionally kept in the home for noncommercial,
+pleasure purposes.+}
+Section 2. The addition of section 515 of the act shall
+apply to leases entered into or extended on or after the
+effective date of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2475/PN3335"

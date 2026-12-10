@@ -1,0 +1,34 @@
+bill_id = "hb1251"
+n_additions = 6
+n_deletions = 0
+pages = 2
+pn = "2296"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9(a) of the act of October 10, 1975
+(P.L.383, No.110), known as the Physical Therapy Practice Act,
+is amended to read:
+Section 9. Practice of Physical Therapy.--(a) Except as
+provided in subsection (b), no individual licensed under this
+act as a physical therapist shall treat human ailments by
+physical therapy or otherwise except by the referral of an
+individual licensed as a physician, a licensed physician
+assistant practicing pursuant to a written agreement with a
+physician or a certified registered nurse practitioner
+practicing pursuant to a collaborative agreement with a
+physician; however, a physical therapist shall be permitted to
+accept the referral of a licensed dentist {+[or],+} podiatrist[,] {+or
+certified nurse midwife+} for the treatment of a condition that is
+within the scope of practice of dentistry {+[or],+} podiatry {+or
+midwifery.+} Nothing in this act shall be construed as
+authorization for a physical therapist to practice any branch of
+the healing arts except as described in this act. For purposes
+of this section, relating to referrals, a licensed physician,
+dentist {+[or],+} podiatrist {+or certified nurse midwife+} means an
+individual holding an active license in this Commonwealth, the
+District of Columbia or any other state or United States
+territory.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1251/PN2296"

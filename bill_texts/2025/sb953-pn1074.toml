@@ -1,0 +1,17 @@
+bill_id = "sb953"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1074"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 74 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 9107.1. SEPTA projects.
+Within 90 days of the effective date of this section, the
+Southeastern Pennsylvania Transportation Authority shall submit
+one or more transportation projects to the board for
+consideration involving one or more transportation facilities.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0953/PN1074"

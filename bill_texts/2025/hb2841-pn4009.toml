@@ -1,0 +1,94 @@
+bill_id = "hb2841"
+n_additions = 3
+n_deletions = 0
+pages = 4
+pn = "4009"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "average wholesale price" in
+section 9002 of Title 75 of the Pennsylvania Consolidated
+Statutes is amended to read:
+§ 9002. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Average wholesale price." The average wholesale price of
+all taxable liquid fuels and fuels, excluding the Federal excise
+tax and all liquid fuels taxes, shall be as follows:
+[(1) After December 31, 2013, and before January 1,
+2015, the average wholesale price shall be $1.87 per gallon.
+(2) After December 31, 2014, and before January 1, 2017,
+the average wholesale price shall be $2.49 per gallon.]
+(3) After December 31, 2016, {+and before January 1, 2027,+}
+the average wholesale price shall be as determined by the
+Department of Revenue for the 12-month period ending on the
+September 30 immediately prior to January 1 of the year for
+which the rate is to be set. In no case shall the average
+wholesale price be less than $2.99 per gallon.
+{+(4) After December 31, 2026, the average wholesale price
+shall be determined in accordance with section 90A02(a)
+(relating to consumer fuel price relief).+}
+* * *
+Section 2. Title 75 is amended by adding a chapter to read:
+{+CHAPTER 90A
+CONSUMER FUEL PRICE RELIEF
+Sec.
+90A01. Scope of chapter.
+90A02. Consumer fuel price relief.
+90A03. Revenue loss estimate.
+90A04. Transfer required.
+§ 90A01. Scope of chapter.
+This chapter provides for consumer fuel price relief.
+§ 90A02. Consumer fuel price relief.
+(a) Reduction.--After December 31, 2026, the average
+wholesale price shall be determined annually by the Department
+of Revenue and shall be a price per gallon that establishes a
+total tax rate for the oil company franchise tax imposed under
+Chapters 90 (relating to liquid fuels and fuels tax) and 95
+(relating to taxes for highway maintenance and construction) as
+follows:
+(1) For liquid fuels, a total tax rate for the oil
+company franchise tax per gallon baseline equal to the
+average gas tax imposed by New York, New Jersey, Delaware,
+Maryland, West Virginia and Ohio.
+(2) For fuels, a total tax rate for the oil company
+franchise tax per gallon baseline equal to the average gas
+tax imposed by New York, New Jersey, Delaware, Maryland, West
+Virginia and Ohio.
+(b) Applicability.--The reduction under subsection (a) shall
+apply to liquid fuels and fuels used or delivered within this
+Commonwealth after December 31, 2026.
+§ 90A03. Revenue loss estimate.
+No later than February 1, 2028, and every February 1
+thereafter, the Department of Revenue shall, in consultation
+with the Department of Transportation, provide the Office of the
+Budget and the General Assembly with the estimated loss in
+revenue due to the reduction in the average wholesale price
+under section 90A02 (relating to consumer fuel price relief).
+The estimated loss in revenue shall be determined by the
+difference between the total amount of the oil company franchise
+tax revenue collected in the previous calendar year and the
+estimated amount that would have been collected in the previous
+calendar year if the oil company franchise tax was applied to
+the average wholesale price
+calculation method used by the
+Department of Revenue after December 31, 2016, and before
+January 1, 2027
+.
+§ 90A04. Transfer required.
+(a) Certification.--No later than 30 days after receipt of
+the estimated loss in revenue under section 90A03 (relating to
+revenue loss estimate), the Office of the Budget shall certify
+the amount and notify the State Treasurer of the certified
+amount.
+(b) Transfer.--No later than 60 days after receipt of the
+certified estimate under subsection (a), the State Treasurer
+shall transfer an amount equal to the estimate from the General
+Fund to the Motor License Fund or any other fund or account
+authorized by law to receive revenue from the taxes imposed
+under section 9004(b) and (d) (relating to imposition of tax,
+exemptions and deductions).+}
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2841/PN4009"

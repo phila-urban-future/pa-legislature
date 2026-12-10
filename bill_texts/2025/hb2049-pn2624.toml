@@ -1,0 +1,34 @@
+bill_id = "hb2049"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2624"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 307(7) of the act of June 2, 1915
+(P.L.736, No.338), known as the Workers' Compensation Act, is
+amended to read:
+Section 307. In case of death, compensation shall be
+computed on the following basis, and distributed to the
+following persons: Provided, That in no case shall the wages of
+the deceased be taken to be less than fifty per centum of the
+Statewide average weekly wage for purposes of this section:
+* * *
+(7) Whether or not there be dependents as aforesaid, the
+reasonable expense of burial, not exceeding [seven thousand
+dollars ($7,000)] {+twenty thousand dollars ($20,000),+} which shall
+be paid by the employer or insurer directly to the undertaker
+(without deduction of any amounts theretofore paid for
+compensation or for medical expenses). {+On January 1, 2027, and
+each January 1 thereafter, the department shall adjust the
+maximum burial expense to reflect the annual percentage change
+in the Consumer Price Index for All Urban Consumers (CPI-U) for
+the Pennsylvania, New Jersey, Delaware and Maryland area,
+rounded to the nearest dollar. The department shall immediately
+submit the adjusted amount to the Legislative Reference Bureau
+for publication as a notice in the next available issue of the
+Pennsylvania Bulletin.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2049/PN2624"

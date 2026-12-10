@@ -1,0 +1,59 @@
+bill_id = "hb1671"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "2040"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9721(a) of Title 42 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 9721. Sentencing generally.
+(a) General rule.--In determining the sentence to be imposed
+the court shall, except as provided in subsection (a.1),
+consider and select one or more of the following alternatives,
+and may impose them consecutively or concurrently:
+* * *
+{+(8) Restorative justice.+}
+* * *
+Section 2. Title 42 is amended by adding a section to read:
+{+§ 9726.1. Restorative justice.
+(a) Restorative justice as exclusive sentence.--The court
+may sentence a defendant to undergo restorative justice
+exclusively if the court, after considering the nature and
+circumstances of the crime committed by the defendant and the
+history and character of the defendant, determines that
+restorative justice alone is appropriate.
+(b) Restorative justice as additional sentence.--The court
+may sentence a defendant to undergo restorative justice in
+addition to another sentence, involving total or partial
+confinement or probation, if the court determines that
+restorative justice is specially adapted to the deterrence of
+the crime involved or the correction of the defendant.
+(c) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Circle." A versatile restorative practice that can be used:
+(1) proactively to develop relationships and build
+community; or
+(2)
+reactively
+to respond to wrongdoing, conflicts and
+problems.
+"Conference." A structured meeting among individuals who
+have caused harm, individuals who have been harmed and the
+family and friends of these individuals, in which they deal with
+the consequences of a crime or wrongdoing and decide how best to
+repair the harm.
+"Facilitator." An individual who is trained to facilitate a
+restorative justice practice.
+"Restorative justice." A gathering, such as a conference or
+circle, in which individuals who have caused harm, individuals
+who have been harmed, community stakeholders and a facilitator
+collectively gather to identify and repair the harm to the
+extent possible, address trauma, reduce the likelihood of
+further harm and strengthen community ties by focusing on the
+needs and obligations of all parties involved through a
+participatory process.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1671/PN2040"

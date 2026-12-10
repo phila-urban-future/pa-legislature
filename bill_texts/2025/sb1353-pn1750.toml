@@ -1,0 +1,20 @@
+bill_id = "sb1353"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1750"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 310(d) of the act of December 22, 1983
+(P.L.306, No.84), known as the Board of Vehicles Act, is amended
+by adding a paragraph to read:
+Section 310. Unlawful acts by manufacturers or distributors.
+* * *
+(d) Applicability.--
+* * *
+{+(1.2) This section shall not apply to manufacturers,
+distributors or dealers of trailers.+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1353/PN1750"

@@ -1,0 +1,19 @@
+bill_id = "hb2484"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3356"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.177, No.175), known
+as The Administrative Code of 1929, is amended by adding a
+section to read:
+{+Section 613.1. Budget Enactment.--If a general appropriation
+bill is not enacted by the last day of a fiscal year for the
+subsequent fiscal year, the General Assembly shall remain in
+session each weekday, other than official State holidays, until
+a general appropriation bill for the same fiscal year is
+enacted.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2484/PN3356"

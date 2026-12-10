@@ -1,0 +1,129 @@
+bill_id = "hb2773"
+n_additions = 1
+n_deletions = 0
+pages = 5
+pn = "3880"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 40 of the Pennsylvania Consolidated
+Statutes is amended by adding a chapter to read:
+{+CHAPTER 31
+PROHIBITING UNILATERAL CHANGES TO CONTRACTS
+BETWEEN INSURERS AND HEALTH CARE PROVIDERS
+Sec.
+3101. Definitions.
+3102. Prohibited acts.
+3103. Regulations.
+§ 3101. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Administrator." The term shall mean the same as defined in
+section 1002 of the act of May 17, 1921 (P.L.789, No.285), known
+as The Insurance Department Act of 1921.
+"Health care provider." An individual who is authorized to
+practice some component of the healing arts by a license,
+permit, certificate or registration issued by a Commonwealth
+licensing agency or board.
+"Health insurance policy." An individual or group insurance
+policy, subscriber contract, certificate or plan issued by an
+insurer that provides medical or health care coverage, including
+emergency services. The term does not include:
+(1) An accident only policy.
+(2) A credit only policy.
+(3) A long-term care or disability income policy.
+(4) A specified disease policy.
+(5) A Medicare supplement policy.
+(6) A TRICARE policy, including a Civilian Health and
+Medical Program of the Uniformed Services (CHAMPUS)
+supplement policy.
+(7) A fixed indemnity policy.
+(8) A hospital indemnity policy.
+(9) A dental only policy.
+(10) A vision only policy.
+(11) A workers' compensation policy.
+(12) An automobile medical payment policy.
+(13) A homeowners' insurance policy.
+(14) A short-term limited duration policy.
+(15) Any other policy providing for limited benefits.
+"Health insurer." An entity licensed by the department that
+offers, issues or renews an individual or group health insurance
+policy that is offered or governed under any of the following:
+(1) The act of May 17, 1921 (P.L.682, No.284), known as
+The Insurance Company Law of 1921.
+(2) The act of December 29, 1972 (P.L.1701, No.364),
+known as the Health Maintenance Organization Act.
+(3) Chapter 61 (relating to hospital plan corporations)
+or 63 (relating to professional health services plan
+corporations).
+"Material term or condition." Includes the following terms
+and conditions incorporated into a contract, whether issued
+electronically or otherwise through a policy, protocol, fee
+schedule, provider manual or guidance incorporated by reference
+into the contract:
+(1) Reimbursement methodologies or underlying fee
+schedules.
+(2) Payment terms.
+(3) Carrier policies, protocols or procedures.
+(4) Definitions of covered services or covered sites of
+service.
+(5) Utilization review requirements.
+(6) Prior authorization requirements.
+(7) Medical necessity criteria.
+(8) Quality management or quality improvement
+requirements.
+(9) Credentialing requirements.
+(10) Billing or documentation requirements.
+(11) Clinical policy bulletins or coverage
+determination.
+(12) Covered preventive health services.
+§ 3102. Prohibited acts.
+(a) Unilateral modification of contract.--An insurer or
+administrator acting on behalf of an insurer that offers, issues
+or renews a health insurance policy in this Commonwealth may not
+unilaterally modify, amend or reinterpret any material term or
+condition of a contract with a health care provider during the
+term of the contract.
+(b) Exception.--An insurer or administrator acting on behalf
+of an insurer may implement changes to a contract with a health
+care provider:
+(1) after the mutual written agreement of the insurer or
+administrator and the health care provider; or
+(2) if the change is expressly required by Federal or
+State law.
+(c) Written notice.--A change not required by law may not
+take effect until the renewal of the contract term and then only
+if the insurer or administrator has provided written notice of
+the proposed change at least 90 days before the renewal of the
+contract.
+(d) Penalties.--A violation of this chapter shall be deemed
+a violation of the act of December 17, 1968 (P.L.1224, No.387),
+known as the Unfair Trade Practices and Consumer Protection Law,
+and the act of July 22, 1974 (P.L.589, No.205), known as the
+Unfair Insurance Practices Act. The department shall have the
+authority to impose a civil penalty of up to $1,000 on an
+insurer or administrator that violates this chapter and to
+impose any other penalties authorized by law.
+(e) Construction.--Nothing in this section shall be
+construed to:
+(1) Prohibit an insurer or administrator and a health
+care provider from mutually agreeing to modify, amend or
+reinterpret a material term or condition of a contract during
+the term of the contract.
+(2) Prohibit a health insurer from adding coverage for a
+health care service during the term of a health insurance
+policy.
+(3) Apply to any of the following:
+(i) A self-funded employer-sponsored health benefit
+plan governed by 29 U.S.C. Ch. 18 (relating to Employee
+Retirement Income Security Program).
+(ii) An employer acting in its capacity as a plan
+sponsor.
+(iii) A health benefit arrangement not subject to
+regulation by the department.
+§ 3103. Regulations.
+The department may promulgate regulations as necessary and
+appropriate to carry out the provisions of this chapter.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2773/PN3880"

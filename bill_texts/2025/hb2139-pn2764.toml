@@ -1,0 +1,32 @@
+bill_id = "hb2139"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2764"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5722 of Title 3 of the Pennsylvania
+Consolidated Statutes is amended by adding a definition to read:
+§ 5722. Definitions.
+The following words and phrases when used in this subchapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+{+"Cell-cultured protein." A product made for human
+consumption that is:
+(1) made wholly or in part from the cell culture or the
+DNA of any animal, including any mammal, reptile, fish,
+amphibian, bird or invertebrate; and
+(2) grown or cultivated outside of the animal from which
+the cell culture or DNA was acquired.+}
+* * *
+Section 2. Section 5723 of Title 3 is amended by adding a
+paragraph to read:
+§ 5723. Prohibited acts.
+The following acts are prohibited:
+* * *
+{+(15) The manufacturing, selling, delivering for sale,
+holding for sale or offering for sale of cell-cultured
+protein.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2139/PN2764"

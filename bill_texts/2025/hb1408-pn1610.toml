@@ -1,0 +1,20 @@
+bill_id = "hb1408"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1610"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.177, No.175), known
+as The Administrative Code of 1929, is amended by adding a
+section to read:
+{+Section 227. Language of Materials and Services.--Unless
+otherwise required by Federal law, all printed information,
+publicly accessible Internet websites and government services
+provided or distributed by the Commonwealth or its political
+subdivisions shall be exclusively in the official language of
+the United States of America as established by Federal law or
+Presidential executive order.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1408/PN1610"

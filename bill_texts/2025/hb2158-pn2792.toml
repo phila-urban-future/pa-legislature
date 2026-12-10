@@ -1,0 +1,35 @@
+bill_id = "hb2158"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2792"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4(1) of the act of April 14, 1972
+(P.L.233, No.64), known as The Controlled Substance, Drug,
+Device and Cosmetic Act, is amended by adding a subclause to
+read:
+Section 4. Schedules of Controlled Substances.--The
+following schedules include the controlled substances listed or
+to be listed by whatever official name, common or usual name,
+chemical name, or trade name designated.
+(1) Schedule I--In determining that a substance comes within
+this schedule, the secretary shall find: a high potential for
+abuse, no currently accepted medical use in the United States,
+and a lack of accepted safety for use under medical supervision.
+The following controlled substances are included in this
+schedule:
+* * *
+{+(ix) Any material, compound, mixture or preparation that
+contains 7-hydroxymitragynine in a concentration equal to or
+exceeding 2% of the total alkaloid content or 1 milligram per
+recommended serving size, or any synthetic, semi-synthetic or
+chemically manipulated form of mitragynine, 7-
+hydroxymitragynine, mitragynine pseudoindoxyl or any other
+synthetic, semi-synthetic or chemically manipulated alkaloid,
+metabolite, derivative or analogue of the Mitragyna speciosa
+plant.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2158/PN2792"

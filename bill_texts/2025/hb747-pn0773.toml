@@ -1,0 +1,21 @@
+bill_id = "hb747"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0773"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1543(b)(1) of Title 64 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 1543. Indebtedness.
+* * *
+(b) Program limitations.--Indebtedness incurred by the
+authority under subsection (a) shall not, in aggregate, exceed
+any of the following:
+(1) [$300,000,000] {+$375,000,000+} for the program
+established in section 1551 (relating to Business in Our
+Sites Program).
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0747/PN0773"

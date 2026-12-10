@@ -1,0 +1,32 @@
+bill_id = "hb1053"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1142"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of September 30, 1983 (P.L.160, No.39),
+known as the Public Official Compensation Law, is amended by
+adding a section to read:
+{+Section 5.4. Limitations on certain additional expenses of the
+General Assembly.
+(a) Prohibition on per diem payments.--Any payment made to a
+member of the General Assembly that is a per diem payment, or
+would be
+considered a per diem payment under
+26 U.S.C. (relating
+to Internal Revenue Code)
+, for days of service shall be
+prohibited. Only actual expenses shall be reimbursable to an
+individual member upon the receipt of documentation of the
+expense.
+(b) Limitations.--This section shall only apply to payments
+made for individual days of service. This section shall not
+impact any other form of compensation, including salary,
+benefits or reimbursed expenses.+}
+Section 2. All rules and regulations are abrogated insofar
+as they are inconsistent with the addition of section 5.4 of the
+act.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1053/PN1142"

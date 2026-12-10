@@ -1,0 +1,35 @@
+bill_id = "hb2155"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "2789"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Chapter 5 heading of Title 53 of the Pennsylvania
+Consolidated Statutes is amended to read:
+CHAPTER 5
+[PROHIBITION OPTIONS] {+MUNICIPAL PROHIBITIONS+}
+Section 2. Chapter 5 of Title 53 is amended by adding a
+subchapter heading immediately after the Chapter 5 heading to
+read:
+{+SUBCHAPTER A
+PROHIBITION OPTIONS RELATING TO GAMING+}
+Section 3. Chapter 5 of Title 53 is amended by adding a
+subchapter to read:
+{+SUBCHAPTER B
+OTHER PROHIBITIONS
+Sec.
+511. Parking minimums.
+§ 511. Parking minimums.
+Except as required by the Americans with Disabilities Act of
+1990 (Public Law 101-336, 104 Stat. 327), a county, city,
+borough, incorporated town, township, home rule municipality,
+optional plan municipality or optional charter municipality in
+this Commonwealth may not require a minimum number of vehicular
+parking spaces per land development or structure, as those terms
+are defined in section 107 of the act of July 31, 1968 (P.L.805,
+No.247), known as the Pennsylvania Municipalities Planning Code,
+regardless of occupancy or use.+}
+Section 4. This act shall take effect in one year."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2155/PN2789"

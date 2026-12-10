@@ -1,0 +1,22 @@
+bill_id = "sb601"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0654"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of September 27, 1961 (P.L.1700, No.699),
+known as the Pharmacy Act, is amended by adding a section to
+read:
+{+Section 9.6. Ivermectin Without Prescription or Consultation
+with Health Care Professional.--
+(a) Ivermectin suitable for
+human use may be sold or purchased as an over-the-counter
+medication in this Commonwealth without a prescription or
+consultation with a health care professional.
+(b) As used in this section, the term "over-the-counter
+medication" means medication that may be legally sold and
+purchased without a prescription.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0601/PN0654"

@@ -1,0 +1,39 @@
+bill_id = "hb685"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0701"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of March 10, 1949 (P.L.30, No.14), known
+as the Public School Code of 1949, is amended by adding a
+section to read:
+{+Section 511.1. Admission Fees for School-Sponsored
+Activities.--(a) When a fee is charged for admission to a
+school-sponsored activity, United States currency shall be
+accepted as a form of payment for admission on the date of the
+activity.
+(b) Nothing in this section shall be construed to prohibit a
+school-sponsored activity from accepting alternative payment
+methods in addition to United States currency for admission to
+the school-sponsored activity.
+(c) As used in this section, the following words and phrases
+shall have the meanings given to them in this subsection unless
+the context clearly indicates otherwise:
+"Interscholastic athletic activity" shall mean an athletic
+contest or competitions conducted between or among school
+entities or nonpublic school entities in this Commonwealth.
+"School entity" shall mean a school district, intermediate
+unit, area career and technical school, charter school, cyber
+charter school or regional charter school.
+"School-sponsored activity" shall mean an assembly, field
+trip, class trip, graduation ceremony, interscholastic athletic
+activity, extracurricular activity, club, group, team or any
+activity sponsored, held or approved by a school entity within
+its buildings, grounds or other location not owned or operated
+by the school entity.
+"United States currency" shall mean the coin and paper money
+of the United States.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0685/PN0701"

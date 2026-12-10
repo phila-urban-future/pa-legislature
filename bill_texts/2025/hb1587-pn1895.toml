@@ -1,0 +1,34 @@
+bill_id = "hb1587"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1895"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 75 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 3347. Obedience to school crossing guards.
+(a) Traffic signal of guard.--A driver of a vehicle
+approaching a crosswalk or other section of a roadway which is
+controlled by a school crossing guard shall obey all traffic
+signals given by the school crossing guard. The driver of the
+vehicle shall stop the vehicle if directed by the school
+crossing guard within 30 feet, but not less than 10 feet, from
+the school crossing guard, crosswalk or other area of the
+roadway as directed by the school crossing guard and shall
+remain stopped until the school crossing guard directs the
+vehicle to proceed.
+(b) Penalty.--A person who violates subsection (a) commits a
+summary offense and shall, upon conviction, be sentenced to pay
+a fine of $250 and a surcharge of $35. The surcharge shall be
+deposited into the School Bus Safety Grant Program Account.
+(c) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"School crossing guard." A person who is appointed by a
+school district or municipality to guard street crossings during
+hours when children are going to or coming from school and
+direct actions of children and traffic to ensure safe crossing.+}
+Section 2. This act shall take effect in 180 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1587/PN1895"

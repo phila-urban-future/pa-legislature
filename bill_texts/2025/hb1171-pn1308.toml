@@ -1,0 +1,29 @@
+bill_id = "hb1171"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1308"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 415(a)(2) and (d) of the act of April 12,
+1951 (P.L.90, No.21), known as the Liquor Code, are amended to
+read:
+Section 415. Wine Expanded Permits.--(a) * * *
+(2) Nothing in this section may affect the ability of an
+existing licensee to operate within the scope of its current
+license as authorized by this {+act.[,+} except that no sales of
+wine for off-premises consumption may take place by a wine
+expanded permit holder after eleven o'clock postmeridian of any
+day until the licensee's permitted hours of operation under
+section 406 of the next day, including Sundays if the licensee
+has a permit authorized under section 406(a)(3).]
+* * *
+(d) A wine expanded permit holder may sell for off-premises
+consumption, in a single transaction, up to three thousand
+(3,000) milliliters of wine. {+The sales may occur at any time
+during which the wine expanded permit holder is otherwise
+authorized to sell alcohol for on-premises consumption.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1171/PN1308"

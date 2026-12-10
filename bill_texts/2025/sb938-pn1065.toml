@@ -1,0 +1,27 @@
+bill_id = "sb938"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1065"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1383.1. Records to be kept.
+Each municipality shall keep records relating to the location
+of each child-care facility or other dependent care facility in
+accordance with the following:
+(1) Beginning December 2026, and each December
+thereafter, each county shall submit a list of each child-
+care facility or other dependent care facility to the
+municipality where the facility is located.
+(2) The county shall also submit the following for each
+child-care facility or other dependent care facility to the
+municipality where the facility is located:
+(i) The facility's address.
+(ii) The facility's telephone number.
+(iii) The floor plan of the facility.
+(iv) The facility's emergency plan.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0938/PN1065"

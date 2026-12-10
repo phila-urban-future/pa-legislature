@@ -1,0 +1,44 @@
+bill_id = "hb2146"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "2786"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 712.1(a), (c) and (e)(1) of Title 65 of
+the Pennsylvania Consolidated Statutes are amended to read:
+§ 712.1. Notification of agency business required and
+exceptions.
+(a) Official action.--Except as provided in subsection (b),
+[(c), (d) or (e)] {+(c) or (d),+} an agency may not take official
+action on a matter of agency business at a meeting if the matter
+was not included in the notification required under section
+709(c.1) (relating to public notice).
+* * *
+(c) Business arising within 24 hours before meeting.--An
+agency may take official action on a matter of agency business
+that is not listed on a meeting agenda if {+the matter:+}
+(1) [the matter] arises or is brought to the attention
+of the agency within the 24-hour period prior to the meeting;
+and
+(2) [the matter] is de minimis in nature and does not
+involve the expenditure of funds or entering into a contract
+or agreement [by the agency].
+* * *
+(e) Changes to agenda.--
+(1) Upon majority vote of the individuals present and
+voting during the conduct of a meeting, an agency may add a
+matter of agency business {+arising under subsection (b), (c)
+or (d)+} to the agenda. The reasons for the changes to the
+agenda shall be announced at the meeting before any vote is
+conducted to make the changes to the agenda. The agency may
+subsequently take official action on the matter added to the
+agenda. The agency shall post the amended agenda on the
+agency's publicly accessible Internet website, if available,
+and at the agency's principal office location no later than
+the first business day following the meeting at which the
+agenda was changed.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2146/PN2786"

@@ -1,0 +1,29 @@
+bill_id = "hb1592"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1901"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 75 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 3356. Handicapped parking spaces at electric vehicle charging
+stations.
+(a) Requirement for parking spaces.--Any person who designs,
+finances, develops, constructs, installs, leases, operates or
+maintains an electric vehicle charging station within this
+Commonwealth for public use shall include at least one parking
+space large enough to accommodate wheelchair-accessible electric
+vehicles, including vans and minivans.
+(b) Report.--The department shall annually post on the
+department's publicly accessible Internet website activities
+undertaken under this section, including:
+(1) The total number of electric vehicle charging
+stations in operation.
+(2) The locations of all electric vehicle charging
+stations.
+(3) Costs to the department in regulating all electric
+vehicle charging stations.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1592/PN1901"

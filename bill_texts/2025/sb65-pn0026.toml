@@ -1,0 +1,197 @@
+bill_id = "sb65"
+n_additions = 7
+n_deletions = 0
+pages = 6
+pn = "0026"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Sections 1535(a) and 3345(a) and (j) of Title 75
+of the Pennsylvania Consolidated Statutes are amended to read:
+§ 1535. Schedule of convictions and points.
+(a) General rule.--A point system for driver education and
+control is hereby established which is related to other
+provisions for use, suspension and revocation of the operating
+privilege as specified under this title. Every driver licensed
+in this Commonwealth who is convicted of any of the following
+offenses shall be assessed points as of the date of violation in
+accordance with the following schedule:
+Section Number
+Offense
+Points
+1512
+Violation of restriction on
+driver's license.
+1571
+Violation concerning license.
+3102
+Failure to obey policeman or
+authorized person.
+3111.1
+Obedience to traffic-control
+devices warning of hazardous
+conditions.
+3112(a)(3)(i)
+or (ii)
+Failure to stop for a red
+light.
+3114(a)(1)
+Failure to stop for a flashing
+red light.
+3302
+Failure to yield half of
+roadway to oncoming vehicle.
+3303
+Improper passing.
+3304
+Other improper passing.
+3305
+Other improper passing.
+3306(a)(1)
+Other improper passing.
+3306(a)(2)
+Other improper passing.
+3306(a)(3)
+Other improper passing.
+3307
+Other improper passing.
+3310
+Following too closely.
+3321
+Failure to yield to driver on
+the right at intersection.
+3322
+Failure to yield to oncoming
+driver when making left turn.
+3323(b)
+Failure to stop for stop sign.
+3323(c)
+Failure to yield at yield
+sign.
+3324
+Failure to yield when entering
+or crossing roadway between
+intersections.
+3327(a) or
+(a.1)
+Duty of driver in emergency
+response area and in relation
+to disabled vehicles.
+3332
+Improper turning around.
+3341(a)
+Failure to obey signal
+indicating approach of train.
+3341(b)
+Failure to comply with
+crossing gate or barrier.
+(and 30 days' suspension)
+3342(b) or (e)
+Failure to stop at railroad
+crossings.
+3344
+Failure to stop when entering
+from alley, driveway or
+building.
+3345(a)
+Failure to stop for school bus
+with flashing red lights.
+(and 60 days' suspension)
+{+3345(b)
+Failure
+to proceed
+past school
+bus with caution and prepare
+to stop when amber signal
+lights are flashing.
+3345(f.1)
+Failure to stop for school bus
+for transportation of disabled
+persons.
+As provided
+under
+section
+3345(a).+}
+3361
+Driving too fast for
+conditions.
+3362
+Exceeding maximum speed.--Over
+Limit:
+6-10
+11-15
+16-25
+26-30
+31-over
+(and departmental hearing
+and sanctions provided
+under section 1538(d))
+3365(b)
+Exceeding special speed limit
+in school zone.
+(and 60 days' suspension
+for a second or subsequent
+offense)
+3365(c)
+Exceeding special speed limit
+for trucks on downgrades.
+3542(a)
+Failure to yield to pedestrian
+in crosswalk.
+3547
+Failure to yield to pedestrian
+on sidewalk.
+3549(a)
+Failure to yield to blind
+pedestrian.
+3702
+Improper backing.
+3714(a)
+Careless driving.
+3745
+Leaving scene of accident
+involving property damage
+only.
+* * *
+§ 3345. Meeting or overtaking school bus.
+(a) Duty of approaching driver when red signals are
+flashing.--Except as provided in subsection (g), the driver of a
+vehicle meeting or overtaking any school bus stopped on a
+highway or trafficway shall stop at least [ten] {+15+} feet before
+reaching the school bus when the red signal lights on the school
+bus are flashing and the side stop signal arms are activated
+under section 4552(b.1) (relating to general requirements for
+school buses). The driver shall not proceed until the flashing
+red signal lights are no longer actuated. In no event shall a
+driver of a vehicle resume motion of the vehicle until the
+school children who may have alighted from the school bus have
+reached a place of safety. The driver of a vehicle approaching
+an intersection at which a school bus is stopped shall stop his
+vehicle at that intersection until the flashing red signal
+lights are no longer actuated.
+* * *
+(j) [Penalty] {+Penalties.--
+(1)+} A person who violates subsection (a) or (f.1)
+commits a summary offense and shall, upon conviction, be
+sentenced to pay a fine of {+no less than+} $250 {+and no more than
+$500+} and a $35 surcharge. {+For a second or subsequent offense
+under this paragraph, the person commits a summary offense
+and shall, upon conviction, be sentenced to pay a fine of no
+less than $500 and a $35 surcharge and attend
+a driver
+improvement school or undergo a special examination.+} The
+surcharge shall be deposited into the School Bus Safety Grant
+Program Account.
+{+(2) A person who violates subsection (b) commits a
+summary offense and shall, upon conviction, be sentenced to
+pay a fine of no less than $100 and a $35 surcharge. For a
+second or subsequent offense under this paragraph, the person
+commits a summary offense and shall, upon conviction, be
+sentenced to pay a fine of no less than $250 and a $35
+surcharge and
+attend a driver improvement school or undergo a
+special examination.
+The surcharge shall be deposited into
+the School Bus Safety Grant Program Account.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0065/PN0026"

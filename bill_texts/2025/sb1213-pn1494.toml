@@ -1,0 +1,19 @@
+bill_id = "sb1213"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1494"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2102 of Title 30 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 2102. Rules and regulations.
+* * *
+{+(e) Snatch fishing, foul hooking and snag fishing.--Rules
+and regulations may also be promulgated that involve the methods
+of taking fish by snatching, foul hooking or snagging. Any
+person violating any rule or regulation promulgated under this
+subsection commits a summary offense of the first degree.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1213/PN1494"
