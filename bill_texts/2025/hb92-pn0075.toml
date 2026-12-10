@@ -1,0 +1,28 @@
+bill_id = "hb92"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0075"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 63 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 3109.1. Application form for licenses, certificates,
+registrations and permits.
+No later than 120 days after the effective date of this
+section, the commissioner or a designee of the commissioner, in
+conjunction with each licensing board and commission, shall
+ensure that a paper application is available for an individual
+who meets
+all of
+the following criteria:
+(1) The individual is applying for an initial license,
+certificate, registration or permit or a renewal of a
+license, certificate, registration or permit from a licensing
+board or commission.
+(2) The individual objects to submitting an electronic
+application to a licensing board or commission based on the
+individual's religious or personal conviction.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0092/PN0075"

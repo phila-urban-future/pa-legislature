@@ -1,0 +1,23 @@
+bill_id = "hb919"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0968"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of May 26, 2017 (P.L.6, No.3), known as
+the Pennsylvania REAL ID Compliance Act, is amended by adding a
+section to read:
+{+Section 3.1. Exemption from fees.
+(a) Exemption.--An eligible applicant who is at least 65
+years of age shall be exempt from all fees related to the
+administration of this act and may only be required to pay the
+costs of a standard-issued driver's license or photo
+identification card.
+(b) Fees.--The department shall establish reasonable and
+appropriate fees in order to administer this section.+}
+Section 2. Any regulations inconsistent with this act are
+abrogated to the extent of any inconsistency with this act.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0919/PN0968"
