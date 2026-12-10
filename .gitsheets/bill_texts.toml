@@ -1,0 +1,66 @@
+# One record per printed version of a bill: the full text of one printer's
+# number (PN), from the PDF palegis.us publishes. A bill is reprinted each time
+# it is amended in committee or on the floor, so a bill has one record per PN
+# listed in its action history (bills/<year>/<bill_id>.toml).
+#
+# Marking, in `text`: {+added text+} and [-deleted text-]. Added text is
+# underlined in introduced prints; deleted text is struck through in amended
+# prints. Introduced prints show deletions as plain [square brackets], which
+# are left as printed and not counted in n_deletions. Amended prints also print
+# new text in ALL CAPS and flag changed lines with "<--"; both are left as
+# printed. Marks are read from lines drawn on the PDF, so they are a
+# best-effort reading, not the Legislative Reference Bureau's own markup.
+#
+# Built by harvester/bill_texts.py. Partitioned by the year the session began.
+[gitsheet]
+root = 'bill_texts'
+path = '${{ session_year }}/${{ bill_id }}-pn${{ pn }}'
+
+[gitsheet.schema]
+type = 'object'
+required = ['bill_id', 'session_year', 'pn', 'url', 'print_style', 'pages', 'n_additions', 'n_deletions', 'text']
+additionalProperties = false
+
+[gitsheet.schema.properties.bill_id]
+description = "The bill's id in bills/, for example hb2186."
+type = 'string'
+pattern = '^(hb|sb)[0-9]+$'
+
+[gitsheet.schema.properties.session_year]
+description = 'Year the session began. Used to partition the tree.'
+type = 'string'
+pattern = '^(19|20)[0-9]{2}$'
+
+[gitsheet.schema.properties.pn]
+description = "Printer's number, as palegis prints it, with leading zeros."
+type = 'string'
+pattern = '^[0-9]+$'
+
+[gitsheet.schema.properties.url]
+description = 'The PDF this text was read from.'
+type = 'string'
+minLength = 1
+
+[gitsheet.schema.properties.print_style]
+description = "'introduced' for a bill as filed; 'amended' when the print flags changed lines (committee or floor amendments)."
+enum = ['introduced', 'amended']
+
+[gitsheet.schema.properties.pages]
+description = 'Number of pages in the PDF.'
+type = 'integer'
+minimum = 1
+
+[gitsheet.schema.properties.n_additions]
+description = 'Number of {+added+} runs in the text.'
+type = 'integer'
+minimum = 0
+
+[gitsheet.schema.properties.n_deletions]
+description = 'Number of [-struck-through-] runs in the text.'
+type = 'integer'
+minimum = 0
+
+[gitsheet.schema.properties.text]
+description = 'The bill text from the enacting clause on, with line numbers and page footers removed.'
+type = 'string'
+minLength = 1
