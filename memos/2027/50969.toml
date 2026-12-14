@@ -1,0 +1,35 @@
+chamber = "house"
+circulated_date = "2026-12-14"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-14T19:43:00Z"
+memo_id = "50969"
+prime_sponsor = "webster"
+session_year = "2027"
+text = """
+Early estimates suggest that 27% of voters aged 18-29 cast their vote in the 2026 midterm elections, the second highest youth turnout since the 2018 midterm. Yet, young voters consistently have the lowest voter turnout compared to other age groups, despite representing a significant portion of the population. This age group lags significantly behind older generations, whose turnout regularly exceeds 50%. Moreover, fewer than five states mandate a full year of civics education and the passing of a civics test in high school. Without a strong foundation in civics, many young people are ill-prepared to engage with the democratic process, contributing to their underrepresentation in elections.
+
+Our legislation would require high school students to pass a test identical to the U.S Citizenship and Immigration Services’ naturalization test with a score of at least 60% as a graduation requirement. By including this test in schools, we can ensure that students graduate with a basic understanding of government and democracy.
+
+Enhancing civics education will equip students with the tools to stay informed, critically analyze current events, and engage in civic activities such as voting, volunteering, and community leadership. Encouraging greater civic engagement will not only strengthen our democracy but also build a more informed and active citizenry for the future.
+
+Please join us in co-sponsoring this legislation to empower the next generation of Pennsylvanians with the knowledge they need to be engaged citizens and active participants in our democracy."""
+title = "Civics Education Graduation Requirement"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50969"
+
+[[sponsors]]
+district = "150"
+member_id = "webster"
+palegis_bio_id = "1848"
+palegis_name = "Joe Webster"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "95"
+member_id = "hill_evans"
+palegis_bio_id = "1749"
+palegis_name = "Carol Hill-Evans"
+party = "D"
+role = "prime"
+seq = 1

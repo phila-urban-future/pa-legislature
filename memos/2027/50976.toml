@@ -1,0 +1,51 @@
+chamber = "senate"
+circulated_date = "2026-12-14"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-14T21:05:00Z"
+last_updated_utc = "2026-12-14T21:06:00Z"
+memo_id = "50976"
+prime_sponsor = "mastriano"
+session_year = "2027"
+text = """
+In the near future, we plan to reintroduce SB 1149, to ensure veterans can access treatment for service-connected Post Traumatic Stress Disorder (PTSD) and Treatment Resistant Depression (TRD) with promising low-dose, psilocybin-assisted therapies.
+
+A national crisis continues to unfold, affecting the men and women who bravely served our country. The Veterans Administration (VA) reports that nearly 6,400 veterans died by suicide in 2022, including 230 in Pennsylvania, a rate staggeringly higher than that of the general population. This is an unacceptable reality. While the VA, our state, and our country have made strides in addressing this issue, Pennsylvania must offer every tool available to veterans struggling with PTSD, TRD, and other major depressive disorders.
+
+Early clinical trial data has demonstrated that low-dose psilocybin-assisted treatments, when conducted in a controlled clinical setting with a licensed and trained physician, have shown remarkable promise in helping patients. These therapies have exceptional success rates in helping patients achieve healing and lasting recovery, with some clinical trials reporting over 75% of participants experiencing symptom remission. The research in this field has been so promising that the FDA recently awarded psilocybin treatments “Breakthrough Therapy” status.
+
+Our proposal will amend the Controlled Substance, Drug, Device And Cosmetic Act by aligning Pennsylvania’s scheduling with any future federal rescheduling of psilocybin. These provisions will only take effect if the U.S. Drug Enforcement Administration (DEA) reclassifies psilocybin from a Schedule I controlled substance, or issues a waiver authorizing its use.
+
+With promising federal action on the horizon, it is imperative that Pennsylvania enacts the necessary laws to ensure that, once federal agencies act, our veterans can promptly begin receiving the treatment they need. Together, these bills will ensure timely, safe, and medically supervised access to innovative treatment to support veterans and patients who urgently need new options.
+
+SB 1149 was sponsored by Senators Pennycuick, Bartolotta, Robinson, Brown, Culver, Kearney, Picozzi, Saval, Stefano, Vogel, and J. Ward.
+
+Please join us in co-sponsoring this legislation and allowing every veteran the opportunity to achieve recovery and get their lives back."""
+title = "Veteran Access to Breakthrough Mental Health Therapies"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=50976"
+
+[[sponsors]]
+district = "33"
+member_id = "mastriano"
+palegis_bio_id = "1869"
+palegis_name = "Doug Mastriano"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "37"
+member_id = "robinson"
+palegis_bio_id = "1924"
+palegis_name = "Devlin Robinson"
+party = "R"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "46"
+member_id = "bartolotta"
+palegis_bio_id = "1698"
+palegis_name = "Camera Bartolotta"
+party = "R"
+role = "prime"
+seq = 2

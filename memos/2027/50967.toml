@@ -1,0 +1,48 @@
+chamber = "house"
+circulated_date = "2026-12-14"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-14T19:23:00Z"
+memo_id = "50967"
+prime_sponsor = "shaffer"
+session_year = "2027"
+text = """
+In the near future, we intend to re-introduce legislation to require judges and magisterial district judges to receive and consider a defendant’s complete criminal history before making a bail decision.
+
+The tragic killing of Dr. Idris Evans, a pediatric critical care physician at UPMC Children’s Hospital of Pittsburgh, has raised serious concerns about whether judges responsible for making bail decisions have a complete picture of a defendant’s criminal history, particularly offenses committed outside of Pennsylvania. The individual accused of murdering Dr. Evans was free on nonmonetary bail in a pending burglary case despite a reported criminal history that included recent arrests in Florida for allegedly assaulting a woman and attacking sheriff’s deputies.
+
+A bail decision is only as sound as the information used to make it. Prior convictions, pending charges, outstanding warrants, and a history of violating release conditions can provide critical information regarding the danger a defendant poses to victims and the community. The information should not be overlooked simply because an offense occurred in another county or state.
+
+Our legislation would require that a complete and current criminal history report, including Pennsylvania, out-of-state, and federal records, be obtained and provided to the judge or magisterial district judge before bail is set or modified. The report would identify prior convictions and pending charges, their dispositions when available, outstanding warrants, and probation, parole, or pretrial release status.
+
+Judges must have the information necessary to make informed decisions that protect the public. Pennsylvania families deserve a bail system in which a defendant’s history is thoroughly examined before release is authorized.
+
+Please join us in cosponsoring this important legislation."""
+title = "Strengthening Bail Decisions Through Criminal History Review"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50967"
+
+[[sponsors]]
+district = "28"
+member_id = "shaffer"
+palegis_bio_id = "2023"
+palegis_name = "Jeremy Shaffer"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "39"
+member_id = "kuzma"
+palegis_bio_id = "1946"
+palegis_name = "Andrew Kuzma"
+party = "R"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "40"
+member_id = "mihalek"
+palegis_bio_id = "1830"
+palegis_name = "Natalie Mihalek"
+party = "R"
+role = "prime"
+seq = 2

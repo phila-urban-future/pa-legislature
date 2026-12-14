@@ -1,0 +1,48 @@
+chamber = "senate"
+circulated_date = "2026-12-14"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-14T21:19:00Z"
+memo_id = "50977"
+prime_sponsor = "mastriano"
+session_year = "2027"
+text = """
+In the near future, we will reintroduce SB 1495, which would establish a Veteran Suicide Prevention Task Force.
+
+Our Commonwealth is home to almost 650,000 veterans, all serving during different conflicts or at times of peace. However, all veterans share one common trait – selflessness. Veterans of our Armed Forces put their lives on the line for our country, leaving loved ones at home to defend our freedoms and national security. Unfortunately, many veterans return home to suffer from invisible wounds of war, including mental health conditions such as post-traumatic stress disorder (PTSD), traumatic brain injury (TBI), depression, and anxiety.
+
+These mental health conditions often intensify over time and can lead to suicide, a serious concern given that veterans are 1.5 times more likely to die by suicide than non-veteran adults. Our country is witnessing a deeply concerning rise in veteran suicide. Current estimates indicate that 18 veterans die by suicide every day and in 2023 alone, 6,398 veterans died by suicide.
+
+To address this alarming issue, our legislation will establish the Veteran Suicide Prevention Task Force within the Department of Military and Veterans Affairs to study veteran suicides in Pennsylvania and to provide recommendations to the Governor and General Assembly on actions to help prevent veteran suicides in our Commonwealth.
+
+SB 1495 was sponsored by Senators Pennycuick, Bartolotta, Farry, Martin, Mastriano, Picozzi, and J. Ward.
+
+We have a duty to support our veterans who served our country with honor and courage. It is crucial that we take this important step to get our veterans the help they need. We hope you will join us in co-sponsoring this important legislation."""
+title = "Veteran Suicide Prevention Task Force"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=50977"
+
+[[sponsors]]
+district = "33"
+member_id = "mastriano"
+palegis_bio_id = "1869"
+palegis_name = "Doug Mastriano"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "37"
+member_id = "robinson"
+palegis_bio_id = "1924"
+palegis_name = "Devlin Robinson"
+party = "R"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "23"
+member_id = "yaw"
+palegis_bio_id = "1186"
+palegis_name = "Gene Yaw"
+party = "R"
+role = "prime"
+seq = 2
