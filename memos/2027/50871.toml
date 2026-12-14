@@ -1,0 +1,59 @@
+chamber = "house"
+circulated_date = "2026-12-11"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-11T13:43:00Z"
+memo_id = "50871"
+prime_sponsor = "khan"
+session_year = "2027"
+text = """
+When voters make their voices heard at the ballot box, we should respect their decision.
+
+Unfortunately, loopholes in Pennsylvania’s election law allow candidates who lose their party’s primary to get back on the ballot by winning another party’s nomination through write-in votes. They can also run again as write-in candidates in November.
+
+This is not just a hypothetical concern. In recent years, several candidates in Pennsylvania have lost their party’s primary but still appeared on the November ballot, with some going on to win the election.
+
+Our legislation would close these loopholes by preventing candidates who lose their party’s primary from running again for the same office in that year’s November election.
+
+Our bill would not create additional barriers for independent or third-party candidates who have not lost a primary.
+
+Restoring faith in government starts with respecting the will of the voters and ensuring everyone plays by the same rules.
+
+Please join us in co-sponsoring this important legislation."""
+title = "Strengthening Pennsylvania’s Sore Loser Law"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50871"
+
+[[sponsors]]
+district = "194"
+member_id = "khan"
+palegis_bio_id = "1983"
+palegis_name = "Tarik Khan"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "137"
+member_id = "warren_jeff"
+palegis_bio_id = "2086"
+palegis_name = "Jeff Warren"
+party = "D"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "20"
+member_id = "kinkead"
+palegis_bio_id = "1896"
+palegis_name = "Emily Kinkead"
+party = "D"
+role = "prime"
+seq = 2
+
+[[sponsors]]
+district = "181"
+member_id = "kenyatta"
+palegis_bio_id = "1860"
+palegis_name = "Malcolm Kenyatta"
+party = "D"
+role = "prime"
+seq = 3

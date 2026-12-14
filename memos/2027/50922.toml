@@ -1,0 +1,33 @@
+chamber = "house"
+circulated_date = "2026-12-14"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-14T16:13:00Z"
+memo_id = "50922"
+prime_sponsor = "solomon"
+session_year = "2027"
+text = """
+Pennsylvania remains one of the few states without limits on campaign contributions from individuals and political action committees (PACs). This allows wealthy donors and special interest groups to contribute unlimited amounts to political campaigns. It is time to implement reasonable limits on campaign contributions to restore fairness to our electoral system.
+
+We are introducing legislation to address this issue by setting limits on campaign contributions in Pennsylvania. Specifically, our bill will amend the Pennsylvania Election Code to cap contributions to each candidate in a calendar year at $10,000 for individuals and $20,000 for PACs.
+
+Our democracy functions best when big money is kept out of politics, ensuring that all citizens—not just the wealthy few—have a voice. Please join us in co-sponsoring this important legislation to restore balance to our elections and reduce the influence of mega-donors and special interest groups."""
+title = "Capping Big Money Influence on Pennsylvania Elections"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50922"
+
+[[sponsors]]
+district = "202"
+member_id = "solomon"
+palegis_bio_id = "1761"
+palegis_name = "Jared Solomon"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "181"
+member_id = "kenyatta"
+palegis_bio_id = "1860"
+palegis_name = "Malcolm Kenyatta"
+party = "D"
+role = "prime"
+seq = 1

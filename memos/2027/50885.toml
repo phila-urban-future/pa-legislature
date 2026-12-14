@@ -1,0 +1,69 @@
+chamber = "senate"
+circulated_date = "2026-12-11"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-11T14:41:00Z"
+memo_id = "50885"
+prime_sponsor = "brooks"
+session_year = "2027"
+text = """
+Soon we will be reintroducing legislation to strengthen Medicaid program integrity by requiring certain individuals who provide reimbursable Medical Assistance services in the home or community to obtain and use a National Provider Identifier, or NPI.
+
+This proposal addresses a long-recognized gap in Medicaid claims oversight. Investigators in the Pennsylvania Office of Attorney General
+
+identified
+
+this as a major contributor to fraud risks in 2019, recommending that Medicaid claims identify the actual individual providing the service by requiring that individual’s NPI to be included on the claim.
+
+Currently, many claims are submitted by an agency, fiscal intermediary, or provider organization, while the individual worker providing the care may not be clearly identified. This makes it harder to verify who provided the service, when it occurred, and whether it was actually provided.
+
+The legislation would require certain claims to include the individual provider’s NPI, the Medicaid provider number, each date of service, and the start and end time for each service provided.
+
+CMS has recently
+
+emphasized
+
+the revalidation of high-risk Medicaid providers, identifying those without an NPI as a specific concern, and Pennsylvania’s Department of Human Services has publicly acknowledged the need to identify all providers, and taken steps in this direction (for instance with doulas and community health workers) with the intent that in the future, anyone touching a patient will need to have an NPI.
+
+This legislation was introduced last session as SB 1373, and passed unanimously out of committee with cosponsorships from Senators Phillips-Hill and Hutchison.
+
+By improving claim-level transparency, this bill will help preserve Medicaid resources for the vulnerable Pennsylvanians and necessary services these programs are intended to support.
+
+Please join us in cosponsoring this legislation."""
+title = "Improving Program Integrity in Taxpayer Funded Healthcare"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=50885"
+
+[[sponsors]]
+district = "50"
+member_id = "brooks"
+palegis_bio_id = "1087"
+palegis_name = "Michele Brooks"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "48"
+member_id = "gebhard"
+palegis_bio_id = "1928"
+palegis_name = "Chris Gebhard"
+party = "R"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "49"
+member_id = "laughlin"
+palegis_bio_id = "1766"
+palegis_name = "Daniel Laughlin"
+party = "R"
+role = "prime"
+seq = 2
+
+[[sponsors]]
+district = "32"
+member_id = "stefano"
+palegis_bio_id = "1697"
+palegis_name = "Patrick Stefano"
+party = "R"
+role = "prime"
+seq = 3

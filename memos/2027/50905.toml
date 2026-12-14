@@ -1,0 +1,35 @@
+chamber = "senate"
+circulated_date = "2026-12-11"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-11T21:11:00Z"
+memo_id = "50905"
+prime_sponsor = "kane"
+session_year = "2027"
+text = """
+We are reintroducing legislation to modernize the oath that Pennsylvania poll workers take. A constituent who serves as a poll worker during the primary and general elections requested this legislation. This legislation would add gender neutral language to the oath instead of the antiquated language that only uses male identifiers and removes references of outdated electoral methods such as a poll worker tallying votes that are read by a Judge or Inspector of Elections. The vote tallying work is now completed by county election workers.
+
+It is important that all Pennsylvanians, regardless of gender identification, feel represented when fulfilling their duty as valuable poll workers. Additionally, it is important that the oath represents the actual work that poll workers will perform.
+
+Last session, this legislation was introduced as Senate Bill 555. It was cosponsored by Senators Street, Santarsiero, Kearney, Collett, Haywood, Tartaglione, Costa, Schwank, Muth, and L. Williams.
+
+We hope will join us in supporting this targeted and important update to our Election Code."""
+title = "Updating the Poll Worker Oath in the Election Code"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=50905"
+
+[[sponsors]]
+district = "9"
+member_id = "kane"
+palegis_bio_id = "1925"
+palegis_name = "John Kane"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "19"
+member_id = "comitta"
+palegis_bio_id = "1790"
+palegis_name = "Carolyn Comitta"
+party = "D"
+role = "prime"
+seq = 1

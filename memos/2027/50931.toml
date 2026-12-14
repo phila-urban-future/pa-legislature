@@ -1,0 +1,34 @@
+chamber = "senate"
+circulated_date = "2026-12-14"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-14T17:39:00Z"
+last_updated_utc = "2026-12-14T17:40:00Z"
+memo_id = "50931"
+prime_sponsor = "cappelletti"
+session_year = "2027"
+text = """
+Protecting confidentiality in health care is vitally important to all Pennsylvanians. Disclosure of private information frequently occurs through explanation of benefits forms (EOBs) sent by health insurers to policyholders after a covered individual obtains care. This includes insured dependents, both adults and minors. Unfortunately, this disclosure of personal information may prevent the dependent from seeking out vital health care for fear that a parent or partner will find out. Sensitive subjects such as treatment for STDs, birth control, drug treatment, and mental health services may compromise their home life or even safety.
+
+We plan to reintroduce SB 610 from last session, legislation that will allow insured dependents the opportunity to opt-in to privately receive confidential health information. This will enable those individuals to seek out care in ways that do not jeopardize their personal information and safety. At least 14 states have provisions to protect the confidentiality of medical information for individuals insured as dependents, and we believe Pennsylvania needs to do the same.
+
+Please join us in supporting this important measure to improve the health of Pennsylvanians."""
+title = "Protecting the Privacy of Insured Dependents"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=50931"
+
+[[sponsors]]
+district = "17"
+member_id = "cappelletti"
+palegis_bio_id = "1923"
+palegis_name = "Amanda Cappelletti"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "11"
+member_id = "schwank"
+palegis_bio_id = "1234"
+palegis_name = "Judith Schwank"
+party = "D"
+role = "prime"
+seq = 1

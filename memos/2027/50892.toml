@@ -1,0 +1,33 @@
+chamber = "house"
+circulated_date = "2026-12-11"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-11T15:47:00Z"
+memo_id = "50892"
+prime_sponsor = "solomon"
+session_year = "2027"
+text = """
+Certain independent campaign expenditures—often referred to as “dark money”—are allowed to influence our elections without proper public scrutiny of their funding sources. We believe no organization should be able to collect or spend money on political campaigns without critical oversight, and we hope you will join us to shine a light on this dark money.
+
+To that end, we are introducing a proposal to bring greater transparency to Pennsylvania’s campaign finance system by amending the Election Code to strengthen reporting requirements for 501(c) tax-exempt organizations, including 501(c)(4) nonprofits, that independently advocate for or against candidates. Specifically, our bill lowers the reporting threshold for independent campaign expenditures from an aggregate total of more than $100 in a calendar year to any amount of campaign expenditure in a calendar year. It also reduces the reporting threshold for late independent expenditures from $500 to any amount. Finally, it extends current reporting requirements on expenditures to also cover contributions given to organizations that make independent expenditures.
+
+Pennsylvanians deserve to know where every dollar influencing state campaigns is coming from. Our bill will strengthen campaign finance disclosure requirements and ensure that reported expenditures are available for public review. We urge you to join us as a co-sponsor of this important legislation to promote transparency and accountability in our elections."""
+title = "Shining a Light on Dark Money in Campaigns"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50892"
+
+[[sponsors]]
+district = "202"
+member_id = "solomon"
+palegis_bio_id = "1761"
+palegis_name = "Jared Solomon"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "181"
+member_id = "kenyatta"
+palegis_bio_id = "1860"
+palegis_name = "Malcolm Kenyatta"
+party = "D"
+role = "prime"
+seq = 1

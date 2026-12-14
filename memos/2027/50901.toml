@@ -1,0 +1,38 @@
+chamber = "house"
+circulated_date = "2026-12-11"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-11T18:49:00Z"
+memo_id = "50901"
+prime_sponsor = "guzman"
+session_year = "2027"
+text = """
+Artificial intelligence is making it easier to design potentially dangerous viruses, bacteria, and other biological agents. However, the genetic materials and specialized equipment needed to produce these threats remain accessible through commercial suppliers. Without adequate safeguards, these technologies could be misused, posing serious risks to public health and safety.
+
+To address this growing concern, I plan to introduce the Biological Safety Act, requiring businesses and organizations involved in producing, selling, distributing, or screening synthetic genetic materials and DNA and RNA synthesis equipment to follow established federal safety standards, regardless of whether they receive federal research funding.
+
+Specifically, this legislation would:
+
+Require order screening and customer verification to identify potentially dangerous biological applications.
+
+Strengthen safeguards for synthesis equipment and sensitive information, including reporting suspicious orders.
+
+Promote accountability by requiring covered entities to publicly attest to their compliance.
+
+Establish state oversight by directing the Department of Health to review federal safety standards every two years and recommend updates as needed.
+
+Enforce compliance through civil penalties of up to $5,000 per day for violations.
+
+By building on existing federal safeguards rather than creating an entirely new regulatory system, this legislation seeks to reduce the risk of biological threats while protecting legitimate scientific research and innovation.
+
+I encourage you to join me in supporting this important public safety measure."""
+title = "Biological Safety Act"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50901"
+
+[[sponsors]]
+district = "127"
+member_id = "guzman"
+palegis_bio_id = "1908"
+palegis_name = "Manuel Guzman"
+party = "D"
+role = "prime"
+seq = 0

@@ -1,0 +1,37 @@
+chamber = "house"
+circulated_date = "2026-12-14"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-14T14:32:00Z"
+memo_id = "50909"
+prime_sponsor = "williams_dan"
+session_year = "2027"
+text = """
+Current state regulations require outpatient psychiatric clinics to provide two hours of on-site psychiatric coverage each week for every full-time employee. A psychiatrist must be physically present for at least half of that time, with the remaining hours provided by either a psychiatrist or an advanced practice professional.
+
+While these requirements were intended to ensure quality care, they can create unnecessary barriers to accessing behavioral health services, particularly in communities facing persistent psychiatrist shortages. Telehealth has proven to be a safe, effective, and convenient way to connect patients with care, expanding access while reducing wait times and travel burdens.
+
+Recognizing these benefits, Act 76 of 2022 (HB 2419) authorized the Department of Human Services (DHS) to grant waivers from the on-site requirement. Although this provided important temporary flexibility, a permanent statutory solution is needed to ensure patients continue to benefit from modern models of care.
+
+In the near future, we plan to introduce legislation that modernizes these requirements by allowing the required on-site coverage to be provided by either a psychiatrist or an advanced practice professional. By aligning state law with today's behavioral health workforce and telehealth capabilities, this change will help expand access to timely mental health services, while maintaining high standards of treatment.
+
+Please join us in cosponsoring this important legislation."""
+title = "Improving Access to Psychiatric Care"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50909"
+
+[[sponsors]]
+district = "74"
+member_id = "williams_dan"
+palegis_bio_id = "1837"
+palegis_name = "Dan Williams"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "110"
+member_id = "pickett"
+palegis_bio_id = "97"
+palegis_name = "Tina Pickett"
+party = "R"
+role = "prime"
+seq = 1

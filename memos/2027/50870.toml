@@ -1,0 +1,32 @@
+chamber = "house"
+circulated_date = "2026-12-10"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-11T01:57:00Z"
+last_updated_utc = "2026-12-11T02:06:00Z"
+memo_id = "50870"
+prime_sponsor = "madsen"
+session_year = "2027"
+text = """
+Communities are constantly changing, and with that, their needs also change. Across Pennsylvania, many towns and cities are stuck with deteriorating churches, hospitals, and schools, which can drain local economic resources and become eyesores in the community. Re-developing such properties can be challenging and expensive, but with the right incentives, these underutilized and deteriorating spaces can take on new life and bring much needed development.
+
+That is why we are introducing legislation (previously HB 2541) that would allow local governments to offer special tax incentives to encourage the re-development of deteriorating churches, hospitals, and schools. Local governments know their communities best, which is why we should empower them to incentivize creative re-development. Please join us in co-sponsoring this legislation to broaden the tools municipalities have when addressing local challenges."""
+title = "Redeveloping Deteriorating Churches, Hospitals, and Schools"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50870"
+
+[[sponsors]]
+district = "104"
+member_id = "madsen"
+palegis_bio_id = "1959"
+palegis_name = "Dave Madsen"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "20"
+member_id = "kinkead"
+palegis_bio_id = "1896"
+palegis_name = "Emily Kinkead"
+party = "D"
+role = "prime"
+seq = 1

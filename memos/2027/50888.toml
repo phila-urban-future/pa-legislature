@@ -1,0 +1,29 @@
+chamber = "house"
+circulated_date = "2026-12-11"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-11T15:08:00Z"
+last_updated_utc = "2026-12-11T15:09:00Z"
+memo_id = "50888"
+prime_sponsor = "anderson"
+session_year = "2027"
+text = """
+In the near future, I will be reintroducing legislation (HB 466-M. Mackenzie) to prohibit payroll deductions from public sector employees for political contributions. This prohibition will stop government resources, including the government payroll system, from being used for political purposes, regardless of the cost associated.
+
+Political deductions processed by the government payroll system are voluntarily made by union members. However, they are unique in that they are the only deductions made through the government payroll system that are used directly for the purpose of influencing an election.
+
+Other voluntary contributions or payments made for services rendered through the government payroll system include those made to insurance companies, financial institutions, and charitable organizations. These contributions or payments are not used for partisan political activity.
+
+My legislation will stop political contributions intended to influence elections from being processed through the government payroll system. This bill will not prohibit the deduction of regular union dues for union members who elected to join or have an impact on police officers, firefighters, or other public employees who are prohibited from striking.
+
+Please join me in co-sponsoring this important legislation."""
+title = "Prohibiting Political Contributions through the Government Payroll System"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50888"
+
+[[sponsors]]
+district = "92"
+member_id = "anderson"
+palegis_bio_id = "2029"
+palegis_name = "Marc Anderson"
+party = "R"
+role = "prime"
+seq = 0
