@@ -13,7 +13,7 @@ export const URBANISM: Record<string, string> = {
 };
 
 const FEED = process.env.MEMO_TOPICS_FEED
-  ?? "https://raw.githubusercontent.com/jongeeting/pa-housing-votes/main/src/data/memos/memos-feed-2027.json";
+  ?? "https://raw.githubusercontent.com/BuildPhillyNow/pa-housing-votes/main/src/data/memos/memos-feed-2027.json";
 
 let cache: Promise<Map<string, MemoTopic>> | null = null;
 export function memoTopics(): Promise<Map<string, MemoTopic>> {
