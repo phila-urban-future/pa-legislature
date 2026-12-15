@@ -1,0 +1,35 @@
+chamber = "house"
+circulated_date = "2026-12-15"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-15T15:42:00Z"
+memo_id = "50998"
+prime_sponsor = "solomon"
+session_year = "2027"
+text = """
+Across Pennsylvania, voters expect fair elections. Research shows that candidates listed first on the ballot can receive an unearned advantage over those listed later. We believe randomizing the initial ballot order and rotating candidate positions could add a level of fairness; therefore, we are introducing a resolution to study how these approaches could be implemented here in the Keystone State.
+
+Our resolution directs the Joint State Government Commission to study the feasibility of implementing both statewide and precinct-level ballot rotation systems in primary and general elections. The study will examine how ballot rotation could work in Pennsylvania, including its impact on election administration, costs, and legal requirements.
+
+Fairness is the foundation of our democracy. Pennsylvania deserves elections that are free from bias and fully reflective of the voters’ will. This resolution strengthens public trust by examining ways to keep our election system fair and impartial.
+
+Please join us in co-sponsoring this resolution to strengthen Pennsylvania’s democracy and ensure every election remains fair and unbiased. Together, we can continue protecting the integrity of our election system and the trust of every voter."""
+title = "Study on Ballot Rotation to Promote Election Fairness"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50998"
+
+[[sponsors]]
+district = "202"
+member_id = "solomon"
+palegis_bio_id = "1761"
+palegis_name = "Jared Solomon"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "183"
+member_id = "mako"
+palegis_bio_id = "1758"
+palegis_name = "Zachary Mako"
+party = "R"
+role = "prime"
+seq = 1

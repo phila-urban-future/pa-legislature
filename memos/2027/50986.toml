@@ -1,0 +1,27 @@
+chamber = "house"
+circulated_date = "2026-12-15"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-15T14:41:00Z"
+last_updated_utc = "2026-12-15T14:42:00Z"
+memo_id = "50986"
+prime_sponsor = "webster"
+session_year = "2027"
+text = """
+A Regional Transmission Organization (RTO), PJM, coordinates the flow of electricity through all or parts of 13 states, including Pennsylvania, and the decisions made by PJM have a significant impact on our electric bills and the health of our economy and environment. However, many of these decisions are made in secret despite their patently public effects. To protect the public interest and ratepayers, we will be introducing a bill that will require any electric utility that is a member of PJM to disclose to the Pennsylvania Public Utility Commission any recorded vote they make within that organization and a brief description explaining how that vote is in the public interest.
+
+PJM operates a two-tiered voting system in which the members, including electricity generators and utility companies, first vote on policies in lower-level committees. These lower-level committee votes are held in private, and one parent company gets a vote for itself and each of its subsidiaries. The lower-level votes determine which policies are considered by the upper-level committees. Upper-level votes are sometimes public, but with lower-level votes being held in secret, damage is often done before a policy is elevated to the upper-level.
+
+Simply put, for-profit companies shouldn’t be allowed to vote in secret when our pocketbooks and health depend on it.
+
+Please join us in supporting greater transparency and accountability for the entity responsible for managing our region’s energy grid."""
+title = "Voting Transparency in Regional Transmission Organizations"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50986"
+
+[[sponsors]]
+district = "150"
+member_id = "webster"
+palegis_bio_id = "1848"
+palegis_name = "Joe Webster"
+party = "D"
+role = "prime"
+seq = 0

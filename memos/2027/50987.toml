@@ -1,0 +1,36 @@
+chamber = "house"
+circulated_date = "2026-12-15"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-15T14:45:00Z"
+last_updated_utc = "2026-12-15T14:46:00Z"
+memo_id = "50987"
+prime_sponsor = "fiedler"
+session_year = "2027"
+text = """
+Every day, big-box retailers, credit card companies, and social media platforms harvest Pennsylvanians’ data for profit, often without our knowledge. Collecting and analyzing this data can inform advertising and business practices, returning enormous profits for Big Tech and other multibillion dollar companies.
+
+Consumer data like our shopping preferences and what we click is extremely valuable. When companies profit from extracting and monetizing that data, a portion of that value should be reinvested in the communities that make it possible.
+
+Implementing a tax on data extraction could raise significant revenue to benefit public services like schools, childcare, and housing.
+
+Soon we will introduce a bill to tax for-profit consumer data collectors. Please join us in supporting this important legislation."""
+title = "Consumer Data Collection Tax"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50987"
+
+[[sponsors]]
+district = "184"
+member_id = "fiedler"
+palegis_bio_id = "1861"
+palegis_name = "Elizabeth Fiedler"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "201"
+member_id = "carroll"
+palegis_bio_id = "2019"
+palegis_name = "Andre Carroll"
+party = "D"
+role = "prime"
+seq = 1

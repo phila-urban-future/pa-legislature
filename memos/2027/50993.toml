@@ -1,0 +1,47 @@
+chamber = "senate"
+circulated_date = "2026-12-15"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-15T15:12:00Z"
+memo_id = "50993"
+prime_sponsor = "bartolotta"
+session_year = "2027"
+text = """
+In the near future, we will be reintroducing legislation to improve the Home Improvement Consumer Protection Act (HICPA).
+
+We have been made aware of several incidents in our districts where home improvement contractors have taken advantage of customers and performed subpar work. It has become clear that some adjustments to the current language in HICPA are necessary to try to keep this from happening to future customers.
+
+This was SB 1324 in the prior session. We worked with the Attorney General’s Office of Consumer Protection to develop the language. The bill received strong bipartisan support from the Senate Consumer Protection and Professional Licensure Committee. Cosponsors included:
+
+BOSCOLA
+
+,
+
+FONTANA
+
+and
+
+BAKER
+
+.
+
+Please join us in providing further protections to consumers by amending HICPA."""
+title = "Home Improvement Consumer Protection Act Amendments"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=50993"
+
+[[sponsors]]
+district = "46"
+member_id = "bartolotta"
+palegis_bio_id = "1698"
+palegis_name = "Camera Bartolotta"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "27"
+member_id = "culver"
+palegis_bio_id = "1202"
+palegis_name = "Lynda Schlegel Culver"
+party = "R"
+role = "prime"
+seq = 1

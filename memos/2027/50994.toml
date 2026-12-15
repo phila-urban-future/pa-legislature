@@ -1,0 +1,45 @@
+chamber = "house"
+circulated_date = "2026-12-15"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-15T15:16:00Z"
+memo_id = "50994"
+prime_sponsor = "ortitay"
+session_year = "2027"
+text = """
+Colleagues, we soon plan to reintroduce legislation addressing the growing need for transparency in the use of generative artificial intelligence (AI). AI-generated content is becoming more prevalent in our daily lives, so it is essential that we have the ability to understand when digital content has been created or altered by AI. Our legislation will ensure that Pennsylvanians are informed and equipped with the necessary tools to verify the authenticity of digital content as AI becomes increasingly sophisticated.
+
+This legislation focuses on digital content provenance, which is information embedded in or attached to digital content that helps verify its origin and authenticity. This data may include the name of the AI system that created the content, the time and date it was generated, and a unique identifier. Provenance information can be visible to users or embedded in a way that is not immediately apparent but can be detected using appropriate tools. Including this information in AI-generated content helps prevent the spread of misinformation, protects intellectual property, and supports public trust in digital media.
+
+Specifically, our bill will require generative artificial intelligence providers to:
+
+Provide a free, publicly available tool that allows individuals to check whether an image, video, or audio recording was created or materially altered by the provider's AI system and view information about its origin.
+
+Automatically include detectable provenance information in images, videos, and audio recordings created or materially altered by AI.
+
+Take steps to ensure that provenance information remains with the content when it is copied or shared and is difficult to remove or alter.
+
+The legislation will also require large online platforms, including social media platforms and search engines, to detect available provenance information, notify users when that information is available, and provide users with an easy way to review it. Additionally, large online platforms will be prohibited from knowingly removing qualifying provenance information from digital content.
+
+As artificial intelligence continues to evolve, it is important that Pennsylvania takes proactive steps to ensure it is used responsibly. This legislation provides a balanced framework that supports public trust while protecting innovation.
+
+Please join us in in co-sponsoring this important legislation."""
+title = "AI Transparency Legislation"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=50994"
+
+[[sponsors]]
+district = "46"
+member_id = "ortitay"
+palegis_bio_id = "1701"
+palegis_name = "Jason Ortitay"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "146"
+member_id = "ciresi"
+palegis_bio_id = "1847"
+palegis_name = "Joe Ciresi"
+party = "D"
+role = "prime"
+seq = 1

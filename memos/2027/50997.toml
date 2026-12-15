@@ -1,0 +1,61 @@
+chamber = "senate"
+circulated_date = "2026-12-15"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-15T15:40:00Z"
+last_updated_utc = "2026-12-15T15:41:00Z"
+memo_id = "50997"
+prime_sponsor = "haywood"
+session_year = "2027"
+text = """
+In the near future, I intend to introduce legislation establishing a comprehensive regulatory framework for frontier artificial intelligence systems operating within the Commonwealth of Pennsylvania.
+
+Artificial intelligence is quickly becoming one of the most transformative technologies of our generation. AI systems are now capable of producing human-like content, influencing financial decisions, generating software code, conducting sophisticated research, and interacting directly with millions of consumers. While these capabilities hold tremendous promise, they also introduce risks involving public safety, privacy, cybersecurity, manipulation, misinformation, discrimination, and economic exploitation.
+
+Pennsylvania should not be forced to choose between innovation and accountability. Our proposal embraces both. The legislation draws from leading frameworks currently under consideration or implementation in states such as California, New York, Illinois, and Utah, as well as provisions within the European Union's AI Act, while tailoring these approaches to meet Pennsylvania's needs.
+
+Specifically, the legislation would:
+
+Require developers of frontier AI systems to establish, maintain, publicly disclose, and annually update comprehensive AI safety and risk management frameworks.
+
+Require transparency reports prior to the deployment of new or substantially modified frontier AI models, including disclosures regarding capabilities, limitations, intended uses, and risk evaluations.
+
+Establish mandatory reporting requirements for critical incidents, emergent harms, cybersecurity breaches, model-control failures, and significant data-leakage events.
+
+Require independent third-party audits to verify compliance with safety, security, and risk-management requirements.
+
+Create meaningful enforcement authority for the Attorney General, including escalating civil penalties for repeated violations.
+
+Establish product liability standards when AI systems cause reasonably foreseeable harms resulting from negligence, inadequate safeguards, or deceptive practices.
+
+Authorize periodic updates to statutory definitions and covered-model thresholds to ensure the law remains responsive to rapidly evolving technologies.
+
+Prohibit clearly harmful AI practices, including systems designed to manipulate vulnerable individuals, certain forms of social scoring, unlawful biometric surveillance, and other high-risk applications that undermine civil liberties.
+
+Require developers to adopt public safety and child protection plans and conduct risk assessments specifically addressing harms to minors.
+
+Incorporate strong privacy and data-governance standards to safeguard Pennsylvanians from unauthorized collection, retention, and exploitation of personal information.
+
+Promote AI literacy and transparency regarding the use of personal data in AI systems.
+
+Protect consumers from anti-competitive conduct, predatory pricing structures, and vendor lock-in practices that limit consumer choice and market competition.
+
+Establish robust whistleblower protections for employees and contractors who report safety concerns or violations in good faith.
+
+Create oversight mechanisms to monitor and respond to the use of AI systems that facilitate misinformation, deepfakes, and other deceptive practices capable of undermining public trust or public safety.
+
+As lawmakers, we have a responsibility to ensure that technological progress advances human dignity, strengthens public confidence, and serves the common good. Just as prior generations established rules governing railroads, utilities, telecommunications, and the internet, our generation must create reasonable safeguards for frontier artificial intelligence before harms become widespread and more difficult to address.
+
+This legislation is designed to provide regulatory clarity for developers, confidence for consumers, and accountability for those deploying increasingly powerful AI systems. By acting now, Pennsylvania can establish itself as a national leader in responsible innovation while protecting the rights, privacy, safety, and economic security of our residents.
+
+Please join me in cosponsoring this important legislation."""
+title = "Regulatory Framework for Frontier Artificial Intelligence Systems"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=50997"
+
+[[sponsors]]
+district = "4"
+member_id = "haywood"
+palegis_bio_id = "1689"
+palegis_name = "Art Haywood"
+party = "D"
+role = "prime"
+seq = 0
