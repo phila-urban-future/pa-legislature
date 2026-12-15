@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import MemoNav from "../../components/MemoNav.astro";
+import { regionGroup } from "../../lib/regions";
 import { cap, fmtDate, getStore, memos, sessionLabel } from "../../lib/data";
 import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -19,9 +21,18 @@ const areaN = new Map<string, { name: string; n: number }>();
 for (const m of list) { const t = topicOf(m.memo_id); if (!t) continue; const a = areaN.get(t.area) ?? { name: t.areaName, n: 0 }; a.n++; areaN.set(t.area, a); }
 const areas = [...areaN.entries()].filter(([id]) => id !== "ceremonial" && id !== "other").sort((a, b) => b[1].n - a[1].n);
 const hasTopics = topics.size > 0;
+const regionOf = (m: (typeof list)[number]) => { const lead = m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0]; return regionGroup(m.chamber, lead?.district) ?? ""; };
+const regionN = new Map<string, number>();
+for (const m of list) { const g = regionOf(m); if (g) regionN.set(g, (regionN.get(g) ?? 0) + 1); }
+const regions = [...regionN.entries()].sort((a, b) => b[1] - a[1]);
+const leadName = (m: (typeof list)[number]) => { const lead = m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0]; return lead ? name(lead) : ""; };
+const leadN = new Map<string, number>();
+for (const m of list) { const n = leadName(m); if (n) leadN.set(n, (leadN.get(n) ?? 0) + 1); }
+const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 ---
 <Layout title="Co-sponsorship memos" description="Pennsylvania legislators' co-sponsorship memos: the bills they plan to introduce.">
   <h1>Co-sponsorship memos</h1>
+  <MemoNav current="list" />
   <p class="lede">Before introducing a bill, a Pennsylvania legislator usually circulates a memo describing it and asking colleagues to sign on. Memos are the earliest public sign of a bill.</p>
   {session ? <>
     <p>{list.length.toLocaleString()} memos for the {sessionLabel(session)} session so far: {counts.house} in the House, {counts.senate} in the Senate. {introduced} have been introduced as bills.</p>
@@ -41,6 +52,11 @@ const hasTopics = topics.size > 0;
           {areas.map(([id, a]) => <option value={`area:${id}`}>{a.name} ({a.n})</option>)}
         </optgroup>
       </select>}
+      {regions.length > 0 && <select name="region" aria-label="Region of the circulating member">
+        <option value="">All regions</option>
+        {regions.map(([g, n]) => <option value={g}>{g} ({n})</option>)}
+      </select>}
+      <select name="by" aria-label="Circulated by"><option value="">Circulated by anyone</option>{leads.map(([n, c]) => <option value={n}>{n} ({c})</option>)}</select>
       <select name="chamber" aria-label="Chamber"><option value="">Both chambers</option><option value="house">House</option><option value="senate">Senate</option></select>
       <select name="party" aria-label="Party of the circulating member"><option value="">Any party</option><option value="D">Democrat</option><option value="R">Republican</option></select>
       <select name="mix" aria-label="Signers"><option value="">Any signers</option><option value="both">Both parties</option><option value="R">Republicans only</option><option value="D">Democrats only</option></select>
@@ -52,7 +68,7 @@ const hasTopics = topics.size > 0;
         <thead><tr><th>Circulated</th><th>Memo</th><th>Circulated by</th><th>Chamber</th></tr></thead>
         <tbody>
           {list.map((m) => { const lead = m.sponsors[0]; const more = m.sponsors.length - 1; return (
-            <tr data-chamber={m.chamber} data-party={lead?.party ?? ""} data-mix={mix(m)} data-date={m.circulated_date} data-topics={tagsOf(m.memo_id)} data-text={`${m.title} ${m.sponsors.map(name).join(" ")} ${m.text.slice(0, 600)}`.toLowerCase()}>
+            <tr data-chamber={m.chamber} data-party={lead?.party ?? ""} data-mix={mix(m)} data-region={regionOf(m)} data-by={leadName(m)} data-date={m.circulated_date} data-topics={tagsOf(m.memo_id)} data-text={`${m.title} ${m.sponsors.map(name).join(" ")} ${m.text.slice(0, 600)}`.toLowerCase()}>
               <td style="white-space:nowrap">{fmtDate(m.circulated_date)}</td>
               <td><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}><b>{m.title}</b></a>{m.introduced_as && <span class="chip tone-active" style="margin-left:6px">Introduced</span>}
                 {(() => { const t = topicOf(m.memo_id); if (!t) return null; const area = t.area !== "other" && t.area !== "ceremonial" ? <button type="button" class="mtag" data-topic={`area:${t.area}`}>{t.areaName}</button> : null;
@@ -68,17 +84,17 @@ const hasTopics = topics.size > 0;
     const f = document.getElementById("mf");
     const rows = [...document.querySelectorAll("#memos tbody tr")];
     const latest = rows.length ? new Date(rows[0].dataset.date + "T12:00:00").getTime() : 0;
-    const names = ["q", "topic", "chamber", "party", "mix", "since"];
+    const names = ["q", "topic", "region", "by", "chamber", "party", "mix", "since"];
     const el = (n) => f && f.elements[n];
     function go(push) {
       if (!f) return;
       const q = el("q").value.toLowerCase().trim(), c = el("chamber").value, p = el("party").value;
-      const tp = el("topic") ? el("topic").value : "", mx = el("mix").value, days = Number(el("since").value) || 0;
+      const tp = el("topic") ? el("topic").value : "", rg = el("region") ? el("region").value : "", by = el("by").value, mx = el("mix").value, days = Number(el("since").value) || 0;
       let n = 0;
       for (const r of rows) {
         const d = r.dataset;
         const ok = (!c || d.chamber === c) && (!p || d.party === p) && (!mx || d.mix === mx)
-          && (!tp || d.topics.split(" ").includes(tp))
+          && (!tp || d.topics.split(" ").includes(tp)) && (!rg || d.region === rg) && (!by || d.by === by)
           && (!days || latest - new Date(d.date + "T12:00:00").getTime() < days * 86400000)
           && (!q || q.split(/\s+/).every((w) => d.text.includes(w)));
         r.hidden = !ok; if (ok) n++;
@@ -97,7 +113,7 @@ const hasTopics = topics.size > 0;
       document.getElementById("memos").addEventListener("click", (e) => {
         const b = e.target.closest("[data-sponsor],[data-topic]");
         if (!b) return;
-        if (b.dataset.sponsor) el("q").value = b.dataset.sponsor; else if (el("topic")) el("topic").value = b.dataset.topic;
+        if (b.dataset.sponsor) el("by").value = b.dataset.sponsor; else if (el("topic")) el("topic").value = b.dataset.topic;
         go(true); f.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
