@@ -33,6 +33,7 @@ example one with a branch's data loaded. It defaults to the parent folder.
 | `src/pages/members/[id].astro` | Member page: seats, bills sponsored, every recorded vote |
 | `src/pages/districts/[map]/[id].astro` | District page: who held it, Census facts, overlapping districts |
 | `src/pages/bills/index/[session].json.ts` | One compact index per session, which the bill list fetches as needed and filters in the browser |
+| `src/pages/memos/stats.astro` | The session so far from its memos: by issue, region and day, and who is circulating the most. One compact row per memo is written into the page, and the filters recount every chart in the browser |
 | `src/pages/data/shapes/...` | District shapes, coordinates rounded to about a meter |
 
 A new sheet gets a loader line in `data.ts` and, if it needs one, a page.

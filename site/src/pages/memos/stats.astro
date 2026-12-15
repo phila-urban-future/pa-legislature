@@ -1,0 +1,270 @@
+---
+// The session so far, from its co-sponsorship memos: by issue, by region, by day and by who is circulating them,
+// with filters that recount every chart in the browser. The build writes one compact row per memo into the page;
+// the script below does the counting. Issue labels come from lib/topics.ts, regions from taxonomy/district_regions.csv.
+import Layout from "../../layouts/Layout.astro";
+import MemoNav from "../../components/MemoNav.astro";
+import { fmtDate, getStore, memos, sessionLabel } from "../../lib/data";
+import { regionGroup } from "../../lib/regions";
+import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
+import { COLORS, MIX_LEGEND } from "../../lib/memostats";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const all = memos();
+const session = all[0]?.session_year;
+const list = all.filter((m) => m.session_year === session);
+const { members } = getStore();
+const topics = await memoTopics();
+
+const mixOf = (m: (typeof list)[number]) => { const s = new Set(m.sponsors.map((x) => x.party)); return s.has("D") && s.has("R") ? "both" : s.has("R") ? "R" : "D"; };
+// One entry per circulating member, keyed as the stats on the overview key them.
+const people: Record<string, { name: string; party: string; chamber: string; district: string; id: string; region: string }> = {};
+const rows = list.map((m) => {
+  const lead = m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
+  const key = lead?.member_id ?? lead?.palegis_name ?? "?";
+  const region = regionGroup(m.chamber, lead?.district) ?? "";
+  people[key] ??= { name: (lead?.member_id && members.get(lead.member_id)?.full_name) || lead?.palegis_name || key, party: lead?.party ?? "", chamber: m.chamber, district: lead?.district ?? "", id: lead?.member_id ?? "", region };
+  const t = topics.get(m.memo_id);
+  const tags = !t ? [] : [...(t.housing ? ["housing", `housing:${t.housing}`] : []), ...(t.urb ? ["urbanism", `urbanism:${t.urb}`] : []), `area:${t.area}`];
+  return { d: m.circulated_date, c: m.chamber, k: key, x: mixOf(m), a: t?.area ?? "", t: tags, r: region, s: m.sponsors.length, i: m.introduced_as ? 1 : 0 };
+});
+const areaNames: Record<string, string> = {};
+for (const t of topics.values()) if (t.area !== "ceremonial" && t.area !== "other") areaNames[t.area] = t.areaName;
+const nOf = (tag: string) => rows.filter((r) => r.t.includes(tag)).length;
+const areas = Object.entries(areaNames).map(([id, name]) => ({ id, name, n: nOf(`area:${id}`) })).sort((a, b) => b.n - a.n);
+const regionN = new Map<string, number>();
+for (const r of rows) if (r.r) regionN.set(r.r, (regionN.get(r.r) ?? 0) + 1);
+const regions = [...regionN.entries()].sort((a, b) => b[1] - a[1]);
+const hasTopics = topics.size > 0;
+const days = [...new Set(rows.map((r) => r.d))].sort();
+const payload = { base, rows, people, areaNames, housing: HOUSING, urbanism: URBANISM, colors: COLORS, mixLegend: MIX_LEGEND };
+---
+<Layout title="Memos: the session so far" description="Pennsylvania co-sponsorship memos for the session so far, by issue, region and the members circulating them.">
+  <h1>Co-sponsorship memos</h1>
+  <MemoNav current="stats" />
+  {session ? <>
+    <p class="lede">What&rsquo;s being proposed for the {sessionLabel(session)} session so far: {list.length.toLocaleString()} memos, {fmtDate(days[0])} to {fmtDate(days[days.length - 1])}. Pick an issue or a region to see who is driving it. Every chart and the leaderboard recount to match.</p>
+    <form class="filters" id="sf" onsubmit="return false">
+      {hasTopics && <select name="topic" aria-label="Issue">
+        <option value="">All issues</option>
+        <optgroup label="Housing">
+          <option value="housing">All housing ({nOf("housing")})</option>
+          {Object.entries(HOUSING).map(([k, v]) => <option value={`housing:${k}`}>{v} ({nOf(`housing:${k}`)})</option>)}
+        </optgroup>
+        <optgroup label="Urbanism">
+          <option value="urbanism">All urbanism ({nOf("urbanism")})</option>
+          {Object.entries(URBANISM).map(([k, v]) => <option value={`urbanism:${k}`}>{v} ({nOf(`urbanism:${k}`)})</option>)}
+        </optgroup>
+        <optgroup label="Subject area">
+          {areas.map((a) => <option value={`area:${a.id}`}>{a.name} ({a.n})</option>)}
+        </optgroup>
+      </select>}
+      {regions.length > 0 && <select name="region" aria-label="Region">
+        <option value="">All regions</option>
+        {regions.map(([g, n]) => <option value={g}>{g} ({n})</option>)}
+      </select>}
+      <select name="chamber" aria-label="Chamber"><option value="">Both chambers</option><option value="house">House</option><option value="senate">Senate</option></select>
+      <select name="party" aria-label="Party of the circulating member"><option value="">Any party</option><option value="D">Democrat</option><option value="R">Republican</option></select>
+      <button type="button" id="sreset" class="reset">Clear filters</button>
+    </form>
+    <p class="small muted" id="ssummary" aria-live="polite"></p>
+
+    <div class="mdash">
+      <div class="stats" id="snums"></div>
+
+      <h2>Who is circulating the most</h2>
+      <p class="small muted">Ranked by memos circulated as the lead member, within the filters above. &ldquo;Both parties&rdquo; counts memos with Democrats and Republicans on them. Select a name for their page, or the count to read the memos.</p>
+      <div class="table-scroll">
+        <table class="list" id="sboard">
+          <thead><tr><th>#</th><th>Member</th><th>Region</th><th class="num">Memos</th><th class="num">Both parties</th><th class="num">Avg. signers</th><th class="num">Introduced</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p><button type="button" id="smore" class="reset" hidden></button></p>
+
+      {hasTopics && <>
+        <h2>By issue</h2>
+        <p class="small muted">Subject areas are assigned by rules and are sometimes wrong. Select a bar to filter by it; select it again to clear.</p>
+        <div class="dbars" id="s-issue"></div>
+        <h3>Housing, by kind</h3>
+        <div class="dbars" id="s-housing"></div>
+      </>}
+
+      {regions.length > 0 && <>
+        <h2>By region</h2>
+        <p class="small muted">Placed by the district of the member who circulated the memo. <a href="https://github.com/phila-urban-future/pa-legislature-data/blob/main/taxonomy/README.md#regional-groups">How the regions are drawn</a>. Select a bar to filter by it.</p>
+        <div class="dbars" id="s-region"></div>
+      </>}
+
+      <h2>By day</h2>
+      <div class="pace" id="s-pace" role="img" aria-label="Memos circulated per day"></div>
+      <p class="dlegend small"><span><i style={`background:${COLORS.house}`}></i>House</span><span><i style={`background:${COLORS.senate}`}></i>Senate</span></p>
+    </div>
+    <script type="application/json" id="sdata" set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
+  </> : <p class="muted">No memos in the record yet.</p>}
+
+  <script is:inline>
+    (() => {
+    const src = document.getElementById("sdata");
+    const f = document.getElementById("sf");
+    if (!src || !f) return;
+    const D = JSON.parse(src.textContent);
+    const { base, rows, people, areaNames, housing, colors, mixLegend } = D;
+    const names = ["topic", "region", "chamber", "party"];
+    const el = (n) => f.elements[n];
+    const val = (n) => (el(n) ? el(n).value : "");
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const fmt = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+    const MIX = ["D", "both", "R"];
+    let showAll = false;
+
+    // Every filter but `skip`, so a chart of issues can still show the other issues while one is picked.
+    const pass = (r, skip) => {
+      const tp = val("topic"), rg = val("region"), c = val("chamber"), p = val("party");
+      return (skip === "topic" || !tp || r.t.includes(tp)) && (skip === "region" || !rg || r.r === rg)
+        && (!c || r.c === c) && (!p || people[r.k].party === p);
+    };
+    const tally = (ms) => MIX.map((k) => ({ key: k, n: ms.filter((m) => m.x === k).length }));
+
+    function bars(id, items, filter, current) {
+      const box = document.getElementById(id); if (!box) return;
+      const max = Math.max(1, ...items.map((it) => it.segs.reduce((a, s) => a + s.n, 0)));
+      const legend = `<p class="dlegend small">${MIX.map((k) => `<span><i style="background:${colors[k]}"></i>${mixLegend[k]}</span>`).join("")}</p>`;
+      const anyOn = items.some((it) => it.value === current);
+      box.innerHTML = legend + items.map((it) => {
+        const total = it.segs.reduce((a, s) => a + s.n, 0);
+        const on = current === it.value, dim = anyOn && !on;
+        return `<button type="button" class="dbar${on ? " is-on" : ""}${dim ? " is-dim" : ""}" data-filter="${filter}" data-value="${esc(it.value)}" aria-pressed="${on}" title="${it.segs.filter((s) => s.n).map((s) => `${mixLegend[s.key]}: ${s.n}`).join(", ")}">
+          <span class="dbar__label">${esc(it.label)}</span>
+          <span class="dbar__track">${it.segs.filter((s) => s.n).map((s) => `<span style="width:${(s.n / max) * 100}%;background:${colors[s.key]}"></span>`).join("")}</span>
+          <span class="dbar__n">${total.toLocaleString()}</span></button>`;
+      }).join("") || `<p class="small muted">No memos match.</p>`;
+    }
+
+    function render(push) {
+      const sel = rows.filter((r) => pass(r));
+      const tp = val("topic"), rg = val("region");
+
+      // Headline numbers
+      const both = sel.filter((r) => r.x === "both").length;
+      const circ = new Set(sel.map((r) => r.k)).size;
+      const intro = sel.filter((r) => r.i).length;
+      const pct = (n) => (sel.length ? Math.round((n / sel.length) * 100) : 0);
+      document.getElementById("snums").innerHTML = [
+        [sel.length.toLocaleString(), `memos: ${sel.filter((r) => r.c === "house").length} House, ${sel.filter((r) => r.c === "senate").length} Senate`],
+        [both, `with both parties on the memo (${pct(both)}%)`],
+        [circ, `members circulating at least one`],
+        [intro, `introduced as bills so far (${pct(intro)}%)`],
+      ].map(([n, l]) => `<div class="stat"><div class="stat__n">${n}</div><div class="stat__l">${l}</div></div>`).join("");
+
+      const parts = [];
+      if (tp) parts.push(el("topic").selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, ""));
+      if (rg) parts.push(rg);
+      if (val("chamber")) parts.push(val("chamber") === "house" ? "House" : "Senate");
+      if (val("party")) parts.push(val("party") === "D" ? "Democrats circulating" : "Republicans circulating");
+      document.getElementById("ssummary").textContent = parts.length ? `Showing ${sel.length.toLocaleString()} of ${rows.length.toLocaleString()} memos: ${parts.join(" · ")}` : `Showing all ${rows.length.toLocaleString()} memos.`;
+      document.getElementById("sreset").hidden = !parts.length;
+
+      // Leaderboard
+      const by = new Map();
+      for (const r of sel) {
+        const c = by.get(r.k) ?? { k: r.k, n: 0, both: 0, signers: 0, intro: 0 };
+        c.n++; c.both += r.x === "both" ? 1 : 0; c.signers += r.s; c.intro += r.i; by.set(r.k, c);
+      }
+      const board = [...by.values()].sort((a, b) => b.n - a.n || people[a.k].name.localeCompare(people[b.k].name));
+      const shown = showAll ? board : board.slice(0, 15);
+      let rank = 0, prev = -1;
+      document.querySelector("#sboard tbody").innerHTML = shown.map((c, i) => {
+        if (c.n !== prev) { rank = i + 1; prev = c.n; }
+        const p = people[c.k];
+        const q = new URLSearchParams({ by: p.name });
+        for (const k of ["topic", "region", "chamber", "party"]) if (val(k)) q.set(k, val(k));
+        const who = p.id ? `<a href="${base}/members/${esc(p.id)}/">${esc(p.name)}</a>` : esc(p.name);
+        const seat = `${p.chamber === "senate" ? "Sen." : "Rep."} ${esc(p.district)}`;
+        return `<tr><td class="muted">${rank}</td>
+          <td>${who} <span class="party-${esc(p.party)}">${esc(p.party)}</span> <span class="small muted">${seat}</span></td>
+          <td class="small">${esc(p.region || "")}</td>
+          <td class="num"><a href="${base}/memos/?${q}">${c.n}</a></td>
+          <td class="num">${c.both}</td>
+          <td class="num">${(c.signers / c.n).toFixed(1)}</td>
+          <td class="num">${c.intro}</td></tr>`;
+      }).join("") || `<tr><td colspan="7" class="muted">No memos match.</td></tr>`;
+      const more = document.getElementById("smore");
+      more.hidden = board.length <= 15;
+      more.textContent = showAll ? "Show the top 15" : `Show all ${board.length} members`;
+
+      // Issue and housing charts ignore the issue filter, and highlight the pick.
+      const noTopic = rows.filter((r) => pass(r, "topic"));
+      bars("s-issue", Object.entries(areaNames).map(([id, name]) => ({ label: name, value: `area:${id}`, segs: tally(noTopic.filter((r) => r.a === id)) }))
+        .filter((it) => it.segs.some((s) => s.n)).sort((a, b) => b.segs.reduce((x, s) => x + s.n, 0) - a.segs.reduce((x, s) => x + s.n, 0)), "topic", tp);
+      bars("s-housing", Object.entries(housing).map(([k, label]) => ({ label, value: `housing:${k}`, segs: tally(noTopic.filter((r) => r.t.includes(`housing:${k}`))) })), "topic", tp);
+
+      // Region chart ignores the region filter.
+      const noRegion = rows.filter((r) => pass(r, "region") && r.r);
+      const groups = [...new Set(noRegion.map((r) => r.r))];
+      bars("s-region", groups.map((g) => ({ label: g, value: g, segs: tally(noRegion.filter((r) => r.r === g)) }))
+        .sort((a, b) => b.segs.reduce((x, s) => x + s.n, 0) - a.segs.reduce((x, s) => x + s.n, 0)), "region", rg);
+
+      // By day, every calendar day from the session's first memo to its last
+      const ds = rows.map((r) => r.d).sort();
+      const days = [];
+      for (let d = new Date(ds[0] + "T12:00:00Z"); d <= new Date(ds[ds.length - 1] + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 1)) days.push(d.toISOString().slice(0, 10));
+      const per = days.map((d) => ({ d, h: sel.filter((r) => r.d === d && r.c === "house").length, s: sel.filter((r) => r.d === d && r.c === "senate").length }));
+      const peak = Math.max(1, ...per.map((x) => x.h + x.s));
+      document.getElementById("s-pace").innerHTML = per.map((x) => {
+        const t = x.h + x.s;
+        return `<div class="pace__col" title="${fmt(x.d)}: ${x.h} House, ${x.s} Senate"><div class="pace__n small">${t || ""}</div>
+          <div class="pace__stack" style="height:${(t / peak) * 120}px"><span style="height:${(x.s / (t || 1)) * 100}%;background:${colors.senate}"></span><span style="height:${(x.h / (t || 1)) * 100}%;background:${colors.house}"></span></div>
+          <div class="pace__d small muted">${fmt(x.d)}</div></div>`;
+      }).join("");
+
+      if (push) {
+        const u = new URLSearchParams();
+        for (const k of names) if (val(k)) u.set(k, val(k));
+        history.replaceState(null, "", u.size ? `?${u}` : location.pathname);
+      }
+    }
+
+    const u = new URLSearchParams(location.search);
+    for (const k of names) if (el(k) && u.has(k)) { el(k).value = u.get(k); if (el(k).value !== u.get(k)) el(k).value = ""; }
+    f.addEventListener("input", () => render(true));
+    document.getElementById("sreset").addEventListener("click", () => { for (const k of names) if (el(k)) el(k).value = ""; render(true); });
+    document.getElementById("smore").addEventListener("click", () => { showAll = !showAll; render(false); });
+    document.querySelector(".mdash").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-filter]"); if (!b || !el(b.dataset.filter)) return;
+      const s = el(b.dataset.filter);
+      s.value = s.value === b.dataset.value ? "" : b.dataset.value;
+      render(true);
+      f.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    render(false);
+    })();
+  </script>
+</Layout>
+<style is:global>
+  .lede { font-size: 1.05rem; max-width: 760px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+  @media (min-width: 700px) { .filters { position: sticky; top: 0; z-index: 2; background: var(--bg, #fff); padding: 8px 0; } }
+  .filters select { padding: 6px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--card); max-width: 100%; }
+  .reset { font: inherit; font-size: 0.9rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+  .reset:hover { border-color: var(--accent); color: var(--accent); }
+  .mdash h2 { margin: 30px 0 4px; }
+  .mdash h3 { margin: 20px 0 4px; }
+  .mdash .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .dlegend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; color: var(--muted); }
+  .dlegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+  .dbar { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(120px, 230px) 1fr 44px; gap: 10px; align-items: center; width: 100%; padding: 3px 4px; font-size: 0.9rem; border-radius: 4px; }
+  .dbar:hover, .dbar:focus-visible { background: var(--panel); outline: 1px solid var(--line); }
+  .dbar.is-on { background: var(--panel); outline: 2px solid var(--accent); }
+  .dbar.is-dim { opacity: 0.45; }
+  .dbar__label { text-align: right; line-height: 1.2; }
+  .dbar__track { display: flex; height: 16px; }
+  .dbar__track span { display: block; height: 100%; }
+  .dbar__n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; }
+  .mdash .pace { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; padding: 4px 0 2px; }
+  .mdash .pace__col { flex: 1 0 34px; text-align: center; }
+  .mdash .pace__stack { display: flex; flex-direction: column; width: 100%; min-height: 1px; }
+  .mdash .pace__stack span { display: block; width: 100%; }
+  .mdash .pace__n { line-height: 1.6; min-height: 1.6em; }
+  @media (max-width: 560px) { .dbar { grid-template-columns: 1fr 44px; } .dbar__label { grid-column: 1 / -1; text-align: left; } }
+</style>

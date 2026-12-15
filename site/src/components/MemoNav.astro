@@ -1,0 +1,17 @@
+---
+// The switch between the two memo views: the filterable list and the session stats.
+interface Props { current: "list" | "stats" }
+const { current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const tabs = [["list", "/memos/", "All memos"], ["stats", "/memos/stats/", "Session stats"]] as const;
+---
+<nav class="memonav" aria-label="Memo views">
+  {tabs.map(([k, href, label]) => <a href={`${base}${href}`} aria-current={k === current ? "page" : undefined}>{label}</a>)}
+</nav>
+<style>
+  .memonav { display: inline-flex; gap: 0; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .memonav a { padding: 6px 14px; text-decoration: none; color: inherit; font-size: 0.92rem; background: var(--card); }
+  .memonav a + a { border-left: 1px solid var(--line); }
+  .memonav a[aria-current="page"] { background: var(--accent); color: #fff; font-weight: 600; }
+  .memonav a:not([aria-current]):hover { background: var(--panel); }
+</style>
