@@ -1,0 +1,43 @@
+chamber = "senate"
+circulated_date = "2026-12-15"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-15T18:12:00Z"
+memo_id = "51005"
+prime_sponsor = "muth"
+session_year = "2027"
+text = """
+In the near future, we plan to reintroduce legislation to address a longstanding billing issue plaguing our emergency services providers in this Commonwealth. The bipartisan legislation was introduced last session as
+
+Senate Bill 622
+
+and was cosponsored by Senators Tartaglione, Fontana, Comitta, Laughlin, Kane, Kearney, Cappelletti, Costa, Hutchinson, L. Williams, Schwank, Flynn and Miller.
+
+Our legislation will amend Act 284 of 1921, known as the Insurance Company Law to require insurance carriers to reimburse ambulance companies for 911 emergency medical services provided regardless of whether the EMS agency is part of the insurance carrier's network.
+
+This bill will repeal specific provisions under the act that were implemented in 2015 by Act 84, which created a "registry" to be maintained by the Department of Health, which out-of-network 911 ambulance companies could select annually from which insurance carrier they would be willing to receive reimbursement.
+
+When a 911 emergency medical services agency responds to a legitimate 911 emergency call and renders emergency services to a patient covered by a health insurance policy that includes this coverage as a benefit, network membership should not be a hurdle to an ambulance company receiving due recompense for services provided.
+
+Although the provisions contained in Act 84 were the result of a compromise, it still falls short of addressing a significant unfairness, which is not paying a business directly for providing a legitimate, valuable and verifiable service; a service an insurance carrier's very own enrollee requested in a time of need.
+
+Please join us in cosponsoring this legislation to require insurance carriers to fairly pay ambulance companies for a legitimate service provided under a 911 emergency call even though they may not be in a network."""
+title = "Direct EMS Reimbursement"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51005"
+
+[[sponsors]]
+district = "44"
+member_id = "muth"
+palegis_bio_id = "1802"
+palegis_name = "Katie Muth"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "50"
+member_id = "brooks"
+palegis_bio_id = "1087"
+palegis_name = "Michele Brooks"
+party = "R"
+role = "prime"
+seq = 1

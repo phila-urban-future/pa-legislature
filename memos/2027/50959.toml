@@ -2,6 +2,7 @@ chamber = "house"
 circulated_date = "2026-12-14"
 circulated_to = "All House Members"
 circulated_utc = "2026-12-14T18:21:00Z"
+last_updated_utc = "2026-12-15T17:34:00Z"
 memo_id = "50959"
 prime_sponsor = "webster"
 session_year = "2027"
@@ -24,3 +25,12 @@ palegis_name = "Joe Webster"
 party = "D"
 role = "prime"
 seq = 0
+
+[[sponsors]]
+district = "148"
+member_id = "griffin_shelley"
+palegis_bio_id = "2072"
+palegis_name = "Megan Griffin-Shelley"
+party = "D"
+role = "prime"
+seq = 1
