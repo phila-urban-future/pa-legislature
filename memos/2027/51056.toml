@@ -1,0 +1,26 @@
+chamber = "house"
+circulated_date = "2026-12-16"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-16T20:45:00Z"
+memo_id = "51056"
+prime_sponsor = "kutz"
+session_year = "2027"
+text = """
+In the near future, I plan to reintroduce legislation, formerly HB216, which would increase the penalties for making a false claim against the commonwealth’s Medical Assistance Program under section 1407 of the Human Services Code.
+
+The bill provides that knowingly submitting, or causing the submission of, a fraudulent claim constitutes a felony of the second-degree when the amount of the fraudulent claim is $100,000 or more.
+
+If the amount of the fraudulent claim is at least $2,000 but less than $100,000, the offense constitutes a third-degree felony.
+
+If the amount of the fraudulent claim is $2,000 or less, the offense constitutes a third-degree misdemeanor. This legislation is based on Grand Jury Recommendations from 2019."""
+title = "Grand Jury Recommendations for MA Fraud"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51056"
+
+[[sponsors]]
+district = "87"
+member_id = "kutz"
+palegis_bio_id = "1955"
+palegis_name = "Thomas Kutz"
+party = "R"
+role = "prime"
+seq = 0

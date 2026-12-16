@@ -1,0 +1,54 @@
+chamber = "senate"
+circulated_date = "2026-12-16"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-16T18:13:00Z"
+memo_id = "51043"
+prime_sponsor = "phillips_hill"
+session_year = "2027"
+text = """
+In the near future, we plan to introduce legislation to strengthen oversight, accountability, and fiscal integrity within Pennsylvania’s Medicaid home and community-based services (HCBS) programs.
+
+Pennsylvania’s home care programs were designed to help our most vulnerable seniors and residents with severe disabilities live with dignity in their own homes rather than in institutional care. However, recent congressional hearings, payment suspensions by the Ohio Department of Medicaid, and investigative reporting by
+
+The Daily Wire
+
+have exposed serious concerns about how our own Commonwealth approves, monitors, and pays for personal care services. A lack of appropriate oversight can allow systemic abuse to flourish at the expense of taxpayers and individuals who are truly needy.
+
+Unlike other states, Pennsylvania currently places no statutory cap on the number of daily home care hours a recipient may be approved for, nor does it place adequate guardrails on arrangements where relatives are paid to care for family members living in the same household. According to the investigation, some households are billing taxpayers for 16 to 24 hours of continuous personal care per day which is generating up to $180,000 a year per household in tax-free Medicaid reimbursements for simply living in that house. In other reported instances, family members living in the same or adjacent residences have secured separate, full-time caregiver authorizations for each parent, billing the Commonwealth hundreds of thousands of dollars annually for overlapping domestic tasks like cooking and cleaning.
+
+When state oversight fails to distinguish between genuine medical need and passive household living, taxpayer dollars are diverted away from legitimate care. To close these loopholes and restore accountability to our home care system, our legislation will enact several commonsense reforms.
+
+First, it will cap reimbursable hours for live-in family caregivers. This would end claims for hours of continuous around the clock paid care by a live-in relative. Second, it would restrict duplicate household billing. The legislation would require consolidated care plans when multiple Medicaid recipients reside in the same household or at immediately adjacent addresses. This would prevent separate full-time caregiver payments for shared domestic tasks such as meal preparation and housekeeping. Finally, it would require the Department of Human Services to perform periodic, unannounced home visits by DHS for live-in family care arrangements to verify the recipient’s functional limitations and to confirm that care is actually being delivered.
+
+Pennsylvania taxpayers deserve assurance that Medicaid funds are reserved strictly for individuals who genuinely require assistance to remain safely at home and caregivers are in fact providing the services for which the Commonwealth is paying.
+
+Please join us in cosponsoring this important legislation to protect program integrity and ensure responsible stewardship of taxpayer dollars."""
+title = "Safeguarding Medicaid Home Care Integrity and Preventing Program Abuse"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51043"
+
+[[sponsors]]
+district = "28"
+member_id = "phillips_hill"
+palegis_bio_id = "1801"
+palegis_name = "Kristin Phillips-Hill"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "36"
+member_id = "jones_tom"
+palegis_bio_id = "1957"
+palegis_name = "Tom Jones"
+party = "R"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "34"
+member_id = "rothman"
+palegis_bio_id = "1733"
+palegis_name = "Greg Rothman"
+party = "R"
+role = "prime"
+seq = 2

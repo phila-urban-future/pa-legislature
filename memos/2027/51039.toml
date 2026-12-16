@@ -1,0 +1,38 @@
+chamber = "house"
+circulated_date = "2026-12-16"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-16T15:38:00Z"
+last_updated_utc = "2026-12-16T15:39:00Z"
+memo_id = "51039"
+prime_sponsor = "madden"
+session_year = "2027"
+text = """
+Under current law, hospitals are required to offer the influenza vaccine during flu season to inpatients age 65 and older prior to discharge. However, the Centers for Disease Control and Prevention (CDC) now identifies adults age 50 and older as being at increased risk for severe illness and complications from influenza.
+
+That’s why we will soon re-introduce legislation to expand Pennsylvania’s current influenza vaccine offering requirement from age 65 and older to individuals age 50 and older.
+
+As individuals age, immune systems naturally weaken, and the likelihood of underlying health conditions—such as diabetes, asthma, and cardiovascular disease—increases. Approximately 60% of adults ages 50–64 live with at least one chronic health condition, while 75% of those age 65 and older have one or more chronic conditions. Expanding the vaccine offering to individuals beginning at age 50 aligns Pennsylvania law with current public health guidance and reflects these realities.
+
+This legislation simply requires that the vaccine be offered; patients will continue to have the right to accept or decline for any reason.
+
+Please join us in sponsoring this important public health initiative."""
+title = "Update Flu Vaccine Offering to Patients 50 and Older (Prior HB 2378)"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51039"
+
+[[sponsors]]
+district = "115"
+member_id = "madden"
+palegis_bio_id = "1753"
+palegis_name = "Maureen Madden"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "198"
+member_id = "parker"
+palegis_bio_id = "1920"
+palegis_name = "Darisha K. Parker"
+party = "D"
+role = "prime"
+seq = 1

@@ -1,0 +1,46 @@
+chamber = "senate"
+circulated_date = "2026-12-16"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-16T19:53:00Z"
+memo_id = "51045"
+prime_sponsor = "martin"
+session_year = "2027"
+text = """
+In the near future, we will introduce a resolution designating the week of January 31 through February 6, 2027, as “Catholic Schools Week” in Pennsylvania. This year’s theme is “Catholic Schools: Communities of Hope and Joy.”
+
+This year marks the 175th anniversary of the Catholic school system, which began in Philadelphia and has played a vital role in educating generations of students in communities throughout our Commonwealth.
+
+Today, approximately 1.7 million students are enrolled in Catholic elementary and secondary schools nationwide, including nearly 140,000 students enrolled in Pennsylvania. Parents that choose Catholic schools repeatedly cite high academic standards, a safe school environment, and values-added education as the reasons for their choice. Data shows that 99% of Catholic school students graduate and 96% continue to college.
+
+Catholic schools instill a strong sense of values, self-esteem, confidence and leadership skills in their students and remain an important part of communities across the Commonwealth.
+
+Please join us in co-sponsoring this important resolution."""
+title = "Resolution Designating January 31 through February 6, 2027, as “Catholic Schools Week” in Pennsylvania"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51045"
+
+[[sponsors]]
+district = "13"
+member_id = "martin"
+palegis_bio_id = "1763"
+palegis_name = "Scott Martin"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "5"
+member_id = "picozzi"
+palegis_bio_id = "2036"
+palegis_name = "Joe Picozzi"
+party = "R"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "37"
+member_id = "robinson"
+palegis_bio_id = "1924"
+palegis_name = "Devlin Robinson"
+party = "R"
+role = "prime"
+seq = 2

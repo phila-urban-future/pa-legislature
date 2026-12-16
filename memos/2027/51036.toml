@@ -1,0 +1,34 @@
+chamber = "house"
+circulated_date = "2026-12-16"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-16T15:19:00Z"
+last_updated_utc = "2026-12-16T15:20:00Z"
+memo_id = "51036"
+prime_sponsor = "hanbidge"
+session_year = "2027"
+text = """
+Despite being helpful to patients at the end of life, blood transfusions for hospice patients with blood cancer are not reimbursed by Medicare. Because currently established Medicare reimbursement rates do not cover transfusion costs, many patients with blood cancer at the end of life are unable to transition to hospice for their care needs. Lack of transfusion coverage for patients with blood cancers in hospice can decrease both quality of care and quality of life, limits family resources, and increases cost burdens for families.
+
+For these reasons, we are introducing a resolution to urge Congress to establish policies to provide greater access to blood transfusions for hospice patients. Congress should consider bipartisan legislation already introduced, which creates an alternative reimbursement model that covers blood transfusions separately from Medicare's current per diem rate.
+
+Individuals with blood cancer deserve to receive the quality care they need. Please join us in urging Congress to take action to establish policies that would provide greater access to blood transfusions for hospice patients."""
+title = "Urging Congress to Provide Greater Access to Blood Transfusions for Hospice Patients"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51036"
+
+[[sponsors]]
+district = "61"
+member_id = "hanbidge"
+palegis_bio_id = "1834"
+palegis_name = "Liz Hanbidge"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "194"
+member_id = "khan"
+palegis_bio_id = "1983"
+palegis_name = "Tarik Khan"
+party = "D"
+role = "prime"
+seq = 1

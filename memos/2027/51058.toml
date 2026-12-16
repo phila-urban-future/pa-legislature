@@ -1,0 +1,33 @@
+chamber = "house"
+circulated_date = "2026-12-16"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-16T20:51:00Z"
+memo_id = "51058"
+prime_sponsor = "waxman"
+session_year = "2027"
+text = """
+The increased presence and enforcement activities of U.S. Immigration and Customs Enforcement (ICE) have left many Pennsylvanians fearful. These concerns have been intensified by recent tragedies involving ICE that resulted in the deaths of two U.S. citizens, Renée Nicole Good and Alex Jeffrey Pretti. At the same time, under current law, individuals with prior federal or state law enforcement experience can bypass standard training requirements by applying for a training waiver when seeking employment as a police officer.
+
+To address this, we are introducing legislation to establish a formal review process for ICE agents seeking to transfer to any law enforcement agency in Pennsylvania. This process will mirror the framework created under existing state law for individuals seeking employment with a school and would require a comprehensive review of records, including disciplinary actions, use-of-force complaints, and any pending or completed investigations. The review would be conducted by the Municipal Police Officers’ Education and Training Commission, adding an additional layer of oversight to ensure that future law enforcement hires meet the highest professional and ethical standards.
+
+We urge you to support this important and timely piece of legislation. Help to strengthen accountability and uphold the values of our Commonwealth."""
+title = "Reviewal Process for ICE Agents Transferring to Law Enforcement Agencies"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51058"
+
+[[sponsors]]
+district = "182"
+member_id = "waxman"
+palegis_bio_id = "1981"
+palegis_name = "Ben Waxman"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "192"
+member_id = "cephas"
+palegis_bio_id = "1759"
+palegis_name = "Morgan Cephas"
+party = "D"
+role = "prime"
+seq = 1
