@@ -26,7 +26,7 @@ const rows = list.map((m) => {
   people[key] ??= { name: (lead?.member_id && members.get(lead.member_id)?.full_name) || lead?.palegis_name || key, party: lead?.party ?? "", chamber: m.chamber, district: lead?.district ?? "", id: lead?.member_id ?? "", region };
   const t = topics.get(m.memo_id);
   const tags = !t ? [] : [...(t.housing ? ["housing", `housing:${t.housing}`] : []), ...(t.urb ? ["urbanism", `urbanism:${t.urb}`] : []), `area:${t.area}`];
-  return { d: m.circulated_date, c: m.chamber, k: key, x: mixOf(m), a: t?.area ?? "", t: tags, r: region, s: m.sponsors.length, i: m.introduced_as ? 1 : 0 };
+  return { m: m.memo_id, d: m.circulated_date, c: m.chamber, k: key, x: mixOf(m), a: t?.area ?? "", t: tags, r: region, s: m.sponsors.length, i: m.introduced_as ? 1 : 0 };
 });
 const areaNames: Record<string, string> = {};
 for (const t of topics.values()) if (t.area !== "ceremonial" && t.area !== "other") areaNames[t.area] = t.areaName;
@@ -37,7 +37,7 @@ for (const r of rows) if (r.r) regionN.set(r.r, (regionN.get(r.r) ?? 0) + 1);
 const regions = [...regionN.entries()].sort((a, b) => b[1] - a[1]);
 const hasTopics = topics.size > 0;
 const days = [...new Set(rows.map((r) => r.d))].sort();
-const payload = { base, rows, people, areaNames, housing: HOUSING, urbanism: URBANISM, colors: COLORS, mixLegend: MIX_LEGEND };
+const payload = { base, session, rows, people, areaNames, housing: HOUSING, urbanism: URBANISM, colors: COLORS, mixLegend: MIX_LEGEND };
 ---
 <Layout title="Memos: the session so far" description="Pennsylvania co-sponsorship memos for the session so far, by issue, region and the members circulating them.">
   <h1>Co-sponsorship memos</h1>
@@ -67,7 +67,10 @@ const payload = { base, rows, people, areaNames, housing: HOUSING, urbanism: URB
       <select name="party" aria-label="Party of the circulating member"><option value="">Any party</option><option value="D">Democrat</option><option value="R">Republican</option></select>
       <button type="button" id="sreset" class="reset">Clear filters</button>
     </form>
-    <p class="small muted" id="ssummary" aria-live="polite"></p>
+    <div class="sbar">
+      <p class="small muted" id="ssummary" aria-live="polite"></p>
+      <button type="button" class="mdl" id="sdl">Download these memos as CSV</button>
+    </div>
 
     <div class="mdash">
       <div class="stats" id="snums"></div>
@@ -109,7 +112,7 @@ const payload = { base, rows, people, areaNames, housing: HOUSING, urbanism: URB
     const f = document.getElementById("sf");
     if (!src || !f) return;
     const D = JSON.parse(src.textContent);
-    const { base, rows, people, areaNames, housing, colors, mixLegend } = D;
+    const { base, session, rows, people, areaNames, housing, colors, mixLegend } = D;
     const names = ["topic", "region", "chamber", "party"];
     const el = (n) => f.elements[n];
     const val = (n) => (el(n) ? el(n).value : "");
@@ -164,6 +167,9 @@ const payload = { base, rows, people, areaNames, housing: HOUSING, urbanism: URB
       if (val("party")) parts.push(val("party") === "D" ? "Democrats circulating" : "Republicans circulating");
       document.getElementById("ssummary").textContent = parts.length ? `Showing ${sel.length.toLocaleString()} of ${rows.length.toLocaleString()} memos: ${parts.join(" · ")}` : `Showing all ${rows.length.toLocaleString()} memos.`;
       document.getElementById("sreset").hidden = !parts.length;
+      const dl = document.getElementById("sdl");
+      dl.disabled = !sel.length; dl.textContent = `Download ${parts.length ? "these" : "all"} ${sel.length.toLocaleString()} memos as CSV`;
+      dl.dataset.parts = JSON.stringify(parts);
 
       // Leaderboard
       const by = new Map();
@@ -238,14 +244,28 @@ const payload = { base, rows, people, areaNames, housing: HOUSING, urbanism: URB
       f.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     render(false);
+    const dl = document.getElementById("sdl");
+    dl.addEventListener("click", async () => {
+      const ids = rows.filter((r) => pass(r)).sort((a, b) => b.d.localeCompare(a.d)).map((r) => r.m);
+      const label = dl.textContent; dl.disabled = true; dl.textContent = "Preparing…";
+      try { await window.downloadMemoCsv(`${base}/memos/${session}.csv`, ids, window.memoCsvName(session, JSON.parse(dl.dataset.parts))); dl.textContent = label; }
+      catch (e) { dl.textContent = "Download failed. Try again"; }
+      dl.disabled = false;
+    });
     })();
   </script>
+  <script is:inline src={`${base}/memo-csv.js`}></script>
 </Layout>
 <style is:global>
   .lede { font-size: 1.05rem; max-width: 760px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
   @media (min-width: 700px) { .filters { position: sticky; top: 0; z-index: 2; background: var(--bg, #fff); padding: 8px 0; } }
   .filters select { padding: 6px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--card); max-width: 100%; }
+  .sbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 8px; }
+  .sbar p { margin: 0; }
+  .mdl { font: inherit; font-size: 0.9rem; padding: 5px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--card); color: var(--accent); cursor: pointer; }
+  .mdl:hover:not(:disabled) { background: var(--accent); color: #fff; }
+  .mdl:disabled { opacity: 0.5; cursor: default; }
   .reset { font: inherit; font-size: 0.9rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
   .reset:hover { border-color: var(--accent); color: var(--accent); }
   .mdash h2 { margin: 30px 0 4px; }
