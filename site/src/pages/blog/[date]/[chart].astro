@@ -1,0 +1,116 @@
+---
+// One share card from a blog post, on a page of its own: the image, what it counts, the memos behind it as of the
+// post's date, and links to the live numbers. Downloads come last. The cards and their rules are in lib/blogcards.ts.
+import Layout from "../../../layouts/Layout.astro";
+import { posts, weekday } from "../../../lib/blog";
+import { cardsFor } from "../../../lib/blogcards";
+import { cap, fmtDate, getStore, memos as allMemos } from "../../../lib/data";
+import { memoTopics } from "../../../lib/topics";
+
+export function getStaticPaths() {
+  return posts().flatMap((post) => cardsFor(post.date).map((card) => ({ params: { date: post.date, chart: card.slug }, props: { post, slug: card.slug } })));
+}
+const { post, slug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const cards = cardsFor(post.date);
+const i = cards.findIndex((c) => c.slug === slug);
+const card = cards[i];
+const prev = cards[i - 1], next = cards[i + 1];
+const src = `${base}/blog/${post.date}/${card.slug}.png`;
+const session = post.memos[0].session_year;
+const topics = await memoTopics();
+const { members } = getStore();
+const through = allMemos().filter((m) => m.session_year === session && m.circulated_date <= post.date);
+const matched = card.match ? through.filter((m) => card.match!(m, topics.get(m.memo_id))) : [];
+const LIST_MAX = 150;
+const lead = (m: (typeof through)[number]) => m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
+const who = (m: (typeof through)[number]) => { const l = lead(m); return (l?.member_id && members.get(l.member_id)?.full_name) || l?.palegis_name || ""; };
+const both = (m: (typeof through)[number]) => { const p = new Set(m.sponsors.map((s) => s.party)); return p.has("D") && p.has("R"); };
+const day = weekday(post.date);
+const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
+---
+<Layout title={`${card.label}, through ${day}`} description={`${card.about} Co-sponsorship memos through ${day}, ${post.date.slice(0, 4)}.`} image={`/blog/${post.date}/${card.slug}`}>
+  <p class="small muted"><a href={`${base}/blog/`}>Blog</a> · <a href={`${base}/blog/${post.date}/`}>{day}, {post.date.slice(0, 4)}</a></p>
+  <h1>{card.label}</h1>
+  <p class="lede">{card.about} Memos circulated through {fmtDate(post.date)}, as charted for the <a href={`${base}/blog/${post.date}/`}>{day} post</a>.</p>
+
+  <div class="chartpage">
+    <figure class="chartpage__fig">
+      <img src={src} alt={`${card.label}: co-sponsorship memos through ${day}`} width="1080" height="1350" />
+      <figcaption class="small muted">Source: palegis.us. Chart by the Center for Philadelphia&rsquo;s Urban Future. Free to share with credit.</figcaption>
+    </figure>
+
+    <div class="chartpage__side">
+      <h2>See it live</h2>
+      <p class="small muted">This chart is a snapshot. The live views keep counting as new memos come in.</p>
+      <ul class="live">{card.live.map((l) => <li><a href={`${base}${l.href}`}>{l.label} →</a></li>)}</ul>
+
+      {prev || next ? <nav class="cardnav small">
+        {prev ? <a href={`${base}/blog/${post.date}/${prev.slug}/`}>← {prev.label}</a> : <span></span>}
+        {next ? <a href={`${base}/blog/${post.date}/${next.slug}/`}>{next.label} →</a> : <span></span>}
+      </nav> : null}
+    </div>
+  </div>
+
+  {card.match ? <>
+    <h2>The memos <span class="muted small">{matched.length.toLocaleString()}</span></h2>
+    <p class="small muted">The memos the site&rsquo;s labels put under this topic, circulated through {fmtDate(post.date)}.{card.approx && <> The chart&rsquo;s own count comes from CPUF&rsquo;s grouping by hand, so it may differ by a few.</>}</p>
+    {matched.length > LIST_MAX
+      ? <p>Too many to list here. Explore them in the <a href={`${base}/memos/stats/`}>session stats</a>, or download the list below.</p>
+      : <div class="table-scroll"><table class="list">
+          <thead><tr><th>Circulated</th><th>Memo</th><th>Circulated by</th><th>Chamber</th></tr></thead>
+          <tbody>{matched.map((m) => (
+            <tr><td style="white-space:nowrap">{fmtDate(m.circulated_date)}</td>
+              <td><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}>{m.title}</a>{both(m) && <span class="chip chip--both" title="Signed by both Democrats and Republicans">D+R</span>}</td>
+              <td>{who(m)} <span class={`party-${lead(m)?.party}`}>{lead(m)?.party}</span> <span class="small muted">· {m.sponsors.length} {m.sponsors.length === 1 ? "signer" : "signers"}</span></td>
+              <td>{cap(m.chamber)}</td></tr>))}
+          </tbody></table></div>}
+  </> : <>
+    <h2>The memos</h2>
+    <p class="small muted">CPUF picked the memos on this chart by hand, and the site has no label that matches them exactly. The live view above shows the wider subject they belong to.</p>
+  </>}
+
+  <h2 class="dl-h">Download</h2>
+  <ul class="dl small">
+    <li><a href={src} download={`${fileBase}.png`}>The chart as an image</a> <span class="muted">(PNG, 1080 × 1350)</span></li>
+    {card.match && matched.length > 0 && <li><button type="button" class="linkish" id="cdl" data-csv={`${base}/memos/${session}.csv`} data-ids={matched.map((m) => m.memo_id).join(",")} data-name={`${fileBase}.csv`}>The {matched.length.toLocaleString()} memos as a spreadsheet</button> <span class="muted">(CSV, with links to each memo)</span></li>}
+    <li><button type="button" class="linkish" id="ccopy">Copy a link to this page</button></li>
+  </ul>
+
+  <script is:inline src={`${base}/memo-csv.js`}></script>
+  <script is:inline>
+    (() => {
+      const dl = document.getElementById("cdl");
+      if (dl) dl.addEventListener("click", async () => {
+        const label = dl.textContent; dl.disabled = true; dl.textContent = "Preparing…";
+        try { await window.downloadMemoCsv(dl.dataset.csv, dl.dataset.ids.split(","), dl.dataset.name); dl.textContent = label; }
+        catch (e) { dl.textContent = "Download failed. Try again"; }
+        dl.disabled = false;
+      });
+      const cp = document.getElementById("ccopy");
+      cp.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(location.href); cp.textContent = "Link copied"; }
+        catch (e) { cp.textContent = location.href; }
+      });
+    })();
+  </script>
+</Layout>
+<style>
+  .lede { font-size: 1.05rem; max-width: 760px; }
+  .chartpage { display: grid; grid-template-columns: minmax(0, 540px) minmax(220px, 1fr); gap: 28px; align-items: start; margin: 18px 0 8px; }
+  .chartpage__fig { margin: 0; }
+  .chartpage__fig img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; }
+  .chartpage__fig figcaption { margin-top: 6px; }
+  .chartpage__side h2 { margin-top: 0; }
+  .live { padding-left: 18px; }
+  .live li { margin: 4px 0; }
+  .cardnav { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .chip--both { margin-left: 6px; padding: 0 7px; background: #FFE587; border: 1px solid #DAB51A; border-radius: 999px; color: #000; font-size: 0.7rem; }
+  h2 { margin-top: 28px; }
+  .dl-h { margin-top: 36px; }
+  .dl { padding-left: 18px; }
+  .dl li { margin: 4px 0; }
+  .linkish { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .linkish:disabled { opacity: 0.6; cursor: default; }
+  @media (max-width: 760px) { .chartpage { grid-template-columns: 1fr; } }
+</style>
