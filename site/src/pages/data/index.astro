@@ -1,7 +1,10 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { getStore } from "../../lib/data";
+import { getStore, memos, sessionLabel } from "../../lib/data";
+import { MEMO_CSV_FIELDS } from "../../lib/memocsv";
 const { bills, members, districts, committees } = getStore();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const memoSessions = [...new Set(memos().map((m) => m.session_year))].sort().reverse();
 const repo = "https://github.com/phila-urban-future/pa-legislature-data";
 ---
 <Layout title="Data">
@@ -16,6 +19,12 @@ const repo = "https://github.com/phila-urban-future/pa-legislature-data";
       {committees.size > 0 && <tr><td><a href={`${repo}/tree/main/committees`}>committees/</a></td><td>standing committee</td><td>{committees.size}</td></tr>}
     </tbody>
   </table>
+  {memoSessions.length > 0 && <>
+    <h2>Downloads</h2>
+    <p>Co-sponsorship memos as a spreadsheet, one row per memo, with its issue, who circulated it and links to the memo here and on palegis.us. To download only some memos, filter the <a href={`${base}/memos/`}>memo list</a> or the <a href={`${base}/memos/stats/`}>session stats</a> by issue or region and use the download button there.</p>
+    <ul>{memoSessions.map((s) => <li><a href={`${base}/memos/${s}.csv`} download>Memos, {sessionLabel(s)} session (CSV)</a> <span class="small muted">· {memos().filter((m) => m.session_year === s).length.toLocaleString()} memos</span></li>)}</ul>
+    <p class="small muted">Columns: {MEMO_CSV_FIELDS.join(", ")}. Issue labels are assigned by rules and reviewed lists, and are sometimes wrong. Updated every time the site is rebuilt.</p>
+  </>}
   <h2>Using it</h2>
   <ul>
     <li>Clone or download the <a href={repo}>repository</a>. Field definitions are in <a href={`${repo}/tree/main/.gitsheets`}>.gitsheets/</a>.</li>

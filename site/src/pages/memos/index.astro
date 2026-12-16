@@ -62,13 +62,17 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
       <select name="mix" aria-label="Signers"><option value="">Any signers</option><option value="both">Both parties</option><option value="R">Republicans only</option><option value="D">Democrats only</option></select>
       <select name="since" aria-label="Circulated"><option value="">Any time</option><option value="1">Last day</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option></select>
     </form>
-    <p class="small muted" id="mcount"></p>
+    <div class="mbar">
+      <p class="small muted" id="mcount"></p>
+      <button type="button" class="mdl" id="mdl" data-csv={`${base}/memos/${session}.csv`} data-session={session}>Download these as CSV</button>
+      <a class="small" href={`${base}/memos/${session}.csv`} download>or every memo this session</a>
+    </div>
     <div class="table-scroll">
       <table class="list" id="memos">
         <thead><tr><th>Circulated</th><th>Memo</th><th>Circulated by</th><th>Chamber</th></tr></thead>
         <tbody>
           {list.map((m) => { const lead = m.sponsors[0]; const more = m.sponsors.length - 1; return (
-            <tr data-chamber={m.chamber} data-party={lead?.party ?? ""} data-mix={mix(m)} data-region={regionOf(m)} data-by={leadName(m)} data-date={m.circulated_date} data-topics={tagsOf(m.memo_id)} data-text={`${m.title} ${m.sponsors.map(name).join(" ")} ${m.text.slice(0, 600)}`.toLowerCase()}>
+            <tr data-id={m.memo_id} data-chamber={m.chamber} data-party={lead?.party ?? ""} data-mix={mix(m)} data-region={regionOf(m)} data-by={leadName(m)} data-date={m.circulated_date} data-topics={tagsOf(m.memo_id)} data-text={`${m.title} ${m.sponsors.map(name).join(" ")} ${m.text.slice(0, 600)}`.toLowerCase()}>
               <td style="white-space:nowrap">{fmtDate(m.circulated_date)}</td>
               <td><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}><b>{m.title}</b></a>{m.introduced_as && <span class="chip tone-active" style="margin-left:6px">Introduced</span>}
                 {(() => { const t = topicOf(m.memo_id); if (!t) return null; const area = t.area !== "other" && t.area !== "ceremonial" ? <button type="button" class="mtag" data-topic={`area:${t.area}`}>{t.areaName}</button> : null;
@@ -100,6 +104,8 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
         r.hidden = !ok; if (ok) n++;
       }
       document.getElementById("mcount").textContent = `${n.toLocaleString()} shown, newest first`;
+      const dl = document.getElementById("mdl");
+      if (dl) { dl.disabled = !n; dl.textContent = `Download ${n === rows.length ? "all" : "these"} ${n.toLocaleString()} as CSV`; }
       if (push) {
         const u = new URLSearchParams();
         for (const k of names) if (el(k) && el(k).value) u.set(k, el(k).value);
@@ -118,7 +124,18 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
       });
     }
     go(false);
+    const dl = document.getElementById("mdl");
+    if (dl) dl.addEventListener("click", async () => {
+      const ids = rows.filter((r) => !r.hidden).map((r) => r.dataset.id);
+      const pick = (n) => (el(n) && el(n).value && el(n).selectedIndex !== undefined ? el(n).selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, "") : "");
+      const parts = [pick("topic"), pick("region"), el("by").value, el("chamber").value, el("party").value, el("mix").value && `signers-${el("mix").value}`, el("since").value && `last-${el("since").value}-days`, el("q").value.trim()];
+      const label = dl.textContent; dl.disabled = true; dl.textContent = "Preparing…";
+      try { await window.downloadMemoCsv(dl.dataset.csv, ids, window.memoCsvName(dl.dataset.session, parts)); dl.textContent = label; }
+      catch (e) { dl.textContent = "Download failed. Try again"; }
+      dl.disabled = false;
+    });
   </script>
+  <script is:inline src={`${base}/memo-csv.js`}></script>
 </Layout>
 <style>
   .lede { font-size: 1.05rem; max-width: 760px; }
@@ -132,5 +149,10 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   .signers { margin-top: 2px; color: var(--muted); }
   .chip--both { margin-left: 6px; padding: 0 7px; background: #FFE587; border-color: #DAB51A; color: #000; font-size: 0.7rem; }
   .mtag--h { color: #1f5f45; } .mtag--u { color: #1e4a7a; }
+  .mbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 8px; }
+  .mbar p { margin: 0; }
+  .mdl { font: inherit; font-size: 0.9rem; padding: 5px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--card); color: var(--accent); cursor: pointer; }
+  .mdl:hover:not(:disabled) { background: var(--accent); color: #fff; }
+  .mdl:disabled { opacity: 0.5; cursor: default; }
   .filters select { padding: 6px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
 </style>
