@@ -54,7 +54,7 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
 
   {card.match ? <>
     <h2>The memos <span class="muted small">{matched.length.toLocaleString()}</span></h2>
-    <p class="small muted">The memos the site&rsquo;s labels put under this topic, circulated through {fmtDate(post.date)}.{card.approx && <> The chart&rsquo;s own count comes from CPUF&rsquo;s grouping by hand, so it may differ by a few.</>}</p>
+    <p class="small muted">The memos the site&rsquo;s labels put under this topic, circulated through {fmtDate(post.date)}. {card.approx ? <>The chart&rsquo;s own count comes from CPUF&rsquo;s grouping by hand, so it may differ by a few.</> : <>Labels are reviewed after a chart is drawn, so this count can differ from the chart&rsquo;s by a few.</>}</p>
     {matched.length > LIST_MAX
       ? <p>Too many to list here. Explore them in the <a href={`${base}/memos/stats/`}>session stats</a>, or download the list below.</p>
       : <div class="table-scroll"><table class="list">
