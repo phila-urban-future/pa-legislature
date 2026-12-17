@@ -1,0 +1,33 @@
+chamber = "house"
+circulated_date = "2026-12-17"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-17T15:11:00Z"
+memo_id = "51072"
+prime_sponsor = "sanchez"
+session_year = "2027"
+text = """
+Currently, acquiring identity affirming documentation in Pennsylvania is difficult and costly. Organizations and local governments that provide Name Change services to help members of their community are often underfunded and understaffed. At the same time, without proper documentation individuals face difficulties traveling, registering for school, and accessing many services.
+
+To address this problem, our bill would establish a grant program to provide money for organizations, counties, and local governments that assist individuals with changing their name to better fit with and affirm their identity. By providing this money to local governments and organizations, we can ensure it is spent by those who know the issues and needs of their community best.
+
+The need within Pennsylvania to address systemic barriers is unmet and growing. With this grant program, we can ensure that some of our most vulnerable residents, including domestic violence victims and members of the LGBTQ+ community, have the support they need and deserve. Please join us in co-sponsoring this important legislation to help to support these individuals throughout our state."""
+title = "Identity Affirming Name Change Assistance Grants"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51072"
+
+[[sponsors]]
+district = "153"
+member_id = "sanchez"
+palegis_bio_id = "1849"
+palegis_name = "Benjamin Sanchez"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "157"
+member_id = "shusterman"
+palegis_bio_id = "1851"
+palegis_name = "Melissa Shusterman"
+party = "D"
+role = "prime"
+seq = 1

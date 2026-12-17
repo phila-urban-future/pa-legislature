@@ -1,0 +1,33 @@
+chamber = "house"
+circulated_date = "2026-12-17"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-17T15:05:00Z"
+memo_id = "51069"
+prime_sponsor = "sanchez"
+session_year = "2027"
+text = """
+Currently, to be granted a legal name change in Pennsylvania, one of the many steps an applicant must take is to submit a petition to the Court of Common Pleas. Part of this requirement is to publish a notification of their intended name change in at least two newspapers circulated in their county. This process creates an unnecessary barrier for many who seek this change as publication alone can be quite costly. This process was once used, before the age of the internet, to allow for creditors and other collectors to stay informed in the instances that someone was trying to elude their financial duties. It is now an antiquated requirement as court records are publicly accessible, and searchable, through online portals. Publicizing the name change also creates a potentially dangerous situation for domestic violence victims who often need these documents in order to remain safe, but by publicizing could actually put them in real harm of being found by their assailant.
+
+Our legislation aims to address this issue by eliminating the notification requirement and by sealing name change files automatically if the individual requesting the name change is doing so to affirm their gender identity or because they were a victim of domestic violence.
+
+As elected officials, we must constantly be prepared to recognize and re-evaluate how our laws impact different communities. Please join us in co-sponsoring this commonsense legislation to update this outdated law."""
+title = "Reforming Name Change Procedures"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51069"
+
+[[sponsors]]
+district = "153"
+member_id = "sanchez"
+palegis_bio_id = "1849"
+palegis_name = "Benjamin Sanchez"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "152"
+member_id = "guenst"
+palegis_bio_id = "1913"
+palegis_name = "Nancy Guenst"
+party = "D"
+role = "prime"
+seq = 1

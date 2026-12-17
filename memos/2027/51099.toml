@@ -1,0 +1,51 @@
+chamber = "house"
+circulated_date = "2026-12-17"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-17T21:11:00Z"
+memo_id = "51099"
+prime_sponsor = "mcneill"
+session_year = "2027"
+text = """
+The cost of insulin has tripled in recent years, creating significant financial challenges for many individuals trying to obtain this vital medication. As people struggle with the rising prices, there have been increasing reports of severe health complications and even deaths due to insulin rationing. No one should have to choose between paying their mortgage or rent and obtaining essential medicine.
+
+To address this issue, we will introduce legislation to establish $0 cost-sharing for insulin products. Insulin was meant to be an accessible drug, and our legislation aims to achieve that goal. Twenty-nine states and the District of Columbia have already implemented caps on insulin copayments, including New York which has $0 cost-sharing. In 2022, Congress passed the Inflation Reduction Act, which capped insulin prices, but only for Medicare recipients. We must ensure equitable access to this lifesaving drug for every Pennsylvania resident.
+
+Please join us in cosponsoring this legislation to help Pennsylvania lead the nation in healthcare accessibility."""
+title = "Establishing $0 Cost-Sharing for Insulin"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51099"
+
+[[sponsors]]
+district = "133"
+member_id = "mcneill"
+palegis_bio_id = "1793"
+palegis_name = "Jeanne McNeill"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "151"
+member_id = "cerrato"
+palegis_bio_id = "1974"
+palegis_name = "Melissa Cerrato"
+party = "D"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "105"
+member_id = "fleming"
+palegis_bio_id = "1960"
+palegis_name = "Justin Fleming"
+party = "D"
+role = "prime"
+seq = 2
+
+[[sponsors]]
+district = "156"
+member_id = "pielli"
+palegis_bio_id = "1975"
+palegis_name = "Chris Pielli"
+party = "D"
+role = "prime"
+seq = 3

@@ -1,0 +1,27 @@
+chamber = "house"
+circulated_date = "2026-12-17"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-17T18:01:00Z"
+last_updated_utc = "2026-12-17T18:02:00Z"
+memo_id = "51085"
+prime_sponsor = "heffley"
+session_year = "2027"
+text = """
+In the near future, I will be reintroducing legislation preventing artificially-generated voices from being used for political campaign purposes.
+
+The reality that we face today is that technology can create fake voices that are incredibly close to that of the original subject, and this technology can be used for negatively associated campaign purposes.
+
+My legislation prohibits this practice and establishes penalties.
+
+I hope you will join me in co-sponsoring this legislation."""
+title = "Barring Artificially-Generated Voices for Campaign Purposes"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51085"
+
+[[sponsors]]
+district = "122"
+member_id = "heffley"
+palegis_bio_id = "1211"
+palegis_name = "Doyle Heffley"
+party = "R"
+role = "prime"
+seq = 0

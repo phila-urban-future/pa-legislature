@@ -1,0 +1,39 @@
+chamber = "senate"
+circulated_date = "2026-12-17"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-17T17:31:00Z"
+memo_id = "51081"
+prime_sponsor = "kearney"
+session_year = "2027"
+text = """
+We will soon reintroduce legislation to address the growing safety risk of extreme heat for workers throughout Pennsylvania.
+
+Summers are getting hotter, and Pennsylvania’s workers are confronting longer, more intense heat waves, rising humidity, and nights that no longer bring relief. These conditions significantly increase the risk of heat-related illness and injury, especially for those working outdoors or in environments without adequate air conditioning. If not treated properly, excessive heat can cause a range of health issues, from heat cramps to heat stroke, and heat-related illnesses can even be fatal. Excessive heat can impair brain function and slow reaction times, leading to more workplace incidents such as falls, or vehicle and machinery accidents that may not be reported as heat related.
+
+Simple steps—like shaded breaks, gradual acclimatization, and access to cool water—can greatly reduce heat risks. When widely adopted, these practices protect outdoor workers from heat-related illness and injury. Unfortunately, federal efforts to establish standards to protect workers from heat hazards have stalled. As such, Pennsylvania must act to adopt state-level protections.
+
+This legislation will provide guidelines for heat injury and illness prevention plans that employers and workers will follow to mitigate the risk of extreme heat. Plans will provide for drinking water, break areas, and other as-needed measures when temperatures hit the 80s, and more active monitoring and regular breaks for extended work past 90+ degrees.
+
+Let’s not leave hard-working Pennsylvanians high and dry. Please join us in this effort to keep all workplaces safe and productive.
+
+Previous sponsors include: Sens. Hughes, Fontana, Collett, Kane, Tartaglione, Cappelletti, Haywood, Comitta, Costa, Vogel, Schwank, and Saval."""
+title = "Worker Protections for Extreme Heat"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51081"
+
+[[sponsors]]
+district = "26"
+member_id = "kearney"
+palegis_bio_id = "1800"
+palegis_name = "Timothy Kearney"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "45"
+member_id = "pisciottano"
+palegis_bio_id = "1900"
+palegis_name = "Nick Pisciottano"
+party = "D"
+role = "prime"
+seq = 1

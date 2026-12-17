@@ -1,0 +1,40 @@
+chamber = "senate"
+circulated_date = "2026-12-17"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-17T17:33:00Z"
+last_updated_utc = "2026-12-17T17:39:00Z"
+memo_id = "51082"
+prime_sponsor = "ward_judy"
+session_year = "2027"
+text = """
+We are reintroducing Senate Bill 534 of the 2025-26 session, which increases the monthly pension amounts for the Blind Veterans Pension Program and the Amputee and Paralyzed Veterans Pension Program.
+
+Under current law, Pennsylvania veterans who suffered service-connected injuries or diseases that resulted in loss of vision, paralysis or the loss of two or more extremities are eligible to receive a pension of $150 per month. Our bill would increase this pension payment to $180 per month for both programs.
+
+Unfortunately, these two vital veterans’ pension programs have not received any increase since 1999. We believe a modest increase of $30 per month is the least we can do for our veterans who have served and sacrificed for our country.
+
+As of November 30, 2026, the Blind Veterans Pension Program benefited 95 individuals, while the Amputee and Paralyzed Veterans Pension Program served 2,512 individuals.
+
+Co-sponsors of Senate Bill 534 were Senators Brooks, Tartaglione, Fontana, Kane, Stefano, Argall, Baker, Schwank, Hutchinson, Mastriano and Miller.
+
+Please join us in co-sponsoring this important legislation to benefit our veterans."""
+title = "Pension Enhancement for Blind, Amputee and Paralyzed Veterans"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51082"
+
+[[sponsors]]
+district = "30"
+member_id = "ward_judy"
+palegis_bio_id = "1683"
+palegis_name = "Judy Ward"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "37"
+member_id = "robinson"
+palegis_bio_id = "1924"
+palegis_name = "Devlin Robinson"
+party = "R"
+role = "prime"
+seq = 1
