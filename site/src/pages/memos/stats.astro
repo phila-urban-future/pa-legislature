@@ -8,6 +8,7 @@ import { fmtDate, getStore, memos, sessionLabel } from "../../lib/data";
 import { regionGroup } from "../../lib/regions";
 import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
 import { COLORS, MIX_LEGEND } from "../../lib/memostats";
+import { CAP_CREDIT, capMemo, capName, capSubs, capTopics } from "../../lib/cap";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const all = memos();
@@ -26,7 +27,8 @@ const rows = list.map((m) => {
   people[key] ??= { name: (lead?.member_id && members.get(lead.member_id)?.full_name) || lead?.palegis_name || key, party: lead?.party ?? "", chamber: m.chamber, district: lead?.district ?? "", id: lead?.member_id ?? "", region };
   const t = topics.get(m.memo_id);
   const tags = !t ? [] : [...(t.housing ? ["housing", `housing:${t.housing}`] : []), ...(t.urb ? ["urbanism", `urbanism:${t.urb}`] : []), `area:${t.area}`];
-  return { m: m.memo_id, d: m.circulated_date, c: m.chamber, k: key, x: mixOf(m), a: t?.area ?? "", t: tags, r: region, s: m.sponsors.length, i: m.introduced_as ? 1 : 0 };
+  const l = capMemo(m.memo_id);
+  return { m: m.memo_id, d: m.circulated_date, c: m.chamber, k: key, x: mixOf(m), a: t?.area ?? "", t: tags, p: l ? [l.major, l.sub].filter(Boolean) : [], r: region, s: m.sponsors.length, i: m.introduced_as ? 1 : 0 };
 });
 const areaNames: Record<string, string> = {};
 for (const t of topics.values()) if (t.area !== "ceremonial" && t.area !== "other") areaNames[t.area] = t.areaName;
@@ -37,7 +39,13 @@ for (const r of rows) if (r.r) regionN.set(r.r, (regionN.get(r.r) ?? 0) + 1);
 const regions = [...regionN.entries()].sort((a, b) => b[1] - a[1]);
 const hasTopics = topics.size > 0;
 const days = [...new Set(rows.map((r) => r.d))].sort();
-const payload = { base, session, rows, people, areaNames, housing: HOUSING, urbanism: URBANISM, colors: COLORS, mixLegend: MIX_LEGEND };
+// Temple (CAP) topics used this session, with their subtopics, busiest topic first.
+const capN = new Map<string, number>();
+for (const r of rows) for (const c of r.p) capN.set(c, (capN.get(c) ?? 0) + 1);
+const capGroups = [...capTopics().values()].filter((t) => t.code === t.major && capN.get(t.code)).sort((a, b) => capN.get(b.code)! - capN.get(a.code)!)
+  .map((t) => ({ code: t.code, name: t.name, n: capN.get(t.code)!, subs: capSubs(t.code).filter((x) => capN.get(x.code)).map((x) => ({ code: x.code, name: x.name, n: capN.get(x.code)! })) }));
+const capNames = Object.fromEntries([...capN.keys()].map((c) => [c, capName(c)]));
+const payload = { base, session, rows, people, areaNames, capNames, capMajors: capGroups.map((g) => g.code), housing: HOUSING, urbanism: URBANISM, colors: COLORS, mixLegend: MIX_LEGEND };
 ---
 <Layout title="Memos: the session so far" description="Pennsylvania co-sponsorship memos for the session so far, by issue, region and the members circulating them.">
   <h1>Co-sponsorship memos</h1>
@@ -58,6 +66,13 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
         <optgroup label="Subject area">
           {areas.map((a) => <option value={`area:${a.id}`}>{a.name} ({a.n})</option>)}
         </optgroup>
+      </select>}
+      {capGroups.length > 0 && <select name="cap" aria-label="Temple topic">
+        <option value="">All Temple topics</option>
+        {capGroups.map((g) => <optgroup label={g.name}>
+          <option value={g.code}>All {g.name.toLowerCase()} ({g.n})</option>
+          {g.subs.map((x) => <option value={x.code}>{x.name} ({x.n})</option>)}
+        </optgroup>)}
       </select>}
       {regions.length > 0 && <select name="region" aria-label="Region">
         <option value="">All regions</option>
@@ -93,6 +108,14 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
         <div class="dbars" id="s-housing"></div>
       </>}
 
+      {capGroups.length > 0 && <>
+        <h2>By Temple topic</h2>
+        <p class="small muted">The topic codes political scientists use to compare agendas across states and years. {CAP_CREDIT.text} <a href={CAP_CREDIT.about}>How they are assigned</a> · <a href={CAP_CREDIT.temple}>Temple&rsquo;s Pennsylvania data</a> · <a href={CAP_CREDIT.license}>License</a>. Select a bar to filter by it.</p>
+        <div class="dbars" id="s-cap"></div>
+        <h3 id="s-capsub-h" hidden></h3>
+        <div class="dbars" id="s-capsub"></div>
+      </>}
+
       {regions.length > 0 && <>
         <h2>By region</h2>
         <p class="small muted">Placed by the district of the member who circulated the memo. <a href="https://github.com/phila-urban-future/pa-legislature-data/blob/main/taxonomy/README.md#regional-groups">How the regions are drawn</a>. Select a bar to filter by it.</p>
@@ -112,8 +135,8 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
     const f = document.getElementById("sf");
     if (!src || !f) return;
     const D = JSON.parse(src.textContent);
-    const { base, session, rows, people, areaNames, housing, colors, mixLegend } = D;
-    const names = ["topic", "region", "chamber", "party"];
+    const { base, session, rows, people, areaNames, capNames, capMajors, housing, colors, mixLegend } = D;
+    const names = ["topic", "cap", "region", "chamber", "party"];
     const el = (n) => f.elements[n];
     const val = (n) => (el(n) ? el(n).value : "");
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -123,8 +146,8 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
 
     // Every filter but `skip`, so a chart of issues can still show the other issues while one is picked.
     const pass = (r, skip) => {
-      const tp = val("topic"), rg = val("region"), c = val("chamber"), p = val("party");
-      return (skip === "topic" || !tp || r.t.includes(tp)) && (skip === "region" || !rg || r.r === rg)
+      const tp = val("topic"), cp = val("cap"), rg = val("region"), c = val("chamber"), p = val("party");
+      return (skip === "topic" || !tp || r.t.includes(tp)) && (skip === "cap" || !cp || r.p.includes(cp)) && (skip === "region" || !rg || r.r === rg)
         && (!c || r.c === c) && (!p || people[r.k].party === p);
     };
     const tally = (ms) => MIX.map((k) => ({ key: k, n: ms.filter((m) => m.x === k).length }));
@@ -162,6 +185,7 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
 
       const parts = [];
       if (tp) parts.push(el("topic").selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, ""));
+      if (val("cap")) parts.push(`Temple: ${capNames[val("cap")] ?? val("cap")}`);
       if (rg) parts.push(rg);
       if (val("chamber")) parts.push(val("chamber") === "house" ? "House" : "Senate");
       if (val("party")) parts.push(val("party") === "D" ? "Democrats circulating" : "Republicans circulating");
@@ -184,7 +208,7 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
         if (c.n !== prev) { rank = i + 1; prev = c.n; }
         const p = people[c.k];
         const q = new URLSearchParams({ by: p.name });
-        for (const k of ["topic", "region", "chamber", "party"]) if (val(k)) q.set(k, val(k));
+        for (const k of ["topic", "cap", "region", "chamber", "party"]) if (val(k)) q.set(k, val(k));
         const who = p.id ? `<a href="${base}/members/${esc(p.id)}/">${esc(p.name)}</a>` : esc(p.name);
         const seat = `${p.chamber === "senate" ? "Sen." : "Rep."} ${esc(p.district)}`;
         return `<tr><td class="muted">${rank}</td>
@@ -204,6 +228,20 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
       bars("s-issue", Object.entries(areaNames).map(([id, name]) => ({ label: name, value: `area:${id}`, segs: tally(noTopic.filter((r) => r.a === id)) }))
         .filter((it) => it.segs.some((s) => s.n)).sort((a, b) => b.segs.reduce((x, s) => x + s.n, 0) - a.segs.reduce((x, s) => x + s.n, 0)), "topic", tp);
       bars("s-housing", Object.entries(housing).map(([k, label]) => ({ label, value: `housing:${k}`, segs: tally(noTopic.filter((r) => r.t.includes(`housing:${k}`))) })), "topic", tp);
+
+      // Temple topic chart ignores the Temple filter; once a topic or subtopic is picked, its subtopics get a chart too.
+      const cp = val("cap"), noCap = rows.filter((r) => pass(r, "cap"));
+      bars("s-cap", capMajors.map((c) => ({ label: capNames[c], value: c, segs: tally(noCap.filter((r) => r.p[0] === c)) }))
+        .filter((it) => it.segs.some((s) => s.n)).sort((a, b) => b.segs.reduce((x, s) => x + s.n, 0) - a.segs.reduce((x, s) => x + s.n, 0)), "cap", cp);
+      const major = cp ? (capMajors.includes(cp) ? cp : cp.slice(0, -2)) : "";
+      const subH = document.getElementById("s-capsub-h");
+      if (subH) {
+        const subs = [...new Set(noCap.filter((r) => r.p[0] === major && r.p[1]).map((r) => r.p[1]))];
+        subH.hidden = !major; subH.textContent = major ? `${capNames[major]}, by subtopic` : "";
+        if (major) bars("s-capsub", subs.map((c) => ({ label: capNames[c], value: c, segs: tally(noCap.filter((r) => r.p[1] === c)) }))
+          .sort((a, b) => b.segs.reduce((x, s) => x + s.n, 0) - a.segs.reduce((x, s) => x + s.n, 0)), "cap", cp);
+        else document.getElementById("s-capsub").innerHTML = "";
+      }
 
       // Region chart ignores the region filter.
       const noRegion = rows.filter((r) => pass(r, "region") && r.r);
