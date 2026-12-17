@@ -38,6 +38,8 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
     <p>{list.length.toLocaleString()} memos for the {sessionLabel(session)} session so far: {counts.house} in the House, {counts.senate} in the Senate. {introduced} have been introduced as bills.</p>
     <form class="filters" id="mf" onsubmit="return false">
       <input type="search" name="q" placeholder="Search title, text or sponsor" aria-label="Search memos" />
+      <input type="hidden" name="with" />
+      <button type="button" class="withchip" id="mwith" hidden></button>
       {hasTopics && <select name="topic" aria-label="Topic">
         <option value="">All topics</option>
         <optgroup label="Housing">
@@ -72,7 +74,7 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
         <thead><tr><th>Circulated</th><th>Memo</th><th>Circulated by</th><th>Chamber</th></tr></thead>
         <tbody>
           {list.map((m) => { const lead = m.sponsors[0]; const more = m.sponsors.length - 1; return (
-            <tr data-id={m.memo_id} data-chamber={m.chamber} data-party={lead?.party ?? ""} data-mix={mix(m)} data-region={regionOf(m)} data-by={leadName(m)} data-date={m.circulated_date} data-topics={tagsOf(m.memo_id)} data-text={`${m.title} ${m.sponsors.map(name).join(" ")} ${m.text.slice(0, 600)}`.toLowerCase()}>
+            <tr data-id={m.memo_id} data-chamber={m.chamber} data-party={lead?.party ?? ""} data-mix={mix(m)} data-region={regionOf(m)} data-by={leadName(m)} data-names={m.sponsors.map(name).join("|")} data-date={m.circulated_date} data-topics={tagsOf(m.memo_id)} data-text={`${m.title} ${m.sponsors.map(name).join(" ")} ${m.text.slice(0, 600)}`.toLowerCase()}>
               <td style="white-space:nowrap">{fmtDate(m.circulated_date)}</td>
               <td><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}><b>{m.title}</b></a>{m.introduced_as && <span class="chip tone-active" style="margin-left:6px">Introduced</span>}
                 {(() => { const t = topicOf(m.memo_id); if (!t) return null; const area = t.area !== "other" && t.area !== "ceremonial" ? <button type="button" class="mtag" data-topic={`area:${t.area}`}>{t.areaName}</button> : null;
@@ -88,21 +90,23 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
     const f = document.getElementById("mf");
     const rows = [...document.querySelectorAll("#memos tbody tr")];
     const latest = rows.length ? new Date(rows[0].dataset.date + "T12:00:00").getTime() : 0;
-    const names = ["q", "topic", "region", "by", "chamber", "party", "mix", "since"];
+    const names = ["q", "topic", "region", "by", "with", "chamber", "party", "mix", "since"];
     const el = (n) => f && f.elements[n];
     function go(push) {
       if (!f) return;
       const q = el("q").value.toLowerCase().trim(), c = el("chamber").value, p = el("party").value;
-      const tp = el("topic") ? el("topic").value : "", rg = el("region") ? el("region").value : "", by = el("by").value, mx = el("mix").value, days = Number(el("since").value) || 0;
+      const tp = el("topic") ? el("topic").value : "", rg = el("region") ? el("region").value : "", by = el("by").value, wi = el("with").value ? el("with").value.split("|") : [], mx = el("mix").value, days = Number(el("since").value) || 0;
       let n = 0;
       for (const r of rows) {
         const d = r.dataset;
         const ok = (!c || d.chamber === c) && (!p || d.party === p) && (!mx || d.mix === mx)
-          && (!tp || d.topics.split(" ").includes(tp)) && (!rg || d.region === rg) && (!by || d.by === by)
+          && (!tp || d.topics.split(" ").includes(tp)) && (!rg || d.region === rg) && (!by || d.by === by) && (!wi.length || wi.every((x) => d.names.split("|").includes(x)))
           && (!days || latest - new Date(d.date + "T12:00:00").getTime() < days * 86400000)
           && (!q || q.split(/\s+/).every((w) => d.text.includes(w)));
         r.hidden = !ok; if (ok) n++;
       }
+      const wc = document.getElementById("mwith");
+      wc.hidden = !wi.length; wc.textContent = wi.length ? `Naming ${wi.join(" and ")} ×` : "";
       document.getElementById("mcount").textContent = `${n.toLocaleString()} shown, newest first`;
       const dl = document.getElementById("mdl");
       if (dl) { dl.disabled = !n; dl.textContent = `Download ${n === rows.length ? "all" : "these"} ${n.toLocaleString()} as CSV`; }
@@ -116,6 +120,7 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
       const u = new URLSearchParams(location.search);
       for (const k of names) if (el(k) && u.has(k)) { el(k).value = u.get(k); if (el(k).value !== u.get(k)) el(k).value = ""; }
       f.addEventListener("input", () => go(true));
+      document.getElementById("mwith").addEventListener("click", () => { el("with").value = ""; go(true); });
       document.getElementById("memos").addEventListener("click", (e) => {
         const b = e.target.closest("[data-sponsor],[data-topic]");
         if (!b) return;
@@ -149,6 +154,7 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   .signers { margin-top: 2px; color: var(--muted); }
   .chip--both { margin-left: 6px; padding: 0 7px; background: #FFE587; border-color: #DAB51A; color: #000; font-size: 0.7rem; }
   .mtag--h { color: #1f5f45; } .mtag--u { color: #1e4a7a; }
+  .withchip { font: inherit; font-size: 0.85rem; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 999px; background: var(--card); color: var(--accent); cursor: pointer; }
   .mbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 8px; }
   .mbar p { margin: 0; }
   .mdl { font: inherit; font-size: 0.9rem; padding: 5px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--card); color: var(--accent); cursor: pointer; }
