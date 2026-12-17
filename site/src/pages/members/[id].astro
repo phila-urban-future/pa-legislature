@@ -5,6 +5,7 @@ import { stageOf } from "../../lib/stage";
 import { againstParty } from "../../lib/votes";
 import { VOTE_COLORS } from "../../lib/maps";
 import { STAGES, aisle, byArea, memberSessions } from "../../lib/lawmaking";
+import { durablePairs } from "../../lib/cosponsors";
 
 export function getStaticPaths() {
   return [...getStore().members.values()].map((m) => ({ params: { id: m.member_id }, props: { m } }));
@@ -12,6 +13,8 @@ export function getStaticPaths() {
 interface Props { m: Member }
 const { m } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const durable = durablePairs().pairs.filter((p) => p.mix === "DR" && (p.a === m.member_id || p.b === m.member_id))
+  .map((p) => { const id = p.a === m.member_id ? p.b : p.a; const o = getStore().members.get(id); return { id, name: o?.full_name ?? id, party: (o?.terms ?? []).filter((t) => t.chamber === p.chamber).at(-1)?.party ?? "", up: p.up }; });
 const { sponsoredBy, votesBy } = getStore();
 const sponsored = (sponsoredBy.get(m.member_id) ?? []).sort((a, b) => b.bill.session_year.localeCompare(a.bill.session_year));
 const prime = sponsored.filter((s) => s.role === "prime");
@@ -127,6 +130,8 @@ for (const c of co) { if (!coBySession.has(c.bill.session_year)) coBySession.set
     </div>
     {ac.top.length > 0 && <p class="small">Sponsors on the most bills with them:
       {ac.top.map((p, i) => <>{i > 0 && ", "}<a href={`${base}/members/${p.id}/`}>{p.name}</a> <span class={`party-${p.party}`}>{p.party}</span> ({p.n})</>)}</p>}
+     {durable.length > 0 && <p class="small"><a href={`${base}/bills/partners/`}>Durable partners</a> across the aisle, session after session:
+      {durable.map((p, i) => <>{i > 0 && ", "}<a href={`${base}/members/${p.id}/`}>{p.name}</a> <span class={`party-${p.party}`}>{p.party}</span> ({p.up} sessions)</>)}</p>}
   </>}
 
   <h2>Votes</h2>

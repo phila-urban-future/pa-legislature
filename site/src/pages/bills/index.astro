@@ -7,7 +7,7 @@ const current = sessions[0];
 ---
 <Layout title="Bills">
   <h1>Bills and resolutions</h1>
-  <p class="muted">{bills.length.toLocaleString()} in the record. Filter, then open any bill for its sponsors, roll calls and full history.</p>
+  <p class="muted">{bills.length.toLocaleString()} in the record. Filter, then open any bill for its sponsors, roll calls and full history. See also <a href={`${base}/bills/partners/`}>durable partners</a>: who keeps co-sponsoring bills together, across the aisle.</p>
   <form class="filters" id="filters" onsubmit="return false">
     <input type="search" name="q" placeholder="Search number, title or sponsor" aria-label="Search" />
     <select name="session" aria-label="Session">
