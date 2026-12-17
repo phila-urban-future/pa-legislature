@@ -171,7 +171,11 @@ def main():
 
     path = os.path.join(HERE, "accuracy.csv")
     old = list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
-    write("accuracy.csv", list(acc), [list(r.values()) for r in old + [acc]])
+    fields = list(dict.fromkeys([k for r in old for k in r] + list(acc)))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n", restval="")
+        w.writeheader()
+        w.writerows(old + [acc])
     print(f"{len(bill_out)} bills ({sum(r[4] == 'temple' for r in bill_out)} Temple's own), {len(memo_out)} memos",
           file=sys.stderr)
 

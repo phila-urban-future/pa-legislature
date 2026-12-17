@@ -2,7 +2,8 @@
 import Layout from "../../../layouts/Layout.astro";
 import DistrictMap from "../../../components/DistrictMap.astro";
 import { type Memo, billLabel, cap, fmtDate, getStore, mapForSession, memos, sessionLabel } from "../../../lib/data";
-import { CAP_CREDIT, capBasisText, capMemo, capName } from "../../../lib/cap";
+import CapCredit from "../../../components/CapCredit.astro";
+import { capBasisText, capMemo, capName } from "../../../lib/cap";
 import { COSPONSOR_FILL, PARTY_STROKE, PRIME_FILL, type MapSpec } from "../../../lib/maps";
 
 export function getStaticPaths() {
@@ -36,7 +37,7 @@ const paragraphs = m.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   {m.introduced_as
     ? <p class="note small">Introduced as {bill ? <a href={`${base}/bills/${m.session_year}/${m.introduced_as}/`}>{billLabel(m.introduced_as)}</a> : billLabel(m.introduced_as)}.</p>
     : <p class="small muted">Not introduced as a bill yet.</p>}
-  {temple && <p class="small">Temple topic: <a href={`${base}/memos/?cap=${temple.major}`}>{capName(temple.major)}</a>{temple.sub && <> › <a href={`${base}/memos/?cap=${temple.sub}`}>{capName(temple.sub)}</a></>} <span class="muted">({capBasisText(temple)}; <a href={CAP_CREDIT.about}>about these topics</a>)</span></p>}
+  {temple && <p class="small">Temple topic: <a href={`${base}/memos/?cap=${temple.major}`}>{capName(temple.major)}</a>{temple.sub && <> › <a href={`${base}/memos/?cap=${temple.sub}`}>{capName(temple.sub)}</a></>} <span class="muted">({capBasisText(temple)})</span></p>}
 
   <h2>Sponsors</h2>
   <p class="small muted">{sponsors.length} sponsor{sponsors.length === 1 ? "" : "s"}: {Object.entries(party).map(([p, n]) => <span> <b class={`party-${p}`}>{n} {p}</b></span>)}. palegis lists everyone on a memo as a prime sponsor; the first one circulated it.</p>
@@ -52,6 +53,7 @@ const paragraphs = m.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   <h2>The memo</h2>
   <div class="memo">{paragraphs.map((p) => <p>{p}</p>)}</div>
   <p class="small muted">Text as palegis.us publishes it. <a href={m.url}>Memo on palegis.us</a> · <a href={`https://github.com/phila-urban-future/pa-legislature-data/blob/main/memos/${m.session_year}/${m.memo_id}.toml`}>record</a></p>
+  {temple && <CapCredit />}
 </Layout>
 <style>
   .memo { max-width: 720px; font-size: 1.02rem; }

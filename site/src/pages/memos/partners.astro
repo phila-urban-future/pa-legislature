@@ -110,10 +110,12 @@ const payload = { base, rows, people };
 
     const who = (k) => { const p = people[k]; const n = p.id ? `<a href="${base}/members/${esc(p.id)}/">${esc(p.name)}</a>` : esc(p.name); return `${n} <span class="party-${esc(p.party)}">${esc(p.party)}</span>`; };
     const seat = (k) => { const p = people[k]; return `<span class="small muted">${p.chamber === "senate" ? "Sen." : "Rep."} ${esc(p.district)}</span>`; };
-    // A link to the memo list showing the memos with all of these members on them.
+    // A link to the memo list showing the memos with all of these members on them. The list places a memo by the
+    // region of the member who circulated it, not of anyone on it, so with a region picked the count stands alone.
     const read = (ks, n) => {
+      if (val("region")) return String(n);
       const q = new URLSearchParams({ with: ks.map((k) => people[k].name).join("|") });
-      for (const k of ["topic", "chamber"]) if (val(k)) q.set(k, val(k));
+      for (const k of ["topic", "chamber", "mix"]) if (val(k)) q.set(k, val(k));
       return `<a href="${base}/memos/?${q}">${n}</a>`;
     };
 

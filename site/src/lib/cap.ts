@@ -1,7 +1,8 @@
 // Comparative Agendas Project (CAP) topics, from taxonomy/cap (built by taxonomy/cap/build_cap.py).
 // Temple University's Pennsylvania Policy Database Project coded every bill from 1979 through 2016; bills it
 // coded keep Temple's code, and the rest, with every memo, are a model's guess trained on Temple's codes.
-// Temple's codes are CC BY-NC-SA 4.0, and so is everything built from them: show CAP_CREDIT wherever they appear.
+// Temple's codes are CC BY-NC-SA 4.0, and so is everything built from them: wherever they appear, show the short
+// credit line (CapCredit.astro); the data page and taxonomy/cap/README.md carry the full credit.
 import path from "node:path";
 import { DATA_DIR, readCsv } from "./data";
 
@@ -41,7 +42,8 @@ export function capShort(l: CapLabel): string {
   return !s || /^(General|Other)\b/.test(s) ? capName(l.major) : s;
 }
 /** Temple's own code, a bill's label, or a model guess it scored as likely. A score below 0 is a coin flip. */
-export const capSure = (l: CapLabel) => l.basis === "temple" || l.basis.startsWith("bill:") || (l.score ?? 0) >= 0;
+export const capSure = (l: CapLabel) => l.basis === "temple" || (l.score ?? 0) >= 0;
 export const capBasisText = (l: CapLabel) => l.basis === "temple" ? "Temple's own code"
   : l.basis.startsWith("bill:") ? `from the bill it became, ${l.basis.slice(5).toUpperCase()}`
   : capSure(l) ? "a computer's best match" : "a computer's guess, low confidence";
+// A label inherited from a bill keeps that bill's score, so a weak guess stays marked as one.

@@ -4,7 +4,8 @@ import MemoNav from "../../components/MemoNav.astro";
 import { regionGroup } from "../../lib/regions";
 import { cap, fmtDate, getStore, memos, sessionLabel } from "../../lib/data";
 import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
-import { CAP_CREDIT, capBasisText, capMemo, capName, capShort, capSubs, capSure, capTopics } from "../../lib/cap";
+import CapCredit from "../../components/CapCredit.astro";
+import { capBasisText, capMemo, capName, capShort, capSubs, capSure, capTopics } from "../../lib/cap";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const all = memos();
 const session = all[0]?.session_year;
@@ -102,7 +103,7 @@ const capOf = (id: string) => { const l = capMemo(id); return l ? [l.major, l.su
         </tbody>
       </table>
     </div>
-    {capGroups.length > 0 && <p class="small muted capnote">{CAP_CREDIT.text} A dashed tag is a low-confidence guess. <a href={CAP_CREDIT.about}>How the Temple topics are assigned</a> · <a href={CAP_CREDIT.temple}>Temple&rsquo;s Pennsylvania data</a> · <a href={CAP_CREDIT.license}>License</a></p>}
+    {capGroups.length > 0 && <CapCredit>a dashed tag is a low-confidence guess; </CapCredit>}
   </> : <p class="muted">No memos in the record yet.</p>}
   <script is:inline>
     const f = document.getElementById("mf");
@@ -151,7 +152,7 @@ const capOf = (id: string) => { const l = capMemo(id); return l ? [l.major, l.su
     if (dl) dl.addEventListener("click", async () => {
       const ids = rows.filter((r) => !r.hidden).map((r) => r.dataset.id);
       const pick = (n) => (el(n) && el(n).value && el(n).selectedIndex !== undefined ? el(n).selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, "") : "");
-      const parts = [pick("topic"), pick("cap"), pick("region"), el("by").value, el("chamber").value, el("party").value, el("mix").value && `signers-${el("mix").value}`, el("since").value && `last-${el("since").value}-days`, el("q").value.trim()];
+      const parts = [pick("topic"), pick("cap"), pick("region"), el("with").value.replace(/\|/g, " and "), el("by").value, el("chamber").value, el("party").value, el("mix").value && `signers-${el("mix").value}`, el("since").value && `last-${el("since").value}-days`, el("q").value.trim()];
       const label = dl.textContent; dl.disabled = true; dl.textContent = "Preparing…";
       try { await window.downloadMemoCsv(dl.dataset.csv, ids, window.memoCsvName(dl.dataset.session, parts)); dl.textContent = label; }
       catch (e) { dl.textContent = "Download failed. Try again"; }
@@ -173,7 +174,6 @@ const capOf = (id: string) => { const l = capMemo(id); return l ? [l.major, l.su
   .chip--both { margin-left: 6px; padding: 0 7px; background: #FFE587; border-color: #DAB51A; color: #000; font-size: 0.7rem; }
   .mtag--h { color: #1f5f45; } .mtag--u { color: #1e4a7a; }
   .mtag--cap { color: #5b3f86; } .mtag--cap.is-unsure { border-style: dashed; }
-  .capnote { max-width: 760px; }
   .withchip { font: inherit; font-size: 0.85rem; padding: 4px 10px; border: 1px solid var(--accent); border-radius: 999px; background: var(--card); color: var(--accent); cursor: pointer; }
   .mbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 8px; }
   .mbar p { margin: 0; }

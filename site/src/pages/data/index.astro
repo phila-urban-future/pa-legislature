@@ -26,7 +26,7 @@ const repo = "https://github.com/phila-urban-future/pa-legislature-data";
     <ul>{memoSessions.map((s) => <li><a href={`${base}/memos/${s}.csv`} download>Memos, {sessionLabel(s)} session (CSV)</a> <span class="small muted">· {memos().filter((m) => m.session_year === s).length.toLocaleString()} memos</span></li>)}</ul>
     <p class="small muted">Columns: {MEMO_CSV_FIELDS.join(", ")}. Issue labels are assigned by rules and reviewed lists, and are sometimes wrong. Updated every time the site is rebuilt. The temple_ columns are licensed CC BY-NC-SA 4.0 (below), so a file that keeps them is too.</p>
   </>}
-  <h2>Temple topics</h2>
+  <h2 id="temple-topics">Temple topics</h2>
   <p>Every bill since 2015 and every memo also carries a topic from the <a href={CAP_CREDIT.temple}>Comparative Agendas Project</a>, the codes political scientists use to compare what legislatures work on across states and decades. {CAP_CREDIT.text}</p>
   <ul>
     <li><a href={`${repo}/blob/main/taxonomy/cap/bill_topics.csv`}>Bill topics</a> and <a href={`${repo}/blob/main/taxonomy/cap/memo_topics.csv`}>memo topics</a> (CSV), with <a href={`${repo}/blob/main/taxonomy/cap/topics.csv`}>the code names</a>.</li>

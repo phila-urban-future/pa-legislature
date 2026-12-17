@@ -8,7 +8,8 @@ import { fmtDate, getStore, memos, sessionLabel } from "../../lib/data";
 import { regionGroup } from "../../lib/regions";
 import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
 import { COLORS, MIX_LEGEND } from "../../lib/memostats";
-import { CAP_CREDIT, capMemo, capName, capSubs, capTopics } from "../../lib/cap";
+import CapCredit from "../../components/CapCredit.astro";
+import { capMemo, capName, capSubs, capTopics } from "../../lib/cap";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const all = memos();
@@ -110,10 +111,11 @@ const payload = { base, session, rows, people, areaNames, capNames, capMajors: c
 
       {capGroups.length > 0 && <>
         <h2>By Temple topic</h2>
-        <p class="small muted">The topic codes political scientists use to compare agendas across states and years. {CAP_CREDIT.text} <a href={CAP_CREDIT.about}>How they are assigned</a> · <a href={CAP_CREDIT.temple}>Temple&rsquo;s Pennsylvania data</a> · <a href={CAP_CREDIT.license}>License</a>. Select a bar to filter by it.</p>
+        <p class="small muted">The topic codes political scientists use to compare legislatures across states and decades. Select a bar to filter by it.</p>
         <div class="dbars" id="s-cap"></div>
         <h3 id="s-capsub-h" hidden></h3>
         <div class="dbars" id="s-capsub"></div>
+        <CapCredit />
       </>}
 
       {regions.length > 0 && <>

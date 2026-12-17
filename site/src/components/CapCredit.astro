@@ -1,0 +1,9 @@
+---
+// The short credit line for Temple (CAP) topics, shown wherever they appear. Full credit: the data page.
+import { CAP_CREDIT } from "../lib/cap";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<p class="small muted capcredit">Temple topics: <a href={CAP_CREDIT.temple}>Comparative Agendas Project</a> codes from Temple University, <a href={CAP_CREDIT.license}>CC BY-NC-SA 4.0</a>. Newer bills and all memos are matched by computer; <slot />see <a href={`${base}/data/#temple-topics`}>how</a>.</p>
+<style>
+  .capcredit { max-width: 760px; margin-top: 14px; }
+</style>
