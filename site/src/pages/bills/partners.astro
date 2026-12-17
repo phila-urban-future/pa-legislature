@@ -2,44 +2,47 @@
 // Durable partners: who co-sponsors bills together, session after session, far more than is typical for their party
 // mix. The pairs are worked out in lib/cosponsors.ts; this page writes them into the page and filters in the browser.
 import Layout from "../../layouts/Layout.astro";
-import { getStore, sessionLabel } from "../../lib/data";
-import { durablePairs, MIN_JOINT, RATIO } from "../../lib/cosponsors";
+import CapCredit from "../../components/CapCredit.astro";
+import { sessionLabel } from "../../lib/data";
+import { capName, capTopics } from "../../lib/cap";
+import { durablePairs, pairRows, topicBillCounts, MIN_JOINT, RATIO, TOPIC_MIN } from "../../lib/cosponsors";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const { members } = getStore();
 const { pairs, sessions } = durablePairs();
-const people: Record<string, { name: string; party: Record<string, string> }> = {};
-for (const p of pairs) for (const id of [p.a, p.b]) {
-  if (people[id]) continue;
-  const m = members.get(id);
-  const party: Record<string, string> = {};
-  for (const t of m?.terms ?? []) if (t.party) party[t.chamber] = t.party;
-  people[id] = { name: m?.full_name ?? id, party };
-}
-const rows = pairs.map((p) => ({
-  c: p.chamber, a: p.a, b: p.b, m: p.mix, o: p.o, e: Math.round(p.e * 10) / 10, up: p.up, sv: p.served, now: p.now ? 1 : 0,
-  s: Object.fromEntries(p.sessions.map((x) => [x.s, [x.o, Math.round(x.e * 10) / 10, x.up ? 1 : 0]])),
-}));
+const { rows, people } = pairRows(pairs);
 const nDR = pairs.filter((p) => p.mix === "DR").length;
 const first = sessions[0], last = sessions[sessions.length - 1];
-const payload = { base, rows, people, sessions: sessions.map((s) => [s, sessionLabel(s)]) };
+const billN = topicBillCounts();
+// Plain names for Temple's topics, to read well in a sentence ("bills together on housing"). Temple's own name is
+// the option's tooltip.
+const SHORT: Record<string, string> = {
+  "1": "Taxes and the economy", "5": "Labor and employment", "12": "Crime, courts and family", "14": "Housing and community development",
+  "15": "Banking and commerce", "17": "Science, technology and communications", "19": "International affairs",
+  "20": "State government", "21": "Public lands and water", "24": "Local government",
+};
+const topics = [...capTopics().values()].filter((t) => t.code === t.major && (billN.get(t.code) ?? 0) > 0)
+  .map((t) => ({ code: t.code, name: SHORT[t.code] ?? capName(t.code), temple: capName(t.code), n: billN.get(t.code)! }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+const payload = { base, rows, people, sessions: sessions.map((s) => [s, sessionLabel(s)]), topics };
 ---
 <Layout title="Bills: durable partners" description="Pennsylvania legislators who co-sponsor bills together, across parties, session after session.">
   <h1>Durable partners</h1>
   <p class="lede">Which legislators keep putting their names on the same bills, session after session? Across {sessions.length} sessions of bills ({sessionLabel(first)} to {sessionLabel(last)}), {nDR.toLocaleString()} Democrat–Republican pairs stand out again and again. These are the working relationships that cross the aisle.</p>
-  <p class="small muted">Party pulls hard: two Democrats share far more bills than a Democrat and a Republican do. So each pair is measured against pairs of the same mix in the same chamber and session, taking into account how many bills each member sponsors. A session counts when the pair co-sponsored at least {MIN_JOINT} bills together and at least {RATIO} times the typical number. A pair is durable when 3 or more sessions count, or both sessions count for members who have served together only twice. Resolutions are left out. For the current session, see <a href={`${base}/memos/partners/`}>who is putting out memos together</a>.</p>
+  <p class="small muted">Party pulls hard: two Democrats share far more bills than a Democrat and a Republican do. So each pair is measured against pairs of the same mix in the same chamber and session, taking into account how many bills each member sponsors. A session counts when the pair co-sponsored at least {MIN_JOINT} bills together and at least {RATIO} times the typical number. A pair is durable when 3 or more sessions count, or both sessions count for members who have served together only twice. Resolutions are left out. Pick an issue to see partners on that subject alone: there, a pair is durable when they shared at least {TOPIC_MIN} bills on it, at least {RATIO} times the typical number over all sessions together, in 3 or more different sessions. For the current session, see <a href={`${base}/memos/partners/`}>who is putting out memos together</a>.</p>
 
   <form class="filters" id="df" onsubmit="return false">
+    <select name="topic" aria-label="Issue"><option value="">All bills</option>{topics.map((t) => <option value={t.code} title={`Temple topic: ${t.temple}`}>{t.name} ({t.n.toLocaleString()} bills)</option>)}</select>
     <select name="mix" aria-label="Parties"><option value="DR">Across the aisle</option><option value="DD">Democrats</option><option value="RR">Republicans</option></select>
     <select name="chamber" aria-label="Chamber"><option value="house">House</option><option value="senate">Senate</option></select>
     <label class="small"><input type="checkbox" name="now" checked /> Both still serving</label>
   </form>
   <p class="small muted" id="dsum" aria-live="polite"></p>
+  <div id="dtopic" hidden><CapCredit /></div>
 
   <p class="dkey small">
-    <span><i class="sx sx--up"></i>Session counts: far more joint bills than typical</span>
-    <span><i class="sx sx--in"></i>Served together, but not that session</span>
-    <span><i class="sx sx--out"></i>Not both in the chamber</span>
+    <span><i class="sx sx--up"></i><span id="kup">Session counts: far more joint bills than typical</span></span>
+    <span><i class="sx sx--in"></i><span id="kin">Served together, but not that session</span></span>
+    <span><i class="sx sx--out"></i><span id="kout">Not both in the chamber</span></span>
   </p>
   <div class="dur" id="dlist"></div>
   <p><button type="button" class="reset" id="dmore" hidden>Show all</button></p>
@@ -53,40 +56,60 @@ const payload = { base, rows, people, sessions: sessions.map((s) => [s, sessionL
   <script type="application/json" id="ddata" set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
   <script is:inline>
     (() => {
-      const { base, rows, people, sessions } = JSON.parse(document.getElementById("ddata").textContent);
+      const { base, rows: allRows, people: allPeople, sessions, topics } = JSON.parse(document.getElementById("ddata").textContent);
       const form = document.getElementById("df");
       const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-      const who = (id, c) => `<a href="${base}/members/${esc(id)}/">${esc(people[id].name)}</a> <span class="party-${esc(people[id].party[c] ?? "")}">${esc(people[id].party[c] ?? "")}</span>`;
       const MIX = { DR: "Democrat–Republican pairs", DD: "Democratic pairs", RR: "Republican pairs" };
       const cols = `grid-template-columns:repeat(${sessions.length},22px)`;
-      let all = false;
+      const loaded = { "": { rows: allRows, people: allPeople } };
+      let all = false, data = loaded[""], topic = "";
+      const who = (id, c) => `<a href="${base}/members/${esc(id)}/">${esc(data.people[id].name)}</a> <span class="party-${esc(data.people[id].party[c] ?? "")}">${esc(data.people[id].party[c] ?? "")}</span>`;
       const draw = () => {
         const f = new FormData(form), mix = f.get("mix"), c = f.get("chamber"), now = f.get("now") === "on";
-        const list = rows.filter((r) => r.m === mix && r.c === c && (!now || r.now));
+        const tname = topic ? topics.find((t) => t.code === topic).name : "";
+        const on = topic ? ` on ${tname.toLowerCase()}` : "";
+        const list = data.rows.filter((r) => r.m === mix && r.c === c && (!now || r.now));
         const shown = all ? list : list.slice(0, 25);
-        document.getElementById("dsum").textContent = `${list.length.toLocaleString()} durable ${mix === "DR" ? MIX[mix] : MIX[mix].toLowerCase()} in the ${c === "house" ? "House" : "Senate"}${now ? ", both still serving" : ""}. Most sessions counted come first.`;
+        document.getElementById("dtopic").hidden = !topic;
+        document.getElementById("kup").textContent = topic ? "Shared at least one bill on this issue that session" : "Session counts: far more joint bills than typical";
+        document.getElementById("kin").textContent = topic ? "Both sponsored bills on it, but none together" : "Served together, but not that session";
+        document.getElementById("kout").textContent = topic ? "Not both working on it in the chamber" : "Not both in the chamber";
+        document.getElementById("dsum").textContent = `${list.length.toLocaleString()} durable ${mix === "DR" ? MIX[mix] : MIX[mix].toLowerCase()}${on} in the ${c === "house" ? "House" : "Senate"}${now ? ", both still serving" : ""}. ${topic ? "Most sessions with a shared bill come first." : "Most sessions counted come first."}`;
         document.getElementById("dlist").innerHTML = list.length ? `<div class="dur__row dur__head"><span></span><span class="dur__strip" style="${cols}">${sessions.map(([s, l]) => `<span title="${esc(l)}">’${esc(s.slice(2))}</span>`).join("")}</span><span></span></div>` + shown.map((r) => {
           const strip = sessions.map(([s, l]) => {
             const x = r.s[s];
-            if (!x) return `<i class="sx sx--out" title="${esc(l)}: not both in the ${c}"></i>`;
-            return `<i class="sx ${x[2] ? "sx--up" : "sx--in"}" title="${esc(l)}: ${x[0]} bills together; typical for a pair like this, about ${x[1]}"></i>`;
+            if (!x) return `<i class="sx sx--out" title="${esc(l)}: ${topic ? "not both sponsoring bills on this issue" : "not both in the " + c}"></i>`;
+            return `<i class="sx ${x[2] ? "sx--up" : "sx--in"}" title="${esc(l)}: ${x[0]} bill${x[0] === 1 ? "" : "s"} together${on}; typical for a pair like this, about ${x[1]}"></i>`;
           }).join("");
-          return `<div class="dur__row"><span class="dur__who">${who(r.a, c)} <span class="muted">+</span> ${who(r.b, c)}</span><span class="dur__strip" style="${cols}">${strip}</span><span class="dur__n"><b>${r.o.toLocaleString()}</b> bills together · <b>${(r.o / r.e).toFixed(1)}×</b> typical</span></div>`;
+          return `<div class="dur__row"><span class="dur__who">${who(r.a, c)} <span class="muted">+</span> ${who(r.b, c)}</span><span class="dur__strip" style="${cols}">${strip}</span><span class="dur__n"><b>${r.o.toLocaleString()}</b> bill${r.o === 1 ? "" : "s"} together${on} · <b>${(r.o / r.e).toFixed(1)}×</b> typical</span></div>`;
         }).join("") : `<p class="muted">No durable pairs match.</p>`;
         const more = document.getElementById("dmore");
         more.hidden = list.length <= 25;
         more.textContent = all ? "Show fewer" : `Show all ${list.length.toLocaleString()}`;
         // Bridge builders: members with the most durable partners from the other party, in this chamber.
-        const cross = rows.filter((r) => r.m === "DR" && r.c === c && (!now || r.now));
+        const cross = data.rows.filter((r) => r.m === "DR" && r.c === c && (!now || r.now));
         const n = new Map();
         for (const r of cross) for (const id of [r.a, r.b]) n.set(id, (n.get(id) ?? 0) + 1);
-        const top = [...n.entries()].sort((x, y) => y[1] - x[1] || people[x[0]].name.localeCompare(people[y[0]].name)).slice(0, 10);
-        document.getElementById("bnote").textContent = `Members of the ${c === "house" ? "House" : "Senate"} with the most durable partners from the other party${now ? ", counting only pairs where both are still serving" : ""}.`;
+        const top = [...n.entries()].sort((x, y) => y[1] - x[1] || data.people[x[0]].name.localeCompare(data.people[y[0]].name)).slice(0, 10);
+        document.getElementById("bnote").textContent = `Members of the ${c === "house" ? "House" : "Senate"} with the most durable partners from the other party${on}${now ? ", counting only pairs where both are still serving" : ""}.`;
         document.getElementById("blist").innerHTML = top.length ? top.map(([id, k]) => `<li>${who(id, c)} <span class="muted">· ${k} durable partner${k === 1 ? "" : "s"} across the aisle</span></li>`).join("") : `<li class="muted">None yet.</li>`;
       };
-      form.addEventListener("change", () => { all = false; draw(); });
+      const pick = async (t) => {
+        if (!(t in loaded)) {
+          document.getElementById("dsum").textContent = "Loading…";
+          try { loaded[t] = await (await fetch(`${base}/bills/partners-by-topic/${t}.json`)).json(); }
+          catch { document.getElementById("dsum").textContent = "Couldn’t load that issue. Try again."; return; }
+        }
+        topic = t; data = loaded[t];
+        const u = new URL(location.href);
+        if (t) u.searchParams.set("topic", t); else u.searchParams.delete("topic");
+        history.replaceState(null, "", u);
+        draw();
+      };
+      form.addEventListener("change", (e) => { all = false; if (e.target.name === "topic") pick(e.target.value); else draw(); });
       document.getElementById("dmore").addEventListener("click", () => { all = !all; draw(); });
-      draw();
+      const start = new URLSearchParams(location.search).get("topic") ?? "";
+      if (start && topics.some((t) => t.code === start)) { form.topic.value = start; pick(start); } else draw();
     })();
   </script>
 </Layout>
