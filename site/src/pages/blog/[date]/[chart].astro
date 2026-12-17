@@ -1,9 +1,10 @@
 ---
-// One share card from a blog post, on a page of its own: the image, what it counts, the memos behind it as of the
-// post's date, and links to the live numbers. Downloads come last. The cards and their rules are in lib/blogcards.ts.
+// One share card from a blog post, on a page of its own: the image as posted, the same chart drawn live from the
+// site's data, the memos behind the image as of the post's date, and links to the live numbers. Downloads come last. The cards and their rules are in lib/blogcards.ts.
 import Layout from "../../../layouts/Layout.astro";
 import { posts, weekday } from "../../../lib/blog";
 import { cardsFor } from "../../../lib/blogcards";
+import LiveChart from "../../../components/LiveChart.astro";
 import { cap, fmtDate, getStore, memos as allMemos } from "../../../lib/data";
 import { memoTopics } from "../../../lib/topics";
 
@@ -23,6 +24,9 @@ const { members } = getStore();
 const through = allMemos().filter((m) => m.session_year === session && m.circulated_date <= post.date);
 const matched = card.match ? through.filter((m) => card.match!(m, topics.get(m.memo_id))) : [];
 const LIST_MAX = 150;
+const sessionMemos = allMemos().filter((m) => m.session_year === session);
+const latest = sessionMemos.map((m) => m.circulated_date).sort().at(-1) ?? post.date;
+const live = card.chart(sessionMemos, (id) => topics.get(id));
 const lead = (m: (typeof through)[number]) => m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
 const who = (m: (typeof through)[number]) => { const l = lead(m); return (l?.member_id && members.get(l.member_id)?.full_name) || l?.palegis_name || ""; };
 const both = (m: (typeof through)[number]) => { const p = new Set(m.sponsors.map((s) => s.party)); return p.has("D") && p.has("R"); };
@@ -42,7 +46,7 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
 
     <div class="chartpage__side">
       <h2>See it live</h2>
-      <p class="small muted">This chart is a snapshot. The live views keep counting as new memos come in.</p>
+      <p class="small muted">This chart is a snapshot. <a href="#live">The live version below</a> and these views keep counting as new memos come in.</p>
       <ul class="live">{card.live.map((l) => <li><a href={`${base}${l.href}`}>{l.label} →</a></li>)}</ul>
 
       {prev || next ? <nav class="cardnav small">
@@ -52,8 +56,12 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
     </div>
   </div>
 
+  <h2 id="live">Live: the session so far</h2>
+  <p class="small muted">The same subject, drawn from the site&rsquo;s own labels every time the site updates. {post.date < latest ? <>It counts memos through {fmtDate(latest)}, so it has moved since the chart above.</> : <>No new memos since the chart above.</>}</p>
+  <LiveChart chart={live} through={latest} />
+
   {card.match ? <>
-    <h2>The memos <span class="muted small">{matched.length.toLocaleString()}</span></h2>
+    <h2>The memos in the chart above <span class="muted small">{matched.length.toLocaleString()}</span></h2>
     <p class="small muted">The memos the site&rsquo;s labels put under this topic, circulated through {fmtDate(post.date)}. {card.approx ? <>The chart&rsquo;s own count comes from CPUF&rsquo;s grouping by hand, so it may differ by a few.</> : <>Labels are reviewed after a chart is drawn, so this count can differ from the chart&rsquo;s by a few.</>}</p>
     {matched.length > LIST_MAX
       ? <p>Too many to list here. Explore them in the <a href={`${base}/memos/stats/`}>session stats</a>, or download the list below.</p>
@@ -66,8 +74,8 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
               <td>{cap(m.chamber)}</td></tr>))}
           </tbody></table></div>}
   </> : <>
-    <h2>The memos</h2>
-    <p class="small muted">CPUF picked the memos on this chart by hand, and the site has no label that matches them exactly. The live view above shows the wider subject they belong to.</p>
+    <h2>The memos in the chart above</h2>
+    <p class="small muted">CPUF picked the memos on this chart by hand, and the site has no label that matches them exactly. The live chart shows the nearest subject the site does label.</p>
   </>}
 
   <h2 class="dl-h">Download</h2>

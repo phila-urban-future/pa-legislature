@@ -16,3 +16,9 @@ Put a post's charts in `public/blog/<date>/` as PNGs named for the chart (`housi
 Each one gets its own page at `/blog/<date>/<chart>/`, with the memos behind it, links to the live numbers and
 downloads. The names it knows, their titles and the rule that finds each chart's memos are in `src/lib/blogcards.ts`;
 a PNG with a name not listed there isn't shown. When you draw a new kind of chart, add it there.
+
+Each chart page also draws a **live version** of its chart from the site's own data (`components/LiveChart.astro`),
+rebuilt every time the site updates. The posted PNG stays as it was. The live chart uses only labels the site
+has: the subject areas, PA Housing Votes' housing and urbanism kinds, Temple's energy subtopics, and keyword
+searches for AI and data centers. Memo titles stand in for the short names written by hand. A new kind of chart
+needs a `chart` entry in `blogcards.ts` too.
