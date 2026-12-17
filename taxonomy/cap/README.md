@@ -1,0 +1,63 @@
+# Comparative Agendas Project topics (Temple University)
+
+**This folder is licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), not CC BY like the rest of the repository.** It is built from Temple University's Pennsylvania topic codes, which are published under that license. See [`LICENSE.md`](LICENSE.md).
+
+The [Comparative Agendas Project](https://comparativeagendas.net/) (CAP) codes are used by political scientists to compare what governments work on, across countries, states and decades. Under Joseph P. McLaughlin, Temple University's [Pennsylvania Policy Database Project](https://liberalarts.temple.edu/node/65811) coded every Pennsylvania bill and resolution from 1979 through 2016: 21 topics (Energy, Health, Transportation…) and about 220 subtopics (Electricity and Hydroelectricity, Natural Gas and Oil…). This folder carries those codes forward, to newer bills and to co-sponsorship memos, so the site's subjects line up with that research.
+
+The default subject on every bill is still `area_id` in [`../bill_areas.csv`](../bill_areas.csv). It is CC BY, rule-based and owes nothing to this folder, so people who cannot use non-commercial material can leave this folder out.
+
+| File | What it is |
+|---|---|
+| `topics.csv` | The codes and their names, from Temple's [Policy Topics Codebook](https://minio.la.utexas.edu/compagendas/codebookfiles/II._Policy_Topics_Coding_061719_1.pdf). `major` is the topic a code belongs to; topics are their own `major` |
+| `bill_topics.csv` | One row per bill in this repository (2015-16 on): `major`, `subtopic`, `basis`, `score` |
+| `memo_topics.csv` | One row per co-sponsorship memo, the same columns |
+| `accuracy.csv` | One row per build: how often the model agrees with Temple on bills it has not seen |
+| `build_cap.py` | Builds the three label files. `pip install -r taxonomy/cap/requirements.txt`, then `python taxonomy/cap/build_cap.py` |
+
+## Where each label comes from
+
+`basis` says what a row rests on:
+
+- **`temple`**: Temple's own code. 5,363 of the 5,366 bills in the 2015-16 session.
+- **`model:title`**: a guess from the bill's title, for bills from 2017 on.
+- **`model:memo`**: a guess from the memo's title and its first 150 words.
+- **`bill:<id>`**: a memo that has been introduced as a bill takes that bill's label. This applies once that session's bills are loaded.
+
+The guesses come from a simple text model (word and word-pair frequencies, with a linear classifier), trained on Temple's one-line descriptions of its 102,000 coded bills. It looks at words only. It knows nothing about who sponsored a bill or which committee got it. `score` is how far ahead the winning topic was: **0 or more is a confident guess and below 0 is close to a coin flip**. Temple's own codes have no score.
+
+## How much to trust it
+
+Every build first trains the model on 1979–2014 alone and tests it on the 2015-16 session, which it has never seen, against Temple's own codes. In the first pass:
+
+| | Agrees with Temple |
+|---|---|
+| Topic (21) | 89% |
+| Subtopic (about 220) | 76% |
+| Topic, where `score` is 0 or more (89% of bills) | 94% |
+| Topic, where `score` is below 0 | 53% |
+
+About 7% of Temple's 2015-16 subtopic codes are not in its published codebook, so they can't be matched. That accounts for much of the subtopic gap.
+
+**Memos are harder.** They are persuasive letters, not bill descriptions, and Temple never coded any. There is no answer key, so the memo numbers above don't apply. About a quarter of memo labels score below 0, and the site marks those as low confidence. Against lists CPUF picked by hand for its blog charts, the model put 28 of 30 energy-supply memos and 12 of 17 utility-bill memos under Energy.
+
+**The codes have gaps.** The codebook predates data centers and artificial intelligence, so it has no place for them. Property tax relief is split by Temple's own rules: local tax policy (2404), state taxes (107), and senior rebates under elderly assistance (1303).
+
+## Passes
+
+The labels are rebuilt in passes as better evidence comes in:
+
+1. **Bill titles and memo openings** (this pass).
+2. **Bill text**, once it is in the store. It should help the bills whose titles say little, such as "amending the Administrative Code".
+3. **Memos introduced as bills** take the bill's label (`bill:<id>`). The build already does this for any bill that is loaded.
+
+`accuracy.csv` gains a row each time, with a note on what changed, so passes can be compared. A pass that does worse on the held-out test isn't kept.
+
+## Credit
+
+When you use these files, credit both:
+
+> Pennsylvania Policy Database Project, Temple University (Joseph P. McLaughlin, principal investigator). Pennsylvania Bills and Resolutions, 1979–2016. Comparative Agendas Project, https://comparativeagendas.net/pennsylvania. CC BY-NC-SA 4.0.
+>
+> Center for Philadelphia's Urban Future, Pennsylvania General Assembly legislative record: topic labels for 2017 onward and for co-sponsorship memos, built from the above. https://github.com/phila-urban-future/pa-legislature-data. CC BY-NC-SA 4.0.
+
+The CAP master codebook: Jones, Baumgartner, Theriault, Epp, Khandekar and Little (2025), Policy Agendas Project: Codebook, at https://compagendas.la.utexas.edu/pages/master-codebook. See the [CAP copyright and legal page](https://compagendas.la.utexas.edu/pages/Copyright-and-Legal).

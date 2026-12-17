@@ -40,7 +40,7 @@ The rules are not validated by hand yet. `score` is the winning area's vote tota
 
 ## Licenses, and what never goes in this folder's CC BY files
 
-`bill_areas.csv` and everything else here is built by the rules in `rules.py` and is CC BY 4.0. **Nothing in it is trained on, copied from or tuned against labeled data from another project.** The Comparative Agendas Project's Pennsylvania codes (Temple University) are published under CC BY-NC-SA 4.0. If we ever publish a file derived from them, it goes in its own folder, `taxonomy/cap/`, with that license and a notice, and the default `area_id` stays CC BY so nobody has to touch the non-commercial material. Nothing is there now.
+`bill_areas.csv` and everything else here outside `cap/` is built by the rules in `rules.py` and is CC BY 4.0. **Nothing in it is trained on, copied from or tuned against labeled data from another project.** The Comparative Agendas Project's Pennsylvania codes (Temple University) are published under CC BY-NC-SA 4.0. Files derived from them are in their own folder, [`cap/`](cap/), under that license and with a notice. The default `area_id` stays CC BY, so nobody has to touch the non-commercial material.
 
 ## License
 

@@ -126,7 +126,11 @@ every record validates and is in canonical form.
   licensed under [Creative Commons Attribution 4.0](LICENSE-DATA) (CC BY
   4.0). Credit *"Center for Philadelphia's Urban Future, Pennsylvania
   General Assembly legislative record"* and link to this repository.
-- **Code** (`scripts/`, `harvester/`, `taxonomy/*.py`, `site/`, `.gitsheets/`) is licensed under the
+- **Temple topics** (the data files in `taxonomy/cap/`) are the exception: they are built from Temple
+  University's Comparative Agendas Project codes and are licensed
+  [CC BY-NC-SA 4.0](taxonomy/cap/LICENSE.md) like those codes. Credit both sources as
+  [taxonomy/cap/README.md](taxonomy/cap/README.md) shows.
+- **Code** (`scripts/`, `harvester/`, `taxonomy/*.py`, `taxonomy/cap/*.py`, `site/`, `.gitsheets/`) is licensed under the
   [Apache License 2.0](LICENSE).
 
 The license covers what this project adds: the compilation, cleaning,

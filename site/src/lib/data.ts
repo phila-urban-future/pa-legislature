@@ -195,7 +195,7 @@ export function holderOf(chamber: Chamber, district: string, session_year: strin
 export interface Area { id: string; name: string }
 export interface BillArea { area_id: string; area2_id?: string; score: number; basis: string }
 
-function readCsv(file: string): Record<string, string>[] {
+export function readCsv(file: string): Record<string, string>[] {
   if (!fs.existsSync(file)) return [];
   const rows: string[][] = [];
   for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {

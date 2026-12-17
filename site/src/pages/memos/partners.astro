@@ -1,0 +1,210 @@
+---
+// Who writes co-sponsorship memos together. A memo can be put out jointly by several members, all named on it as
+// prime sponsors; colleagues who sign on later aren't in the record until a bill is introduced. So this page is about
+// joint memos: which members team up, which pairs cross party lines, and who has partners in other regions.
+// One row per joint memo is written into the page, and the filters recount everything in the browser.
+import Layout from "../../layouts/Layout.astro";
+import MemoNav from "../../components/MemoNav.astro";
+import { getStore, memos, sessionLabel } from "../../lib/data";
+import { regionGroup } from "../../lib/regions";
+import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const all = memos();
+const session = all[0]?.session_year;
+const list = all.filter((m) => m.session_year === session);
+const { members } = getStore();
+const topics = await memoTopics();
+
+const people: Record<string, { name: string; party: string; chamber: string; district: string; id: string; region: string }> = {};
+const keyOf = (s: { member_id?: string; palegis_name?: string }) => s.member_id ?? s.palegis_name ?? "?";
+const rows = list.filter((m) => new Set(m.sponsors.map(keyOf)).size > 1).map((m) => {
+  const ks = [...new Set(m.sponsors.map(keyOf))];
+  for (const s of m.sponsors) people[keyOf(s)] ??= { name: (s.member_id && members.get(s.member_id)?.full_name) || s.palegis_name || keyOf(s), party: s.party ?? "", chamber: m.chamber, district: s.district ?? "", id: s.member_id ?? "", region: regionGroup(m.chamber, s.district) ?? "" };
+  const t = topics.get(m.memo_id);
+  const tags = !t ? [] : [...(t.housing ? ["housing", `housing:${t.housing}`] : []), ...(t.urb ? ["urbanism", `urbanism:${t.urb}`] : []), `area:${t.area}`];
+  return { m: m.memo_id, d: m.circulated_date, c: m.chamber, t: tags, k: ks };
+});
+const areaNames: Record<string, string> = {};
+for (const t of topics.values()) if (t.area !== "ceremonial" && t.area !== "other") areaNames[t.area] = t.areaName;
+const nOf = (tag: string) => rows.filter((r) => r.t.includes(tag)).length;
+const areas = Object.entries(areaNames).map(([id, name]) => ({ id, name, n: nOf(`area:${id}`) })).filter((a) => a.n > 0).sort((a, b) => b.n - a.n);
+const regionN = new Map<string, number>();
+for (const r of rows) for (const g of new Set(r.k.map((k) => people[k].region).filter(Boolean))) regionN.set(g, (regionN.get(g) ?? 0) + 1);
+const regions = [...regionN.entries()].sort((a, b) => b[1] - a[1]);
+const hasTopics = topics.size > 0;
+const payload = { base, rows, people };
+---
+<Layout title="Memos: who works together" description="Which Pennsylvania legislators put out co-sponsorship memos together, across parties and regions.">
+  <h1>Co-sponsorship memos</h1>
+  <MemoNav current="partners" />
+  {session ? <>
+    <p class="lede">Some memos are put out jointly by two or more members. Of the {list.length.toLocaleString()} memos for the {sessionLabel(session)} session so far, {rows.length.toLocaleString()} name more than one member. Here is who teams up, which partnerships cross party lines, and who has partners in other regions.</p>
+    <p class="small muted">Only the members who put out a memo are named on it. Colleagues who sign on later aren&rsquo;t in the record until a bill is introduced, so this is about joint authors, not everyone who supports a bill.</p>
+    <form class="filters" id="pf" onsubmit="return false">
+      {hasTopics && <select name="topic" aria-label="Issue">
+        <option value="">All issues</option>
+        <optgroup label="Housing">
+          <option value="housing">All housing ({nOf("housing")})</option>
+          {Object.entries(HOUSING).map(([k, v]) => <option value={`housing:${k}`}>{v} ({nOf(`housing:${k}`)})</option>)}
+        </optgroup>
+        <optgroup label="Urbanism">
+          <option value="urbanism">All urbanism ({nOf("urbanism")})</option>
+          {Object.entries(URBANISM).map(([k, v]) => <option value={`urbanism:${k}`}>{v} ({nOf(`urbanism:${k}`)})</option>)}
+        </optgroup>
+        <optgroup label="Subject area">
+          {areas.map((a) => <option value={`area:${a.id}`}>{a.name} ({a.n})</option>)}
+        </optgroup>
+      </select>}
+      {regions.length > 0 && <select name="region" aria-label="Region of a member on the memo">
+        <option value="">All regions</option>
+        {regions.map(([g, n]) => <option value={g}>{g} ({n})</option>)}
+      </select>}
+      <select name="chamber" aria-label="Chamber"><option value="">Both chambers</option><option value="house">House</option><option value="senate">Senate</option></select>
+      <select name="mix" aria-label="Parties on the memo"><option value="">Any parties</option><option value="both">Both parties only</option><option value="D">Democrats only</option><option value="R">Republicans only</option></select>
+      <button type="button" id="preset" class="reset">Clear filters</button>
+    </form>
+    <p class="small muted" id="psummary" aria-live="polite"></p>
+
+    <div class="pdash">
+      <div class="stats" id="pnums"></div>
+
+      <h2>Partnerships</h2>
+      <p class="small muted">Pairs of members named on the same memos, most joint memos first. A memo with three members counts for each of its three pairs. Select a count to read the memos.</p>
+      <div class="table-scroll"><table class="list" id="ppairs">
+        <thead><tr><th>Members</th><th class="num">Joint memos</th><th>Regions</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p><button type="button" id="pmore" class="reset" hidden></button></p>
+
+      <h2>Bridge builders</h2>
+      <p class="small muted">Members who put out the most memos with someone from the other party.</p>
+      <div class="table-scroll"><table class="list" id="pbridge">
+        <thead><tr><th>Member</th><th>Region</th><th class="num">Memos with the other party</th><th class="num">Partners from the other party</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+
+      <h2>Most connected</h2>
+      <p class="small muted">Members with the most different partners, and how many of those partners represent another region.</p>
+      <div class="table-scroll"><table class="list" id="pconn">
+        <thead><tr><th>Member</th><th>Region</th><th class="num">Joint memos</th><th class="num">Partners</th><th class="num">From other regions</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+    <script type="application/json" id="pdata" set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
+  </> : <p class="muted">No memos in the record yet.</p>}
+
+  <script is:inline>
+    (() => {
+    const src = document.getElementById("pdata"), f = document.getElementById("pf");
+    if (!src || !f) return;
+    const { base, rows, people } = JSON.parse(src.textContent);
+    const names = ["topic", "region", "chamber", "mix"];
+    const el = (n) => f.elements[n];
+    const val = (n) => (el(n) ? el(n).value : "");
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const mixOf = (r) => { const p = new Set(r.k.map((k) => people[k].party)); return p.has("D") && p.has("R") ? "both" : p.has("R") ? "R" : "D"; };
+    for (const r of rows) r.x = mixOf(r);
+    const PAIRS = 20, LIST = 15;
+    let showAll = false;
+
+    const who = (k) => { const p = people[k]; const n = p.id ? `<a href="${base}/members/${esc(p.id)}/">${esc(p.name)}</a>` : esc(p.name); return `${n} <span class="party-${esc(p.party)}">${esc(p.party)}</span>`; };
+    const seat = (k) => { const p = people[k]; return `<span class="small muted">${p.chamber === "senate" ? "Sen." : "Rep."} ${esc(p.district)}</span>`; };
+    // A link to the memo list showing the memos with all of these members on them. The list places a memo by the
+    // region of the member who circulated it, not of anyone on it, so with a region picked the count stands alone.
+    const read = (ks, n) => {
+      if (val("region")) return String(n);
+      const q = new URLSearchParams({ with: ks.map((k) => people[k].name).join("|") });
+      for (const k of ["topic", "chamber", "mix"]) if (val(k)) q.set(k, val(k));
+      return `<a href="${base}/memos/?${q}">${n}</a>`;
+    };
+
+    function render(push) {
+      const tp = val("topic"), rg = val("region"), c = val("chamber"), mx = val("mix");
+      const sel = rows.filter((r) => (!tp || r.t.includes(tp)) && (!c || r.c === c) && (!mx || r.x === mx) && (!rg || r.k.some((k) => people[k].region === rg)));
+
+      const pairs = new Map(), per = new Map();
+      for (const r of sel) {
+        for (let i = 0; i < r.k.length; i++) for (let j = i + 1; j < r.k.length; j++) {
+          const [a, b] = [r.k[i], r.k[j]].sort(), id = `${a}|${b}`;
+          const pr = pairs.get(id) ?? { a, b, n: 0 }; pr.n++; pairs.set(id, pr);
+        }
+        for (const k of r.k) {
+          const p = per.get(k) ?? { k, n: 0, cross: 0, partners: new Set(), xParty: new Set() };
+          p.n++;
+          const others = r.k.filter((o) => o !== k);
+          for (const o of others) { p.partners.add(o); if (people[o].party !== people[k].party) p.xParty.add(o); }
+          if (others.some((o) => people[o].party !== people[k].party)) p.cross++;
+          per.set(k, p);
+        }
+      }
+      // With a region picked, the member tables list that region's members only.
+      const mine = [...per.values()].filter((p) => !rg || people[p.k].region === rg);
+
+      const both = sel.filter((r) => r.x === "both").length;
+      const repeat = [...pairs.values()].filter((p) => p.n >= 2).length;
+      document.getElementById("pnums").innerHTML = [
+        [sel.length.toLocaleString(), "joint memos, named for two or more members"],
+        [both.toLocaleString(), `with both parties on them${sel.length ? ` (${Math.round((both / sel.length) * 100)}%)` : ""}`],
+        [per.size.toLocaleString(), "members on at least one joint memo"],
+        [repeat.toLocaleString(), "pairs who have teamed up more than once"],
+      ].map(([n, l]) => `<div class="stat"><div class="stat__n">${n}</div><div class="stat__l">${l}</div></div>`).join("");
+
+      const parts = [];
+      if (tp) parts.push(el("topic").selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, ""));
+      if (rg) parts.push(`at least one member from ${rg}`);
+      if (c) parts.push(c === "house" ? "House" : "Senate");
+      if (mx) parts.push(el("mix").selectedOptions[0].textContent.toLowerCase());
+      document.getElementById("psummary").textContent = parts.length ? `${sel.length.toLocaleString()} of ${rows.length.toLocaleString()} joint memos: ${parts.join(" · ")}` : `All ${rows.length.toLocaleString()} joint memos.`;
+      document.getElementById("preset").hidden = !parts.length;
+
+      const pr = [...pairs.values()].sort((x, y) => y.n - x.n || people[x.a].name.localeCompare(people[y.a].name));
+      const shown = showAll ? pr : pr.slice(0, PAIRS);
+      document.querySelector("#ppairs tbody").innerHTML = shown.map((p) => {
+        const cross = people[p.a].party !== people[p.b].party;
+        const ra = people[p.a].region, rb = people[p.b].region;
+        return `<tr><td>${who(p.a)} ${seat(p.a)} <span class="muted">+</span> ${who(p.b)} ${seat(p.b)}${cross ? ' <span class="chip chip--both" title="Different parties">D+R</span>' : ""}</td>
+          <td class="num">${read([p.a, p.b], p.n)}</td>
+          <td class="small">${ra === rb ? esc(ra) : `${esc(ra)} <span class="muted">+</span> ${esc(rb)}`}</td></tr>`;
+      }).join("") || `<tr><td colspan="3" class="muted">No joint memos match.</td></tr>`;
+      const more = document.getElementById("pmore");
+      more.hidden = pr.length <= PAIRS;
+      more.textContent = showAll ? `Show the top ${PAIRS}` : `Show all ${pr.length.toLocaleString()} pairs`;
+
+      const bridge = mine.filter((p) => p.cross > 0).sort((x, y) => y.cross - x.cross || y.xParty.size - x.xParty.size || people[x.k].name.localeCompare(people[y.k].name)).slice(0, LIST);
+      document.querySelector("#pbridge tbody").innerHTML = bridge.map((p) => `<tr><td>${who(p.k)} ${seat(p.k)}</td><td class="small">${esc(people[p.k].region)}</td><td class="num">${p.cross}</td><td class="num">${p.xParty.size}</td></tr>`).join("")
+        || `<tr><td colspan="4" class="muted">No memos with both parties match.</td></tr>`;
+
+      const conn = mine.sort((x, y) => y.partners.size - x.partners.size || y.n - x.n || people[x.k].name.localeCompare(people[y.k].name)).slice(0, LIST);
+      document.querySelector("#pconn tbody").innerHTML = conn.map((p) => {
+        const away = [...p.partners].filter((o) => people[o].region && people[o].region !== people[p.k].region).length;
+        return `<tr><td>${who(p.k)} ${seat(p.k)}</td><td class="small">${esc(people[p.k].region)}</td><td class="num">${p.n}</td><td class="num">${p.partners.size}</td><td class="num">${away}</td></tr>`;
+      }).join("") || `<tr><td colspan="5" class="muted">No joint memos match.</td></tr>`;
+
+      if (push) {
+        const u = new URLSearchParams();
+        for (const k of names) if (val(k)) u.set(k, val(k));
+        history.replaceState(null, "", u.size ? `?${u}` : location.pathname);
+      }
+    }
+
+    const u = new URLSearchParams(location.search);
+    for (const k of names) if (el(k) && u.has(k)) { el(k).value = u.get(k); if (el(k).value !== u.get(k)) el(k).value = ""; }
+    f.addEventListener("input", () => render(true));
+    document.getElementById("preset").addEventListener("click", () => { for (const k of names) if (el(k)) el(k).value = ""; render(true); });
+    document.getElementById("pmore").addEventListener("click", () => { showAll = !showAll; render(false); });
+    render(false);
+    })();
+  </script>
+</Layout>
+<style is:global>
+  .lede { font-size: 1.05rem; max-width: 760px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+  @media (min-width: 700px) { .filters { position: sticky; top: 0; z-index: 2; background: var(--bg, #fff); padding: 8px 0; } }
+  .filters select { padding: 6px; font: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--card); max-width: 100%; }
+  .reset { font: inherit; font-size: 0.9rem; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+  .reset:hover { border-color: var(--accent); color: var(--accent); }
+  .pdash h2 { margin: 30px 0 4px; }
+  .pdash .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pdash .chip--both { margin-left: 6px; padding: 0 7px; background: #FFE587; border: 1px solid #DAB51A; border-radius: 999px; color: #000; font-size: 0.7rem; }
+</style>

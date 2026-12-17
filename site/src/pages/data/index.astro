@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import { getStore, memos, sessionLabel } from "../../lib/data";
 import { MEMO_CSV_FIELDS } from "../../lib/memocsv";
+import { CAP_CREDIT } from "../../lib/cap";
 const { bills, members, districts, committees } = getStore();
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const memoSessions = [...new Set(memos().map((m) => m.session_year))].sort().reverse();
@@ -23,13 +24,20 @@ const repo = "https://github.com/phila-urban-future/pa-legislature-data";
     <h2>Downloads</h2>
     <p>Co-sponsorship memos as a spreadsheet, one row per memo, with its issue, who circulated it and links to the memo here and on palegis.us. To download only some memos, filter the <a href={`${base}/memos/`}>memo list</a> or the <a href={`${base}/memos/stats/`}>session stats</a> by issue or region and use the download button there.</p>
     <ul>{memoSessions.map((s) => <li><a href={`${base}/memos/${s}.csv`} download>Memos, {sessionLabel(s)} session (CSV)</a> <span class="small muted">· {memos().filter((m) => m.session_year === s).length.toLocaleString()} memos</span></li>)}</ul>
-    <p class="small muted">Columns: {MEMO_CSV_FIELDS.join(", ")}. Issue labels are assigned by rules and reviewed lists, and are sometimes wrong. Updated every time the site is rebuilt.</p>
+    <p class="small muted">Columns: {MEMO_CSV_FIELDS.join(", ")}. Issue labels are assigned by rules and reviewed lists, and are sometimes wrong. Updated every time the site is rebuilt. The temple_ columns are licensed CC BY-NC-SA 4.0 (below), so a file that keeps them is too.</p>
   </>}
+  <h2 id="temple-topics">Temple topics</h2>
+  <p>Every bill since 2015 and every memo also carries a topic from the <a href={CAP_CREDIT.temple}>Comparative Agendas Project</a>, the codes political scientists use to compare what legislatures work on across states and decades. {CAP_CREDIT.text}</p>
+  <ul>
+    <li><a href={`${repo}/blob/main/taxonomy/cap/bill_topics.csv`}>Bill topics</a> and <a href={`${repo}/blob/main/taxonomy/cap/memo_topics.csv`}>memo topics</a> (CSV), with <a href={`${repo}/blob/main/taxonomy/cap/topics.csv`}>the code names</a>.</li>
+    <li><a href={CAP_CREDIT.about}>How they are assigned and how often the computer agrees with Temple</a>.</li>
+    <li>Licensed <a href={CAP_CREDIT.license}>CC BY-NC-SA 4.0</a>, as Temple&rsquo;s codes are: credit Temple University&rsquo;s Pennsylvania Policy Database Project and the Comparative Agendas Project, no commercial use, and share anything built from them under the same license.</li>
+  </ul>
   <h2>Using it</h2>
   <ul>
     <li>Clone or download the <a href={repo}>repository</a>. Field definitions are in <a href={`${repo}/tree/main/.gitsheets`}>.gitsheets/</a>.</li>
     <li>Read the <a href={`${repo}/blob/main/docs/DATA_NOTES.md`}>data notes</a> first: they say what is and isn&rsquo;t covered yet.</li>
-    <li>Data is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit &ldquo;Center for Philadelphia&rsquo;s Urban Future, Pennsylvania General Assembly legislative record&rdquo; and link to the repository.</li>
+    <li>Data is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except the Temple topics (above). Credit &ldquo;Center for Philadelphia&rsquo;s Urban Future, Pennsylvania General Assembly legislative record&rdquo; and link to the repository.</li>
   </ul>
   <h2>How this site is made</h2>
   <p class="small">The site lives in the repository&rsquo;s <code>site/</code> folder. On every push to <code>main</code>, a GitHub Actions workflow reads the TOML records, renders a static page for every bill, member and district, and publishes to GitHub Pages. Stages such as &ldquo;Passed House, in Senate&rdquo; are computed from each bill&rsquo;s action history; nothing on the site is hand-entered.</p>
