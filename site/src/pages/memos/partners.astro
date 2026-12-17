@@ -69,7 +69,18 @@ const payload = { base, rows, people };
     <div class="pdash">
       <div class="stats" id="pnums"></div>
 
-      <h2>Partnerships</h2>
+      <h2>Partners across the aisle</h2>
+      <p class="small muted">A Democrat and a Republican who keep putting out memos together. Pairs who have done it most come first. Each row also shows what chance would give: how many joint memos the two would share if members teamed up at random, each keeping their own number of joint memos. A pair far past chance is choosing to work together.</p>
+      <p class="dkey small"><span><i class="dkey__e"></i>Expected by chance</span><span><i class="dkey__o"></i>Joint memos they actually share</span></p>
+      <div class="dumb" id="pdumb-x"></div>
+      <p class="small muted" id="pdumb-xnote"></p>
+
+      <h2>Partners within a party</h2>
+      <p class="small muted">Same-party pairs who team up far more than chance would give. Some members put out so many joint memos that they share plenty with almost anyone, so these are ranked by how far they beat chance, not by count.</p>
+      <div class="dumb" id="pdumb-s"></div>
+      <p class="small muted" id="pdumb-snote"></p>
+
+      <h2>Every partnership</h2>
       <p class="small muted">Pairs of members named on the same memos, most joint memos first. A memo with three members counts for each of its three pairs. Select a count to read the memos.</p>
       <div class="table-scroll"><table class="list" id="ppairs">
         <thead><tr><th>Members</th><th class="num">Joint memos</th><th>Regions</th></tr></thead>
@@ -158,6 +169,37 @@ const payload = { base, rows, people };
       document.getElementById("psummary").textContent = parts.length ? `${sel.length.toLocaleString()} of ${rows.length.toLocaleString()} joint memos: ${parts.join(" · ")}` : `All ${rows.length.toLocaleString()} joint memos.`;
       document.getElementById("preset").hidden = !parts.length;
 
+      // Chance: within each chamber, with every member's number of joint memos and every memo's number of members
+      // kept as they are, a pair is expected to share n(a) · n(b) · Σk(k−1) / (Σk)² memos (k = members on a memo).
+      const tot = { house: { S: 0, K: 0 }, senate: { S: 0, K: 0 } };
+      for (const r of sel) { const t = tot[r.c] ?? (tot[r.c] = { S: 0, K: 0 }); t.S += r.k.length; t.K += r.k.length * (r.k.length - 1); }
+      const scoreOf = (p) => {
+        const t = tot[people[p.a].chamber] ?? { S: 0, K: 0 };
+        const e = t.S ? (per.get(p.a).n * per.get(p.b).n * t.K) / (t.S * t.S) : 0;
+        return { ...p, e, z: e > 0 ? (p.n - e) / Math.sqrt(e) : 0, cross: people[p.a].party !== people[p.b].party };
+      };
+      const all = [...pairs.values()].map(scoreOf);
+      // Across the aisle: repeat pairs, most joint memos first. Within a party: the pairs furthest past chance.
+      const xs = all.filter((p) => p.cross && p.n >= 2).sort((x, y) => y.n - x.n || y.z - x.z).slice(0, 12);
+      const MIN = sel.length >= 200 ? 4 : sel.length >= 60 ? 3 : 2;
+      const ss = all.filter((p) => !p.cross && p.n >= MIN && p.n > p.e).sort((x, y) => y.z - x.z || y.n - x.n).slice(0, 12);
+      const drawDumb = (id, list, note, none) => {
+        const top = Math.max(4, ...list.map((p) => p.n));
+        const step = top > 20 ? 5 : top > 10 ? 3 : top > 5 ? 2 : 1;
+        const xmax = Math.ceil((top + step / 2) / step) * step;
+        const pct = (v) => `${((Math.min(v, xmax) / xmax) * 100).toFixed(2)}%`;
+        const ticks = Array.from({ length: xmax / step + 1 }, (_, i) => i * step);
+        document.getElementById(id).innerHTML = list.length ? `<div class="dumb__row dumb__axis"><span></span><span class="dumb__track">${ticks.map((t) => `<span class="dumb__tick" style="left:${pct(t)}">${t}</span>`).join("")}</span><span></span></div>` + list.map((p) => {
+          const lo = Math.min(p.e, p.n), hi = Math.max(p.e, p.n);
+          return `<div class="dumb__row"><span class="dumb__who">${who(p.a)} <span class="muted">+</span> ${who(p.b)}</span>
+            <span class="dumb__track" title="${esc(people[p.a].name)} and ${esc(people[p.b].name)}: ${p.n} joint memos; about ${p.e.toFixed(1)} expected by chance">${ticks.map((t) => `<i class="dumb__grid" style="left:${pct(t)}"></i>`).join("")}<span class="dumb__bar" style="left:${pct(lo)};width:${pct(hi - lo)}"></span><span class="dumb__e" style="left:${pct(p.e)}"></span><span class="dumb__o" style="left:${pct(p.n)}"></span></span>
+            <span class="dumb__n">${read([p.a, p.b], p.n)}</span></div>`;
+        }).join("") : `<p class="muted">${none}</p>`;
+        document.getElementById(`${id}note`).textContent = list.length ? note : "";
+      };
+      drawDumb("pdumb-x", xs, "Democrat–Republican pairs with at least 2 joint memos, within the filters above. Early in a session these numbers are small; a pair that keeps showing up as the session goes on is the one to watch. Hover a row for the numbers.", "No Democrat and Republican have put out two memos together within these filters yet.");
+      drawDumb("pdumb-s", ss, `Same-party pairs with at least ${MIN} joint memos, within the filters above. Chance is worked out within each chamber. Hover a row for the numbers.`, "Too few joint memos match to compare with chance.");
+
       const pr = [...pairs.values()].sort((x, y) => y.n - x.n || people[x.a].name.localeCompare(people[y.a].name));
       const shown = showAll ? pr : pr.slice(0, PAIRS);
       document.querySelector("#ppairs tbody").innerHTML = shown.map((p) => {
@@ -206,5 +248,26 @@ const payload = { base, rows, people };
   .reset:hover { border-color: var(--accent); color: var(--accent); }
   .pdash h2 { margin: 30px 0 4px; }
   .pdash .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .dkey { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 8px; color: var(--muted); }
+  .dkey i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .dkey__e, .dumb__e { background: var(--card, #fff); border: 2px solid #8a8a8a; box-sizing: border-box; }
+  .dkey__o, .dumb__o { background: #6a1a49; }
+  .dumb { max-width: 980px; }
+  .dumb__row { display: grid; grid-template-columns: minmax(0, 360px) 1fr 40px; gap: 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .dumb__axis { border-bottom: 0; padding: 0; }
+  .dumb__who { text-align: right; font-size: 0.92rem; }
+  .dumb__track { position: relative; height: 18px; margin: 0 8px; }
+  .dumb__axis .dumb__track { height: 16px; }
+  .dumb__tick { position: absolute; transform: translateX(-50%); font-size: 0.72rem; color: var(--muted); }
+  .dumb__grid { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--line); }
+  .dumb__bar { position: absolute; top: 7px; height: 4px; background: #6a1a49; opacity: 0.85; }
+  .dumb__e, .dumb__o { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); }
+  .dumb__o { width: 16px; height: 16px; }
+  .dumb__n { font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    .dumb__row { grid-template-columns: 1fr 36px; }
+    .dumb__who { grid-column: 1 / -1; text-align: left; }
+    .dumb__axis > span:first-child, .dumb__axis > span:last-child { display: none; }
+  }
   .pdash .chip--both { margin-left: 6px; padding: 0 7px; background: #FFE587; border: 1px solid #DAB51A; border-radius: 999px; color: #000; font-size: 0.7rem; }
 </style>
