@@ -1,0 +1,43 @@
+chamber = "house"
+circulated_date = "2026-12-18"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-18T16:09:00Z"
+last_updated_utc = "2026-12-18T17:37:00Z"
+memo_id = "51119"
+prime_sponsor = "solomon"
+session_year = "2027"
+text = """
+Under Pennsylvania’s Workers’ Compensation Act, general contractors may be shielded from civil liability when a subcontractor’s employee is injured due to their negligence, even if they have not paid the injured worker’s workers’ compensation benefits. For decades, Pennsylvania courts have raised concerns about this “statutory employer” doctrine and called upon the General Assembly to address it.
+
+We are introducing legislation to amend the Workers’ Compensation Act to condition statutory employer immunity on the actual payment of workers’ compensation benefits by a contractor or its own insurer. Contractors that have not paid these benefits would be treated as third parties, allowing injured workers to pursue civil claims without affecting their right to receive workers’ compensation benefits or the immunity of their direct employers.
+
+By restoring the original intent of the statutory employer doctrine, this legislation seeks to strengthen accountability, promote workplace safety, and ensure injured construction workers have access to appropriate legal remedies. Please join us in co-sponsoring this legislation."""
+title = "Reforming Statutory Employer Immunity to Protect Construction Workers"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51119"
+
+[[sponsors]]
+district = "202"
+member_id = "solomon"
+palegis_bio_id = "1761"
+palegis_name = "Jared Solomon"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "29"
+member_id = "brennan"
+palegis_bio_id = "1943"
+palegis_name = "Tim Brennan"
+party = "D"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "162"
+member_id = "delloso"
+palegis_bio_id = "1853"
+palegis_name = "David Delloso"
+party = "D"
+role = "prime"
+seq = 2

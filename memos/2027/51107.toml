@@ -1,0 +1,41 @@
+chamber = "senate"
+circulated_date = "2026-12-18"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-18T12:02:00Z"
+memo_id = "51107"
+prime_sponsor = "fontana"
+session_year = "2027"
+text = """
+Considered the “silent killer,” CO is produced by the incomplete burning of various fuels from items like portable generators, vehicles, power washers as well as malfunctioning fireplaces, furnaces and water heaters. In high concentration, carbon monoxide can cause flu-like symptoms including headache, dizziness, weakness, nausea, vomiting, chest pains, loss of muscle control, confusion, unconsciousness and ultimately death. Although CO poisoning can be fatal to anyone, children and pets are particularly vulnerable since it only takes a small amount to make a child gravely ill.
+
+Carbon monoxide is completely preventable. Yet, it is responsible for 100,000 emergency room visits each year and is the second most common cause of non-medicinal poisoning death in the United States. The only safe way to know if CO is present in a building is with a working alarm, which costs as little as $20 and can be found at any home improvement store.
+
+For over a decade, several bills have been introduced that would require carbon monoxide detectors be placed in various structures. Last session, Senator Fontana was finally successful in getting legislation signed into law that would require CO detectors to be placed in child care facilities. We are hopeful that we can continue the momentum by expanding the list to include:
+
+Lodging establishment including a hotel, motel, inn, guest house, hostelry or other structure that provides temporary accommodations.
+
+Dorms of institutions of higher education including universities within the State System of Higher Education, community colleges, State-related institutions, and any college or university which is operated not for profit.
+
+Schools which include a public school, nonpublic school, charter school, regional charter school, cyber charter school.
+
+We hope you will consider signing onto these proactive potentially life-saving bills."""
+title = "Carbon Monoxide Detectors"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51107"
+
+[[sponsors]]
+district = "42"
+member_id = "fontana"
+palegis_bio_id = "1041"
+palegis_name = "Wayne Fontana"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "19"
+member_id = "comitta"
+palegis_bio_id = "1790"
+palegis_name = "Carolyn Comitta"
+party = "D"
+role = "prime"
+seq = 1

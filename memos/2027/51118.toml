@@ -1,0 +1,35 @@
+chamber = "senate"
+circulated_date = "2026-12-18"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-18T16:06:00Z"
+memo_id = "51118"
+prime_sponsor = "kearney"
+session_year = "2027"
+text = """
+Access to a driver’s license is essential to workforce development and economic growth, particularly in rural Pennsylvania, where agricultural workers depend on reliable transportation to reach farms and employment opportunities. Expanding access to driver’s licenses can also reduce the number of uninsured motorists, help lower insurance costs and improve roadway safety.
+
+I plan to introduce legislation expanding access to non-REAL ID driver’s licenses and learner’s permits by allowing applicants to establish their identity and date of birth through secure alternative documentation, such as a federal taxpayer identification number or other verified identity documents.
+
+Nineteen states, including several neighboring states, have enacted driver’s license reforms. Amid ongoing workforce shortages, Pennsylvania risks losing workers to states offering greater access to employment opportunities. Reform could also reduce insurance premiums by expanding the pool of licensed, tested drivers, and improving road safety for all Pennsylvanians. Additionally, passage of this legislation is estimated to generate at least $13 million in revenue through vehicle-related sales, consumption taxes, liquid fuels taxes, and registration fees.
+
+It is time to improve our driver’s license process for the benefit of the Commonwealth’s workforce development, safety of our roadways, and financial health of our communities. Please join me in supporting this important piece of legislation to help Pennsylvanians get the tools they need to succeed and better contribute to our great state. Your consideration is greatly appreciated."""
+title = "Expansion of Non-REAL ID"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51118"
+
+[[sponsors]]
+district = "26"
+member_id = "kearney"
+palegis_bio_id = "1800"
+palegis_name = "Timothy Kearney"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "3"
+member_id = "street"
+palegis_bio_id = "1767"
+palegis_name = "Sharif Street"
+party = "D"
+role = "prime"
+seq = 1

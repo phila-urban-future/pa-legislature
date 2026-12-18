@@ -1,0 +1,36 @@
+chamber = "house"
+circulated_date = "2026-12-18"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-18T15:58:00Z"
+last_updated_utc = "2026-12-18T15:59:00Z"
+memo_id = "51116"
+prime_sponsor = "probst"
+session_year = "2027"
+text = """
+Nearly one in seven Pennsylvanians, including one in five children, struggle to get enough to eat. These are our neighbors, our coworkers and the kids in our local schools. Rising grocery prices and federal cuts to SNAP are squeezing family budgets and pushing our local food banks to their limits.
+
+That is why we are introducing legislation to establish a constitutional right to food in Pennsylvania. Our legislation would protect the right to grow, raise, harvest, and consume food of one’s choosing, as well as the right to be free from hunger and malnutrition. These protections would not permit trespassing, theft or poaching.
+
+Establishing this right would help improve public health, support our local farmers and strengthen food security across Pennsylvania.
+
+No child should go to bed hungry, and no family should have to worry about where their next meal will come from. Please join us in co-sponsoring this legislation to enshrine the right to food in our state constitution."""
+title = "Establishing a Constitutional Right to Food"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51116"
+
+[[sponsors]]
+district = "189"
+member_id = "probst"
+palegis_bio_id = "1982"
+palegis_name = "Tarah Probst"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "194"
+member_id = "khan"
+palegis_bio_id = "1983"
+palegis_name = "Tarik Khan"
+party = "D"
+role = "prime"
+seq = 1

@@ -1,0 +1,39 @@
+chamber = "senate"
+circulated_date = "2026-12-18"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-18T14:46:00Z"
+memo_id = "51110"
+prime_sponsor = "brooks"
+session_year = "2027"
+text = """
+Soon, we will reintroduce a bill aimed at providing regulatory relief to qualifying addiction treatment providers in the Commonwealth by allowing them to obtain a multi-year license from the Department of Drug and Alcohol Programs instead of full annual inspections.
+
+Addiction treatment providers across Pennsylvania face mounting administrative pressures, including workforce shortages, financial strain, and increasingly complex compliance demands. Too often, audits, inspections, and duplicative regulatory requirements force providers to spend more time on paperwork than on patient care.
+
+Other states, including Virginia and Ohio, have successfully implemented multi-year licensing for addiction treatment programs. They have found that streamlining compliance for well-run, low-risk facilities not only frees up staff to focus on patient care, but also allows regulators to concentrate resources where they are most needed. Moreover, these providers undergo rigorous accreditation surveys from other organizations such as The Joint Commission and CARF, whose surveys often exceed state standards, assuring these providers maintain the highest operational standards.
+
+Pennsylvania’s experience during the COVID-19 emergency showed that extending timelines and offering flexibility when operationally justified can be done without undermining the stability or safety of essential facilities. And many Pennsylvania practitioners, including physicians, nurses, pharmacists, and therapists, already operate on a multi-year renewal cycle.
+
+By allowing multi-year licenses for stable, well-run programs, we can reduce disruption and offer real relief to these providers, helping to ensure the system remains sustainable and viable for those who need it.
+
+We invite you to join us in sponsoring this important legislation."""
+title = "Streamlining Licensure for Addiction Treatment Providers"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51110"
+
+[[sponsors]]
+district = "50"
+member_id = "brooks"
+palegis_bio_id = "1087"
+palegis_name = "Michele Brooks"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "2"
+member_id = "tartaglione"
+palegis_bio_id = "277"
+palegis_name = "Christine Tartaglione"
+party = "D"
+role = "prime"
+seq = 1
