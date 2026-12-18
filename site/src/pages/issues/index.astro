@@ -2,14 +2,41 @@
 import Layout from "../../layouts/Layout.astro";
 import { getStore, sessionLabel } from "../../lib/data";
 import { areasForSession } from "../../lib/issues";
+import { CPUF_GROUPS, cpufBills, cpufIssues } from "../../lib/cpuf";
+import { stageOf } from "../../lib/stage";
+import CapCredit from "../../components/CapCredit.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const session = getStore().sessions[0];
 const rows = areasForSession(session);
 const policy = rows.filter((r) => r.area.id !== "ceremonial" && r.area.id !== "other");
+const cpuf = cpufIssues().map((i) => {
+  const all = cpufBills(i.id);
+  const now = all.filter((b) => b.session_year === session);
+  return { ...i, n: now.length, total: all.length, passed: now.filter((b) => stageOf(b).step >= 3).length };
+});
 const rest = rows.filter((r) => r.area.id === "ceremonial" || r.area.id === "other");
 ---
 <Layout title="Issues" description="Pennsylvania bills by subject: housing, transportation, taxes, schools and more.">
   <h1>Issues</h1>
+  <section id="cpuf">
+    <p class="lede">CPUF follows housing and transportation. These issues are named the way people who work on them talk, and a bill can have more than one.</p>
+    {Object.entries(CPUF_GROUPS).map(([g, label]) => <>
+      <h2 class="group">{label}</h2>
+      <div class="grid areas">
+        {cpuf.filter((i) => i.group === g).map((i) => (
+          <a class="area" href={`${base}/issues/cpuf/${i.id}/`}>
+            <h2>{i.name}</h2>
+            <p class="area__n">{i.n.toLocaleString()} <span>this session</span></p>
+            <p class="small muted">{i.passed.toLocaleString()} passed a chamber · {i.total.toLocaleString()} since 2015</p>
+          </a>
+        ))}
+      </div>
+    </>)}
+    <p class="small muted">Matched from bill titles and Temple topics; some are missed or wrong. <a href={`${base}/data/#methodology`}>How</a>.</p>
+    <CapCredit>CPUF issues use these codes, so they carry the same license; </CapCredit>
+  </section>
+
+  <h2 class="group" style="margin-top:32px">Every subject</h2>
   <p class="lede">Every {sessionLabel(session)} bill and resolution, sorted into one subject area. The areas are the same ones CPUF uses for Philadelphia City Council, so a subject can be followed in both places.</p>
   <p class="small muted">Areas are computed from the statute or act a bill amends, words in its title and its committee, by the open rules in the repository&rsquo;s <a href="https://github.com/phila-urban-future/pa-legislature-data/tree/main/taxonomy">taxonomy</a> folder. Nobody tagged them by hand, so some are wrong.</p>
 
@@ -35,4 +62,5 @@ const rest = rows.filter((r) => r.area.id === "ceremonial" || r.area.id === "oth
   .area__n { font-size: 1.4rem; font-weight: 700; margin: 0; }
   .area__n span { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
   .area p { margin: 2px 0 0; }
+  .group { margin: 24px 0 0; }
 </style>

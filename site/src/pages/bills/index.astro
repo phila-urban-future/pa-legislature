@@ -1,13 +1,14 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { areas, getStore, sessionLabel } from "../../lib/data";
+import { CPUF_FLAGS, CPUF_GROUPS, cpufIssues } from "../../lib/cpuf";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const { bills, sessions } = getStore();
 const current = sessions[0];
 ---
 <Layout title="Bills">
   <h1>Bills and resolutions</h1>
-  <p class="muted">{bills.length.toLocaleString()} in the record. Filter, then open any bill for its sponsors, roll calls and full history. See also <a href={`${base}/bills/partners/`}>durable partners</a>: who keeps co-sponsoring bills together, across the aisle.</p>
+  <p class="muted">{bills.length.toLocaleString()} in the record. Filter, then open any bill for its sponsors, roll calls and full history. Filter by <a href={`${base}/issues/#cpuf`}>CPUF issue</a> to follow housing and transportation. See also <a href={`${base}/bills/partners/`}>durable partners</a>: who keeps co-sponsoring bills together, across the aisle.</p>
   <form class="filters" id="filters" onsubmit="return false">
     <input type="search" name="q" placeholder="Search number, title or sponsor" aria-label="Search" />
     <select name="session" aria-label="Session">
@@ -26,6 +27,11 @@ const current = sessions[0];
     <select name="area" aria-label="Subject">
       <option value="">Any subject</option>
       {areas().areas.filter((a) => a.id !== "city_property").map((a) => <option value={a.id}>{a.name}</option>)}
+    </select>
+    <select name="cpuf" aria-label="CPUF issue">
+      <option value="">Any CPUF issue</option>
+      {Object.entries(CPUF_GROUPS).map(([g, label]) => <optgroup label={label}>{cpufIssues().filter((i) => i.group === g).map((i) => <option value={i.id}>{i.name}</option>)}</optgroup>)}
+      <optgroup label="Newer subjects">{Object.entries(CPUF_FLAGS).filter(([k]) => k !== "naming").map(([k, v]) => <option value={k}>{v}</option>)}</optgroup>
     </select>
     <label class="small"><input type="checkbox" name="rc" /> Has roll calls</label>
   </form>
@@ -58,6 +64,7 @@ const current = sessions[0];
         (!fd.get("step") || x.step >= Number(fd.get("step"))) &&
         (!fd.get("rc") || x.rollCalls > 0) &&
         (!fd.get("area") || x.area === fd.get("area")) &&
+        (!fd.get("cpuf") || (x.cpuf || "").split(" ").includes(fd.get("cpuf"))) &&
         (!q || x.id.includes(q) || qWords.every((w) => (x.title + " " + x.prime).toLowerCase().includes(w))));
       r.sort((a, b) => b.lastDate.localeCompare(a.lastDate));
       document.getElementById("count").textContent = `${r.length.toLocaleString()} match${r.length === 1 ? "" : "es"}, most recent action first`;
