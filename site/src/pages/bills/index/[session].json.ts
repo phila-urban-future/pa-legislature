@@ -3,6 +3,7 @@
 import type { APIRoute } from "astro";
 import { areaOf, billLabel, getStore, lastAction } from "../../../lib/data";
 import { stageOf } from "../../../lib/stage";
+import { cpufBill } from "../../../lib/cpuf";
 
 export function getStaticPaths() {
   return getStore().sessions.map((session) => ({ params: { session } }));
@@ -17,10 +18,11 @@ export const GET: APIRoute = ({ params }) => {
       s.label, s.tone, s.step,
       b.prime_sponsor ? members.get(b.prime_sponsor)?.full_name ?? b.prime_sponsor : "",
       (b.sponsors ?? []).length, b.roll_calls?.length ?? 0, lastAction(b)?.date ?? "", areaOf(b)?.area_id ?? "",
+      (({ issues, flags }) => [...issues, ...flags].join(" "))(cpufBill(b.session_year, b.bill_id)),
     ];
   });
   return new Response(JSON.stringify({
-    fields: ["session", "id", "label", "title", "chamber", "type", "outcome", "stage", "tone", "step", "prime", "sponsors", "rollCalls", "lastDate", "area"],
+    fields: ["session", "id", "label", "title", "chamber", "type", "outcome", "stage", "tone", "step", "prime", "sponsors", "rollCalls", "lastDate", "area", "cpuf"],
     rows,
   }), { headers: { "content-type": "application/json" } });
 };

@@ -5,6 +5,7 @@ import { regionGroup } from "../../lib/regions";
 import { cap, fmtDate, getStore, memos, sessionLabel } from "../../lib/data";
 import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
 import CapCredit from "../../components/CapCredit.astro";
+import { CPUF_FLAGS, CPUF_GROUPS, cpufIssues, cpufMemo } from "../../lib/cpuf";
 import { capBasisText, capMemo, capName, capShort, capSubs, capSure, capTopics } from "../../lib/cap";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const all = memos();
@@ -16,13 +17,16 @@ const counts = { house: list.filter((m) => m.chamber === "house").length, senate
 const introduced = list.filter((m) => m.introduced_as).length;
 const topics = await memoTopics();
 const topicOf = (id: string) => topics.get(id);
-const tagsOf = (id: string) => { const t = topicOf(id); return !t ? "" : [...(t.housing ? ["housing", `housing:${t.housing}`] : []), ...(t.urb ? ["urbanism", `urbanism:${t.urb}`] : []), `area:${t.area}`].join(" "); };
+const cpufOf = (id: string) => { const c = cpufMemo(session ?? "", id); return [...c.issues, ...c.flags].map((x) => `cpuf:${x}`); };
+const tagsOf = (id: string) => { const t = topicOf(id); return [...(!t ? [] : [...(t.housing ? ["housing", `housing:${t.housing}`] : []), ...(t.urb ? ["urbanism", `urbanism:${t.urb}`] : []), `area:${t.area}`]), ...cpufOf(id)].join(" "); };
+const cpufN = new Map<string, number>();
+for (const m of list) for (const x of cpufOf(m.memo_id)) cpufN.set(x, (cpufN.get(x) ?? 0) + 1);
 const mix = (m: (typeof list)[number]) => { const s = new Set(m.sponsors.map((x) => x.party)); return s.has("D") && s.has("R") ? "both" : s.has("R") ? "R" : "D"; };
 const nOf = (f: (t: NonNullable<ReturnType<typeof topicOf>>) => boolean) => list.filter((m) => { const t = topicOf(m.memo_id); return t && f(t); }).length;
 const areaN = new Map<string, { name: string; n: number }>();
 for (const m of list) { const t = topicOf(m.memo_id); if (!t) continue; const a = areaN.get(t.area) ?? { name: t.areaName, n: 0 }; a.n++; areaN.set(t.area, a); }
 const areas = [...areaN.entries()].filter(([id]) => id !== "ceremonial" && id !== "other").sort((a, b) => b[1].n - a[1].n);
-const hasTopics = topics.size > 0;
+const hasTopics = topics.size > 0 || cpufN.size > 0;
 const regionOf = (m: (typeof list)[number]) => { const lead = m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0]; return regionGroup(m.chamber, lead?.district) ?? ""; };
 const regionN = new Map<string, number>();
 for (const m of list) { const g = regionOf(m); if (g) regionN.set(g, (regionN.get(g) ?? 0) + 1); }
@@ -58,6 +62,12 @@ const capOf = (id: string) => { const l = capMemo(id); return l ? [l.major, l.su
         <optgroup label="Urbanism">
           <option value="urbanism">All urbanism ({nOf((t) => !!t.urb)})</option>
           {Object.entries(URBANISM).map(([k, v]) => <option value={`urbanism:${k}`}>{v} ({nOf((t) => t.urb === k)})</option>)}
+        </optgroup>
+        {Object.entries(CPUF_GROUPS).map(([g, label]) => <optgroup label={`CPUF issues: ${label.toLowerCase()}`}>
+          {cpufIssues().filter((i) => i.group === g && cpufN.get(`cpuf:${i.id}`)).map((i) => <option value={`cpuf:${i.id}`}>{i.name} ({cpufN.get(`cpuf:${i.id}`)})</option>)}
+        </optgroup>)}
+        <optgroup label="Newer subjects">
+          {Object.entries(CPUF_FLAGS).filter(([k]) => k !== "naming" && cpufN.get(`cpuf:${k}`)).map(([k, v]) => <option value={`cpuf:${k}`}>{v} ({cpufN.get(`cpuf:${k}`)})</option>)}
         </optgroup>
         <optgroup label="Subject area">
           {areas.map(([id, a]) => <option value={`area:${id}`}>{a.name} ({a.n})</option>)}

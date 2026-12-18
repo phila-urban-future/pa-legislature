@@ -1,0 +1,112 @@
+---
+// One CPUF issue: how many bills each session, how far they got, who sponsors them, the latest ones and the memos.
+import Layout from "../../../layouts/Layout.astro";
+import BillCard from "../../../components/BillCard.astro";
+import CapCredit from "../../../components/CapCredit.astro";
+import { fmtDate, getStore, lastAction, sessionLabel, termFor } from "../../../lib/data";
+import { stageOf } from "../../../lib/stage";
+import { type CpufIssue, CPUF_GROUPS, cpufBills, cpufIssues, cpufMemos } from "../../../lib/cpuf";
+
+export function getStaticPaths() {
+  return cpufIssues().map((issue) => ({ params: { issue: issue.id }, props: { issue } }));
+}
+interface Props { issue: CpufIssue }
+const { issue } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const { sessions, members } = getStore();
+const bills = cpufBills(issue.id).map((b) => ({ b, s: stageOf(b), last: lastAction(b)?.date ?? "" }));
+const isRes = (t: string) => /Resolution/.test(t);
+
+// Per session: bills (not resolutions), how many passed a chamber and how many became law.
+const bySession = sessions.map((s) => {
+  const here = bills.filter((x) => x.b.session_year === s && !isRes(x.b.type));
+  return { s, n: here.length, passed: here.filter((x) => x.s.step >= 3).length, law: here.filter((x) => x.s.step >= 5).length };
+}).filter((r) => r.n > 0);
+const maxN = Math.max(1, ...bySession.map((r) => r.n));
+const current = sessions[0];
+const now = bills.filter((x) => x.b.session_year === current);
+const furthest = now.filter((x) => x.s.step >= 2).sort((a, b) => b.s.step - a.s.step || b.last.localeCompare(a.last)).slice(0, 9);
+const latest = [...now].sort((a, b) => b.last.localeCompare(a.last)).slice(0, 9);
+
+// Prime sponsors across every session, with their party in their latest term.
+const spons = new Map<string, { n: number; passed: number }>();
+for (const x of bills) {
+  if (!x.b.prime_sponsor || isRes(x.b.type)) continue;
+  const r = spons.get(x.b.prime_sponsor) ?? { n: 0, passed: 0 };
+  r.n++; if (x.s.step >= 3) r.passed++;
+  spons.set(x.b.prime_sponsor, r);
+}
+const topSponsors = [...spons.entries()].sort((a, b) => b[1].n - a[1].n || b[1].passed - a[1].passed).slice(0, 12).map(([id, r]) => {
+  const m = members.get(id); const t = m?.terms.at(-1);
+  return { id, name: m?.full_name ?? id, party: t?.party ?? "", chamber: t?.chamber ?? "", ...r };
+});
+const memoList = cpufMemos(issue.id).sort((a, b) => b.circulated_date.localeCompare(a.circulated_date));
+const others = cpufIssues().filter((i) => i.id !== issue.id);
+const capTopic = issue.group === "housing" ? "14" : "10";
+---
+<Layout title={issue.name} description={`Pennsylvania bills on ${issue.name.toLowerCase()}, 2015 to now: who sponsors them and how far they get.`}>
+  <p class="small muted"><a href={`${base}/issues/`}>Issues</a> › <a href={`${base}/issues/#cpuf`}>{CPUF_GROUPS[issue.group]}</a></p>
+  <h1>{issue.name}</h1>
+  <p class="lede">{issue.about}.</p>
+  <p>{bills.filter((x) => !isRes(x.b.type)).length.toLocaleString()} bills since {sessionLabel(sessions.at(-1)!)}, {now.length.toLocaleString()} bills and resolutions this session.
+    <a href={`${base}/bills/?session=${current}&cpuf=${issue.id}`}>See and filter them →</a>
+    <a class="small" href={`${base}/issues/cpuf/${issue.id}.csv`} download>Download every session (CSV)</a></p>
+
+  <h2>By session</h2>
+  <table class="list sessions">
+    <thead><tr><th>Session</th><th>Bills</th><th></th><th>Passed a chamber</th><th>Became law</th></tr></thead>
+    <tbody>
+      {bySession.map((r) => (
+        <tr>
+          <td><a href={`${base}/bills/?session=${r.s}&cpuf=${issue.id}`}>{sessionLabel(r.s)}</a></td>
+          <td>{r.n}</td>
+          <td class="barcell"><span class="bar" style={`width:${(100 * r.n / maxN).toFixed(1)}%`}><span class="bar__in" style={`width:${r.n ? (100 * r.passed / r.n).toFixed(1) : 0}%`}></span></span></td>
+          <td>{r.passed} <span class="muted small">({r.n ? Math.round(100 * r.passed / r.n) : 0}%)</span></td>
+          <td>{r.law}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small muted">Bills only; resolutions are left out. The darker part of each bar passed at least one chamber. The current session is still under way.</p>
+
+  {furthest.length > 0 && <>
+    <h2>Furthest along this session</h2>
+    <div class="grid">{furthest.map((x) => <BillCard bill={x.b} />)}</div>
+  </>}
+  {latest.length > 0 && <>
+    <h2>Most recent action</h2>
+    <div class="grid">{latest.map((x) => <BillCard bill={x.b} />)}</div>
+  </>}
+
+  {topSponsors.length > 0 && <>
+    <h2>Who sponsors them</h2>
+    <p class="small muted">Prime sponsors of the most bills on this issue since {sessionLabel(sessions.at(-1)!)}. To see who works across the aisle on it, see <a href={`${base}/bills/partners/?topic=${capTopic}`}>durable partners on {issue.group === "housing" ? "housing and community development" : "transportation"}</a>.</p>
+    <table class="list">
+      <thead><tr><th>Member</th><th>Bills</th><th>Passed a chamber</th></tr></thead>
+      <tbody>{topSponsors.map((m) => (
+        <tr><td><a href={`${base}/members/${m.id}/`}>{m.name}</a> <span class={`party-${m.party}`}>{m.party}</span> <span class="muted small">{m.chamber === "senate" ? "Senate" : m.chamber === "house" ? "House" : ""}</span></td><td>{m.n}</td><td>{m.passed}</td></tr>
+      ))}</tbody>
+    </table>
+  </>}
+
+  {memoList.length > 0 && <>
+    <h2>Co-sponsorship memos</h2>
+    <p class="small muted">Bills legislators plan to introduce. <a href={`${base}/memos/?topic=cpuf:${issue.id}`}>Filter the memo list</a>.</p>
+    <ul class="memos">{memoList.slice(0, 15).map((m) => <li><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}>{m.title}</a> <span class="muted small">· {fmtDate(m.circulated_date)}</span></li>)}</ul>
+    {memoList.length > 15 && <p class="small"><a href={`${base}/memos/?topic=cpuf:${issue.id}`}>All {memoList.length} memos →</a></p>}
+  </>}
+
+  <h2>Other CPUF issues</h2>
+  <p class="small">{others.map((i, n) => <>{n > 0 && " · "}<a href={`${base}/issues/cpuf/${i.id}/`}>{i.name}</a></>)}</p>
+  <p class="small muted">A bill gets an issue from phrases in its title or a matching Temple subtopic, so some are missed and some are wrong. <a href={`${base}/data/#methodology`}>How the issues are matched</a>.</p>
+  <CapCredit>CPUF issues use these codes, so they carry the same license; </CapCredit>
+</Layout>
+<style>
+  .lede { font-size: 1.05rem; max-width: 760px; }
+  .sessions { max-width: 720px; }
+  .barcell { width: 40%; }
+  .bar { display: block; height: 12px; background: color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 3px; overflow: hidden; }
+  .bar__in { display: block; height: 100%; background: var(--accent); }
+  .memos { padding-left: 18px; }
+  .memos li { margin: 4px 0; }
+</style>

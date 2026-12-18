@@ -5,6 +5,8 @@ import RollCall from "../../../components/RollCall.astro";
 import DistrictMap from "../../../components/DistrictMap.astro";
 import { type Bill, billLabel, cap, fmtDate, getStore, rollCallId, rollCallLabel, sessionLabel, termFor } from "../../../lib/data";
 import { stageOf } from "../../../lib/stage";
+import { CAP_CREDIT } from "../../../lib/cap";
+import { cpufBill, cpufName } from "../../../lib/cpuf";
 import { VOTE_ORDER, areaName, areaOf, countyOf, memoForBill, sortName } from "../../../lib/data";
 import { VOTE_COLORS } from "../../../lib/maps";
 import { basisText } from "../../../lib/issues";
@@ -38,6 +40,7 @@ const actions = [...(bill.actions ?? [])].sort((a, b) => a.seq - b.seq);
 const pns = [...(bill.printers_numbers ?? [])].sort((a, b) => a.seq - b.seq);
 // seq is palegis order, which lists the newest printing first; the highest number is the latest.
 const area = areaOf(bill);
+const cpuf = cpufBill(bill.session_year, bill.bill_id);
 const memo = memoForBill(bill);
 const latestPn = [...pns].sort((a, b) => Number(a.pn) - Number(b.pn)).at(-1);
 ---
@@ -55,6 +58,11 @@ const latestPn = [...pns].sort((a, b) => Number(a.pn) - Number(b.pn)).at(-1);
     {area && <><dt>Subject</dt><dd>
       <a href={`${base}/issues/${area.area_id}/`}>{areaName(area.area_id)}</a>{area.area2_id && <> · also <a href={`${base}/issues/${area.area2_id}/`}>{areaName(area.area2_id)}</a></>}
       <span class="muted"> · computed from {basisText(area.basis) || "no usable signal"}{area.score < 3 && area.area_id !== "other" ? "; a low-confidence guess" : ""}</span>
+    </dd></>}
+    {(cpuf.issues.length > 0 || cpuf.flags.length > 0) && <><dt>{cpuf.issues.length > 0 ? "CPUF issues" : "Also about"}</dt><dd>
+      {cpuf.issues.map((i, n) => <>{n > 0 && " · "}<a href={`${base}/issues/cpuf/${i}/`}>{cpufName(i)}</a></>)}
+      {cpuf.flags.length > 0 && <span class={cpuf.issues.length > 0 ? "muted" : ""}>{cpuf.issues.length > 0 ? " · also: " : ""}{cpuf.flags.map(cpufName).join(", ")}</span>}
+      <span class="muted"> · matched from the title (<a href={`${base}/data/#methodology`}>how</a>; <a href={CAP_CREDIT.license}>CC BY-NC-SA</a>)</span>
     </dd></>}
     {bill.act_number && <><dt>Act</dt><dd>Act {bill.act_number}</dd></>}
     {latestPn && <><dt>Text</dt><dd>{latestPn.pdf_url ? <a href={latestPn.pdf_url}>Printer&rsquo;s No. {latestPn.pn} (PDF)</a> : `Printer's No. ${latestPn.pn}`}{pns.length > 1 && <span class="muted"> · {pns.length} printings</span>}</dd></>}
