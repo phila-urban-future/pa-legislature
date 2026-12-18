@@ -14,7 +14,7 @@ which `src/lib/stage.ts` reads from the bill's action history.
 ```bash
 cd site
 npm ci
-npm run dev        # http://localhost:4321/pa-legislature-data/
+npm run dev        # http://localhost:4321/pa-legislature/
 npm run build      # writes dist/
 ```
 
