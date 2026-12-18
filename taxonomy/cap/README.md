@@ -11,6 +11,7 @@ The default subject on every bill is still `area_id` in [`../bill_areas.csv`](..
 | `topics.csv` | The codes and their names, from Temple's [Policy Topics Codebook](https://minio.la.utexas.edu/compagendas/codebookfiles/II._Policy_Topics_Coding_061719_1.pdf). `major` is the topic a code belongs to; topics are their own `major` |
 | `bill_topics.csv` | One row per bill in this repository (2015-16 on): `major`, `subtopic`, `basis`, `score` |
 | `memo_topics.csv` | One row per co-sponsorship memo, the same columns |
+| `claude_labels.csv` | Claude's codes for the bills and memos the model is unsure of, with Claude's confidence (high, medium, low). The build uses one only where the model's score is below 0 |
 | `accuracy.csv` | One row per build: how often the model agrees with Temple on bills it has not seen |
 | `issues.csv` | CPUF's issues: housing and transportation subjects named the way people who work on them talk |
 | `bill_issues.csv`, `memo_issues.csv` | Which issues and flags each bill or memo has. Only records with at least one are listed |
@@ -24,6 +25,7 @@ The default subject on every bill is still `area_id` in [`../bill_areas.csv`](..
 - **`temple`**: Temple's own code. 5,363 of the 5,366 bills in the 2015-16 session.
 - **`model:title`**: a guess from the bill's title, for bills from 2017 on.
 - **`model:memo`**: a guess from the memo's title and its first 150 words.
+- **`claude:title`**, **`claude:memo`**: where the model's guess scored below 0, Claude's code from the same title or memo opening. `score` stays the model's, so these are still marked as less certain. 3,820 bills and 430 memos.
 - **`bill:<id>`**: a memo that has been introduced as a bill takes that bill's label. This applies once that session's bills are loaded.
 
 The guesses come from a simple text model (word and word-pair frequencies, with a linear classifier), trained on Temple's one-line descriptions of its 102,000 coded bills. It looks at words only. It knows nothing about who sponsored a bill or which committee got it. `score` is how far ahead the winning topic was: **0 or more is a confident guess and below 0 is close to a coin flip**. Temple's own codes have no score.
@@ -63,7 +65,7 @@ The labels are rebuilt in passes as better evidence comes in:
 | Topic, bills the model is unsure of (11%) | 52% | 63% | 63% |
 | Subtopic, all bills | 81% | 52% | 81% |
 
-The model knows Temple's house style, learned from 102,000 of its codes; Claude does not, and loses on the bills the model is sure of. On the bills the model is unsure of, Claude is right more often, by 11 points (150 bills, so give or take about 6). Claude's own confidence means something: 81% right where it said "high" on those bills. A first run that told Claude to code awareness-day resolutions as observances scored 60%: Temple codes them by their cause ("Cancer Prevention Month" is Health). So a pass that has Claude code only the unsure bills and memos passes the rule above; it is not built yet.
+The model knows Temple's house style, learned from 102,000 of its codes; Claude does not, and loses on the bills the model is sure of. On the bills the model is unsure of, Claude is right more often, by 11 points (150 bills, so give or take about 6). Claude's own confidence means something: 81% right where it said "high" on those bills. A first run that told Claude to code awareness-day resolutions as observances scored 60%: Temple codes them by their cause ("Cancer Prevention Month" is Health). So a pass that has Claude code only the unsure bills and memos passes the rule above, and it is now in the labels (`claude_labels.csv`): Claude changed the topic of 2,121 of the 3,820 unsure bills and 213 of the 430 unsure memos. CPUF issues use only confident subtopics, so they did not change.
 
 **Tried and not kept.** Adding the committee a bill was referred to, and whether it is a bill or a resolution, to the title model. On the 2015-16 bills (five-fold cross-validation) it agreed with Temple on 89.6% of topics against 89.4% for titles alone, and on 54.4% against 52.9% of the bills the title model is unsure of. Too small a gain for the extra moving part.
 

@@ -61,6 +61,7 @@ Tested on 300 of Temple's 2015-16 bills (see `taxonomy/cap/README.md`): Claude c
 - Ask for a confidence (high, medium, low) and keep it: "high" was right 81% of the time on unsure bills.
 - Record the label's basis as Claude's (for example `claude:title`), never as Temple's or the model's, and keep the held-out test numbers in `accuracy.csv`.
 - Give coders only the bills and the code list. Never let them see the answer key.
+- Claude's codes live in `taxonomy/cap/claude_labels.csv` (kind, session_year, id, subtopic, confidence) and `build_cap.py` applies them. When new bills load, code only the new rows with a score below 0, in batches of about 200 per agent, then check every key came back with a valid code before rebuilding. If a retrained model becomes sure of a bill, the model's label wins.
 
 ## How good can this get?
 

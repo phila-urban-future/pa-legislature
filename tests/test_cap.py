@@ -17,7 +17,7 @@ def rows(name):
 
 
 CODES = {r["code"]: r["major"] for r in rows("topics.csv")}
-BASES = ("temple", "model:title", "model:memo")
+BASES = ("temple", "model:title", "model:memo", "claude:title", "claude:memo")
 
 
 class Labels(unittest.TestCase):
@@ -32,8 +32,10 @@ class Labels(unittest.TestCase):
             if r["subtopic"]:
                 self.assertEqual(CODES.get(r["subtopic"]), r["major"], f"{name}: {k} subtopic {r['subtopic']} is not under {r['major']}")
             self.assertTrue(r["basis"] in BASES or r["basis"].startswith("bill:"), f"{name}: {k} basis {r['basis']}")
-            if r["basis"].startswith("model:"):
+            if r["basis"].startswith(("model:", "claude:")):
                 float(r["score"])
+            if r["basis"].startswith("claude:"):
+                self.assertLess(float(r["score"]), 0, f"{name}: {k} Claude may only code what the model is unsure of")
         missing = len(records - seen)
         if missing:
             print(f"\n{name}: {missing} records loaded since the last build; run taxonomy/cap/build_cap.py to add them")

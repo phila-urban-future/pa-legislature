@@ -45,5 +45,6 @@ export function capShort(l: CapLabel): string {
 export const capSure = (l: CapLabel) => l.basis === "temple" || (l.score ?? 0) >= 0;
 export const capBasisText = (l: CapLabel) => l.basis === "temple" ? "Temple's own code"
   : l.basis.startsWith("bill:") ? `from the bill it became, ${l.basis.slice(5).toUpperCase()}`
+  : l.basis.startsWith("claude:") ? "coded by Claude (AI) where the computer match was unsure; moderate confidence"
   : capSure(l) ? "a computer's best match" : "a computer's guess, low confidence";
 // A label inherited from a bill keeps that bill's score, so a weak guess stays marked as one.
