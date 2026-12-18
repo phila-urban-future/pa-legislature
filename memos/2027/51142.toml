@@ -1,0 +1,37 @@
+chamber = "house"
+circulated_date = "2026-12-18"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-18T20:12:00Z"
+last_updated_utc = "2026-12-18T20:14:00Z"
+memo_id = "51142"
+prime_sponsor = "frankel"
+session_year = "2027"
+text = """
+In the near future, I plan to introduce legislation to help protect Pennsylvanians from rising health care costs by establishing a state-level statute to address payment disputes between health care providers and insurers.
+
+The federal No Surprises Act protects patients from surprise out-of-network bills, but any resulting payment dispute between the doctor and the insurer goes to a private arbitration firm that picks one side's price, and those firms are paid for every case they decide. Doctors win about 85 percent of these disputes, often at prices many times the normal rate, and the number of disputes has exploded from about 17,000 expected per year to 2.6 million in 2025. Insurers pass those costs on through higher premiums.
+
+An examination of Pennsylvania claims data by my office found that just five medical groups filed 82 percent of the claims.
+
+Georgetown researchers estimate that the administrative costs and payments above in-network rates throughout the country totaled about $1.6 billion a year from 2022 to 2024 and rose to $16.6 billion in 2025.
+
+Consulting firm projections
+
+cited by The Atlantic
+
+suggest IDR payments could account for 25 to 40 percent of next year's rise in employer health insurance costs.
+
+The Pennsylvania Insurance Department coordinates implementation of the federal law in the commonwealth under an executive order. Some states, however, have taken a greater role in overseeing surprise balance billing disputes.
+
+My legislation would give Pennsylvania its own balance billing law. This will help ensure that patient protections work for Pennsylvanians as intended -- to control health care costs rather than raise them. Please join me in supporting this legislation."""
+title = "Pennsylvania No Suprises Act"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51142"
+
+[[sponsors]]
+district = "23"
+member_id = "frankel"
+palegis_bio_id = "84"
+palegis_name = "Dan Frankel"
+party = "D"
+role = "prime"
+seq = 0

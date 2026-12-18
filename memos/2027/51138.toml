@@ -1,0 +1,44 @@
+chamber = "senate"
+circulated_date = "2026-12-18"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-18T19:26:00Z"
+last_updated_utc = "2026-12-18T19:29:00Z"
+memo_id = "51138"
+prime_sponsor = "ward_kim"
+session_year = "2027"
+text = """
+In the near future, we will be introducing legislation proposing an amendment to the Constitution of the Commonwealth of Pennsylvania to require voters to present valid identification each time they cast a ballot.
+
+Free and fair elections are the bedrock of our constitutional republic and public confidence in our electoral system depends on trust in the integrity of the election process. Pennsylvania law already requires first-time voters who vote in person to present identification before casting a ballot. This constitutional amendment would give voters the opportunity to decide whether that same commonsense principle should be applied consistently every time you vote.
+
+Government-issued identification is already required for routine everyday activities, such as boarding an airplane, purchasing cold medicine or spray paint, renting a car, or entering a government building. Keeping our elections fair deserves the same basic standard of security.
+
+According to an April 2024 Franklin and Marshall College poll, 73% of Pennsylvania voters support requiring identification to vote.
+
+https://www.fandmpoll.org/franklin-marshall-poll-release-april-2024/
+
+. Furthermore, aligning Pennsylvania with the 36 other states that already request or require voter identification ensures our Commonwealth is no longer an outlier on election security and voter verification.
+
+Previous legislative efforts to strengthen voter ID have faced legal and political obstacles. Pursuing a constitutional amendment would place the question directly before Pennsylvania voters, allowing the people of the Commonwealth to decide this issue at the ballot box.
+
+Please join us in standing with the overwhelming majority of Pennsylvanians to secure our elections, protect legal voters, and let the people decide this critical issue."""
+title = "Constitutional Amendment Providing for Voter Identification"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51138"
+
+[[sponsors]]
+district = "39"
+member_id = "ward_kim"
+palegis_bio_id = "1188"
+palegis_name = "Kim Ward"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "28"
+member_id = "phillips_hill"
+palegis_bio_id = "1801"
+palegis_name = "Kristin Phillips-Hill"
+party = "R"
+role = "prime"
+seq = 1

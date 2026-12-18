@@ -1,0 +1,33 @@
+chamber = "house"
+circulated_date = "2026-12-18"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-18T18:48:00Z"
+memo_id = "51134"
+prime_sponsor = "scott"
+session_year = "2027"
+text = """
+Pennsylvania has one of the highest rates of speed-related traffic deaths in the country, and more than 85% of speed-related fatalities in our state occur on local roads. Despite this tragic reality, Pennsylvania is the only state where local police cannot use radar to enforce speed limits.
+
+This hamstrings our local police officers, making it challenging for them to keep roadways in our state safe. That is why we are introducing a bill to allow local police to use radar. This will bring Pennsylvania in line with the rest of the country and will save lives.
+
+Police officers in our state work every day to keep us safe. As state legislators, it is important that we provide them the resources they need to do this. It is time for us to allow them to use radar, just as their peers throughout the nation can do. Please co-sponsor this legislation to give local police the tools they need to keep our roads safe and save lives."""
+title = "Allowing Local Police to Use Radar"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51134"
+
+[[sponsors]]
+district = "54"
+member_id = "scott"
+palegis_bio_id = "1950"
+palegis_name = "Greg Scott"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "113"
+member_id = "donahue"
+palegis_bio_id = "1963"
+palegis_name = "Kyle Donahue"
+party = "D"
+role = "prime"
+seq = 1

@@ -1,0 +1,35 @@
+chamber = "house"
+circulated_date = "2026-12-18"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-18T21:21:00Z"
+memo_id = "51144"
+prime_sponsor = "cepeda_freytiz"
+session_year = "2027"
+text = """
+Currently, Pennsylvania students are required to have a vision screening before they enter school, every year until they reach fifth grade, and every two years after that. If a child fails one of these screenings, they are required to have a comprehensive eye exam to diagnose and treat the issue; however, there is no repercussion if a child does not have this exam. Therefore, a child can go a whole year without knowing they have a vision problem or repeatedly fail an eye exam without receiving the proper follow up needed to understand and correct the issue.
+
+To combat this, we will be introducing legislation that ensures students are tested properly for potential vision problems. This legislation will require that students receive a vision screening or eye health exam every year. Additionally, before students begin school, in fourth grade, and in eighth grade, they will receive a comprehensive eye exam, which means that more students will receive the treatment they need for a vision problem.
+
+Studies have shown that students who corrected a vision problem have better reading, math, and vocabulary scores. Further, these students tend to have better grades and larger improvements in their reading ability over time. Therefore, a mandated comprehensive eye health exam not only will improve our students’ vision, but it will also help the children of this Commonwealth do better academically.
+
+Please join us in co-sponsoring this legislation to help our students receive the treatment they deserve."""
+title = "Ensuring Our Students Receive Effective Eye Health Exams"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51144"
+
+[[sponsors]]
+district = "129"
+member_id = "cepeda_freytiz"
+palegis_bio_id = "1969"
+palegis_name = "Johanny Cepeda-Freytiz"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "99"
+member_id = "zimmerman"
+palegis_bio_id = "1711"
+palegis_name = "David Zimmerman"
+party = "R"
+role = "prime"
+seq = 1
