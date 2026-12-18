@@ -55,7 +55,7 @@ function billEvents(b: Bill, topics: string[]): IssueEvent[] {
     if (ch && (FINAL.test(text) || (res && /^Adopted/i.test(text))) && !seen.has(`p${ch}`)) {
       seen.add(`p${ch}`); out.push(...ev("passed_chamber", a.date, `${label} ${res ? "adopted by" : "passed"} the ${cap(ch)}`, `/${ch}`));
     }
-    if (a.chamber === "governor" && SIGNED.test(a.full_action)) out.push(...ev("signed", a.date, `${label} signed into law${b.act_number ? ` (Act ${b.act_number})` : ""}`));
+    if (a.chamber === "governor" && SIGNED.test(a.full_action) && !seen.has("signed")) seen.add("signed"), out.push(...ev("signed", a.date, `${label} signed into law${b.act_number ? ` (Act ${b.act_number})` : ""}`));
   }
   return out;
 }
