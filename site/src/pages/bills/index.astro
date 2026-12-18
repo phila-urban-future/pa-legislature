@@ -64,7 +64,7 @@ const current = sessions[0];
         (!fd.get("step") || x.step >= Number(fd.get("step"))) &&
         (!fd.get("rc") || x.rollCalls > 0) &&
         (!fd.get("area") || x.area === fd.get("area")) &&
-        (!fd.get("cpuf") || x.cpuf.split(" ").includes(fd.get("cpuf"))) &&
+        (!fd.get("cpuf") || (x.cpuf || "").split(" ").includes(fd.get("cpuf"))) &&
         (!q || x.id.includes(q) || qWords.every((w) => (x.title + " " + x.prime).toLowerCase().includes(w))));
       r.sort((a, b) => b.lastDate.localeCompare(a.lastDate));
       document.getElementById("count").textContent = `${r.length.toLocaleString()} match${r.length === 1 ? "" : "es"}, most recent action first`;
