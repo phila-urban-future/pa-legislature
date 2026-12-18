@@ -50,5 +50,54 @@ class Labels(unittest.TestCase):
         self.assertTrue(rows("accuracy.csv"))
 
 
+class Issues(unittest.TestCase):
+    """bill_issues.csv and memo_issues.csv must be exactly what the rules give now: change a rule, rebuild in the same
+    commit. Records loaded since the last build are allowed and counted."""
+
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        sys.path.insert(0, CAP)
+        import build_issues
+        cls.B = build_issues
+        cls.ids = {r["issue_id"] for r in rows("issues.csv")}
+
+    def check(self, name, sheet, key, text_of, labels):
+        import tomllib
+        got = {(r["session_year"], r[key]): r for r in rows(name)}
+        missing = 0
+        for path in glob.glob(os.path.join(ROOT, sheet, "*", "*.toml")):
+            with open(path, "rb") as fh:
+                rec = tomllib.load(fh)
+            k = (rec["session_year"], rec[key])
+            if k not in labels:
+                missing += 1
+                continue
+            issues, flags, basis = self.B.tag(text_of(rec), labels[k] or "")
+            want = (";".join(issues), ";".join(flags), ";".join(basis))
+            have = got.pop(k, None)
+            self.assertEqual(want, (have["issues"], have["flags"], have["basis"]) if have else ("", "", ""),
+                             f"{name}: {k} is out of date; run taxonomy/cap/build_issues.py")
+        self.assertFalse(got, f"{name}: rows for records not in the store: {list(got)[:5]}")
+        for r in rows(name):
+            for i in filter(None, r["issues"].split(";")):
+                self.assertIn(i, self.ids, f"{name}: unknown issue {i}")
+        if missing:
+            print(f"\n{name}: {missing} records without a CAP label yet; run build_cap.py, then build_issues.py")
+
+    def labels(self, name, key):
+        confident = self.B.cap_labels(name, key)
+        return {(r["session_year"], r[key]): confident.get((r["session_year"], r[key]), "") for r in rows(name)}
+
+    def test_bills(self):
+        self.check("bill_issues.csv", "bills", "bill_id", lambda b: b["title"], self.labels("bill_topics.csv", "bill_id"))
+
+    def test_memos(self):
+        self.check("memo_issues.csv", "memos", "memo_id", self.B.memo_text, self.labels("memo_topics.csv", "memo_id"))
+
+    def test_every_issue_has_rules_and_a_name(self):
+        self.assertEqual(self.ids, set(self.B.R.ISSUES))
+
+
 if __name__ == "__main__":
     unittest.main()

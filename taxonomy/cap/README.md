@@ -12,6 +12,9 @@ The default subject on every bill is still `area_id` in [`../bill_areas.csv`](..
 | `bill_topics.csv` | One row per bill in this repository (2015-16 on): `major`, `subtopic`, `basis`, `score` |
 | `memo_topics.csv` | One row per co-sponsorship memo, the same columns |
 | `accuracy.csv` | One row per build: how often the model agrees with Temple on bills it has not seen |
+| `issues.csv` | CPUF's issues: housing and transportation subjects named the way people who work on them talk |
+| `bill_issues.csv`, `memo_issues.csv` | Which issues and flags each bill or memo has. Only records with at least one are listed |
+| `issue_rules.py`, `build_issues.py` | The issue rules, and the script that applies them: `python taxonomy/cap/build_issues.py` (standard library only) |
 | `build_cap.py` | Builds the three label files. `pip install -r taxonomy/cap/requirements.txt`, then `python taxonomy/cap/build_cap.py` |
 
 ## Where each label comes from
@@ -51,6 +54,18 @@ The labels are rebuilt in passes as better evidence comes in:
 3. **Memos introduced as bills** take the bill's label (`bill:<id>`). The build already does this for any bill that is loaded.
 
 `accuracy.csv` gains a row each time, with a note on what changed, so passes can be compared. A pass that does worse on the held-out test isn't kept.
+
+**Tried and not kept.** Adding the committee a bill was referred to, and whether it is a bill or a resolution, to the title model. On the 2015-16 bills (five-fold cross-validation) it agreed with Temple on 89.6% of topics against 89.4% for titles alone, and on 54.4% against 52.9% of the bills the title model is unsure of. Too small a gain for the extra moving part.
+
+## CPUF issues
+
+Temple's topics are built to compare governments across decades, so they don't split housing and transportation the way people working on them do: renters' rights, zoning and property tax relief sit in different places or in none. `issues.csv` lists nine CPUF issues, six on housing and three on transportation, with the Philadelphia Council site's subjects in mind. A bill or memo can have several.
+
+An issue comes from **words** (patterns in `issue_rules.py`, matched against a bill's title, or a memo's title and its first 60 words) or from **Temple's subtopic** where one lines up (zoning 1402, low-income and rural housing 1404 and 1406, homelessness 1409, mass transit 1001, alternative transportation 1008). A subtopic counts when it is Temple's own code or a confident guess (score 0 or more). `basis` says which, issue by issue: `zoning_supply:words+cap`.
+
+**Flags** mark subjects that are new since Temple stopped coding in 2016 (`short_term_rentals`, `data_centers`, `ai`, `broadband`, `cannabis`, `covid`) and bills that only name a road, bridge or building after someone (`naming`, 531 bills). A naming bill does not count toward Roads & highways. A resolution that only recognizes a person, day or group gets no row.
+
+The rules have been checked against samples of each issue, not by hand against a full list. The tests check that the files are exactly what the rules give, so a rule change must be rebuilt in the same commit.
 
 ## Credit
 
