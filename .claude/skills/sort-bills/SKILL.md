@@ -52,6 +52,16 @@ Read `taxonomy/README.md` and `taxonomy/cap/README.md` first; they say how each 
 
 Temple's codebook stops in 2016 and has no place for data centers, AI, short-term rentals and the like. When a new subject keeps showing up, **don't guess an issue for it**: add a flag in `NEW_ISSUES`, tell the user what you found with a few example bills, and let them decide whether it becomes an issue.
 
+## Using Claude to code bills
+
+Tested on 300 of Temple's 2015-16 bills (see `taxonomy/cap/README.md`): Claude coding from titles is **worse** than the title model overall (78% vs 90% topic agreement) but **better on the bills the model is unsure of** (63% vs 52%). So:
+
+- Use Claude only where the model's `score` is below 0, never to overrule a confident label.
+- Give it the topic and subtopic names and these conventions: code the policy subject, not the procedure or agency; a bill amending a big code (Administrative, Fiscal, Vehicle, School) is coded by what the change does; **resolutions are coded by their cause** ("Cancer Prevention Month" is Health, a veterans' day is Defense); 2030/2031 only when there is no policy subject at all. Getting the resolution rule wrong cost 18 points in the first test.
+- Ask for a confidence (high, medium, low) and keep it: "high" was right 81% of the time on unsure bills.
+- Record the label's basis as Claude's (for example `claude:title`), never as Temple's or the model's, and keep the held-out test numbers in `accuracy.csv`.
+- Give coders only the bills and the code list. Never let them see the answer key.
+
 ## How good can this get?
 
 Trained human coders disagree on about 10% of bills, and on about 16% of housing bills (Dee & Garlick, USC, 2024 draft). The title model's 89% topic agreement with Temple is near that ceiling. Gains now come from better evidence (bill text, memo-to-bill links) and from CPUF issues that fit how people actually work on the subject, not from more tuning.

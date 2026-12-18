@@ -55,6 +55,16 @@ The labels are rebuilt in passes as better evidence comes in:
 
 `accuracy.csv` gains a row each time, with a note on what changed, so passes can be compared. A pass that does worse on the held-out test isn't kept.
 
+**Claude as a coder (tested, December 2026).** Six Claude agents coded 300 of the 2015-16 bills blind, from the bill's official title and the list of topic and subtopic names (Temple's codebook PDF could not be downloaded, so they had names but not definitions). Half were bills the title model is sure of, half bills it is unsure of. Against Temple's codes, weighted back to all 2015-16 bills:
+
+| | Title model | Claude | Model where sure, Claude where unsure |
+|---|---|---|---|
+| Topic, all bills | 90% | 78% | 92% |
+| Topic, bills the model is unsure of (11%) | 52% | 63% | 63% |
+| Subtopic, all bills | 81% | 52% | 81% |
+
+The model knows Temple's house style, learned from 102,000 of its codes; Claude does not, and loses on the bills the model is sure of. On the bills the model is unsure of, Claude is right more often, by 11 points (150 bills, so give or take about 6). Claude's own confidence means something: 81% right where it said "high" on those bills. A first run that told Claude to code awareness-day resolutions as observances scored 60%: Temple codes them by their cause ("Cancer Prevention Month" is Health). So a pass that has Claude code only the unsure bills and memos passes the rule above; it is not built yet.
+
 **Tried and not kept.** Adding the committee a bill was referred to, and whether it is a bill or a resolution, to the title model. On the 2015-16 bills (five-fold cross-validation) it agreed with Temple on 89.6% of topics against 89.4% for titles alone, and on 54.4% against 52.9% of the bills the title model is unsure of. Too small a gain for the extra moving part.
 
 ## CPUF issues
