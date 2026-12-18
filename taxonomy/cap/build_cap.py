@@ -123,6 +123,18 @@ def evaluate(rows, codes, note):
     return row
 
 
+def claude_labels(codes):
+    """{(kind, session_year, id): (major, subtopic)} from claude_labels.csv: Claude's codes for the bills and memos the
+    model is unsure of. Used only where the model's score is below 0; a confident model label is never overruled."""
+    path = os.path.join(HERE, "claude_labels.csv")
+    out = {}
+    if os.path.exists(path):
+        for r in csv.DictReader(open(path, encoding="utf-8")):
+            if codes.get(r["subtopic"]):
+                out[(r["kind"], r["session_year"], r["id"])] = (codes[r["subtopic"]], r["subtopic"])
+    return out
+
+
 def write(name, header, rows):
     with open(os.path.join(HERE, name), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -140,6 +152,7 @@ def main():
     rows = temple_rows(a.temple)
     acc = evaluate(rows, codes, a.note)
     label = Labeler(rows, codes)
+    claude = claude_labels(codes)
 
     temple = {r["bill_id"]: r for r in rows}
     bills = load("bills")
@@ -150,6 +163,8 @@ def main():
         if t:
             sub = t["subtopic"] if codes.get(t["subtopic"]) == t["majortopic"] else ""
             row = (t["majortopic"], sub, "temple", "")
+        elif float(g[2]) < 0 and ("bill", b["session_year"], b["bill_id"]) in claude:
+            row = (*claude[("bill", b["session_year"], b["bill_id"])], "claude:title", g[2])
         else:
             row = (g[0], g[1], "model:title", g[2])
         by_bill[(b["session_year"], b["bill_id"])] = row
@@ -164,6 +179,9 @@ def main():
         bill = by_bill.get((m["session_year"], m.get("introduced_as", "")))
         if bill:
             memo_out.append([m["session_year"], m["memo_id"], bill[0], bill[1], f"bill:{m['introduced_as']}", bill[3]])
+        elif float(g[2]) < 0 and ("memo", m["session_year"], m["memo_id"]) in claude:
+            memo_out.append([m["session_year"], m["memo_id"], *claude[("memo", m["session_year"], m["memo_id"])],
+                             "claude:memo", g[2]])
         else:
             memo_out.append([m["session_year"], m["memo_id"], g[0], g[1], "model:memo", g[2]])
     memo_out.sort(key=lambda r: (r[0], int(r[1])))
