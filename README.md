@@ -77,7 +77,7 @@ npx -y gitsheets-axi read committees house/65
 ```
 
 To browse the records, see the site at
-[phila-urban-future.github.io/pa-legislature-data](https://phila-urban-future.github.io/pa-legislature-data/).
+[data.cpuf.org/pa-legislature](https://data.cpuf.org/pa-legislature/).
 It has a page for every bill, member and district, and maps of each roll
 call and sponsor list. It's built from this repository by [`site/`](site).
 
