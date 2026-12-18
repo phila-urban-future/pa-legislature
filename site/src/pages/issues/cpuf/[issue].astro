@@ -6,6 +6,7 @@ import CapCredit from "../../../components/CapCredit.astro";
 import { fmtDate, getStore, lastAction, sessionLabel, termFor } from "../../../lib/data";
 import { stageOf } from "../../../lib/stage";
 import { type CpufIssue, CPUF_GROUPS, cpufBills, cpufIssues, cpufMemos } from "../../../lib/cpuf";
+import { KIND_NAMES, issueEvents } from "../../../lib/alerts";
 
 export function getStaticPaths() {
   return cpufIssues().map((issue) => ({ params: { issue: issue.id }, props: { issue } }));
@@ -43,14 +44,26 @@ const topSponsors = [...spons.entries()].sort((a, b) => b[1].n - a[1].n || b[1].
 const memoList = cpufMemos(issue.id).sort((a, b) => b.circulated_date.localeCompare(a.circulated_date));
 const others = cpufIssues().filter((i) => i.id !== issue.id);
 const capTopic = issue.group === "housing" ? "14" : "10";
+const activity = issueEvents(issue.id).slice(0, 12);
+const feed = `${base}/alerts/${issue.id}.xml`;
 ---
-<Layout title={issue.name} description={`Pennsylvania bills on ${issue.name.toLowerCase()}, 2015 to now: who sponsors them and how far they get.`}>
+<Layout title={issue.name} feed={{ title: `PA legislature: ${issue.name}`, href: feed }} description={`Pennsylvania bills on ${issue.name.toLowerCase()}, 2015 to now: who sponsors them and how far they get.`}>
   <p class="small muted"><a href={`${base}/issues/`}>Issues</a> › <a href={`${base}/issues/#cpuf`}>{CPUF_GROUPS[issue.group]}</a></p>
   <h1>{issue.name}</h1>
   <p class="lede">{issue.about}.</p>
   <p>{bills.filter((x) => !isRes(x.b.type)).length.toLocaleString()} bills since {sessionLabel(sessions.at(-1)!)}, {now.length.toLocaleString()} bills and resolutions this session.
     <a href={`${base}/bills/?session=${current}&cpuf=${issue.id}`}>See and filter them →</a>
     <a class="small" href={`${base}/issues/cpuf/${issue.id}.csv`} download>Download every session (CSV)</a></p>
+
+  <aside class="follow">
+    <p><strong>Follow this issue.</strong> New bills and memos, and bills that move, in one <a href={feed}>RSS feed</a>.
+      Paste its address into a feed reader, or into Slack with <code>/feed subscribe</code>. Also: <a href={`${base}/alerts/${issue.group}.xml`}>all of {CPUF_GROUPS[issue.group].toLowerCase()}</a>.</p>
+  </aside>
+
+  {activity.length > 0 && <>
+    <h2>Latest activity</h2>
+    <ul class="activity">{activity.map((e) => <li><span class="muted small">{fmtDate(e.date)} · {KIND_NAMES[e.kind]}</span><br /><a href={`${base}${e.path}`}>{e.kind === "memo" ? e.about : e.title}</a>{e.kind !== "memo" && <span class="muted small"> · {e.about.length > 140 ? e.about.slice(0, 137) + "…" : e.about}</span>}</li>)}</ul>
+  </>}
 
   <h2>By session</h2>
   <table class="list sessions">
@@ -107,6 +120,10 @@ const capTopic = issue.group === "housing" ? "14" : "10";
   .barcell { width: 40%; }
   .bar { display: block; height: 12px; background: color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 3px; overflow: hidden; }
   .bar__in { display: block; height: 100%; background: var(--accent); }
+  .follow { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 10px 14px; margin: 16px 0; max-width: 760px; }
+  .follow p { margin: 0; }
+  .activity { list-style: none; padding: 0; max-width: 860px; }
+  .activity li { margin: 0 0 10px; }
   .memos { padding-left: 18px; }
   .memos li { margin: 4px 0; }
 </style>
