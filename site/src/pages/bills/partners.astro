@@ -97,8 +97,17 @@ const payload = { base, rows, people, sessions: sessions.map((s) => [s, sessionL
       const pick = async (t) => {
         if (!(t in loaded)) {
           document.getElementById("dsum").textContent = "Loading…";
-          try { loaded[t] = await (await fetch(`${base}/bills/partners-by-topic/${t}.json`)).json(); }
-          catch { document.getElementById("dsum").textContent = "Couldn’t load that issue. Try again."; return; }
+          try {
+            const r = await fetch(`${base}/bills/partners-by-topic/${t}.json`);
+            if (!r.ok) throw new Error(r.status);
+            loaded[t] = await r.json();
+          } catch {
+            // Put the picker back on what is shown, so it never names one issue while listing another.
+            if (form.topic.value === t) form.topic.value = topic;
+            document.getElementById("dsum").textContent = "Couldn’t load that issue. Try again.";
+            return;
+          }
+          if (form.topic.value !== t) return; // a later pick has taken over
         }
         topic = t; data = loaded[t];
         const u = new URL(location.href);
