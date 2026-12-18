@@ -65,4 +65,4 @@ Tested on 300 of Temple's 2015-16 bills (see `taxonomy/cap/README.md`): Claude c
 
 ## How good can this get?
 
-Trained human coders disagree on about 10% of bills, and on about 16% of housing bills (Dee & Garlick, USC, 2024 draft). The title model's 89% topic agreement with Temple is near that ceiling. Gains now come from better evidence (bill text, memo-to-bill links) and from CPUF issues that fit how people actually work on the subject, not from more tuning.
+Research on this coding scheme finds trained human coders disagree on roughly one bill in ten, more often on housing (an unpublished draft; do not cite it in anything public). The title model's 89% topic agreement with Temple is near that ceiling. Gains now come from better evidence (bill text, memo-to-bill links) and from CPUF issues that fit how people actually work on the subject, not from more tuning.
