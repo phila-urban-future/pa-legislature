@@ -1,0 +1,42 @@
+chamber = "house"
+circulated_date = "2026-12-21"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-21T20:47:00Z"
+memo_id = "51178"
+prime_sponsor = "hill_evans"
+session_year = "2027"
+text = """
+Following the U.S. Supreme Court’s decision overturning Roe v. Wade, several states have moved to criminalize abortion—including procedures lawfully obtained both within their own borders, and within other states. These efforts not only threaten reproductive rights but also undermine state sovereignty by seeking to impose one state’s laws on another.
+
+Our legislation will prohibit Pennsylvania law enforcement, state agencies, local governments, and their employees from cooperating with out-of-state investigations into specified medical procedures that are legally obtained here. This critical measure ensures that Pennsylvania’s laws are respected and that individuals can access the health care they need without fear of persecution from other states.
+
+Please join us in co-sponsoring this essential legislation to defend Pennsylvania’s sovereignty and uphold our commitment to safe and accessible health care."""
+title = "Prohibiting Cooperation with Out-of-State Criminal Abortion Investigations"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51178"
+
+[[sponsors]]
+district = "95"
+member_id = "hill_evans"
+palegis_bio_id = "1749"
+palegis_name = "Carol Hill-Evans"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "20"
+member_id = "kinkead"
+palegis_bio_id = "1896"
+palegis_name = "Emily Kinkead"
+party = "D"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "157"
+member_id = "shusterman"
+palegis_bio_id = "1851"
+palegis_name = "Melissa Shusterman"
+party = "D"
+role = "prime"
+seq = 2

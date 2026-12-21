@@ -1,0 +1,40 @@
+chamber = "house"
+circulated_date = "2026-12-21"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-21T15:45:00Z"
+last_updated_utc = "2026-12-21T15:46:00Z"
+memo_id = "51166"
+prime_sponsor = "wallen"
+session_year = "2027"
+text = """
+Tick-borne disease cases are skyrocketing in the Commonwealth, yet Pennsylvania still lacks comprehensive reporting requirements for several emerging tick-borne conditions. In 2025, Pennsylvania reported 18,748 lab-confirmed cases of Lyme disease. While Lyme disease is the most well-known tick-borne disease, other tick-borne conditions that are not subject to reporting requirements continue to pose significant and growing public health concerns. Our legislation addresses this gap by requiring the reporting of two emerging tick-borne diseases: babesiosis and alpha-gal syndrome.
+
+Babesiosis is a tick-borne disease that can cause malaria-like symptoms, and over the past decade, cases have increased significantly in northeastern states. While this disease is currently a reportable condition in 41 states, Pennsylvania is not one of them. Another emerging tick-borne condition, alpha-gal syndrome, is a serious, sometimes life-threatening allergy to red meat and other mammalian products that can develop after a tick bite. Diagnoses of alpha-gal syndrome continue to increase nationwide.
+
+By requiring the reporting of both tick-borne conditions, this legislation will provide public health officials with the reliable data necessary to better understand their prevalence, impact, and emerging trends within Pennsylvania.
+
+Therefore, we plan to introduce legislation to require health care practitioners, health care facilities, and clinical laboratories to report cases of babesiosis and alpha-gal syndrome to the Department of Health.
+
+We cannot effectively respond to tick-borne health threats, develop informed public health strategies, or improve patient outcomes if we are not accurately tracking the prevalence of tick-borne diseases in the Commonwealth.
+
+Please join us in co-sponsoring this important legislation."""
+title = "Tick-Borne Disease Reporting Act"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51166"
+
+[[sponsors]]
+district = "193"
+member_id = "wallen"
+palegis_bio_id = "2064"
+palegis_name = "Catherine Wallen"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "103"
+member_id = "davidson"
+palegis_bio_id = "2031"
+palegis_name = "Nathan Davidson"
+party = "D"
+role = "prime"
+seq = 1
