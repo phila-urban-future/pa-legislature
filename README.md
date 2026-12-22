@@ -24,7 +24,8 @@ names and conventions. The data comes from
 
 - **Bills:** every regular session from 2015–16 through 2025–26, plus the
   2023–24 special session. 2025–26 is as of November 30, 2026, when that
-  session ended. Daily updates for 2027–28 are not built yet.
+  session ended. 2027–28 bills are refreshed hourly on weekdays, once palegis
+  publishes them.
 - **Votes:** each bill's action history includes the tally of every floor
   and committee vote. **Member-by-member roll calls are being loaded from
   palegis by `harvester/rollcalls.py`, 2025–26 first, then each earlier
@@ -98,6 +99,11 @@ district. Its other inputs are:
 [`scripts/import_committees.py`](scripts/import_committees.py) reads
 palegis's House and Senate committee list pages for the sessions it is
 given and writes one JSON record per committee.
+
+[`scripts/refresh.py`](scripts/refresh.py) keeps the current session's bills
+up to date from the same export, run by
+[`.github/workflows/bills.yml`](.github/workflows/bills.yml). It keeps each
+bill's roll calls and `first_seen`, and stops if a bill would lose actions.
 
 Three more scripts feed the newer sheets:
 

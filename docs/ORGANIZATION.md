@@ -186,6 +186,7 @@ need to be polite:
 | `roll_calls[]` | `roll_calls[]` | `{chamber, kind: floor\|committee, committee_code, rc_number, date, tally, url, votes, palegis_names}`. |
 | `cosponsorship_memo_url`, `cosponsorship_memo_title` | none | |
 | `url` | `url` | The palegis bill page. |
+| `first_seen` | `first_seen` | Date the scheduled refresh first saw the bill. Absent on bills loaded before it. |
 
 **Vote values.**
 - Philly uses `Ayes`, `Nays`, `Absent`, `Abstain`, `Present` and
