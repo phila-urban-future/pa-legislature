@@ -8,8 +8,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import reconcile  # noqa: E402
 
 
-def action(tally, date="2026-02-03", chamber="house"):
-    return {"chamber": chamber, "date": date, "tally": tally}
+def action(tally, date="2026-02-03", chamber="house", text="Third consideration and final passage"):
+    return {"chamber": chamber, "date": date, "tally": tally, "action": text}
 
 
 def roll_call(tally, date="2026-02-03", chamber="house", kind="floor"):
@@ -18,7 +18,7 @@ def roll_call(tally, date="2026-02-03", chamber="house", kind="floor"):
 
 class Tally(unittest.TestCase):
     def run_bill(self, actions, roll_calls):
-        return reconcile.check_bill("2025/hb1", {"actions": actions, "roll_calls": roll_calls})
+        return reconcile.check_bill("2025/hb1", {"actions": actions, "roll_calls": roll_calls})[:2]
 
     def test_each_roll_call_accounts_for_one_action(self):
         rows, found = self.run_bill([action("203-0"), action("203-0"), action("")], [roll_call("203-0")])
@@ -38,6 +38,22 @@ class Tally(unittest.TestCase):
         _, found = self.run_bill([action("10-0", date="2026-01-01"), action("10-0")],
                                  [roll_call("10-0"), roll_call("10-0", date="")])
         self.assertEqual(found, [])
+
+    def test_the_master_roll_call_accounts_only_for_a_resolution_adopted_on_it(self):
+        master = {("house", "2026-02-03", "203-0")}
+        adopted = action("203-0", text="Adopted")
+
+        def run(key, act, rcs=()):
+            _, found, by_master = reconcile.check_bill(key, {"actions": [act], "roll_calls": list(rcs)}, master)
+            return len(found), by_master
+        self.assertEqual(run("2025/hr1", adopted), (0, 1))
+        self.assertEqual(run("2023/hr1-ss1", adopted), (0, 1))
+        self.assertEqual(run("2025/hb1", adopted), (1, 0), "a bill")
+        self.assertEqual(run("2025/hr1", action("203-0")), (1, 0), "not an adoption")
+        self.assertEqual(run("2025/hr1", action("202-0", text="Adopted")), (1, 0), "another tally")
+        self.assertEqual(run("2025/hr1", action("203-0", date="2026-02-04", text="Adopted")), (1, 0), "another day")
+        self.assertEqual(run("2025/hr1", adopted, [roll_call("202-1")]), (1, 0), "it has its own roll call")
+        self.assertEqual(run("2025/hr1", adopted, [roll_call("203-0")]), (0, 0), "its own roll call comes first")
 
     def test_a_check_that_cannot_run_is_not_clean(self):
         with tempfile.TemporaryDirectory() as empty:

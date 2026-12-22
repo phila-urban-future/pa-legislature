@@ -18,6 +18,9 @@ Caveats that travel with the data. Read these before drawing conclusions.
   yet harvested has only the 43 roll calls on 15 bills collected earlier by PA Housing Votes and Transit Forward
   Philly; its other votes are tallies in each bill's action history. 2027-28 is harvested hourly on weekdays
   once it has votes.
+  - The House adopts uncontested resolutions on the day's master roll call. palegis's page for it names no
+    resolution, so those resolutions have a tally but no member votes here. The master roll calls themselves are
+    listed, with tallies only, in `scripts/master_roll_calls.csv`.
 - **Members.** Legislators who sponsored or voted on a bill in the store, plus every member seated for 2027-28.
 - **Committees.** Every committee palegis lists for 2023-24 and
   2025-26, in both chambers: 56 committees. Committee membership isn't in
