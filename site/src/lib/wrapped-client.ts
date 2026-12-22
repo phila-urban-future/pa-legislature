@@ -36,6 +36,7 @@ export function story(el: HTMLElement, squares: Square[], groups: string[]) {
     }
   }
   function paint(t: number) {
+    if (!a.length) return; // a scroll (a #wrapped link, say) can arrive before the first layout
     const k = Math.min(last - 1, Math.floor(t)), f = t - k, n = Math.max(1, squares.length - 1), end = k === last - 1;
     x.clearRect(0, 0, W, H);
     for (let i = 0; i < squares.length; i++) {
