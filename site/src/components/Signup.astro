@@ -8,8 +8,9 @@
 // sees one). Every signup also gets the tag "PA legislature site", to tell where it
 // came from. What CPUF sends to which tags is a separate decision.
 import { areas } from "../lib/data";
-interface Props { variant?: "full" | "compact" }
-const { variant = "compact" } = Astro.props;
+// `source` adds a second tag, to tell which page a signup came from.
+interface Props { variant?: "full" | "compact"; source?: string }
+const { variant = "compact", source } = Astro.props;
 const user = process.env.BUTTONDOWN_USERNAME;
 const preview = process.env.SIGNUP_PREVIEW === "1";
 const action = user ? `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(user)}` : "#";
@@ -27,6 +28,7 @@ const issues = areas().areas.filter((a) => !["city_property", "ceremonial", "oth
         <button type="submit">Sign up</button>
       </div>
       <input type="hidden" name="tag" value="PA legislature site" />
+      {source && <input type="hidden" name="tag" value={source} />}
       <input type="hidden" name="embed" value="1" />
       {variant === "full" && (
         <fieldset class="signup__issues">

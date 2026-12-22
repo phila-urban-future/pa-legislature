@@ -1,0 +1,153 @@
+---
+// The whole 2025–26 session, wrapped: every bill as a square, then a set of cards made to be shared, and a way to any
+// member's own version. Rules are in lib/wrapped.ts.
+import Layout from "../../layouts/Layout.astro";
+import Signup from "../../components/Signup.astro";
+import WrappedStage from "../../components/WrappedStage.astro";
+import { fmtDate, getStore, isResolution, sortName } from "../../lib/data";
+import { WRAPPED_LABEL, bills, billLabel, far, floor, isBudget, party, passedBoth, seat, signedOn, subject, title } from "../../lib/wrapped";
+import type { Card, Square } from "../../lib/wrapped-client";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const { members } = getStore();
+const all = bills(), B = all.filter((b) => !isResolution(b)), R = all.length - B.length;
+const n = (x: number) => x.toLocaleString();
+const at = (f: number) => B.filter((b) => far(b) >= f).length;
+const reported = at(1), passed = at(2), laws = B.filter((b) => far(b) === 3);
+const tally = <T,>(xs: T[], key: (x: T) => string | undefined) => { const c = new Map<string, number>(); for (const x of xs) { const k = key(x); if (k) c.set(k, (c.get(k) ?? 0) + 1); } return [...c].sort((a, b) => b[1] - a[1]); };
+const nameOf = (id: string) => members.get(id)?.full_name ?? id;
+const tag = (id: string) => { const s = seat(members.get(id)); return `${nameOf(id)} (${s?.party}, ${s?.chamber === "senate" ? "Senate" : "House"} ${s?.district})`; };
+const F = floor();
+const subjects = tally(laws, subject), signed = tally(laws, signedOn), busiest = signed[0];
+const byParty = (p: string) => laws.filter((b) => party(b.prime_sponsor) === p).length;
+const oneIn = Math.round(B.length / laws.length);
+
+// Laws by sponsor. Budget bills come with the job of Appropriations chair, so they're counted apart.
+const budget = laws.filter(isBudget), sponsors = tally(laws.filter((b) => !isBudget(b)), (b) => b.prime_sponsor);
+const cut = sponsors[Math.min(7, sponsors.length - 1)][1];
+const topSponsors = sponsors.filter(([, c]) => c > cut).length >= 3 ? sponsors.filter(([, c]) => c > cut) : sponsors.filter(([, c]) => c >= cut);
+const budgetTop = tally(budget, (b) => b.prime_sponsor)[0];
+
+const days = (b: (typeof laws)[number]) => { const d = (b.actions ?? []).map((a) => a.date).filter(Boolean).sort()[0]!; return Math.round((Date.parse(signedOn(b)!) - Date.parse(d)) / 864e5); };
+const speed = laws.map((b) => ({ b, d: days(b) })).sort((a, b) => a.d - b.d);
+const co = (b: (typeof B)[number]) => (b.sponsors ?? []).filter((s) => s.role === "co").length;
+const popular = [...B].sort((a, b) => co(b) - co(a)).slice(0, 5);
+const almost = B.filter(passedBoth);
+const status = (b: (typeof B)[number]) => ["never left committee", "never got a passing floor vote", `passed the ${b.chamber === "house" ? "House" : "Senate"}, then died`, "became law"][far(b)];
+// The two members of each caucus who broke with it most, among those who voted on at least half its split decisions.
+const breakers = (["house", "senate"] as const).flatMap((c) => ["D", "R"].flatMap((p) => [...F.by].filter(([id, s]) => seat(members.get(id))?.chamber === c && party(id) === p && s.cast >= F.decisions[c] / 2)
+  .map(([id, s]) => ({ id, p, r: s.broke / s.cast })).sort((a, b) => b.r - a.r).slice(0, 2)));
+
+const kicker = `PA Legislature Wrapped · ${WRAPPED_LABEL}`, url = "data.cpuf.org/pa-legislature/wrapped";
+const mk = (file: string, c: Omit<Card, "kicker" | "url" | "file">): Card => ({ kicker, url, file: `pa-wrapped-2025-${file}`, ...c });
+const D = "#8fb8ff", Rd = "#fbb571";
+const cards: Card[] = [
+  mk("funnel", { title: `1 in ${oneIn} bills became law`, big: n(laws.length), bigLabel: `laws, from ${n(B.length)} bills`,
+    rows: [["Introduced", B.length], ["Left a committee", reported], ["Passed the chamber they started in", passed], ["Became law", laws.length]].map(([label, v]) => ({ label: String(label), value: n(v as number), share: (v as number) / B.length })),
+    lines: [`Democrats sponsored ${byParty("D")} of the laws, Republicans ${byParty("R")}.`], note: "House and Senate bills, not resolutions. A bill's ideas can also become law inside another bill." }),
+  mk("subjects", { title: "What the new laws are about", rows: subjects.slice(0, 8).map(([label, v]) => ({ label, value: String(v), share: v / subjects[0][1] })), note: `${laws.length} laws, each counted under one main subject assigned by published rules.` }),
+  mk("signing-day", { title: "The deadline works", big: String(busiest[1]), bigLabel: `bills signed on one day, ${fmtDate(busiest[0])}`, rowsTitle: "Busiest signing days",
+    rows: signed.slice(0, 5).map(([d, v]) => ({ label: fmtDate(d), value: String(v), share: v / busiest[1] })), lines: [`That's ${Math.round((100 * busiest[1]) / laws.length)}% of the session's laws in a day.`], note: "By the date the governor approved each bill." }),
+  mk("votes", { title: "They agree more than you'd think", big: `${Math.round((100 * F.unanimous) / F.votes)}%`, bigLabel: "of floor votes had no one on the other side",
+    rows: [["Unanimous", F.unanimous, "#ffffff"], ["Some dissent, but not party against party", F.votes - F.unanimous - F.split, "#91cfa7"], ["Most Democrats against most Republicans", F.split, "#ffe587"]].map(([label, v, color]) => ({ label: String(label), value: n(v as number), share: (v as number) / F.votes, color: String(color) })),
+    lines: [`${F.ties} House votes ended in an exact tie.`], note: `${n(F.votes)} House and Senate floor roll calls on bills and resolutions, amendments and motions included.` }),
+  mk("sponsors", { title: "Whose bills became law", rows: topSponsors.map(([id, v]) => ({ label: tag(id), value: String(v), share: v / topSponsors[0][1], color: party(id) === "D" ? D : Rd })),
+    lines: [`Not counted: ${budget.length} budget bills, ${budgetTop[1]} of them sponsored by ${nameOf(budgetTop[0])}.`], note: "Laws by prime sponsor. The majority party in each chamber decides which bills get a vote." }),
+  mk("crossovers", { title: "Who broke with their party most", rows: breakers.map(({ id, p, r }) => ({ label: tag(id), value: `${Math.round(100 * r)}%`, share: r, color: p === "D" ? D : Rd })),
+    note: `Share of final-passage votes cast against their own party's majority, when the parties split (${F.decisions.house} House votes, ${F.decisions.senate} Senate). Top two in each caucus.` }),
+  mk("speed", { title: "The fast lane and the slow lane", big: String(speed[0].d), bigLabel: `days from introduction to law for ${billLabel(speed[0].b.bill_id)}`, rowsTitle: "Days from introduction to the governor's signature",
+    rows: [["Fastest", speed[0]], ["Second fastest", speed[1]], ["Median law", speed[speed.length >> 1]], ["Slowest", speed.at(-1)!]].map(([l, s]) => { const v = s as (typeof speed)[number]; return { label: l === "Median law" ? "Median law" : `${l}: ${billLabel(v.b.bill_id)}`, value: String(v.d), share: v.d / speed.at(-1)!.d }; }),
+    lines: [`${billLabel(speed[0].b.bill_id)}: ${title(speed[0].b)}`], note: "From the bill's first recorded action to the governor's approval." }),
+  mk("cosponsors", { title: "Popular isn't the same as passed", rowsTitle: "Most co-sponsored bills", rows: popular.map((b) => ({ label: `${billLabel(b.bill_id)} ${status(b)}: ${title(b).split(/: | - /)[0]}`, value: String(co(b)), share: co(b) / co(popular[0]) })),
+    lines: [`${almost.length} bills passed both chambers and still didn't become law.`], note: "Co-sponsors other than the prime sponsor. Bills that pass both chambers in different forms need another vote." }),
+];
+
+// Squares run in the order the bills were introduced. Palette: 0 introduced · 1 reported · 2 passed · 3 law. A bill
+// falls away at the step it didn't reach.
+const intro = new Map(B.map((b) => [b, (b.actions ?? []).map((a) => a.date).filter(Boolean).sort()[0] ?? ""]));
+const squares: Square[] = [...B].sort((a, b) => intro.get(a)!.localeCompare(intro.get(b)!)).map((b) => { const f = far(b); return { c: [0, 1, 2, 3, 3], drop: f === 3 ? 0 : f + 1, g: f === 3 ? subjects.findIndex(([s]) => s === subject(b)) : -1 }; });
+const captions = [
+  { k: "Introduced", html: `<p><span class="sr">${n(B.length)} </span>bills introduced in the House and Senate in ${WRAPPED_LABEL}. Each square is one, in the order they came in.</p><p class="fine">Plus ${n(R)} resolutions, which don't go to the governor.</p>` },
+  { k: "Left committee", html: `<p><span class="sr">${n(reported)} </span>got out of a committee. The other ${n(B.length - reported)} never did.</p>` },
+  { k: "Passed a chamber", html: `<p><span class="sr">${n(passed)} </span>passed the chamber they started in.</p><p class="fine">Democrats ran the House and Republicans ran the Senate. Each majority decides which bills get a vote.</p>` },
+  { k: "Became law", html: `<p><span class="sr">${n(laws.length)} </span>became law: about 1 in ${oneIn}.</p><p class="fine">Every bill that reached the governor was signed.</p>` },
+  { k: "What they do", html: `<p>The ${n(laws.length)} new laws, by subject.</p><p class="fine">${byParty("D")} were sponsored by Democrats and ${byParty("R")} by Republicans.</p>` },
+];
+const people = [...members.values()].filter((m) => seat(m) && all.some((b) => b.prime_sponsor === m.member_id)).sort((a, b) => sortName(a.full_name).localeCompare(sortName(b.full_name)));
+// Two small numbers per square: the page carries 4,194 of them.
+const data = { groups: subjects.map(([s]) => s), counts: [B.length, reported, passed, laws.length, laws.length], palette: ["#d9b9cc", "#91cfa7", "#fbb571", "#ffe587"], sq: squares.map((s) => [s.drop, s.g]), cards, logo: `${base}/cpuf-logo-horizontal-white.svg` };
+---
+<Layout title={`${WRAPPED_LABEL} Wrapped`} image="wrapped" description={`${n(B.length)} bills, ${n(laws.length)} laws. The Pennsylvania legislature's ${WRAPPED_LABEL} session in one scroll, with a version for every member.`}>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;600&display=swap" />
+  <section class="hero">
+    <p class="hero__k">Pennsylvania Legislature</p>
+    <h1>{WRAPPED_LABEL} Wrapped</h1>
+    <p>{n(B.length)} bills. {n(laws.length)} laws. {n(F.votes)} floor votes. Scroll for the session, or go straight to your legislator.</p>
+    <form id="pick">
+      <label for="who">Find a legislator&rsquo;s Wrapped</label>
+      <select id="who"><option value="">Choose a name</option>{people.map((m) => { const s = seat(m)!; return <option value={m.member_id}>{m.full_name} ({s.party}, {s.chamber === "senate" ? "Senate" : "House"} {s.district})</option>; })}</select>
+      <a href={`${base}/reps/`}>Not sure who yours is?</a>
+    </form>
+  </section>
+  <div id="session" class="full">
+    <WrappedStage name="Every bill, step by step" meta={`Pennsylvania General Assembly · ${WRAPPED_LABEL} session`} first={B.length} captions={captions} source="From palegis.us · data.cpuf.org/pa-legislature/wrapped"
+      alt={`${n(B.length)} bills introduced, ${n(reported)} left committee, ${n(passed)} passed a chamber, ${n(laws.length)} became law`} />
+  </div>
+  <h2>Share the highlights</h2>
+  <div class="cards">
+    {cards.map((c, i) => (
+      <article class="wc">
+        <h3>{c.title}</h3>
+        {c.big && <p class="wc__big"><b>{c.big}</b> <span>{c.bigLabel}</span></p>}
+        {c.rowsTitle && <p class="wc__rt">{c.rowsTitle}</p>}
+        <ul>{c.rows.map((r) => <li><span>{r.label}</span><b>{r.value}</b><i><em style={`width:${100 * r.share}%;background:${r.color ?? "#91cfa7"}`}></em></i></li>)}</ul>
+        {c.lines?.map((l) => <p>{l}</p>)}
+        <p class="wc__note">{c.note}</p>
+        <button type="button" data-card={i}>Share card</button>
+      </article>
+    ))}
+  </div>
+  <Signup source="PA Wrapped" />
+  <details class="small how">
+    <summary>How this is counted</summary>
+    <p>Everything comes from the General Assembly&rsquo;s own records at palegis.us, as of the end of the session on November 30, 2026. Unpassed bills died then.</p>
+    <p><b>Sponsors.</b> Each bill counts once, for its prime sponsor. That measures whose name was on the bill, not who did the work: leaders often move their priorities through other members&rsquo; bills, and a bill that dies can still become law as part of another one.</p>
+    <p><b>Passing.</b> A bill passed its chamber if its last final-passage vote there succeeded. It left committee if any committee in its own chamber reported it out.</p>
+    <p><b>Party splits.</b> &ldquo;Voted with their party&rdquo; uses final-passage votes with at least 10% of votes on the losing side, where most Democrats and most Republicans voted opposite ways. Identical votes on the same day count once.</p>
+    <p><b>Budget bills.</b> Yearly appropriations, state-related university funding and the capital budget are left out of the ranking of laws by sponsor.</p>
+    <p><b>Subjects.</b> Assigned by <a href="https://github.com/phila-urban-future/pa-legislature/tree/main/taxonomy">published rules</a>, not by hand. Some bills fit more than one; each is counted under its main subject.</p>
+  </details>
+  <script type="application/json" id="w-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+</Layout>
+<script>
+  import { shareCard, story } from "../../lib/wrapped-client";
+  const D = JSON.parse(document.getElementById("w-data")!.textContent!);
+  story(document.getElementById("session")!, { ...D, squares: D.sq.map(([drop, g]: [number, number]) => ({ c: [0, 1, 2, 3, 3], drop, g })) });
+  document.querySelectorAll<HTMLButtonElement>("[data-card]").forEach((b) => b.addEventListener("click", () => shareCard(D.cards[Number(b.dataset.card)], D.logo)));
+  const who = document.getElementById("who") as HTMLSelectElement;
+  who.addEventListener("change", () => { if (who.value) location.href = `../members/${who.value}/#wrapped`; });
+</script>
+<style>
+  .hero { background: var(--accent); color: #fff; margin-top: -24px; padding: clamp(40px, 9vh, 96px) 0; box-shadow: 0 0 0 100vmax var(--accent); clip-path: inset(0 -100vmax); }
+  .hero h1 { font-size: clamp(2.1rem, 8.4vw, 5.6rem); line-height: 1.1; margin: 0 0 14px; color: #ffe587; }
+  .hero__k { font-weight: 600; margin: 0 0 6px; }
+  .hero p { max-width: 640px; font-size: 1.1rem; }
+  .hero form { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 20px; }
+  .hero label { font-weight: 600; flex-basis: 100%; }
+  .hero select { font: inherit; padding: 10px 12px; border-radius: 6px; border: 0; max-width: 100%; }
+  .hero a { color: #fff; text-decoration: underline; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+  .wc { background: var(--accent); color: #fff; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }
+  .wc h3 { font-size: 1.15rem; line-height: 1.3; margin: 0 0 10px; }
+  .wc p { margin: 0 0 10px; }
+  .wc__big b { font-family: var(--heading); font-size: 2.6rem; line-height: 1.1; color: #ffe587; display: block; }
+  .wc__rt { color: #ffe587; font-weight: 600; font-size: .9rem; }
+  .wc ul { list-style: none; margin: 0 0 12px; padding: 0; font-size: .9rem; }
+  .wc li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin: 0 0 9px; line-height: 1.3; }
+  .wc li i { grid-column: 1 / -1; height: 7px; background: rgba(255,255,255,.18); display: block; }
+  .wc li em { display: block; height: 100%; }
+  .wc__note { font-size: .78rem; opacity: .85; margin-top: auto !important; }
+  .wc button { align-self: flex-start; font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 999px; border: 1px solid #fff; background: transparent; color: #fff; cursor: pointer; }
+  .wc button:hover { background: #fff; color: var(--accent); }
+  .how { max-width: 760px; }
+  .how summary { cursor: pointer; color: var(--link); }
+</style>
