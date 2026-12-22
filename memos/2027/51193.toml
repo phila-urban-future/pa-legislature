@@ -1,0 +1,24 @@
+chamber = "senate"
+circulated_date = "2026-12-22"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-22T16:30:00Z"
+memo_id = "51193"
+prime_sponsor = "costa"
+session_year = "2027"
+text = """
+Please join me in sponsoring legislation previously introduced as Senate Bill 797.
+
+My legislation seeks to remove veterans’ disability payments from income eligibility under Section 1901 of the Vehicle Code (Exemption of persons, entities and vehicles from fees). Section 1901(c) provides for a $10 processing fee in lieu of a registration fee for certain individuals. Specifically, my bill would amend 1901(c) to add any person who is a disabled veteran receiving disability benefits and whose total annual income does not exceed $19,200.
+
+Please join me in co-sponsoring this legislation. Previous co-sponsors of SB 398 include Senators Fontana, Brooks, Schwank, Haywood, Hughes, Collett, Bartolotta, Baker, Boscola, Tartaglione, J. Ward, Santarsiero, Mastriano, Kane and Miller."""
+title = "Veterans' Disability Payments Exemptions under Section 1901 of the Vehicle Code"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51193"
+
+[[sponsors]]
+district = "43"
+member_id = "costa"
+palegis_bio_id = "254"
+palegis_name = "Jay Costa"
+party = "D"
+role = "prime"
+seq = 0

@@ -1,0 +1,31 @@
+chamber = "senate"
+circulated_date = "2026-12-22"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-22T15:10:00Z"
+last_updated_utc = "2026-12-22T15:11:00Z"
+memo_id = "51183"
+prime_sponsor = "boscola"
+session_year = "2027"
+text = """
+In the near future, I plan to reintroduce a two-bill legislative package to improve patient access to genetic testing by allowing licensed genetic counselors to directly order genetic tests.
+
+Pennsylvania remains an outlier among states that license genetic counselors by expressly prohibiting these highly trained professionals from independently ordering genetic tests. Despite their specialized education and clinical training to assess genetic risks and identify appropriate tests, genetic counselors must rely on another authorized health care provider to order genetic testing. This additional step can unnecessarily delay patient care and increase health care costs.
+
+This two-bill package would amend both the Medical Practice Act of 1985 and the Osteopathic Medical Practice Act to authorize licensed genetic counselors to order appropriate genetic tests. The legislation would preserve existing referral requirements and prohibitions against diagnosing, managing or treating diseases and conditions.
+
+Last session, both bills (Senate Bills 535 and 536) received unanimous bipartisan support in the Senate Consumer Protection and Professional Licensure and Appropriations Committees before unanimously passing the full Senate by votes of 50-0 on October 6, 2026. Unfortunately, neither bill received further consideration in the House before the conclusion of the legislative session.
+
+This proposal has received broad support from the medical community and patient advocacy organizations, including the Pennsylvania Medical Society, the Pennsylvania Osteopathic Medical Association, St. Luke's University Health Network, Penn State Health, the PA Breast Cancer Coalition and many other organizations.
+
+Please join me in cosponsoring both bills."""
+title = "Removing Barriers to Genetic Testing"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51183"
+
+[[sponsors]]
+district = "18"
+member_id = "boscola"
+palegis_bio_id = "179"
+palegis_name = "Lisa Boscola"
+party = "D"
+role = "prime"
+seq = 0

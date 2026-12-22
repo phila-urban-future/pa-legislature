@@ -1,0 +1,37 @@
+chamber = "house"
+circulated_date = "2026-12-22"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-22T16:25:00Z"
+memo_id = "51192"
+prime_sponsor = "schlegel"
+session_year = "2027"
+text = """
+We will soon be reintroducing House Bill 1167 from the prior session, referred to as The Clean Air Preservation Act. This legislation was a companion bill to legislation introduced by Senator Mastriano and Senator Bartolotta, to assure Pennsylvanians that the clean air, water and healthy environment guaranteed to them in the Pennsylvania Constitution are better protected.
+
+In 1967, the General Assembly had the foresight to pass a law to regulate weather modification involving cloud seeding experiments after unauthorized attempts by a group using planes and ground generators to emit silver iodide into the air to suppress hail in Fulton and Franklin counties, as well as information about the U.S. and other countries’ experimentation in weather manipulation for national security and potential weaponization purposes, came to light.
+
+Allowing the release of unknown, experimental, and potentially hazardous substances into the atmosphere without the consent of the people of Pennsylvania is a clear violation of their right to clean air and water.
+
+With the 1967 law for weather modification control as precedent and joining other states that have recently proposed legislation, The Clean Air Preservation Act will prohibit the injection, release, or dispersion of chemicals, chemical compounds, or substances within the borders of Pennsylvania into the atmosphere for purposes which include affecting temperature, weather, and intensity of sunlight. Similar legislation has been introduced in Rhode Island, New Hampshire, Illinois, South Dakota, Missouri, Kentucky, South Carolina, Minnesota and Ohio—and passed into law in Tennessee.
+
+Please join us in co-sponsoring this important legislation."""
+title = "Clean Air Preservation Act"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51192"
+
+[[sponsors]]
+district = "101"
+member_id = "schlegel"
+palegis_bio_id = "1958"
+palegis_name = "John Schlegel"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "4"
+member_id = "banta"
+palegis_bio_id = "1937"
+palegis_name = "Jacob Banta"
+party = "R"
+role = "prime"
+seq = 1

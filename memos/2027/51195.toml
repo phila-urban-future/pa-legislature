@@ -1,0 +1,40 @@
+chamber = "house"
+circulated_date = "2026-12-22"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-22T16:38:00Z"
+last_updated_utc = "2026-12-22T16:39:00Z"
+memo_id = "51195"
+prime_sponsor = "kutz"
+session_year = "2027"
+text = """
+In the near future, we intend to introduce legislation that empowers Pennsylvanians to take greater control of their health, supports hardworking families, and helps reduce the growing burden on our health care system.
+
+According to the Centers for Disease Control and Prevention, regular physical activity improves physical and mental health, assists with weight management, and reduces the risk of chronic conditions, including cardiovascular disease, type 2 diabetes, and certain cancers.
+
+Under our legislation, Pennsylvania taxpayers would be eligible for a tax credit of up to $500 to offset the cost of gym and health club memberships. This initiative would make physical fitness more affordable and accessible for individuals and families while rewarding Pennsylvanians who take proactive steps to improve their health and well-being.
+
+At a time when families are facing rising household expenses and health care providers are experiencing increasing demands on their resources, the Commonwealth should prioritize policies that encourage prevention rather than simply paying for treatment. By incentivizing healthier lifestyles, we have an opportunity to reduce preventable chronic illnesses, ease the burden on health care providers, and help contain long-term health care expenditures, including Medicaid costs.
+
+Investing in preventive health is both sound public policy and responsible fiscal stewardship. Our legislation represents a practical approach to promoting personal responsibility, supporting Pennsylvania families, and building a healthier Commonwealth.
+
+Please join us in co-sponsoring this important legislation."""
+title = "Promoting Preventive Health – Physical Fitness Tax Credit"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51195"
+
+[[sponsors]]
+district = "87"
+member_id = "kutz"
+palegis_bio_id = "1955"
+palegis_name = "Thomas Kutz"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "10"
+member_id = "brown_amen"
+palegis_bio_id = "1919"
+palegis_name = "Amen Brown"
+party = "D"
+role = "prime"
+seq = 1
