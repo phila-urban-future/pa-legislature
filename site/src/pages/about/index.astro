@@ -1,0 +1,28 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Layout title="About" description="What the Pennsylvania General Assembly record is, why CPUF publishes it and how to use it.">
+  <div style="max-width:44rem">
+    <h1>About this record</h1>
+    <p>This is an open record of the Pennsylvania General Assembly: co-sponsorship memos, bills, roll call votes, legislators and districts, gathered from <a href="https://www.palegis.us/">palegis.us</a> into one searchable place. It is not an official government site.</p>
+    <h2>Why CPUF publishes this</h2>
+    <p>The <a href="https://cpuf.org/">Center for Philadelphia&rsquo;s Urban Future</a> is a 501(c)(3) nonprofit that supports civic and technology projects where urbanism, civic technology and access to local government meet.</p>
+    <p>Legislative records are public, but hard to search, compare or reuse where they are published. Every group that wants to follow them ends up collecting them again. We collect them once and share them openly, so people can spend their time on the issues instead.</p>
+    <h2>Ways to use it</h2>
+    <ul>
+      <li><strong>See what&rsquo;s coming.</strong> Read <a href={`${base}/memos/`}>co-sponsorship memos</a>, the earliest public sign of a bill, and the <a href={`${base}/blog/`}>daily blog</a>.</li>
+      <li><strong>Track bills.</strong> Follow a <a href={`${base}/bills/`}>bill</a>&rsquo;s history and how members <a href={`${base}/votes/`}>voted</a>.</li>
+      <li><strong>Know your legislators.</strong> Look up a <a href={`${base}/reps/`}>member or district</a> and what they sponsor and support.</li>
+      <li><strong>Build coalitions.</strong> Find likely co-sponsors, including across party lines, before you ask for a meeting.</li>
+      <li><strong>Report and fact-check.</strong> Check what was introduced and who voted for it, and cite the record.</li>
+      <li><strong>Research.</strong> Study sponsorship, voting and how issues move over time, for classes, papers or issue research.</li>
+      <li><strong>Build your own tools.</strong> Make a tracker, newsletter, map or dashboard around your issues from the <a href={`${base}/data/`}>open data</a> and feeds. Please build on it instead of collecting it again.</li>
+    </ul>
+    <h2>What to keep in mind</h2>
+    <p>Bills go back to the 2015&ndash;16 session and roll call coverage varies. Topics are assigned partly by computer and are sometimes wrong. Co-sponsoring a memo or bill is not the same as voting for it. Check palegis.us before relying on a detail.</p>
+    <h2>Use it, credit it, fix it</h2>
+    <p>The data is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Credit &ldquo;Center for Philadelphia&rsquo;s Urban Future, Pennsylvania General Assembly legislative record&rdquo; and link to <a href="https://github.com/phila-urban-future/pa-legislature">the repository</a>. Some added topic labels on the <a href={`${base}/data/`}>Data page</a> carry their own terms.</p>
+    <p>Found a mistake, built something with this, or need something that isn&rsquo;t here? <a href="https://github.com/phila-urban-future/pa-legislature/issues">Tell us on GitHub</a>.</p>
+  </div>
+</Layout>
