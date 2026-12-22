@@ -144,7 +144,7 @@ export function topicBillCounts() {
 }
 
 /** Pairs as compact rows for a page or a JSON file, and the members they name. */
-export function pairRows(pairs: DurablePair[]) {
+export function pairRows(pairs: DurablePair[], digits = 1) {
   const { members } = getStore();
   const people: Record<string, { name: string; party: Record<string, string> }> = {};
   for (const p of pairs) for (const id of [p.a, p.b]) {
@@ -154,10 +154,23 @@ export function pairRows(pairs: DurablePair[]) {
     for (const t of [...(m?.terms ?? [])].sort((x, y) => x.session_year.localeCompare(y.session_year))) if (t.party) party[t.chamber] = t.party;
     people[id] = { name: m?.full_name ?? id, party };
   }
-  const r1 = (x: number) => Math.round(x * 10) / 10;
+  // A page that re-adds these across sessions needs more digits, or rounding tips pairs over the line.
+  const r1 = (x: number) => Math.round(x * 10 ** digits) / 10 ** digits;
   const rows = pairs.map((p) => ({
     c: p.chamber, a: p.a, b: p.b, m: p.mix, o: p.o, e: r1(p.e), up: p.up, sv: p.served, now: p.now ? 1 : 0,
     s: Object.fromEntries(p.sessions.map((x) => [x.s, [x.o, r1(x.e), x.up ? 1 : 0]])),
   }));
   return { rows, people };
+}
+
+/** Every pair with at least one session that could count, so the Partners page can re-judge any range of years
+ *  in the browser. `major` limits to one Temple topic. */
+export function candidatePairs(major?: string) {
+  const counts = (x: PairSession) => major ? x.o >= 2 && x.o >= RATIO * x.e : x.o >= MIN_JOINT && x.o >= RATIO * x.e;
+  const keep = major ? (b: Bill) => capBill(b.session_year, b.bill_id)?.major === major : () => true;
+  const anyShared = (x: PairSession) => x.o > 0;
+  // Topic strips mark every session with a shared bill; all-bills strips mark sessions that count.
+  // On a topic a pair can also qualify on single bills spread over several sessions.
+  const spread = (p: Tally) => !!major && p.o >= TOPIC_MIN && p.sessions.filter(anyShared).length >= 2;
+  return finish(tally(keep), (p) => p.sessions.some(counts) || spread(p), major ? anyShared : counts);
 }

@@ -1,0 +1,163 @@
+---
+// Who works with whom: durable bill partners (any range of sessions) and joint memo authors, on one page.
+import Layout from "../../layouts/Layout.astro";
+import CapCredit from "../../components/CapCredit.astro";
+import { memos, getStore, sessionLabel } from "../../lib/data";
+import { capMemo, capName, capTopics } from "../../lib/cap";
+import { candidatePairs, pairRows } from "../../lib/cosponsors";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const { pairs, sessions } = candidatePairs();
+const { rows, people } = pairRows(pairs, 3);
+const SHORT: Record<string, string> = { "1": "Taxes and the economy", "5": "Labor", "12": "Crime and courts", "14": "Housing", "15": "Banking and commerce",
+  "17": "Science and tech", "19": "International affairs", "20": "State government", "21": "Public lands and water", "24": "Local government" };
+const topics = [...capTopics().values()].filter((t) => t.code === t.major)
+  .map((t) => ({ code: t.code, name: SHORT[t.code] ?? capName(t.code) })).sort((a, b) => a.name.localeCompare(b.name));
+
+const all = memos(), memoSession = all[0]?.session_year;
+const { members } = getStore();
+const memoPeople: Record<string, { name: string; party: string; id: string }> = {};
+const memoRows = all.filter((m) => m.session_year === memoSession).flatMap((m) => {
+  const keys = [...new Set(m.sponsors.map((s) => s.member_id ?? s.palegis_name ?? "?"))];
+  if (keys.length < 2) return [];
+  for (const s of m.sponsors) memoPeople[s.member_id ?? s.palegis_name ?? "?"] ??= { name: (s.member_id && members.get(s.member_id)?.full_name) || s.palegis_name || "?", party: s.party ?? "", id: s.member_id ?? "" };
+  return [{ c: m.chamber, t: capMemo(m.memo_id)?.major ?? "", k: keys }];
+});
+const years = [...sessions, ...(memoSession ? [memoSession] : [])];
+const payload = { base, rows, people, sessions, years, labels: years.map(sessionLabel), topics, memoRows, memoPeople };
+---
+<Layout title="Partners" description="Which Pennsylvania legislators work together: joint memos and co-sponsored bills, by issue and by years.">
+  <h1>Partners</h1>
+  <p class="lede">Who works with whom? Pick years and an issue, and everything below updates.</p>
+  <form class="filters" id="f" onsubmit="return false">
+    <label class="small">From <select name="from">{years.map((s, i) => <option value={i} selected={i === 0}>{sessionLabel(s)}</option>)}</select></label>
+    <label class="small">to <select name="to">{years.map((s, i) => <option value={i} selected={i === years.length - 1}>{sessionLabel(s)}</option>)}</select></label>
+    <select name="topic" aria-label="Issue"><option value="">All issues</option>{topics.map((t) => <option value={t.code}>{t.name}</option>)}</select>
+    <select name="mix" aria-label="Parties"><option value="DR">Across the aisle</option><option value="DD">Democrats</option><option value="RR">Republicans</option></select>
+    <select name="chamber" aria-label="Chamber"><option value="house">House</option><option value="senate">Senate</option></select>
+    <label class="small"><input type="checkbox" name="now" checked /> Both still serving</label>
+  </form>
+
+  <section id="bills">
+    <h2>Who builds partnerships on which issue</h2>
+    <p class="small muted" id="gnote">Loading…</p>
+    <div class="bgrid-wrap"><table class="bgrid" id="grid"></table></div>
+    <CapCredit />
+    <h2 id="plist">Bill partners</h2>
+    <p class="small muted" id="sum" aria-live="polite"></p>
+    <div id="list"></div>
+    <p><button type="button" class="reset" id="more" hidden></button></p>
+  </section>
+
+  <section id="memos">
+    <h2>Joint memos, {sessionLabel(memoSession!)}</h2>
+    <p class="small muted" id="msum"></p>
+    <div class="table-scroll"><table class="list" id="mlist"></table></div>
+  </section>
+
+  <script type="application/json" id="d" set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
+  <script is:inline>
+  (() => {
+    const D = JSON.parse(document.getElementById("d").textContent), f = document.getElementById("f"), $ = (i) => document.getElementById(i);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    let T = null, all = false, focus = null;
+    const link = (id, name, party) => `${id ? `<a href="${D.base}/members/${esc(id)}/">${esc(name)}</a>` : esc(name)} <span class="party-${esc(party)}">${esc(party)}</span>`;
+    // Judge one pair over the chosen sessions; null if it doesn't qualify.
+    const judge = (r, sel, topic) => {
+      let o = 0, e = 0, up = 0, sv = 0;
+      for (const s of sel) { const x = r.s[s]; if (!x) continue; sv++; o += x[0]; e += x[1]; up += x[2]; }
+      if (!sv) return null;
+      const often = up >= 3 || (up === 2 && sv === 2);
+      const ok = sel.length === 1 ? (topic ? o >= 2 && o >= 2 * e : up === 1) : topic ? o >= 4 && o >= 2 * e && often : often;
+      return ok ? { r, o, e, up, sv } : null;
+    };
+    const pick = (set, v, sel, topic) => set.rows.filter((r) => r.m === v.mix && r.c === v.chamber && (!v.now || r.now)).map((r) => judge(r, sel, topic)).filter(Boolean)
+      .sort((x, y) => y.up - x.up || y.up / y.sv - x.up / x.sv || y.o / y.e - x.o / x.e || y.o - x.o);
+    const draw = () => {
+      const v = Object.fromEntries(new FormData(f)); v.now = v.now === "on";
+      const from = Math.min(+v.from, +v.to), to = Math.max(+v.from, +v.to);
+      const sel = D.sessions.filter((_, i) => i >= from && i <= to);
+      const span = from === to ? D.labels[from] : `${D.labels[from]} to ${D.labels[to]}`;
+      $("bills").hidden = !sel.length; $("memos").hidden = to < D.sessions.length;
+      if (sel.length) bills(v, sel, sel.length === 1 ? D.labels[from] : `${D.labels[from]} to ${D.labels[from + sel.length - 1]}`);
+      if (!$("memos").hidden) memos(v);
+    };
+    const bills = (v, sel, span) => {
+      const single = sel.length === 1, word = single ? "partners that session" : "durable partners";
+      const tname = v.topic ? D.topics.find((t) => t.code === v.topic).name : "";
+      // the grid
+      if (T) {
+        const cells = {}, col = {};
+        for (const t of D.topics) for (const p of pick(T[t.code], v, sel, t.code)) for (const id of [p.r.a, p.r.b]) { (cells[id] ??= {})[t.code] = (cells[id][t.code] ?? 0) + 1; col[t.code] = (col[t.code] ?? 0) + 1; }
+        const rank = (id) => v.topic ? cells[id][v.topic] ?? 0 : Object.values(cells[id]).reduce((a, n) => a + n, 0);
+        const ms = Object.keys(cells).filter((id) => rank(id) > 0).sort((a, b) => rank(b) - rank(a)).slice(0, 15);
+        const pins = [...new Set([v.topic, "14", "10"].filter(Boolean))];
+        const cols = [...pins, ...Object.keys(col).filter((t) => !pins.includes(t)).sort((a, b) => col[b] - col[a])].filter((t) => col[t]).slice(0, 9);
+        const max = Object.fromEntries(cols.map((t) => [t, Math.max(1, ...ms.map((id) => cells[id][t] ?? 0))]));
+        const who = (id) => { for (const t of cols) if (T[t].people[id]) return T[t].people[id]; return { name: id, party: {} }; };
+        $("gnote").textContent = `${v.chamber === "house" ? "House" : "Senate"} members with the most ${word}${v.mix === "DR" ? " from the other party" : ""}, by issue, ${span}. Select a number to see who.`;
+        $("grid").innerHTML = ms.length ? `<thead><tr><th></th>${cols.map((t) => `<th scope="col">${esc(D.topics.find((x) => x.code === t).name)}</th>`).join("")}</tr></thead><tbody>` + ms.map((id) => {
+          const p = who(id);
+          return `<tr><th scope="row">${link(id, p.name, p.party[v.chamber] ?? "")}</th>` + cols.map((t) => {
+            const n = cells[id][t] ?? 0; if (!n) return `<td class="bg0">·</td>`;
+            const a = 0.14 + 0.86 * Math.pow(n / max[t], 0.7);
+            return `<td><button type="button" data-m="${esc(id)}" data-t="${t}" style="background:rgba(106,26,73,${a.toFixed(2)});color:${a > 0.55 ? "#fff" : "#3a0e28"}">${n}</button></td>`;
+          }).join("") + "</tr>";
+        }).join("") + "</tbody>" : `<tbody><tr><td class="muted">No partnerships match these filters.</td></tr></tbody>`;
+      }
+      // the list
+      const set = v.topic ? T?.[v.topic] : D;
+      if (!set) return;
+      let list = pick(set, v, sel, v.topic);
+      if (focus) list = list.filter((p) => p.r.a === focus || p.r.b === focus);
+      $("sum").textContent = `${list.length.toLocaleString()} ${word}${tname ? ` on ${tname.toLowerCase()}` : ""}, ${span}.${focus ? " Showing one member; change any filter to clear." : ""}`;
+      $("list").innerHTML = list.slice(0, all ? list.length : 20).map(({ r, o, up, sv }) => {
+        const a = set.people[r.a], b = set.people[r.b];
+        const strip = sel.map((s) => { const x = r.s[s]; return `<i class="sx ${!x ? "sx--out" : x[2] ? "sx--up" : "sx--in"}" title="${s}: ${x ? `${x[0]} bills together, typical about ${Math.round(x[1] * 10) / 10}` : "not both serving"}"></i>`; }).join("");
+        return `<div class="dur__row"><span class="dur__who">${link(r.a, a.name, a.party[r.c] ?? "")} + ${link(r.b, b.name, b.party[r.c] ?? "")}</span><span class="dur__strip">${strip}</span><span class="small"><b>${o}</b> bills together</span></div>`;
+      }).join("") || `<p class="muted">No pairs match.</p>`;
+      $("more").hidden = list.length <= 20; $("more").textContent = all ? "Show fewer" : `Show all ${list.length.toLocaleString()}`;
+    };
+    const memos = (v) => {
+      const n = new Map();
+      for (const m of D.memoRows) if (m.c === v.chamber && (!v.topic || m.t === v.topic))
+        for (let i = 0; i < m.k.length; i++) for (let j = i + 1; j < m.k.length; j++) {
+          const [a, b] = [m.k[i], m.k[j]].sort();
+          if ([D.memoPeople[a].party, D.memoPeople[b].party].sort().join("") !== v.mix) continue;
+          n.set(`${a}|${b}`, (n.get(`${a}|${b}`) ?? 0) + 1);
+        }
+      const top = [...n].sort((x, y) => y[1] - x[1]).slice(0, 15);
+      $("msum").textContent = `${n.size.toLocaleString()} pairs have put out a memo together. A different measure from bill partners: these are joint authors.`;
+      $("mlist").innerHTML = `<thead><tr><th>Members</th><th class="num">Joint memos</th></tr></thead><tbody>` + top.map(([k, c]) => `<tr><td>${k.split("|").map((id) => link(D.memoPeople[id].id, D.memoPeople[id].name, D.memoPeople[id].party)).join(" + ")}</td><td class="num">${c}</td></tr>`).join("") + "</tbody>";
+    };
+    f.addEventListener("change", () => { all = false; focus = null; draw(); });
+    $("more").addEventListener("click", () => { all = !all; draw(); });
+    $("grid").addEventListener("click", (e) => { const b = e.target.closest("button[data-m]"); if (!b) return; f.topic.value = b.dataset.t; focus = b.dataset.m; draw(); $("plist").scrollIntoView({ behavior: "smooth" }); });
+    draw();
+    fetch(`${D.base}/partners/topics.json`).then((r) => r.json()).then(({ ids, people, topics }) => {
+      T = Object.fromEntries(Object.entries(topics).map(([code, list]) => [code, { people, rows: list.map(([c, a, b, m, now, x]) => {
+        const s = {};
+        for (let i = 0; i < x.length; i += 3) s[D.sessions[x[i]]] = [x[i + 1], x[i + 2], x[i + 1] > 0 ? 1 : 0];
+        return { c: c ? "senate" : "house", a: ids[a], b: ids[b], m, now, s };
+      }) }]));
+      draw();
+    }).catch(() => { $("gnote").textContent = "Couldn’t load the issue data. Reload to try again."; });
+  })();
+  </script>
+</Layout>
+<style is:global>
+  .bgrid-wrap { overflow-x: auto; }
+  .bgrid { border-collapse: separate; border-spacing: 3px; }
+  .bgrid thead th { font-size: 0.75rem; font-weight: 500; color: var(--muted); vertical-align: bottom; max-width: 86px; }
+  .bgrid tbody th { text-align: right; font-weight: 400; font-size: 0.9rem; white-space: nowrap; padding-right: 8px; }
+  .bgrid td { width: 64px; height: 30px; padding: 0; text-align: center; }
+  .bgrid td button { width: 100%; height: 100%; border: 0; border-radius: 3px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .bgrid td.bg0 { background: rgba(106, 26, 73, 0.05); color: #bbb; }
+  .sx { display: inline-block; width: 14px; height: 14px; border-radius: 3px; box-sizing: border-box; }
+  .sx--up { background: #6a1a49; }
+  .sx--in { border: 2px solid #b9a7b1; }
+  .sx--out { background: var(--line); height: 3px; }
+  .dur__row { display: grid; grid-template-columns: minmax(0, 380px) 130px 1fr; gap: 16px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); max-width: 900px; }
+  .dur__strip { display: flex; gap: 8px; align-items: center; }
+  @media (max-width: 640px) { .dur__row { grid-template-columns: 1fr; gap: 2px; } }
+</style>
