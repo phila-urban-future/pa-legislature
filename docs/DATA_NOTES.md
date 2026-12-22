@@ -14,7 +14,8 @@ Caveats that travel with the data. Read these before drawing conclusions.
   - The Bill History file also lists a few administrative documents each session (discharge and regulatory-review
     resolutions and similar). They have no title and are left out; the loader prints how many it skipped.
 - **Roll calls.** Member-by-member floor and committee roll calls come from palegis's roll-call pages, harvested
-  by `harvester/rollcalls.py` and the `rollcalls` workflow one session at a time, 2025-26 first. A session not
+  by `harvester/rollcalls.py` and the `rollcalls` workflow one session at a time, 2025-26 first; the
+  same workflow harvests 2027-28 hourly on weekdays. A session not
   yet harvested has only the 43 roll calls on 15 bills collected earlier by PA Housing Votes and Transit Forward
   Philly; its other votes are tallies in each bill's action history.
 - **Members.** Legislators who sponsored or voted on a bill in the store, plus every member seated for 2027-28.

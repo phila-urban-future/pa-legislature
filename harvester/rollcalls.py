@@ -259,7 +259,7 @@ def fetch(args):
           f"{left} left for the next run", file=sys.stderr)
     if args.github_output:
         with open(args.github_output, "a") as fh:
-            fh.write(f"left={left}\nfetched={fetched}\nstopped={stopped}\n")
+            fh.write(f"left={left}\nfetched={fetched}\nmissing={missing}\nstopped={stopped}\n")
 
 
 # ---------------------------------------------------------------------- parse

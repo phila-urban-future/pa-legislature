@@ -30,6 +30,7 @@ names and conventions. The data comes from
   and committee vote. **Member-by-member roll calls are being loaded from
   palegis by `harvester/rollcalls.py`, 2025–26 first, then each earlier
   session.** Until a session is loaded, most of its votes are tallies only.
+  2027–28 roll calls are harvested hourly on weekdays.
 - **Members:** everyone who sponsored or voted on a bill here, plus all 253
   members seated for 2027–28.
 
