@@ -6,8 +6,10 @@ Caveats that travel with the data. Read these before drawing conclusions.
 
 - **Bills.** Every regular session from 2015-16 through 2025-26 is loaded (about 31,500 bills and resolutions),
   plus the 2023-24 special session on Victims of Sexual Abuse. Sessions before 2015-16 are not loaded.
-  - The 2025-26 session is a snapshot of the General Assembly's Bill History file as of 2026-11-30; the hourly
-    refresh is not built yet. The earlier sessions are closed and final.
+  - The 2025-26 session is a snapshot of the General Assembly's Bill History file as of 2026-11-30. The earlier
+    sessions are closed and final. 2027-28 is refreshed hourly on weekdays once palegis publishes its file.
+  - `first_seen` is the Eastern date the refresh first saw a bill, not the date it was introduced. Bills loaded
+    before the refresh began don't have it.
   - Bills are filed under the year their session began: `bills/2023/` holds 2023 and 2024.
   - The Bill History file also lists a few administrative documents each session (discharge and regulatory-review
     resolutions and similar). They have no title and are left out; the loader prints how many it skipped.
@@ -61,9 +63,9 @@ Caveats that travel with the data. Read these before drawing conclusions.
   chamber's committee roll-call range it didn't find.
 - **Special sessions aren't harvested** (the 2023-24 special session, for
   example).
-- **2027-28 votes need 2027-28 bills.** A roll call is stored on its bill, and
-  the bills sheet doesn't have 2027-28 bills until the daily bill refresh is
-  built, so votes taken before then are skipped until it is.
+- **A vote needs its bill.** A roll call is stored on its bill, so a vote
+  harvested before the bill refresh has loaded that bill is skipped. The next
+  harvest picks it up from the cache.
 - **Only votes on a bill or resolution are kept.** A floor vote on a
   procedural motion or an election, with no bill attached, has nowhere to go
   in the bills sheet and is skipped. The harvester prints how many.

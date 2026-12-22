@@ -58,6 +58,11 @@ enum = ['passed', 'vetoed', 'died', 'pending']
 description = 'Act number, when the bill became law.'
 type = 'integer'
 
+[gitsheet.schema.properties.first_seen]
+description = 'Eastern date the scheduled refresh first saw the bill in the Bill History export. It never changes. Absent on bills loaded before the refresh began.'
+type = 'string'
+format = 'date'
+
 [gitsheet.schema.properties.url]
 type = 'string'
 format = 'uri'

@@ -1,0 +1,124 @@
+# Keep the current session's bills fresh (docs/FULL_SESSION_LOAD_PLAN.md, step 4).
+#
+# Hourly on weekdays (palegis rewrites the current session's Bill History file hourly, Monday to Friday): fetch
+# the session's ZIP, load what changed, rebuild taxonomy/bill_areas.csv, and push to main only when something
+# changed. Before the session's file exists, or while it is empty, a run does nothing.
+#
+# The run stops, pushing nothing, when the file's document count is wrong, a committed bill has gone or lost
+# actions, a first_seen would move, the load would delete more than 25 records, a sponsor matches no member, or a
+# new statute title needs a rule in taxonomy/rules.py. After checking with palegis that a lost action is real,
+# run it by hand with a reason in allow_history_loss.
+#
+# This is the only scheduler for bills. Don't run a hand load of the current session beside it.
+#
+# On a pull request that touches the refresh, it runs the whole path inside the runner and pushes nothing. While
+# the current session has no file, it runs the previous session, so the check still exercises real data.
+name: bills
+
+on:
+  schedule:
+    - cron: "47 12-23 * * 1-5"   # hourly, 7:47am to 6:47pm Eastern (EST), Monday to Friday
+    - cron: "47 0-3 * * 2-6"     # hourly, 7:47pm to 10:47pm Eastern (EST), Monday to Friday, for late session days
+  workflow_dispatch:
+    inputs:
+      allow_history_loss:
+        description: "Reason to let bills or actions disappear this once (leave empty)"
+        required: false
+  pull_request:
+    paths:
+      - scripts/refresh.py
+      - scripts/import_palegis.py
+      - scripts/load.py
+      - harvester/roster.py
+      - taxonomy/build_areas.py
+      - taxonomy/rules.py
+      - .gitsheets/bills.toml
+      - .github/workflows/bills.yml
+
+permissions:
+  contents: write
+  actions: write   # to start the site build after a commit
+
+concurrency:
+  group: bills-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+env:
+  SESSION: "2027"
+  PREVIOUS_SESSION: "2025"   # used only by the pull-request dry run
+
+jobs:
+  bills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --quiet -r requirements.txt
+
+      - name: Dry run (pull requests)
+        if: github.event_name == 'pull_request'
+        run: |
+          git config user.name "cpuf-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c dry-run    # the load commits to a branch; nothing here is pushed
+          session="$SESSION"
+          python scripts/refresh.py fetch --session "$session"
+          if ! ls build/history/"$session"/*.xml > /dev/null 2>&1; then
+            session="$PREVIOUS_SESSION"
+            python scripts/refresh.py fetch --session "$session"
+          fi
+          python scripts/refresh.py build --session "$session"
+          python scripts/load.py build/ndjson --partitions "$session" --message "dry run"
+          python taxonomy/build_areas.py
+          git diff --stat HEAD -- taxonomy
+          git log --stat --oneline "$GITHUB_SHA"..HEAD | tail -20
+
+      - name: Fetch
+        if: github.event_name != 'pull_request'
+        run: python scripts/refresh.py fetch --session "$SESSION"
+
+      - name: Load and push
+        id: push
+        if: github.event_name != 'pull_request'
+        env:
+          ALLOW_HISTORY_LOSS: ${{ inputs.allow_history_loss }}
+        run: |
+          git config user.name "cpuf-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Records carry roll calls and member terms that other jobs write, so if main moves before the push,
+          # start again from it instead of rebasing: the merge is redone against what is there now.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            python scripts/refresh.py build --session "$SESSION"
+            python scripts/load.py build/ndjson --partitions "$SESSION" \
+              --message "palegis bills $(date -u +%Y-%m-%dT%H:%MZ)"
+            python taxonomy/build_areas.py
+            if ! git diff --quiet -- taxonomy/bill_areas.csv; then
+              git add taxonomy/bill_areas.csv
+              git commit --quiet -m "taxonomy: rebuild the bill areas"
+            fi
+            if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+              echo "no bill changes"
+              exit 0
+            fi
+            if git push --quiet origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "could not push the bill commits after 3 tries" >&2
+          exit 1
+
+      # A push made with GITHUB_TOKEN doesn't start other workflows, so ask for the site build directly.
+      - name: Rebuild the site
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main
