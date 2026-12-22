@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Promo from "../components/Promo.astro";
 import BillCard from "../components/BillCard.astro";
 import Signup from "../components/Signup.astro";
 import RollCall from "../components/RollCall.astro";
@@ -31,6 +32,7 @@ const seatedNext = next ? [...members.values()].filter((m) => m.terms.some((t) =
 const nextParty = (c: string, p: string) => seatedNext.filter((m) => m.terms.some((t) => t.session_year === next && t.chamber === c && t.party === p)).length;
 ---
 <Layout title="Overview" description="Bills, sponsors, roll calls and districts of the Pennsylvania General Assembly, as plain-text open data.">
+  <Promo />
   {next && (
     <section class="next">
       <h2>The {sessionLabel(next)} session</h2>
