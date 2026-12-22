@@ -4,9 +4,13 @@ import MemberWrapped from "../../components/MemberWrapped.astro";
 import { districtPath, type Member, areaName, areaOf, billLabel, cap, fmtDate, getStore, leadership, memos, rollCallId, rollCallLabel, sessionLabel } from "../../lib/data";
 import { stageOf } from "../../lib/stage";
 import { againstParty } from "../../lib/votes";
+import { isBudget, title } from "../../lib/wrapped";
 import { VOTE_COLORS } from "../../lib/maps";
-import { STAGES, aisle, byArea, memberSessions } from "../../lib/lawmaking";
+import { STAGES, aisle, byArea, lawmaking, memberSessions } from "../../lib/lawmaking";
 import { durablePairs } from "../../lib/cosponsors";
+import { breakRate, crossRate, rateLabel, records, typical } from "../../lib/memberstats";
+import ScoreField from "../../components/ScoreField.astro";
+import SessionColumns from "../../components/SessionColumns.astro";
 
 export function getStaticPaths() {
   return [...getStore().members.values()].map((m) => ({ params: { id: m.member_id }, props: { m } }));
@@ -21,7 +25,7 @@ const sponsored = (sponsoredBy.get(m.member_id) ?? []).sort((a, b) => b.bill.ses
 const prime = sponsored.filter((s) => s.role === "prime");
 const co = sponsored.filter((s) => s.role === "co");
 const votes = (votesBy.get(m.member_id) ?? []).sort((a, b) => (b.rc.date ?? "").localeCompare(a.rc.date ?? ""));
-const breaks = votes.filter((v) => againstParty(v.bill, v.rc, m.member_id, v.vote)).length;
+const breaks = votes.filter((v) => againstParty(v.bill, v.rc, m.member_id, v.vote));
 const yesNo = votes.filter((v) => v.vote === "Ayes" || v.vote === "Nays").length;
 const t = m.terms[m.terms.length - 1];
 const partyName = (p?: string) => (p === "D" ? "Democrat" : p === "R" ? "Republican" : p ?? "");
@@ -31,12 +35,31 @@ const roles = leadership().filter((p) => p.member_id === m.member_id).sort((a, b
 const myMemos = memos().filter((x) => x.sponsors.some((s) => s.member_id === m.member_id));
 const sessions = memberSessions(m);
 const featured = sessions.find((s) => s.score !== null);
+// One line per bill: a bill can have several roll calls.
+const latestBreaks = breaks.filter((v, i) => breaks.findIndex((x) => x.bill === v.bill) === i).slice(0, 4);
+const scored = sessions.filter((s) => s.score !== null);
+const oldest = [...scored].reverse();
+const rec = (s: { session: string; chamber: string }) => records().get(`${m.member_id}/${s.session}/${s.chamber}`);
+const lab = (s: { session: string; chamber: string }) => sessionLabel(s.session) + (new Set(scored.map((x) => x.chamber)).size > 1 ? ` ${s.chamber === "senate" ? "S" : "H"}` : "");
+const field = featured ? [...lawmaking()].filter(([k, v]) => v.session === featured.session && v.chamber === featured.chamber && v.score !== null).map(([k, v]) => ({ id: k.split("/")[0], score: v.score! })) : [];
+const colleague = featured ? `${cap(featured.chamber)} ${partyName(featured.party)}` : "";
+const fr = featured ? rec(featured) : undefined;
 const areas = byArea(m);
-const maxArea = Math.max(1, ...areas.map((a) => a.total));
+const byWork = [...areas].sort((a, b) => b.prime - a.prime || b.co - a.co);
+const maxPrime = Math.max(1, ...areas.map((a) => a.prime)), maxCo = Math.max(1, ...areas.map((a) => a.co));
 const ac = aisle(m);
-const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}%` : "—");
+const maxTop = Math.max(1, ...ac.top.map((p) => p.n));
+const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}%` : "–");
 const coBySession = new Map<string, typeof co>();
 for (const c of co) { if (!coBySession.has(c.bill.session_year)) coBySession.set(c.bill.session_year, []); coBySession.get(c.bill.session_year)!.push(c); }
+const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+// The latest session's own bills that got furthest.
+const best = featured ? featured.bills.map((b) => ({ b, s: stageOf(b) })).filter((x) => x.s.step >= 2 || x.s.reported).sort((a, b) => b.s.step - a.s.step || a.b.bill_id.localeCompare(b.b.bill_id, "en", { numeric: true })).slice(0, 4) : [];
+const laws = featured ? featured.bills.filter((b) => b.outcome === "passed") : [], budget = laws.filter(isBudget).length;
+const hasWrap = featured?.session === "2025" && (featured.bills.length + featured.resolutions) > 0 || sessions.some((s) => s.session === "2025" && s.bills.length + s.resolutions > 0);
+const breakCols = oldest.map((s) => { const r = rec(s), v = breakRate(r), k = typical("break", s.session, s.chamber, s.party); return { label: lab(s), value: v, text: rateLabel(v), tick: k, tip: `${sessionLabel(s.session)}: ${r ? `${r.broke} of ${r.cast.toLocaleString()} votes against most of their party` : "no votes in the record"}. Typical ${cap(s.chamber)} ${partyName(s.party)}: ${rateLabel(k)}` }; });
+const crossCols = oldest.map((s) => { const r = rec(s), v = crossRate(r), k = typical("cross", s.session, s.chamber, s.party); return { label: lab(s), value: v, text: rateLabel(v), tick: k, tip: `${sessionLabel(s.session)}: ${r ? `${r.coOther} of ${r.co.toLocaleString()} bills they co-sponsored came from the other party` : "no co-sponsorships in the record"}. Typical ${cap(s.chamber)} ${partyName(s.party)}: ${rateLabel(k)}` }; });
+const scoreCols = oldest.map((s) => ({ label: lab(s), value: s.score, text: s.score!.toFixed(2), tick: 1, tip: `${sessionLabel(s.session)}: score ${s.score!.toFixed(2)}, #${s.rank} of ${s.of}. Chamber average 1.00` }));
 ---
 <Layout title={m.full_name}>
   <p class="small muted"><a href={`${base}/members/`}>Members</a></p>
@@ -46,104 +69,154 @@ for (const c of co) { if (!coBySession.has(c.bill.session_year)) coBySession.set
   {roles.length > 0 && <p class="roles">{roles.map((r) => <span class="chip">{r.role}, {r.caucus.replace(/ \((majority|minority)\)/, "")} · {sessionLabel(r.session_year)}{r.status !== "Elected" && r.status !== "Announced" ? ` (${r.status.toLowerCase()})` : ""}</span>)} <a class="small" href={`${base}/leadership/`}>Leadership</a></p>}
   {m.note && <p class="note small">{m.note}</p>}
 
-  {myMemos.length > 0 && <>
-    <h2>Co-sponsorship memos ({myMemos.length})</h2>
-    <p class="small muted">Bills they&rsquo;ve announced and asked colleagues to join, newest first.</p>
-    <ul class="small memolist">
-      {myMemos.slice(0, 12).map((x) => <li><a href={`${base}/memos/${x.session_year}/${x.memo_id}/`}>{x.title}</a> <span class="muted">· {fmtDate(x.circulated_date)}{x.sponsors[0]?.member_id !== m.member_id ? " · signed on" : ""}{x.introduced_as ? ` · introduced as ${billLabel(x.introduced_as)}` : ""}</span></li>)}
-    </ul>
-    {myMemos.length > 12 && <p class="small"><a href={`${base}/memos/?q=${encodeURIComponent(m.full_name.split(" ").at(-1) ?? "")}`}>All {myMemos.length} memos →</a></p>}
+  {featured && <>
+    <p class="over small muted">{sessionLabel(featured.session)} at a glance</p>
+    <div class="glance">
+      <a href="#lawmaking"><b>#{featured.rank}</b><span>of {featured.of} in the {cap(featured.chamber)} by lawmaking score</span></a>
+      <a href="#lawmaking"><b>{featured.reached[3]}</b><span>became law, of {count(featured.reached[0], "bill")} they introduced</span></a>
+      <a href="#votes"><b>{fr && fr.cast >= 20 ? fr.broke : "–"}</b><span>{fr && fr.cast >= 20 ? <>{fr.broke === 1 ? "vote" : "votes"} against most of their party, of {fr.cast.toLocaleString()} cast</> : "too few votes to compare with their party"}</span></a>
+      <a href="#colleagues"><b>{rateLabel(crossRate(fr))}</b><span>{fr && fr.co >= 20 ? <>of the {fr.co.toLocaleString()} bills they co-sponsored came from the other party</> : "too few co-sponsorships for a rate"}</span></a>
+    </div>
   </>}
+  <nav class="jump small" aria-label="On this page">
+    {hasWrap && <a class="jump__w" href="#wrapped">Play their 2025–26 Wrapped</a>}
+    {featured && <a href="#lawmaking">Lawmaking</a>}
+    {areas.length > 0 && <a href="#subjects">Subjects</a>}
+    {ac.co + ac.own > 0 && <a href="#colleagues">Colleagues</a>}
+    {votes.length > 0 && <a href="#votes">Votes</a>}
+    {sponsored.length > 0 && <a href="#bills">Bills</a>}
+    {myMemos.length > 0 && <a href="#memos">Memos</a>}
+  </nav>
 
-  <MemberWrapped m={m} />
-
+  <section id="lawmaking">
   <h2>Lawmaking</h2>
   {!featured ? <p class="muted">No bills in the record yet{t.session_year > (getStore().sessions[0] ?? "") ? `: first seated in ${sessionLabel(t.session_year)}, which hasn't started` : ""}.</p> : <>
-    <div class="lm">
-      <div class="lm__score">
-        <div class="lm__n">{featured.score!.toFixed(2)}</div>
-        <div class="small">lawmaking score, {sessionLabel(featured.session)} {cap(featured.chamber)}<br /><span class="muted">chamber average = 1.00</span></div>
-        <p class="small"><b>#{featured.rank}</b> of {featured.of} in the {cap(featured.chamber)} · <b>#{featured.partyRank}</b> of {featured.partyOf} {plural(featured.party)}</p>
+    <p class="say">Their bills rank <b>#{featured.rank} of {featured.of}</b> in the {cap(featured.chamber)} for how far they got in {sessionLabel(featured.session)}, and #{featured.partyRank} of {featured.partyOf} {plural(featured.party)}.</p>
+    <div class="two">
+      <div>
+        <h3>Where they stand in the {cap(featured.chamber)}</h3>
+        <p class="small muted">Each square is a member, placed by lawmaking score.</p>
+        <ScoreField scores={field} id={m.member_id} name={m.full_name} label={`${m.full_name} scored ${featured.score!.toFixed(2)}, #${featured.rank} of ${featured.of} in the ${cap(featured.chamber)}. The average is 1.00.`} />
+        {scored.length > 1 && <>
+          <h3>Lawmaking score by session</h3>
+          <p class="small muted"><span class="key"><i class="tick"></i>chamber average, 1.00</span></p>
+          <SessionColumns cols={scoreCols} label="Lawmaking score by session" />
+        </>}
       </div>
-      <div class="lm__funnel">
-        <p class="small muted">Bills they introduced as prime sponsor, and how far they got, against the chamber&rsquo;s typical (median) member.</p>
+      <div>
+        <h3>How far their bills got</h3>
+        <p class="small muted">{sessionLabel(featured.session)} bills as prime sponsor. <span class="key"><i class="tick"></i>median {cap(featured.chamber)} member</span></p>
         {STAGES.map((label, i) => {
           const top = Math.max(1, featured.reached[0], featured.median[0]);
           return (
-            <div class="fn">
-              <span class="fn__l small">{label}</span>
-              <span class="fn__bars">
-                <span class="fn__bar me" style={`width:${(100 * featured.reached[i]) / top}%`}></span>
-                <span class="fn__bar med" style={`width:${(100 * featured.median[i]) / top}%`}></span>
-              </span>
-              <span class="fn__n small"><b>{featured.reached[i]}</b> <span class="muted">· median {featured.median[i]}</span></span>
+            <div class="fn" title={`${label}: ${featured.reached[i]}. Median member: ${featured.median[i]}`}>
+              <span class="small">{label}</span>
+              <span class="track"><span class="bar" style={`width:${(100 * featured.reached[i]) / top}%`}></span><i style={`left:${(100 * featured.median[i]) / top}%`}></i></span>
+              <b class="small">{featured.reached[i]}</b>
             </div>
           );
         })}
-        {featured.resolutions > 0 && <p class="small muted">Plus {featured.resolutions} resolution{featured.resolutions === 1 ? "" : "s"}, not counted in the score.</p>}
+        {featured.resolutions > 0 && <p class="small muted">Plus {count(featured.resolutions, "resolution")}, not counted in the score.</p>}
+        {budget >= 3 && budget * 2 >= laws.length && <p class="small note">{budget === laws.length ? `All ${budget}` : `${budget} of the ${laws.length}`} that became law are budget bills, which the Appropriations chairs usually sponsor. They raise the score.</p>}
+        {best.length > 0 && <>
+          <h3>The ones that got furthest</h3>
+          <ul class="items small">{best.map(({ b, s }) => <li><a href={`${base}/bills/${b.session_year}/${b.bill_id}/`}><b>{billLabel(b.bill_id)}</b> <span class="cl2">{title(b)}</span></a><span class={`chip tone-${s.tone}`}>{s.label}</span></li>)}</ul>
+        </>}
       </div>
     </div>
-
-    {sessions.filter((s) => s.score !== null).length > 1 && (
-      <div class="table-scroll">
-        <table class="list sortable small" style="max-width:860px">
+    {scored.length > 1 && <>
+      <details class="more">
+        <summary>All the numbers, session by session</summary>
+        <div class="table-scroll"><table class="list sortable small nums">
           <thead><tr>
             <th aria-sort="descending"><button type="button">Session</button></th><th><button type="button">Chamber</button></th>
             {STAGES.map((s) => <th><button type="button">{s}</button></th>)}
-            <th><button type="button">Score</button></th><th><button type="button">Rank</button></th>
+            {["Score", "Rank", "Votes against party", "Co-sponsored bills from other party"].map((h) => <th><button type="button">{h}</button></th>)}
           </tr></thead>
-          <tbody>
-            {sessions.filter((s) => s.score !== null).map((s) => (
-              <tr>
-                <td data-v={s.session}>{sessionLabel(s.session)}</td><td>{cap(s.chamber)}</td>
-                {s.reached.map((n) => <td>{n}</td>)}
-                <td><b>{s.score!.toFixed(2)}</b></td><td data-v={s.rank ?? 999}>{s.rank} of {s.of}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    )}
-    <details class="small method">
+          <tbody>{scored.map((s) => { const r = rec(s); return (
+            <tr>
+              <td data-v={s.session}>{sessionLabel(s.session)}</td><td>{cap(s.chamber)}</td>
+              {s.reached.map((n) => <td>{n}</td>)}
+              <td><b>{s.score!.toFixed(2)}</b></td><td data-v={s.rank ?? 999}>{s.rank} of {s.of}</td>
+              <td data-v={breakRate(r) ?? -1}>{r ? `${r.broke} of ${r.cast.toLocaleString()}` : "–"}</td>
+              <td data-v={crossRate(r) ?? -1}>{r ? `${r.coOther} of ${r.co.toLocaleString()}` : "–"}</td>
+            </tr>); })}</tbody>
+        </table></div>
+      </details>
+    </>}
+    <details class="more method small">
       <summary>How the score works</summary>
       <p>It follows the Center for Effective Lawmaking&rsquo;s <a href="https://thelawmakers.org/">State Legislative Effectiveness Scores</a>, simplified to what this record holds. Each bill a member introduces as prime sponsor counts at every stage it reaches: introduced, reported from committee, passed its chamber, became law. A bill counts as reported once a committee sends it to the floor, even if another committee gets it next. A bill voted down on the floor doesn&rsquo;t count as passed. Ceremonial bills count 1 and all others 5. At each stage a member&rsquo;s count is divided by the whole chamber&rsquo;s, the shares are averaged, and the result is scaled so the chamber average is 1.00.</p>
       <p>Differences from CEL&rsquo;s method: it has no separate tier for especially significant bills, it doesn&rsquo;t count action in committee short of a report, and subject areas (which mark ceremonial bills) are computed by rules. Leaders often score low because their work happens through other members&rsquo; bills. CEL publishes its own <a href="https://thelawmakers.org/uncategorized/announcing-the-release-of-the-207th-pennsylvania-general-assembly-state-legislative-effectiveness-scores-sles">scores for Pennsylvania&rsquo;s 2023&ndash;24 session</a>.</p>
     </details>
   </>}
+  </section>
 
-  {areas.length > 0 && <>
+  {areas.length > 0 && <section id="subjects">
     <h2>What they work on</h2>
-    <p class="small muted">Every bill and resolution they sponsored in the record ({sponsored.length.toLocaleString()}), by subject area. <span class="key"><i class="prime"></i>prime sponsor</span> <span class="key"><i class="co"></i>co-sponsor</span></p>
-    <div class="areas">
-      {areas.map((a) => (
-        <a class="ar" href={`${base}/issues/${a.id}/`}>
-          <span class="ar__l small">{areaName(a.id)}</span>
-          <span class="ar__bars"><span class="ar__bar prime" style={`width:${(100 * a.prime) / maxArea}%`}></span><span class="ar__bar co" style={`width:${(100 * a.co) / maxArea}%`}></span></span>
-          <span class="ar__n small">{a.prime} · {a.co}</span>
-        </a>
-      ))}
-    </div>
-  </>}
+    <p class="say">Across every session in the record. The two columns have different scales, because members sign on to far more bills than they write.</p>
+    {[byWork.slice(0, 6), byWork.slice(6)].map((list, k) => { const rows = (
+      <div class="areas">
+        <div class="ar ar--h small muted"><span></span><span>Introduced ({prime.length.toLocaleString()})</span><span>Co-sponsored ({co.length.toLocaleString()})</span></div>
+        {list.map((a) => (
+          <a class="ar small" href={`${base}/issues/${a.id}/`}>
+            <span class="ar__l">{areaName(a.id)}</span>
+            <span class="pair"><span class="track"><span class="bar" style={`width:${(100 * a.prime) / maxPrime}%`}></span></span><span>{a.prime}</span></span>
+            <span class="pair"><span class="track"><span class="bar bar--co" style={`width:${(100 * a.co) / maxCo}%`}></span></span><span>{a.co}</span></span>
+          </a>
+        ))}
+      </div>); return k === 0 ? rows : list.length > 0 && <details class="more"><summary>{list.length} more {list.length === 1 ? "subject" : "subjects"}</summary>{rows}</details>; })}
+  </section>}
 
-  {(ac.co + ac.own) > 0 && <>
-    <h2>Across the aisle</h2>
-    <div class="stats">
-      <div class="stat"><div class="stat__n">{pct(ac.coOther, ac.co)}</div><div class="stat__l">of their {ac.co.toLocaleString()} co-sponsorships are on bills from the other party</div></div>
-      <div class="stat"><div class="stat__n">{pct(ac.ownWithOther, ac.own)}</div><div class="stat__l">of their {ac.own.toLocaleString()} own bills and resolutions have a co-sponsor from the other party</div></div>
+  {(ac.co + ac.own) > 0 && <section id="colleagues">
+    <h2>Who they work with</h2>
+    <div class="two">
+      <div>
+        <h3>Signing on across the aisle</h3>
+        <p class="small muted">Share of the bills they co-sponsored that came from the other party. {crossCols.length > 1 && <span class="key"><i class="tick"></i>median colleague in their party and chamber</span>}</p>
+        {crossCols.length > 1 ? <SessionColumns cols={crossCols} label="Share of co-sponsored bills from the other party, by session" />
+          : featured && <p class="one"><b>{rateLabel(crossRate(fr))}</b> <span class="small muted">in {sessionLabel(featured.session)}. The median {colleague}: {rateLabel(typical("cross", featured.session, featured.chamber, featured.party))}.</span></p>}
+        {ac.own > 0 && <p class="small after">The other direction: <b>{ac.ownWithOther} of their {ac.own.toLocaleString()}</b> bills and resolutions have a co-sponsor from the other party.</p>}
+      </div>
+      {ac.top.length > 0 && <div>
+        <h3>Their most frequent co-sponsors</h3>
+        <p class="small muted">Bills and resolutions one of them introduced and the other signed.</p>
+        {ac.top.map((p) => (
+          <a class="pt small" href={`${base}/members/${p.id}/`}><span>{p.name} <span class={`party-${p.party}`}>{p.party}</span></span><span class="track"><span class="bar" style={`width:${(100 * p.n) / maxTop}%`}></span></span><span>{p.n}</span></a>))}
+      </div>}
     </div>
-    {ac.top.length > 0 && <p class="small">Sponsors on the most bills with them:
-      {ac.top.map((p, i) => <>{i > 0 && ", "}<a href={`${base}/members/${p.id}/`}>{p.name}</a> <span class={`party-${p.party}`}>{p.party}</span> ({p.n})</>)}</p>}
-     {durable.length > 0 && <p class="small"><a href={`${base}/bills/partners/`}>Durable partners</a> across the aisle, session after session:
-      {durable.map((p, i) => <>{i > 0 && ", "}<a href={`${base}/members/${p.id}/`}>{p.name}</a> <span class={`party-${p.party}`}>{p.party}</span> ({p.up} sessions)</>)}</p>}
-  </>}
+    {durable.length > 0 && <details class="more"><summary>{count(durable.length, "lasting partner")} across the aisle</summary>
+      <p class="small">Members of the other party they&rsquo;ve worked with session after session (<a href={`${base}/bills/partners/`}>how this is counted</a>):</p>
+      <ul class="small plain">{durable.map((p) => <li><a href={`${base}/members/${p.id}/`}>{p.name}</a> <span class={`party-${p.party}`}>{p.party}</span> <span class="muted">{p.up} sessions</span></li>)}</ul></details>}
+  </section>}
 
+  <section id="votes">
   <h2>Votes</h2>
   {votes.length === 0 ? <p class="muted">No roll-call votes in the record.</p> : <>
-    <p class="small">{yesNo >= 20
-      ? <>Voted with most of their party on <b>{pct(yesNo - breaks, yesNo)}</b> of {yesNo} yes-or-no roll calls in the record.</>
-      : <>{votes.length} roll-call vote{votes.length === 1 ? "" : "s"} in the record{breaks > 0 && <>, {breaks} against most of their party</>}. The record has per-member votes for only a few bills so far, too few for a rate.</>}</p>
-    <details>
-      <summary class="small">Every vote ({votes.length})</summary>
+    <p class="say">{yesNo >= 20
+      ? <>Voted against most of their party on <b>{breaks.length.toLocaleString()} of {yesNo.toLocaleString()}</b> yes-or-no roll calls, on the floor and in committee.</>
+      : <>{count(votes.length, "roll-call vote")} in the record, too few to compare with their party.</>}</p>
+    <div class="two">
+      {breakCols.length > 0 && yesNo >= 20 && <div>
+        <h3>How often they break with their party</h3>
+        <p class="small muted">Share of their votes against most of their party. {breakCols.length > 1 && <span class="key"><i class="tick"></i>median colleague in their party and chamber</span>}</p>
+        {breakCols.length > 1 ? <SessionColumns cols={breakCols} label="Share of votes against most of their party, by session" />
+          : featured && <p class="one"><b>{rateLabel(breakRate(fr))}</b> <span class="small muted">in {sessionLabel(featured.session)}. The median {colleague}: {rateLabel(typical("break", featured.session, featured.chamber, featured.party))}.</span></p>}
+      </div>}
+      {breaks.length > 0 && <div>
+        <h3>Latest votes against their party</h3>
+        <ul class="items small">{latestBreaks.map(({ bill, rc, vote }) => <li><a href={`${base}/bills/${bill.session_year}/${bill.bill_id}/#${rollCallId(rc)}`}><b>{billLabel(bill.bill_id)}</b> <span class="cl2">{title(bill)}</span></a><span class="muted">Voted {vote === "Ayes" ? "yes" : "no"} · {sessionLabel(bill.session_year)}{rc.date ? ` · ${fmtDate(rc.date)}` : ""}</span></li>)}</ul>
+      </div>}
+    </div>
+    {breaks.length > latestBreaks.length && <details class="more"><summary>All {breaks.length.toLocaleString()} votes against their party</summary>
+      <div class="table-scroll"><table class="list sortable small">
+        <thead><tr><th><button type="button">Bill</button></th><th><button type="button">Title</button></th><th><button type="button">Roll call</button></th><th><button type="button">Vote</button></th></tr></thead>
+        <tbody>{breaks.map(({ bill, rc, vote }) => <tr>
+          <td data-v={`${bill.session_year}/${bill.bill_id}`} style="white-space:nowrap"><a href={`${base}/bills/${bill.session_year}/${bill.bill_id}/#${rollCallId(rc)}`}><b>{billLabel(bill.bill_id)}</b></a> <span class="muted">{sessionLabel(bill.session_year)}</span></td>
+          <td><div class="clamp">{title(bill)}</div></td><td>{rollCallLabel(bill, rc)}</td><td><b style={`color:${VOTE_COLORS[vote]}`}>{vote}</b></td></tr>)}</tbody>
+      </table></div></details>}
+    <details class="more">
+      <summary>Every vote ({votes.length.toLocaleString()})</summary>
       <div class="table-scroll"><table class="list sortable small">
         <thead><tr><th><button type="button">Bill</button></th><th><button type="button">Roll call</button></th><th><button type="button">Tally</button></th><th><button type="button">Vote</button></th></tr></thead>
         <tbody>{votes.map(({ bill, rc, vote }) => (
@@ -155,11 +228,12 @@ for (const c of co) { if (!coBySession.has(c.bill.session_year)) coBySession.set
       </table></div>
     </details>
   </>}
+  </section>
 
-  {prime.length > 0 && <>
-    <h2>Bills they introduced ({prime.length})</h2>
-    <details>
-      <summary class="small">Show all, sortable by session, subject or stage</summary>
+  {sponsored.length > 0 && <section id="bills">
+    <h2>Bills</h2>
+    {prime.length > 0 && <details class="more">
+      <summary>Everything they introduced ({prime.length.toLocaleString()})</summary>
       <div class="table-scroll"><table class="list sortable small">
         <thead><tr><th><button type="button">Bill</button></th><th aria-sort="descending"><button type="button">Session</button></th><th><button type="button">Subject</button></th><th data-name><button type="button">Title</button></th><th><button type="button">Stage</button></th></tr></thead>
         <tbody>{prime.map(({ bill }) => { const s = stageOf(bill); return (
@@ -171,48 +245,85 @@ for (const c of co) { if (!coBySession.has(c.bill.session_year)) coBySession.set
             <td data-v={s.step}><span class={`chip tone-${s.tone}`}>{s.label}</span></td>
           </tr>); })}</tbody>
       </table></div>
-    </details>
-  </>}
-
-  {co.length > 0 && <>
-    <h2>Bills they co-sponsored ({co.length.toLocaleString()})</h2>
-    <details>
-      <summary class="small">Show all, by session; bills that passed a chamber are in bold</summary>
+    </details>}
+    {co.length > 0 && <details class="more">
+      <summary>Everything they co-sponsored ({co.length.toLocaleString()})</summary>
+      <p class="small muted">Bills that passed a chamber are in bold.</p>
       {[...coBySession.entries()].map(([s, list]) => <>
         <h3 class="small">{sessionLabel(s)} ({list.length})</h3>
         <p class="colist small">{list.map(({ bill }) => <a href={`${base}/bills/${bill.session_year}/${bill.bill_id}/`} class={stageOf(bill).step >= 3 ? "far" : ""}>{billLabel(bill.bill_id)}</a>)}</p>
       </>)}
-    </details>
-  </>}
+    </details>}
+  </section>}
+
+  {myMemos.length > 0 && <section id="memos">
+    <h2>Co-sponsorship memos</h2>
+    <p class="say">Bills they&rsquo;ve announced and asked colleagues to join, or signed on to, newest first.</p>
+    {[myMemos.slice(0, 4), myMemos.slice(4, 40)].map((list, k) => { const ul = (
+      <ul class="items small">
+        {list.map((x) => <li><a href={`${base}/memos/${x.session_year}/${x.memo_id}/`}>{x.title}</a><span class="muted">{fmtDate(x.circulated_date)}{x.sponsors[0]?.member_id !== m.member_id ? " · signed on" : ""}{x.introduced_as ? ` · introduced as ${billLabel(x.introduced_as)}` : ""}</span></li>)}
+      </ul>); return k === 0 ? ul : list.length > 0 && <details class="more"><summary>{list.length} more {list.length === 1 ? "memo" : "memos"}</summary>{ul}{myMemos.length > 40 && <p class="small"><a href={`${base}/memos/?q=${encodeURIComponent(m.full_name.split(" ").at(-1) ?? "")}`}>All {myMemos.length} memos →</a></p>}</details>; })}
+  </section>}
+
+  <MemberWrapped m={m} />
 </Layout>
 <style>
-  .lm { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 16px 28px; align-items: start; margin: 8px 0 16px; }
-  @media (max-width: 640px) { .lm { grid-template-columns: 1fr; } }
-  .lm__score { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--card); }
-  .lm__n { font-family: var(--heading); font-size: 2.4rem; line-height: 1.1; color: var(--accent); }
-  .lm__score p { margin: 8px 0 0; }
-  .lm__funnel p { margin: 0 0 8px; }
-  .fn { display: grid; grid-template-columns: 11em minmax(0, 1fr) 8em; gap: 10px; align-items: center; margin: 6px 0; }
-  .fn__bars { display: grid; gap: 3px; }
-  .fn__bar { display: block; height: 9px; border-radius: 2px; min-width: 2px; }
-  .fn__bar.me { background: var(--accent); }
-  .fn__bar.med { background: var(--line); }
-  .areas { display: grid; gap: 4px; max-width: 760px; }
-  .ar { display: grid; grid-template-columns: 15em minmax(0, 1fr) 5em; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; }
-  .ar:hover .ar__l { text-decoration: underline; }
-  .ar__bars { display: flex; height: 12px; }
-  .ar__bar.prime, .key i.prime { background: var(--accent); }
-  .ar__bar.co, .key i.co { background: #c9a3b8; }
-  .key { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
-  .key i { width: 10px; height: 10px; display: inline-block; border-radius: 2px; }
-  @media (max-width: 560px) { .ar { grid-template-columns: 9em minmax(0, 1fr) 4em; } .fn { grid-template-columns: 8em minmax(0, 1fr) 6.5em; } }
-  .method p { max-width: 760px; }
+  section { margin-top: 44px; scroll-margin-top: 16px; }
+  section h2 { margin: 0 0 6px; }
+  section h3 { font-size: 0.95rem; margin: 22px 0 4px; }
+  .say { max-width: 680px; margin: 0 0 8px; }
+  .over { margin: 20px 0 6px; }
+  .glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .glance a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; }
+  .glance a:hover { border-color: var(--accent); }
+  .glance b { font-family: var(--heading); font-size: 1.9rem; line-height: 1.1; color: var(--accent); }
+  .glance span { font-size: 0.85rem; line-height: 1.35; color: var(--muted); }
+  .jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 16px 0 0; }
+  .jump a { padding: 6px 0; }
+  .jump__w { background: var(--accent); color: #fff; border-radius: 999px; padding: 7px 16px !important; font-weight: 600; text-decoration: none; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; }
+  .two p { margin: 0 0 10px; }
+  .track { position: relative; display: block; height: 12px; }
+  .bar { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+  .bar--co { background: #a9809a; }
+  .track i { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg); border-radius: 2px; }
+  .key { white-space: nowrap; }
+  .key .tick { display: inline-block; width: 16px; height: 3px; background: var(--ink); vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+  .fn { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 2em; gap: 12px; align-items: center; margin: 12px 0; }
+  .areas { max-width: 860px; }
+  .ar { display: grid; grid-template-columns: 15em minmax(0, 1fr) minmax(0, 1fr); gap: 4px 28px; align-items: center; color: var(--ink); text-decoration: none; padding: 4px 0; }
+  a.ar:hover .ar__l, .pt:hover > span:first-child { text-decoration: underline; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) 2.6em; gap: 8px; align-items: center; }
+  .pt { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 2.2em; gap: 10px; align-items: center; color: var(--ink); text-decoration: none; padding: 4px 0; }
+  .two .after { margin-top: 16px; }
+  .one b { font-family: var(--heading); font-size: 1.6rem; color: var(--accent); }
+  .items { list-style: none; padding: 0; margin: 4px 0 0; max-width: 860px; }
+  .items li { display: flex; flex-direction: column; gap: 2px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .items .chip { align-self: flex-start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+  .cl2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .plain { list-style: none; padding: 0; line-height: 1.8; }
   .roles .chip { margin-right: 6px; }
-  .memolist { padding-left: 18px; max-width: 820px; }
+  .nums td { font-variant-numeric: tabular-nums; }
+  .method p { max-width: 760px; }
   .colist { display: flex; flex-wrap: wrap; gap: 2px 10px; }
   .colist a { white-space: nowrap; }
   .colist a.far { font-weight: 700; }
-  details summary { cursor: pointer; color: var(--link); }
+  .more { margin-top: 14px; }
+  .more > summary { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; list-style: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--link); font-size: 0.875rem; font-weight: 600; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary::before { content: "+"; font-size: 1.1rem; line-height: 1; width: 0.7em; }
+  .more[open] > summary::before { content: "–"; }
+  .more > summary:hover { border-color: var(--accent); }
+  .more[open] > summary { margin-bottom: 10px; }
   /* Closed lists hold up to 100,000 elements. Left out of the page until opened, they don't slow scrolling. */
   details:not([open]) > :not(summary) { display: none; }
+  @media (max-width: 760px) {
+    .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .glance a { padding: 12px; }
+    .glance b { font-size: 1.5rem; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .ar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 16px; }
+    .ar > :first-child { grid-column: 1 / -1; }
+    .pt { grid-template-columns: 10.5em minmax(0, 1fr) 2.2em; }
+  }
 </style>

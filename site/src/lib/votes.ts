@@ -8,7 +8,10 @@ export function allRollCalls(): RollCallRow[] {
 }
 
 /** Ayes/Nays by party, from each member's seat in that session. */
+const splits = new WeakMap<RollCall, Record<string, { Ayes: number; Nays: number }>>();
 export function partySplit(bill: Bill, rc: RollCall) {
+  const known = splits.get(rc);
+  if (known) return known;
   const { members } = getStore();
   const out: Record<string, { Ayes: number; Nays: number }> = {};
   for (const [id, v] of Object.entries(rc.votes)) {
@@ -17,6 +20,7 @@ export function partySplit(bill: Bill, rc: RollCall) {
     out[p] ??= { Ayes: 0, Nays: 0 };
     out[p][v]++;
   }
+  splits.set(rc, out);
   return out;
 }
 

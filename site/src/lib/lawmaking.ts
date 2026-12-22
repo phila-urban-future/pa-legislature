@@ -105,7 +105,7 @@ export function memberSessions(m: Member): SessionStats[] {
 
 /** Co-sponsorship across party lines, from every bill the member sponsored. */
 let partyIdx: Map<string, string> | null = null;
-function partyIn(id: string | undefined, session: string, chamber: Chamber) {
+export function partyIn(id: string | undefined, session: string, chamber: Chamber) {
   if (!partyIdx) {
     partyIdx = new Map();
     for (const m of getStore().members.values()) for (const t of m.terms) if (t.party) partyIdx.set(`${m.member_id}/${t.session_year}/${t.chamber}`, t.party);
