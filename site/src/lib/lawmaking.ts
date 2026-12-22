@@ -33,9 +33,11 @@ export interface SessionStats {
 }
 
 const weight = (b: Bill) => (areaOf(b)?.area_id === "ceremonial" ? 1 : 5);
+// Whether the bill ever reached each stage. `s.step` is where it is now, and drops back when a reported bill is sent to
+// another committee, so the second stage reads `s.reported` instead.
 function reachedStages(b: Bill): boolean[] {
   const s = stageOf(b);
-  return [true, s.step >= 2, s.passed.includes(b.chamber), b.outcome === "passed"];
+  return [true, s.reported, s.passed.includes(b.chamber), b.outcome === "passed"];
 }
 const median = (xs: number[]) => {
   if (!xs.length) return 0;
