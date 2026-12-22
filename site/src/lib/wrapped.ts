@@ -2,13 +2,16 @@
 // whole-session version is pages/wrapped/. Everything here is computed from the records; the rules are:
 //   - A bill's farthest step is read from the actions of the chamber it started in. A vote that defeated it, or a
 //     passage vote later reconsidered, doesn't count as passing unless a later vote passed it.
-//   - "Reported" means a committee of its own chamber sent it out at least once, even if another committee got it next.
+//   - "Reported" means a committee of its own chamber sent it to the floor at least once, even if another
+//     committee got it next. A committee that only asks for a bill to go to a different committee hasn't reported it.
+//     lib/stage.ts reads both, for the whole site.
 //   - Signing dates come from the action's text. Its `date` field can be a day or so later.
 //   - Party-line figures use analysis/blocs.py's rule: final-passage votes with at least 10% of votes on the losing side
 //     where most Democrats and most Republicans voted opposite ways; identical splits on one day count once.
 //     One difference: when a caucus splits exactly evenly it has no majority to break with, so that vote is left out here,
 //     while blocs.py reads the tie as a No majority. That is one House and one Senate vote in 2025-26.
 import { type Bill, type Chamber, type Member, type RollCall, areaName, areaOf, billLabel, getStore, isResolution } from "./data";
+import { stageOf } from "./stage";
 import { plainTitle } from "./votes";
 
 export const WRAPPED = "2025";
@@ -18,24 +21,11 @@ export const WRAPPED_LABEL = "2025–26";
 export type Far = 0 | 1 | 2 | 3;
 export function farOf(b: Bill): Far {
   if (b.outcome === "passed") return 3;
-  let reported = false, passed = false;
-  for (const a of [...(b.actions ?? [])].sort((x, y) => x.seq - y.seq)) {
-    if (a.chamber !== b.chamber) continue;
-    const t = a.action ?? a.full_action;
-    if (/^Reported/i.test(t)) reported = true;
-    if (/final passage/i.test(t)) passed = !/defeated|reconsidered/i.test(t);
-  }
-  return passed ? 2 : reported ? 1 : 0;
+  const s = stageOf(b);
+  return s.passed.includes(b.chamber) ? 2 : s.reported ? 1 : 0;
 }
 /** Passed both chambers in some form without becoming law. */
-export function passedBoth(b: Bill): boolean {
-  const ok: Record<string, boolean> = {};
-  for (const a of [...(b.actions ?? [])].sort((x, y) => x.seq - y.seq)) {
-    const t = a.action ?? a.full_action;
-    if (/final passage/i.test(t) && a.chamber) ok[a.chamber] = !/defeated|reconsidered/i.test(t);
-  }
-  return !!ok.house && !!ok.senate && b.outcome !== "passed";
-}
+export const passedBoth = (b: Bill) => b.outcome !== "passed" && stageOf(b).passed.length === 2;
 /** Budget bills: yearly appropriations, funding for state-related universities, and the capital budget. */
 export const isBudget = (b: Bill) => /^An Act (?:making (?:an )?appropriations?\b|to provide appropriations\b|providing for (?:funding for|the capital budget))/i.test(b.title);
 export const isCeremonial = (b: Bill) => isResolution(b) && areaOf(b)?.area_id === "ceremonial";

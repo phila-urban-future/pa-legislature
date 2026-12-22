@@ -66,7 +66,7 @@ const nextParty = (c: string, p: string) => seatedNext.filter((m) => m.terms.som
 
   <div class="stats">
     <div class="stat"><div class="stat__n">{cur.length.toLocaleString()}</div><div class="stat__l">bills and resolutions</div></div>
-    <div class="stat"><div class="stat__n">{n((x) => x.s.step >= 2).toLocaleString()}</div><div class="stat__l">out of committee</div></div>
+    <div class="stat"><div class="stat__n">{n((x) => x.s.reported || x.s.passed.length > 0 || x.b.outcome === "passed").toLocaleString()}</div><div class="stat__l">out of committee</div></div>
     <div class="stat"><div class="stat__n">{n((x) => x.s.passed.length > 0).toLocaleString()}</div><div class="stat__l">passed a chamber</div></div>
     <div class="stat"><div class="stat__n">{n((x) => x.b.outcome === "passed").toLocaleString()}</div><div class="stat__l">became law or adopted</div></div>
     <div class="stat"><div class="stat__n">{rcs.length.toLocaleString()}</div><div class="stat__l">roll calls with each member&rsquo;s vote, on {billsWithRc} bills</div></div>
