@@ -37,7 +37,7 @@ Each bill carries the full title, sponsors (surname, party, district), printer's
 1. **Done.** Importer `--all` and the member roster, tested on a scratch copy of the store (never on `main`).
 2. **Done.** Dry run: load 2025-26 only; compare with the 41 existing records for the bills they share.
 3. **Done.** Load the older sessions one session-year at a time, one PR each, so a problem shows up in one place.
-4. **Done.** Hourly refresh: `.github/workflows/bills.yml` runs `scripts/refresh.py`, which fetches the current session's ZIP at most once an hour, Monday to Friday, loads, and commits only when something changed. One scheduler only. Never enable it beside a hand-run refresh. At the start of a session, change `SESSION` in the workflow.
+4. **Done.** Hourly refresh: `.github/workflows/bills.yml` runs `scripts/refresh.py`, which fetches the current session's ZIP at most once an hour, Monday to Friday, loads, and commits only when something changed. One scheduler only. Never enable it beside a hand-run refresh. At the start of a session, change `SESSION` in the workflow, and `SCHEDULED_SESSION` in `.github/workflows/rollcalls.yml`, which harvests the current session's roll calls hourly on the same days.
 5. Events: derive a typed event per action (introduced, referred, reported, passed, signed) with its first-seen time and a baseline marker, the way `phl-council-data` does, so anyone using the data can tell what changed and when.
 6. Make the repo public once counsel has seen the source and license terms.
 

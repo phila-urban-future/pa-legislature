@@ -16,7 +16,8 @@ Caveats that travel with the data. Read these before drawing conclusions.
 - **Roll calls.** Member-by-member floor and committee roll calls come from palegis's roll-call pages, harvested
   by `harvester/rollcalls.py` and the `rollcalls` workflow one session at a time, 2025-26 first. A session not
   yet harvested has only the 43 roll calls on 15 bills collected earlier by PA Housing Votes and Transit Forward
-  Philly; its other votes are tallies in each bill's action history.
+  Philly; its other votes are tallies in each bill's action history. 2027-28 is harvested hourly on weekdays
+  once it has votes.
 - **Members.** Legislators who sponsored or voted on a bill in the store, plus every member seated for 2027-28.
 - **Committees.** Every committee palegis lists for 2023-24 and
   2025-26, in both chambers: 56 committees. Committee membership isn't in
