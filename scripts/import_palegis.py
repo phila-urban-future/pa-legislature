@@ -101,6 +101,14 @@ ROSTER_SESSION = "2025"     # the session the --roster snapshot covers
 MAP_2022 = "2022"
 
 
+def sponsor_names(path=Path(__file__).resolve().parent / "sponsor_names.csv"):
+    """{(chamber, session, district, printed name): bio ID} for the sponsor names a seat's two holders in one
+    session would share, each checked against palegis's bill pages."""
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {(r["chamber"], r["session_year"], r["district"], r["printed"]): r["palegis_bio_id"]
+                for r in csv.DictReader(fh)}
+
+
 def spaced(printed):
     """'J.HARRIS' -> 'J. HARRIS': palegis sometimes prints an initial glued to the surname."""
     return re.sub(r"\b([A-Za-z])\.(?=[A-Za-z])", r"\1. ", printed)
@@ -149,6 +157,7 @@ class Members:
         self.conflicts = []  # two districts for one member in one chamber and session: a wrong merge
         self.people = {}     # member_id -> record
         self.holders = defaultdict(list)  # (chamber, session) -> [holder of a seat then: see add_holder]
+        self.checked = sponsor_names()
         self.by_surname = {}  # (member_id, chamber, session, district) -> printed name, for surname-only matches
         for f in sorted(Path(roster_dir).glob("*/*.toml")):
             r = tomllib.loads(f.read_text())
@@ -218,7 +227,8 @@ class Members:
         if len(hit) > 1:
             if district:
                 raise SystemExit(f"{printed} ({chamber} {district}, {session_year}): more than one member with this "
-                                 f"surname held the seat that session: {sorted(hit)}")
+                                 f"surname held the seat that session: {sorted(hit)}. See which one palegis's "
+                                 "bill page links to, and add the name to scripts/sponsor_names.csv")
             return None
         return next((self.person(m, h["committed"]) for m, h in hit.items()), None)
 
@@ -239,6 +249,7 @@ class Members:
         """Return the member_id for a name as palegis printed it."""
         district = str(district or "") or None
         first, last = name_parts(printed)
+        bio_id = bio_id or self.checked.get((chamber, session_year, district, printed))
         # The seat goes first: a sitting member's pre-2023 terms can be a separate record with no bio ID, and that
         # record keeps them. A holder with a different bio ID is never matched.
         p = self.holder(chamber, session_year, district, printed, first, last, bio_id)

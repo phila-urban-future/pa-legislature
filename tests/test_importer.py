@@ -146,8 +146,11 @@ class RelativesInOneSeat(unittest.TestCase):
             jeanne = m.resolve("house", "133", "Jeanne McNeill", "D", "2017", bio_id="1793")
             self.assertNotEqual(dan, jeanne)
             self.assertEqual(m.resolve("house", "133", "J. McNEILL", "D", "2017"), jeanne)
+            m.checked = {}
             with self.assertRaises(SystemExit):
                 m.resolve("house", "133", "McNEILL", "D", "2017")
+            m.checked = I.sponsor_names()
+            self.assertEqual(m.resolve("house", "133", "McNEILL", "D", "2017"), dan)
 
     def test_an_earlier_record_without_a_bio_id_keeps_its_terms(self):
         with Roster([("Jane Smith", "Smith", "house", "5", "D", "100")]) as r, \

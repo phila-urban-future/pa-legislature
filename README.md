@@ -40,7 +40,7 @@ names and conventions. The data comes from
 | Folder | One file per | Count |
 |---|---|---:|
 | [`bills/`](bills) `<session_year>/<bill_id>.toml` | bill or resolution, with its sponsors, printer's numbers, actions, amendments and roll calls | 31,506 |
-| [`members/`](members) `<member_id>.toml` | legislator, with their seats | 527 |
+| [`members/`](members) `<member_id>.toml` | legislator, with their seats | 530 |
 | [`districts/`](districts) `<map>/<district_id>.toml` | House or Senate district under the 2022 map, with population, counties, municipalities and Census facts | 253 |
 | [`district_shapes/`](district_shapes) `<map>/<chamber>.geojson` | district boundaries, one file per chamber | 2 |
 | [`committees/`](committees) `<chamber>/<code>.toml` | House or Senate committee, with its name and palegis page in each session, 2023-24 and 2025-26 | 56 |
