@@ -2,7 +2,7 @@
 // One member's 2025–26 session in four scroll steps (what they introduced, bills and resolutions apart, resolutions set
 // aside, how far the bills got), then a few figures and a one-image share card. Rules are in lib/wrapped.ts.
 import { type Bill, type Member, firstActionDate } from "../lib/data";
-import { WRAPPED, WRAPPED_LABEL, billLabel, far, floor, isCeremonial, loyalty, memberWrap, seat, subject, title } from "../lib/wrapped";
+import { WRAPPED, WRAPPED_LABEL, billLabel, far, isCeremonial, memberWrap, seat, subject, title } from "../lib/wrapped";
 import WrappedStage from "./WrappedStage.astro";
 import type { Card, Square } from "../lib/wrapped-client";
 interface Props { m: Member }
@@ -26,12 +26,12 @@ if (w && t) {
     ...res.map(() => ({ c: [0, 2, 2, 2], drop: 2, g: -1 })), ...cer.map(() => ({ c: [0, 3, 3, 3], drop: 2, g: -1 })),
   ];
   counts = [N, N, w.bills.length, w.bills.length];
-  const passed = w.far[2] + w.far[3], T = w.typical;
+  const passed = w.far[2] + w.far[3];
   captions = [
     { k: "Everything", html: `<p><span class="sr">${N} </span>${N === 1 ? "bill or resolution" : "bills and resolutions"} introduced as prime sponsor in ${WRAPPED_LABEL}. Each square is one.</p>` },
     { k: "What kind", html: `<ul><li><i style="background:${C.bill}"></i>Bills: <b>${w.bills.length}</b></li><li><i style="background:${C.res}"></i>Resolutions on policy, studies and rules: <b>${res.length}</b></li><li><i style="background:${C.cer}"></i>Ceremonial resolutions: <b>${cer.length}</b></li></ul>` },
     { k: "Set aside", html: w.resolutions.length ? `<p>${pl(w.resolutions.length, "resolution")} set aside, ${w.adopted} of them adopted.</p><p class="fine">Resolutions honor people, order studies, set rules or state a position. They don't go to the governor.</p>` : `<p>No resolutions to set aside: everything they introduced was a bill.</p>` },
-    { k: "How far they got", html: w.bills.length ? `<p>Of ${pl(w.bills.length, "bill")}, <b>${passed}</b> passed the ${Ch} and <b>${w.far[3]}</b> became law.</p><ul>${[3, 2, 1, 0].filter((f) => w.far[f]).map((f) => `<li><i style="background:${FARC[f]}"></i>${FAR[f]}: <b>${w.far[f]}</b></li>`).join("")}</ul><p class="fine">The median ${T.of} introduced ${T.bills}, passed ${T.passed} and saw ${T.laws} become law. The majority party decides which bills get a vote: Democrats in the House, Republicans in the Senate.</p>` : `<p>No bills of their own this session.</p>` },
+    { k: "How far they got", html: w.bills.length ? `<p>Of ${pl(w.bills.length, "bill")}, <b>${passed}</b> passed the ${Ch} and <b>${w.far[3]}</b> became law.</p><ul>${[3, 2, 1, 0].filter((f) => w.far[f]).map((f) => `<li><i style="background:${FARC[f]}"></i>${FAR[f]}: <b>${w.far[f]}</b></li>`).join("")}</ul>` : `<p>No bills of their own this session.</p>` },
   ];
   const mx = w.subjects[0]?.[1] ?? 1;
   card = {
@@ -39,7 +39,6 @@ if (w && t) {
     rowsTitle: w.subjects.length ? "What their bills were about" : undefined, rows: w.subjects.slice(0, 5).map(([label, n]) => ({ label, value: String(n), share: n / mx })),
     lines: [
       ...(w.resolutions.length ? [`Plus ${pl(w.resolutions.length, "resolution")}, ${w.adopted} adopted`] : []),
-      ...(w.split && w.split.cast >= 20 ? [`Voted with their party on ${loyalty(w.split)} of party-split final votes`] : []),
       ...(w.signed >= 20 ? [`${Math.round((100 * w.signedOther) / w.signed)}% of the bills they co-sponsored came from the other party`] : []),
     ],
     note: `Bills as prime sponsor, from palegis.us; a bill's ideas can also pass inside another bill.`,
@@ -57,7 +56,6 @@ const data = { squares, counts, palette: [C.all, C.bill, C.res, C.cer, ...FARC],
     <WrappedStage name={m.full_name} meta={seatLine} first={counts[0]} captions={captions} source="Bills and resolutions as prime sponsor, from palegis.us · data.cpuf.org/pa-legislature"
       alt={`${w.bills.length} bills and ${w.resolutions.length} resolutions introduced; ${w.far[2] + w.far[3]} bills passed the ${Ch} and ${w.far[3]} became law`} />
     <div class="stats">
-      {w.split && w.split.cast >= 20 && <div class="stat"><div class="stat__n">{loyalty(w.split)}</div><div class="stat__l">voted with their party, on the {w.split.cast} final-passage votes they cast where the parties split ({floor().decisions[t.chamber]} in the {Ch})</div></div>}
       {w.signed >= 20 && <div class="stat"><div class="stat__n">{Math.round((100 * w.signedOther) / w.signed)}%</div><div class="stat__l">of the {w.signed.toLocaleString()} bills they co-sponsored came from the other party</div></div>}
       {w.partner && <div class="stat"><div class="stat__n mw__who"><a href={`${base}/members/${w.partner.id}/`}>{w.partner.name}</a></div><div class="stat__l">the other-party member whose bills they joined most ({w.partner.n})</div></div>}
     </div>
