@@ -12,18 +12,20 @@ const SECTION_IMAGE: Record<string, string> = {
 // An image starting with "/" is a path under the site (a blog chart); anything else names a file in public/og/.
 const ogImage = new URL(image?.startsWith("/") ? `${base}${image}.png` : `${base}/og/${image ?? SECTION_IMAGE[path.split("/")[1]] ?? "default"}.png`, Astro.site ?? Astro.url).href;
 const pageTitle = `${title} \u00b7 Pennsylvania General Assembly record`;
-// [href, label, every path that lights it up]. The logo is the way back to the overview.
-const nav: [string, string, string[]][] = [
-  ["/", "Overview", []],
-  ["/memos/", "Memos", ["/memos/"]],
-  ["/blog/", "Blog", ["/blog/"]],
-  ["/bills/", "Bills", ["/bills/", "/issues/"]],
-  ["/votes/", "Votes", ["/votes/"]],
-  ["/reps/", "Legislators", ["/reps/", "/members/", "/districts/"]],
-  ["/data/", "Data", ["/data/"]],
-  ["/about/", "About", ["/about/"]],
+type Page = [string, string, string[]?];
+const sections: [string, Page[]][] = [
+  ["Overview", [["/", "Overview"]]],
+  ["Legislation", [["/memos/", "Memos"], ["/bills/", "Bills"], ["/votes/", "Votes"], ["/issues/", "Subjects"]]],
+  ["Members", [["/reps/", "Find yours"], ["/members/", "All members"], ["/districts/", "Districts"], ["/leadership/", "Leadership"]]],
+  ["Analysis", [["/blog/", "Blog"], ["/memos/stats/", "Memo stats"], ["/bills/partners/", "Partners", ["/memos/partners/"]]]],
+  ["Data", [["/data/", "Data"]]],
+  ["About", [["/about/", "About"]]],
 ];
-const active = (paths: string[]) => (paths.length ? paths.some((p) => path.startsWith(p)) : path === "/");
+const hits = (p: string) => (p === "/" ? path === "/" : path.startsWith(p));
+// The page you're on is the longest matching link, so /bills/partners/ counts as Analysis, not Bills.
+const current = sections.flatMap(([, pages]) => pages.map(([p, , also]) => ({ p, len: Math.max(0, ...[p, ...(also ?? [])].filter(hits).map((m) => m.length)) })))
+  .sort((a, b) => b.len - a.len).find((x) => x.len > 0)?.p;
+const section = sections.find(([, pages]) => pages.some(([p]) => p === current));
 // Two looks for the board to compare, picked at build time: SITE_THEME=mulberry (default) or newsprint.
 const theme = process.env.SITE_THEME === "newsprint" ? "newsprint" : "mulberry";
 const logo = theme === "newsprint"
@@ -67,11 +69,16 @@ const fonts = theme === "newsprint"
           <span class="brand__title">Pennsylvania General<br />Assembly record</span>
         </a>
         <nav class="site-nav">
-          {nav.map(([p, label, paths]) => <a href={`${base}${p}`} aria-current={active(paths) ? "page" : undefined}>{label}</a>)}
+          {sections.map(([name, pages]) => <a href={`${base}${pages[0][0]}`} aria-current={section?.[0] === name ? "page" : undefined}>{name}</a>)}
           <a class="site-nav__cta" href={`${base}/subscribe/`}>Get updates</a>
         </nav>
       </div>
     </header>
+    {section && section[1].length > 1 && (
+      <nav class="subnav" aria-label={section[0]}><div class="wrap subnav__inner">
+        {section[1].map(([p, label]) => <a href={`${base}${p}`} aria-current={p === current ? "page" : undefined}>{label}</a>)}
+      </div></nav>
+    )}
     <main class="wrap"><slot /></main>
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
@@ -177,4 +184,8 @@ const fonts = theme === "newsprint"
   .site-header .site-nav { align-items: center; }
   .site-header .site-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
   .site-header .site-nav .site-nav__cta { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .subnav { background: #fff; border-bottom: 1px solid var(--line); }
+  .subnav__inner { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 8px; padding-bottom: 8px; font-size: 0.9rem; }
+  .subnav a { color: var(--muted); }
+  .subnav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 </style>
