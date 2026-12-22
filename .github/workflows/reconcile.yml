@@ -4,12 +4,14 @@
 # not in scripts/reconcile_baseline.csv go to the job summary and to one issue labelled `reconcile`. The run fails
 # only when the check could not run or the report could not be made.
 #
-# A tallied action whose roll calls have not been harvested yet counts as an exception until they are.
+# A tallied action whose roll calls have not been harvested yet counts as an exception until they are. So this
+# follows `rollcalls`, which runs 20 minutes after each `bills` run, and not `bills` itself: there, every new
+# vote would open an issue that the next roll-call run closes.
 name: reconcile
 
 on:
   workflow_run:
-    workflows: [bills, rollcalls]
+    workflows: [rollcalls]
     types: [completed]
     branches: [main]
   workflow_dispatch:
