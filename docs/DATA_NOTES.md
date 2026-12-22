@@ -55,6 +55,28 @@ Caveats that travel with the data. Read these before drawing conclusions.
     McNeill, Kirkland and Gergely, or for Jeanne McNeill on the floor in 2018.
     Each such roll call's `note` names who is missing. Harvesting 2015-16 and
     2017-18 again fills them in.
+- **Votes missing for eight more House members** (found 2026-12-22). The harvester
+  couldn't match these voters to a member record, so it dropped their votes. The
+  records and the harvester are fixed, but the votes come back only when the session
+  is harvested again. Until then each roll call's `note` says "No vote recorded
+  for" them, though palegis did record a vote.
+
+  | Member | Session | Roll calls | Why |
+  |---|---|---:|---|
+  | Jordan Harris (`harris_jordan`) | 2023 | 2,417 | no 2023 term in the record |
+  | Keith Harris (`harris_keith`), seated late 2024 | 2023 | 178 | no 2023 term |
+  | Kristin Phillips-Hill (`phillips_hill_h93`) | 2015, 2017 | 2,050 and 1,805 | palegis's House vote pages print "Kristin Hill"; no bio ID in the record |
+  | Leslie Acosta (`acosta`) | 2017 | 3 | no 2017 term |
+  | Dom Costa (`costa_h21`), Paul Costa (`costa_h34`) | 2017 | 512 and 224, all in committee | two members, one surname |
+  | Fred Keller (`keller_h85`), Mark Keller (`keller_h86`) | 2019 | 226 and 108, all in committee | two members, one surname |
+
+  - The Costas and Kellers had no bio ID on record yet. Committee pages give no
+    district, and they were read before the floor pages that do. Floor pages are now
+    read first.
+  - palegis's session rosters leave out some members who served part of a session:
+    Keith Harris in 2023-24 and Fred Keller in 2017-18 and 2019-20. Their seats come from the
+    roll-call pages.
+  - `scripts/reconcile.py` lists every voter named in a `note`, by session.
 - **Twelve people aren't in that snapshot,** because they left before it
   was taken. Examples are Siegel, DiSanto, Grove and Ecker. They're kept by
   the name palegis printed, and each record has a `note` saying so. One has
@@ -111,6 +133,10 @@ Caveats that travel with the data. Read these before drawing conclusions.
   (`palegis_names`): every vote points to a `members/` record, which has it.
   Roll calls loaded earlier from PA Housing Votes keep theirs until the
   harvest replaces them.
+- **A `note` names anyone whose vote is missing.** "No vote recorded for" means
+  palegis left it blank. "Vote not matched to a member record" means palegis has the
+  vote and `members/` doesn't have the person. Notes written before 2026-12-22 use the
+  first wording for both.
 - One SB 121 roll call left a senator's vote blank on palegis. That vote is
   skipped, with a `note` on the roll call.
 - The `motion` text on five floor votes comes from Transit Forward Philly's

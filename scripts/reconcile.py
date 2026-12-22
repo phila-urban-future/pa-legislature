@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Cross-check member roll calls against the tallies in each bill's action history. Report only: it changes
-nothing and fetches nothing.
+"""Cross-check member roll calls against the tallies in each bill's action history, and list voters whose votes are
+missing from them. Report only: it changes nothing and fetches nothing.
 
     python scripts/reconcile.py                     # report, marking what is not in the baseline
     python scripts/reconcile.py --json out.json     # the same, as a verdict a script can read
@@ -16,6 +16,10 @@ adopted resolution with no roll call of its own is accounted for when its tally 
 master roll call that day (scripts/master_roll_calls.csv, from harvester/rollcalls.py). That is weaker evidence than a
 roll call on the resolution: the counts agree, but no page says the resolution was adopted on it. How many rest on
 it is printed.
+
+The second check, "voter", has a row for each person named as missing in a roll call's note, per session and chamber:
+the harvester could not match them to a member record, so their votes were dropped, or palegis left the vote blank.
+The number of roll calls is printed, not put in the row, so a row does not change as a session goes on.
 
 The baseline (scripts/reconcile_baseline.csv) lists exceptions already known. Being listed there does not mean a
 row has been explained. The exit status is 0 however many exceptions there are, and 2 if the check could not run.
@@ -73,8 +77,28 @@ def check_bill(bill_key: str, bill: dict, master=frozenset()) -> tuple[int, list
     return len(tallies), out, by_master
 
 
-def check_tally(bills_dir: str, master=frozenset()) -> tuple[int, list[tuple[str, str]], int]:
+BLANK = re.compile(r"No vote recorded for: (.*?)\.(?= Vote not matched|$)")
+UNMATCHED = re.compile(r"Vote not matched to a member record: (.*)\.$")
+# Until 2026-12-22 the harvester wrote the first note for both cases.
+BLANK_DETAIL = "named in roll-call notes as having no vote recorded"
+
+
+def missing_voters(note: str) -> list[tuple[str, str]]:
+    """(name, detail) for each person a roll call's note (harvester/rollcalls.py, vote_note) says is missing."""
+    out = []
+    if m := BLANK.search(note):
+        out += [(name, BLANK_DETAIL) for name in m[1].split(", ")]
+    if m := UNMATCHED.search(note):
+        for person in m[1].split("; "):
+            name, _, bio = person.rstrip(")").rpartition(" (palegis bio ")
+            out.append((name, f"votes dropped: palegis bio {bio} matches no member record"))
+    return out
+
+
+def check_bills(bills_dir: str, master=frozenset()) -> tuple[dict, int, collections.Counter]:
+    """({check: (rows, [(key, detail)])}, tallies accounted for by a master roll call, roll calls per voter row)"""
     rows, out, by_master = 0, [], 0
+    roll_calls, voters = 0, collections.Counter()
     for path in sorted(glob.glob(os.path.join(bills_dir, "*", "*.toml"))):
         with open(path, "rb") as fh:
             bill = tomllib.load(fh)
@@ -83,7 +107,11 @@ def check_tally(bills_dir: str, master=frozenset()) -> tuple[int, list[tuple[str
         rows += n
         out += found
         by_master += m
-    return rows, out, by_master
+        for rc in bill.get("roll_calls", []):
+            roll_calls += 1
+            voters.update((f"{session}|{rc['chamber']}|{name}", detail)
+                          for name, detail in missing_voters(rc.get("note", "")))
+    return {"tally": (rows, out), "voter": (roll_calls, sorted(voters))}, by_master, voters
 
 
 def compare(results: dict, baseline: set[tuple]) -> list[dict]:
@@ -117,8 +145,7 @@ def main() -> int:
 
     try:
         master = {(r["chamber"], r["date"], r["tally"]) for r in read(args.master)}
-        rows, found, by_master = check_tally(args.bills, master)
-        results = {"tally": (rows, found)}
+        results, by_master, voters = check_bills(args.bills, master)
     except (OSError, KeyError, tomllib.TOMLDecodeError) as e:
         print(f"reconcile: cannot run: {e!r}", file=sys.stderr)
         return 2
@@ -143,6 +170,10 @@ def main() -> int:
                 print(f"  {label}: {x['key']}  {x['detail']}")
             if len(v[label]) > 20:
                 print(f"  ... {len(v[label]) - 20} more {label}")
+    if voters:
+        print("votes missing, by voter:")
+    for (key, detail), n in voters.most_common():
+        print(f"  {n:,}  {key}  {detail}")
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
             json.dump(verdicts, fh, indent=1)

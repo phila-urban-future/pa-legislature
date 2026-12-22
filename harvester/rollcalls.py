@@ -35,7 +35,10 @@ parse
     one, uncontested resolutions are adopted on it, and its page names no bill.
     Their tallies go to scripts/master_roll_calls.csv, which scripts/reconcile.py
     reads. Members matched by district or name rather than palegis bio ID get
-    that bio ID in build/ndjson/members.ndjson, so the next match is exact.
+    that bio ID in build/ndjson/members.ndjson, so the next match is exact. Floor
+    pages are read first: they give each voter's district, committee pages don't.
+    A voter who matches no member is named in the roll call's note, which
+    scripts/reconcile.py reports, and in a warning on the workflow run.
     It makes no requests.
 
 Load with: python scripts/load.py build/ndjson --partitions <session>
@@ -445,6 +448,24 @@ def bill_records(session: str) -> dict[str, dict]:
     return out
 
 
+def reading_order(path: str) -> tuple[bool, str]:
+    """Floor pages before committee pages. Only floor pages give a voter's district, which tells apart two members
+    with one surname; the bio ID learned there then matches them on committee pages."""
+    name = os.path.basename(path)
+    return "-floor-" not in name, name
+
+
+def vote_note(blank: list[str], unmatched: list[dict]) -> str | None:
+    """Who is missing from a roll call's votes, and whether that is palegis's gap or ours."""
+    out = []
+    if blank:
+        out.append(f"No vote recorded for: {', '.join(blank)}.")
+    if unmatched:
+        out.append("Vote not matched to a member record: "
+                   + "; ".join(f"{v['name']} (palegis bio {v['bio_id']})" for v in unmatched) + ".")
+    return " ".join(out) or None
+
+
 def rc_key(rc: dict) -> tuple:
     return (rc["chamber"], rc["kind"], rc.get("committee_code"), rc.get("rc_number"))
 
@@ -484,10 +505,11 @@ def parse(args):
     harvested = collections.defaultdict(list)
     stats = collections.Counter()
     unresolved = collections.Counter()
+    seats = {}   # bio ID -> district of an unmatched voter; only floor pages give it
     odd_words = collections.Counter()
     cmte_ids = collections.defaultdict(set)
     master = []
-    for f in sorted(glob.glob(os.path.join(d, "*.html.gz"))):
+    for f in sorted(glob.glob(os.path.join(d, "*.html.gz")), key=reading_order):
         base = os.path.basename(f)[:-len(".html.gz")]
         with gzip.open(f, "rt", encoding="utf-8") as fh:
             page = fh.read()
@@ -508,7 +530,7 @@ def parse(args):
         if not got["bill"] or got["bill"] not in bills:
             stats[f"{kind}: not on a bill in the sheet"] += 1
             continue
-        votes, blank = {}, []
+        votes, blank, unmatched = {}, [], []
         for v in got["voters"]:
             if v["vote"] not in VOTE:
                 if v["vote"]:
@@ -517,16 +539,17 @@ def parse(args):
                 continue
             mid = members.resolve(chamber, v, got["rc"].get("date"))
             if not mid:
-                unresolved[(chamber, v["bio_id"], v["name"], v["district"])] += 1
-                blank.append(v["name"])
+                unresolved[(chamber, v["bio_id"], v["name"])] += 1
+                seats[v["bio_id"]] = v["district"] or seats.get(v["bio_id"])
+                unmatched.append(v)
                 continue
             votes[mid] = VOTE[v["vote"]]
         if not votes:
             stats[f"{kind}: no member votes on the page"] += 1
             continue
         rc = {**got["rc"], "tally": tally(got["voters"]), "votes": dict(sorted(votes.items()))}
-        if blank:
-            rc["note"] = f"No vote recorded for: {', '.join(blank)}."
+        if note := vote_note(blank, unmatched):
+            rc["note"] = note
         harvested[got["bill"]].append(rc)
         stats[f"{kind}: on a bill"] += 1
     changed = 0
@@ -560,8 +583,10 @@ def parse(args):
         print(f"::warning::unknown vote word {word!r} on {n} votes: add it to VOTE", file=sys.stderr)
     print(f"roll calls attached to {changed} bills; {len(members.learned)} members newly matched to a bio ID; "
           f"{len(unresolved)} voters unmatched", file=sys.stderr)
-    for (ch, bio, name, dist), n in unresolved.most_common(25):
-        print(f"  unmatched: {ch} {name} (bio {bio}, district {dist}) on {n} roll calls", file=sys.stderr)
+    # A warning shows on the workflow run's page, not only in its log. Votes were lost this way from 2026-12-05 to -22.
+    for (ch, bio, name), n in unresolved.most_common():
+        print(f"::warning::{args.session} {ch}: {n} votes by {name} (palegis bio {bio}, district {seats[bio]}) were dropped: "
+              "no member record matches. Fix members/, then parse again", file=sys.stderr)
     if unresolved and args.strict:
         sys.exit("unmatched voters; add them to members/ first")
 

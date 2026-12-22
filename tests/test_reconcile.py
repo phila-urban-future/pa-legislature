@@ -5,7 +5,9 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "harvester"))
 import reconcile  # noqa: E402
+import rollcalls  # noqa: E402
 
 
 def action(tally, date="2026-02-03", chamber="house", text="Third consideration and final passage"):
@@ -59,6 +61,30 @@ class Tally(unittest.TestCase):
         with tempfile.TemporaryDirectory() as empty:
             p = subprocess.run([sys.executable, reconcile.__file__, "--bills", empty], capture_output=True)
         self.assertEqual(p.returncode, 2)
+
+
+class MissingVoters(unittest.TestCase):
+    def test_reads_the_notes_the_harvester_writes(self):
+        self.assertIsNone(rollcalls.vote_note([], []))
+        unmatched = [{"name": "J. P. Miranda", "bio_id": "9"}, {"name": "Kristin Hill", "bio_id": "1690"}]
+        names = [n for n, _ in reconcile.missing_voters(rollcalls.vote_note(["Al Roe", "Bo Poe Jr."], unmatched))]
+        self.assertEqual(names, ["Al Roe", "Bo Poe Jr.", "J. P. Miranda", "Kristin Hill"])
+        self.assertEqual(reconcile.missing_voters(rollcalls.vote_note([], unmatched[1:])),
+                         [("Kristin Hill", "votes dropped: palegis bio 1690 matches no member record")])
+        self.assertEqual(reconcile.missing_voters("Motion text from another source."), [])
+
+    def test_one_row_per_voter_however_many_roll_calls(self):
+        rc = '[[roll_calls]]\nchamber = "house"\ndate = "2023-05-01"\ntally = "1-0"\nkind = "floor"\n' \
+             'note = "No vote recorded for: Jordan Harris."\n'
+        with tempfile.TemporaryDirectory() as d:
+            os.mkdir(os.path.join(d, "2023"))
+            for bill in ("hb1", "hb2"):
+                with open(os.path.join(d, "2023", bill + ".toml"), "w") as fh:
+                    fh.write(rc)
+            results, _, counts = reconcile.check_bills(d)
+        row = ("2023|house|Jordan Harris", reconcile.BLANK_DETAIL)
+        self.assertEqual(results["voter"], (2, [row]))
+        self.assertEqual(counts[row], 2)
 
 
 if __name__ == "__main__":

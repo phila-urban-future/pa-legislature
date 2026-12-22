@@ -3,12 +3,18 @@
 Run from the repository root: python -m unittest discover -s tests
 The fixtures are palegis pages saved gzipped, as the harvester caches them.
 """
+import argparse
 import collections
+import contextlib
 import gzip
+import io
+import json
+import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "harvester"))
@@ -128,6 +134,68 @@ class EdgeCaseTest(unittest.TestCase):
     def test_votes_go_to_whoever_held_the_seat(self):
         v = {"bio_id": "86", "name": "Joseph Markosek", "party": "D", "district": "25", "vote": "Yea"}
         self.assertEqual(R.Members("2017").resolve("house", v, "2017-06-30"), "markosek_joseph")
+
+    def test_voters_dropped_before_2026_12_22_now_match(self):
+        """As palegis prints them: with a district on floor pages, without one on committee pages."""
+        for session, bio, name, party, district, want in [
+                ("2023", "1633", "Jordan Harris", "D", "186", "harris_jordan"),
+                ("2023", "2020", "Keith Harris", "D", "195", "harris_keith"),
+                ("2015", "1690", "Kristin Hill", "R", "93", "phillips_hill_h93"),
+                ("2017", "1690", "Kristin Hill", "R", "93", "phillips_hill_h93"),
+                ("2017", "1684", "Leslie Acosta", "D", "197", "acosta"),
+                ("2017", "1164", "Dom Costa", "D", "21", "costa_h21"),
+                ("2017", "49", "Paul Costa", "D", "34", "costa_h34"),
+                ("2019", "1214", "Fred Keller", "R", "85", "keller_h85"),
+                ("2019", "1020", "Mark Keller", "R", "86", "keller_h86")]:
+            m = R.Members(session)
+            for d in (district, None):
+                with self.subTest(session=session, name=name, district=d):
+                    self.assertEqual(m.resolve("house", {"bio_id": bio, "name": name, "party": party, "district": d}),
+                                     want)
+
+
+class ParseTest(unittest.TestCase):
+    """The whole parse step, on one 2017 floor page and one committee page with both Costas on it, and only the
+    Costas in members/, with no bio IDs: how the records stood when their committee votes were dropped."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = root = Path(tmp.name)
+        cache = root / "build" / "cache" / "rollcalls" / "2017"
+        for d in (cache, root / "members", root / "bills" / "2017", root / "harvester"):
+            d.mkdir(parents=True)
+        for name in ("house-floor-898", "house-cmte44-1949"):
+            shutil.copy(FIX / f"2017-{name}.html.gz", cache / f"{name}.html.gz")
+        for mid in ("costa_h21", "costa_h34"):
+            lines = (ROOT / "members" / f"{mid}.toml").read_text().splitlines(keepends=True)
+            (root / "members" / f"{mid}.toml").write_text(
+                "".join(x for x in lines if not x.startswith("palegis_bio_id")))
+        for bid in ("hr606", "hb126"):
+            (root / "bills" / "2017" / f"{bid}.toml").write_text(f'bill_id = "{bid}"\n')
+        shutil.copy(ROOT / "harvester" / "voter_overrides.csv", root / "harvester")
+        self.err = io.StringIO()
+        with mock.patch.multiple(R, ROOT=str(root), save_master=lambda rows: 0), contextlib.redirect_stderr(self.err):
+            R.parse(argparse.Namespace(session="2017", out=str(root / "out"), strict=False))
+
+    def rows(self, sheet):
+        return [json.loads(x) for x in (self.root / "out" / f"{sheet}.ndjson").read_text().splitlines()]
+
+    def test_bio_ids_learned_on_floor_pages_match_committee_votes(self):
+        rcs = {b["bill_id"]: b["roll_calls"][0] for b in self.rows("bills")}
+        self.assertEqual(rcs["hb126"]["kind"], "committee")
+        for bid in ("hr606", "hb126"):
+            self.assertEqual(rcs[bid]["votes"], {"costa_h21": "Ayes", "costa_h34": "Ayes"})
+        self.assertEqual({m["member_id"]: m["palegis_bio_id"] for m in self.rows("members")},
+                         {"costa_h21": "1164", "costa_h34": "49"})
+
+    def test_an_unmatched_voter_is_named_in_the_note_and_in_a_warning(self):
+        note = next(b for b in self.rows("bills") if b["bill_id"] == "hb126")["roll_calls"][0]["note"]
+        self.assertTrue(note.startswith("Vote not matched to a member record: "), note)
+        self.assertIn("Jordan Harris (palegis bio 1633)", note)
+        self.assertNotIn("Costa", note)
+        self.assertIn("::warning::2017 house: 2 votes by Jordan Harris (palegis bio 1633, district 186)",
+                      self.err.getvalue())
 
 
 if __name__ == "__main__":
