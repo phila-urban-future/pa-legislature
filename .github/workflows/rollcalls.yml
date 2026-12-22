@@ -138,6 +138,10 @@ jobs:
             fi
             python scripts/load.py build/ndjson --partitions "$SESSION" \
               --message "palegis roll calls ${SESSION} $(date -u +%Y-%m-%dT%H:%MZ)"
+            git add scripts/master_roll_calls.csv
+            if ! git diff --cached --quiet -- scripts/master_roll_calls.csv; then
+              git commit --quiet -m "master roll calls ${SESSION}" -- scripts/master_roll_calls.csv
+            fi
             if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
               echo "no roll-call changes"
               exit 0

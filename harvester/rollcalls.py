@@ -31,7 +31,10 @@ parse
     harvested roll calls in place of any already stored under the same chamber,
     kind, committee and number. Roll calls on anything that isn't a bill or
     resolution in the sheet (procedural motions, for example) are counted and
-    skipped. Members matched by district or name rather than palegis bio ID get
+    skipped, except the House's master roll calls: each session day opens with
+    one, uncontested resolutions are adopted on it, and its page names no bill.
+    Their tallies go to scripts/master_roll_calls.csv, which scripts/reconcile.py
+    reads. Members matched by district or name rather than palegis bio ID get
     that bio ID in build/ndjson/members.ndjson, so the next match is exact.
     It makes no requests.
 
@@ -43,6 +46,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import csv
 import datetime as dt
 import glob
 import gzip
@@ -434,6 +438,34 @@ def rc_key(rc: dict) -> tuple:
     return (rc["chamber"], rc["kind"], rc.get("committee_code"), rc.get("rc_number"))
 
 
+MASTER = "MASTER ROLL CALL"
+MASTER_FILE = os.path.join(ROOT, "scripts", "master_roll_calls.csv")
+MASTER_COLUMNS = ["session", "chamber", "rc_number", "date", "tally", "url"]
+
+
+def tally(voters: list[dict]) -> str:
+    """palegis's count of the page, whether or not every voter is matched to a member."""
+    return f"{sum(v['vote'] == 'Yea' for v in voters)}-{sum(v['vote'] == 'Nay' for v in voters)}"
+
+
+def save_master(rows: list[dict], path: str = MASTER_FILE) -> int:
+    """Add master roll calls to the committed list, in place of any with the same session, chamber and number.
+    Rows whose pages aren't in the cache are kept. Returns how many rows are new or changed."""
+    def key(r):
+        return r["session"], r["chamber"], int(r["rc_number"])
+    old = {}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as fh:
+            old = {key(r): r for r in csv.DictReader(fh)}
+    new = {**old, **{key(r): {c: str(r[c]) for c in MASTER_COLUMNS} for r in rows}}
+    if new != old:
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, MASTER_COLUMNS, lineterminator="\n")
+            w.writeheader()
+            w.writerows(new[k] for k in sorted(new))
+    return sum(new[k] != old.get(k) for k in new)
+
+
 def parse(args):
     d = cache_dir(args.session)
     members = Members(args.session)
@@ -443,6 +475,7 @@ def parse(args):
     unresolved = collections.Counter()
     odd_words = collections.Counter()
     cmte_ids = collections.defaultdict(set)
+    master = []
     for f in sorted(glob.glob(os.path.join(d, "*.html.gz"))):
         base = os.path.basename(f)[:-len(".html.gz")]
         with gzip.open(f, "rt", encoding="utf-8") as fh:
@@ -459,13 +492,12 @@ def parse(args):
         else:
             continue
         kind = got["rc"]["kind"]
+        if got["rc"].get("motion") == MASTER and got["rc"].get("date") and got["voters"]:
+            master.append({**got["rc"], "session": args.session, "tally": tally(got["voters"])})
         if not got["bill"] or got["bill"] not in bills:
             stats[f"{kind}: not on a bill in the sheet"] += 1
             continue
         votes, blank = {}, []
-        # The tally is palegis's count of the page, whether or not every voter is matched to a member.
-        yea = sum(v["vote"] == "Yea" for v in got["voters"])
-        nay = sum(v["vote"] == "Nay" for v in got["voters"])
         for v in got["voters"]:
             if v["vote"] not in VOTE:
                 if v["vote"]:
@@ -481,7 +513,7 @@ def parse(args):
         if not votes:
             stats[f"{kind}: no member votes on the page"] += 1
             continue
-        rc = {**got["rc"], "tally": f"{yea}-{nay}", "votes": dict(sorted(votes.items()))}
+        rc = {**got["rc"], "tally": tally(got["voters"]), "votes": dict(sorted(votes.items()))}
         if blank:
             rc["note"] = f"No vote recorded for: {', '.join(blank)}."
         harvested[got["bill"]].append(rc)
@@ -504,6 +536,7 @@ def parse(args):
             for mid, bio in sorted(members.learned.items()):
                 fh.write(json.dumps({**members.recs[mid], "palegis_bio_id": bio}, ensure_ascii=False,
                                     sort_keys=True) + "\n")
+    print(f"master roll calls: {len(master)}, {save_master(master)} new or changed", file=sys.stderr)
     for k, v in sorted(stats.items()):
         print(f"{k}: {v}", file=sys.stderr)
     # Committee roll-call ids run in one sequence per chamber and session, so ids missing from the middle of
