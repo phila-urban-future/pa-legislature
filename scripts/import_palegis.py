@@ -269,8 +269,9 @@ class Members:
             shown = True     # nobody to confuse them with yet
         if shown:
             p["sessions"].add(session_year)
-        if bio_id:
-            self.add_holder(chamber, session_year, district, p["member_id"], bio_id, [printed])
+        if bio_id and not any(h["member_id"] == p["member_id"] and h["district"] == district
+                              for h in self.holders[(chamber, session_year)]):
+            self.add_holder(chamber, session_year, district, p["member_id"], bio_id, [printed, p["full_name"]])
         if p in self.outside:
             full = tidy_name(printed)
             if len(full.split()) > len(p["full_name"].split()):

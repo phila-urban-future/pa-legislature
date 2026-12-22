@@ -151,6 +151,19 @@ class RelativesInOneSeat(unittest.TestCase):
                 m.resolve("house", "133", "McNEILL", "D", "2017")
             m.checked = I.sponsor_names()
             self.assertEqual(m.resolve("house", "133", "McNEILL", "D", "2017"), dan)
+            self.assertEqual(m.resolve("house", "133", "J. McNEILL", "D", "2017"), jeanne)
+
+    def test_a_checked_name_does_not_blur_the_other_holder(self):
+        with Roster([("Jeanne McNeill", "McNeill", "house", "133", "D", "1793")]) as r, \
+                tempfile.TemporaryDirectory() as c:
+            for mid, name, bio in (("mcneill", "Jeanne McNeill", "1793"), ("mcneill_daniel", "Daniel T. McNeill", "1641")):
+                Path(c, f"{mid}.toml").write_text(
+                    f'member_id = "{mid}"\nfull_name = "{name}"\npalegis_bio_id = "{bio}"\n'
+                    f'palegis_names = ["{name}", "McNEILL"]\n\n[[terms]]\nchamber = "house"\ndistrict = "133"\n'
+                    'session_year = "2017"\n')
+            m = I.Members(r.path, c)
+            self.assertEqual(m.resolve("house", "133", "McNEILL", "D", "2017"), "mcneill_daniel")
+            self.assertEqual(m.resolve("house", "133", "J. McNEILL", "D", "2017"), "mcneill")
 
     def test_an_earlier_record_without_a_bio_id_keeps_its_terms(self):
         with Roster([("Jane Smith", "Smith", "house", "5", "D", "100")]) as r, \
