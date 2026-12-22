@@ -149,8 +149,16 @@ class Seated:
         self.session = session
         self.changed: set[str] = set()
         self.unmatched: set[tuple[str, str | None, str, str | None]] = set()
+        # A session's export has about 100,000 signatures, so match each printed name once.
+        self.found: dict[tuple[str, str | None, str], str | None] = {}
 
     def find(self, chamber: str, district: str | None, printed: str) -> str | None:
+        key = (chamber, district, printed)
+        if key not in self.found:
+            self.found[key] = self._search(*key)
+        return self.found[key]
+
+    def _search(self, chamber: str, district: str | None, printed: str) -> str | None:
         first, last = I.name_parts(printed)
         cands = []
         for mid, r in self.recs.items():
@@ -193,6 +201,7 @@ class Seated:
         self.recs[mid]["terms"].append({"chamber": seat["chamber"], "district": seat["district"], "map": I.MAP_2022,
                                         "party": seat["party"], "session_year": self.session})
         self.changed.add(mid)
+        self.found.clear()
 
 
 def seated_roster(session: str) -> list[dict]:
