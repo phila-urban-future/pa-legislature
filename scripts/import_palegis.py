@@ -111,15 +111,34 @@ def name_parts(printed):
     return first, last
 
 
+OVERRIDES = Path(__file__).resolve().parent / "sponsor_overrides.csv"
+
+
+def sponsor_overrides(path):
+    """(session_year, chamber, district, printed name) -> member_id, from scripts/sponsor_overrides.csv."""
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {(r["session_year"], r["chamber"], r["district"], r["palegis_name"]): r["member_id"]
+                for r in csv.DictReader(fh)}
+
+
 class Members:
     """Resolves palegis names to member_ids and collects the member records.
 
     Rules from docs/ORGANIZATION.md: member_id is the surname, lowercased;
     surnames shared by two people get the first name appended (green_bill,
-    green_derek). A name is matched to the 2025-26 roster by, in order:
+    green_derek). A name is matched to a person by, in order:
       1. palegis bio ID, when the source gives one;
-      2. chamber and district, if the surname agrees;
-      3. chamber and surname (plus first initial, if printed), if that is unique.
+      2. the committed member who held that chamber and district in that session,
+         if the surname agrees;
+      3. the 2025-26 roster, by chamber and district, if the surname agrees;
+      4. the roster, by chamber and surname (plus first initial, if printed), if
+         that is unique.
+    Rule 2 comes before the roster because a seat can pass to a relative: House 25
+    was Joseph Markosek's through 2018 and Brandon Markosek's after, and the roster
+    knows only Brandon (found 2026-12-22, with the McNeills, Kirklands and Gergelys).
+    A person known by one bio ID is never matched to a name that comes with another.
+    Where two holders of a seat in one session share a surname,
+    scripts/sponsor_overrides.csv says which printed name is whose.
     Anyone else, such as members who left before the roster snapshot, is kept
     by name and flagged with a note. That includes a sitting member's earlier
     terms under the pre-2023 district map: the district number no longer
@@ -128,12 +147,15 @@ class Members:
     identity until a verified bridge to the roster exists.
     """
 
-    def __init__(self, roster_dir, committed_dir=None):
+    def __init__(self, roster_dir, committed_dir=None, overrides=OVERRIDES):
         self.roster = []
+        self.seats = defaultdict(list)   # (chamber, district, session) -> committed members who held it
+        self.overrides = sponsor_overrides(overrides)
         self.committed = []  # people outside the roster, as already committed: their ids are permanent
         self.outside = []
         self.conflicts = []  # two districts for one member in one chamber and session: a wrong merge
         self.people = {}     # member_id -> record
+        self.by_id = {}      # member_id -> person, filled as committed members are met
         for f in sorted(Path(roster_dir).glob("*/*.toml")):
             r = tomllib.loads(f.read_text())
             m = re.search(r"/bio/(\d+)/", r.get("palegis_bio_url", ""))
@@ -153,6 +175,11 @@ class Members:
         for f in sorted(Path(committed_dir).glob("*.toml")) if committed_dir and Path(committed_dir).is_dir() else []:
             c = tomllib.loads(f.read_text())
             self.taken.add(c["member_id"])
+            names = [name_parts(n) for n in [c["full_name"], *c.get("palegis_names", [])]]
+            c["lasts"], c["firsts"] = {n[1] for n in names}, {n[0] for n in names if n[0]}
+            for t in c.get("terms", []):
+                if t.get("district"):
+                    self.seats[(t["chamber"], t["district"], t["session_year"])].append(c)
             if c.get("note"):
                 first, last = name_parts((c.get("palegis_names") or [c["full_name"]])[0])
                 self.committed.append({"member_id": c["member_id"], "full_name": c["full_name"], "last": last,
@@ -162,22 +189,50 @@ class Members:
                                        "party": next((t["party"] for t in c.get("terms", []) if t.get("party")), None)})
 
     def find(self, pool, chamber, district, first, last, bio_id):
-        if bio_id:
-            hit = [p for p in pool if p.get("bio_id") == bio_id]
-            if hit:
-                return hit[0]
         same = [p for p in pool if p["chamber"] == chamber and p["last"] == last
-                and (not first or not p.get("first") or p["first"] == first)]
+                and (not first or not p.get("first") or p["first"] == first)
+                and not (bio_id and p.get("bio_id"))]     # a different bio ID is a different person
         if district:
             hit = [p for p in same if not p.get("district") or p["district"] == str(district)]
             return hit[0] if len(hit) == 1 else None
         return same[0] if len(same) == 1 else None
 
+    def by_bio(self, bio_id):
+        return next((p for p in self.roster + self.outside if p.get("bio_id") == bio_id), None) if bio_id else None
+
+    def seat_holder(self, chamber, district, session_year, printed, first, last, bio_id):
+        """The committed member who held this seat in this session, if the surname agrees, or None. Two who
+        could be this person is an error, not a guess: say which in scripts/sponsor_overrides.csv."""
+        hit = [c for c in self.seats.get((chamber, district, session_year), []) if last in c["lasts"]
+               and (not first or not c["firsts"] or first in c["firsts"])
+               and (not bio_id or c.get("palegis_bio_id") in (None, bio_id))]
+        if len(hit) > 1 and not bio_id:
+            named = self.overrides.get((session_year, chamber, district, printed))
+            hit = [c for c in hit if c["member_id"] == named] or hit
+        if len(hit) > 1:
+            raise SystemExit(f"{printed} ({chamber} {district}, {session_year}): more than one committed member "
+                             f"held this seat: {sorted(c['member_id'] for c in hit)}; add a row to {OVERRIDES}")
+        if not hit:
+            return None
+        c = hit[0]
+        if not self.by_id:
+            self.by_id = {p["member_id"]: p for p in self.roster}
+        p = self.by_id.get(c["member_id"]) or next((p for p in self.outside if p["member_id"] == c["member_id"]), None)
+        if not p:
+            p = {"member_id": c["member_id"], "full_name": c["full_name"], "last": last, "first": first,
+                 "chamber": chamber, "district": district, "party": None,
+                 "bio_id": c.get("palegis_bio_id"), "note": c.get("note")}
+            self.outside.append(p)
+        self.by_id[c["member_id"]] = p
+        return p
+
     def resolve(self, chamber, district, printed, party, session_year, bio_id=None):
         """Return the member_id for a name as palegis printed it."""
         district = str(district or "") or None
         first, last = name_parts(printed)
-        p = (self.find(self.roster, chamber, district, first, last, bio_id)
+        p = (self.by_bio(bio_id)
+             or self.seat_holder(chamber, district, session_year, printed, first, last, bio_id)
+             or self.find(self.roster, chamber, district, first, last, bio_id)
              or self.find(self.outside, chamber, district, first, last, bio_id)
              or self.add_outside(chamber, district, printed, first, last, party, bio_id))
         if p in self.outside:

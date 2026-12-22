@@ -80,8 +80,14 @@ The harvester history is on the `import-harvester` branch, PR #1.
   chamber and district. Roll calls print full names. Resolve both to a
   `member_id`, in this order:
   1. palegis bio ID;
-  2. chamber and district, if the surname agrees;
-  3. chamber and surname.
+  2. the committed member who held that seat in that session, if the surname
+     agrees;
+  3. chamber and district, if the surname agrees;
+  4. chamber and surname.
+- A seat can pass to a relative, so a seat and surname don't identify a person
+  without the session. A name that comes with one bio ID is never matched to a
+  member with another. Exceptions go in `scripts/sponsor_overrides.csv` and
+  `harvester/voter_overrides.csv`, with a reason.
 - Keep the printed name next to the ID, as Philly keeps `legistar_name`.
   Here the field is `palegis_name`.
 - `member_id` is the surname, lowercased. When two legislators share a

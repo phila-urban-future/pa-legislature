@@ -103,7 +103,7 @@ class EdgeCaseTest(unittest.TestCase):
 
     def members(self):
         m = R.Members.__new__(R.Members)
-        m.session, m.learned = "2019", {}
+        m.session, m.learned, m.overrides = "2019", {}, []
         m.recs = {
             "smith": {"member_id": "smith", "full_name": "Jane Smith", "palegis_bio_id": "100",
                       "terms": [{"chamber": "house", "session_year": "2023", "district": "5"}]},
@@ -118,6 +118,16 @@ class EdgeCaseTest(unittest.TestCase):
         v = {"bio_id": "100", "name": "Jane Smith", "party": "D", "district": "9", "vote": "Yea"}
         self.assertEqual(m.resolve("house", v), "smith_h5")
         self.assertEqual(m.learned, {}, "a bio ID another record has is never copied")
+
+    def test_a_vote_palegis_lists_under_a_late_member_goes_to_the_successor(self):
+        m = R.Members("2017")
+        v = {"bio_id": "1641", "name": "Daniel McNeill", "party": "D", "district": "133", "vote": "Yea"}
+        self.assertEqual(m.resolve("house", v, "2017-06-30"), "mcneill_daniel")
+        self.assertEqual(m.resolve("house", v, "2018-01-22"), "mcneill")
+
+    def test_votes_go_to_whoever_held_the_seat(self):
+        v = {"bio_id": "86", "name": "Joseph Markosek", "party": "D", "district": "25", "vote": "Yea"}
+        self.assertEqual(R.Members("2017").resolve("house", v, "2017-06-30"), "markosek_joseph")
 
 
 if __name__ == "__main__":

@@ -375,6 +375,13 @@ def surname(name: str) -> str:
     return re.sub(r"[^a-z]", "", parts[-1].lower()) if parts else ""
 
 
+def voter_overrides(session: str) -> list[dict]:
+    """Votes palegis's pages put under the wrong person, from harvester/voter_overrides.csv."""
+    path = os.path.join(ROOT, "harvester", "voter_overrides.csv")
+    with open(path, newline="", encoding="utf-8") as fh:
+        return [r for r in csv.DictReader(fh) if r["session_year"] == session]
+
+
 class Members:
     """Matches a voter to a committed member: by palegis bio ID; then by chamber, session and district with
     the surname agreeing; then by chamber, session and surname (and party) if that is unique."""
@@ -387,6 +394,7 @@ class Members:
             self.recs[r["member_id"]] = r
         self.by_bio = {r["palegis_bio_id"]: mid for mid, r in self.recs.items() if r.get("palegis_bio_id")}
         self.session = session
+        self.overrides = voter_overrides(session)
         self.learned: dict[str, str] = {}   # member_id -> bio ID learned this run
 
     def _names(self, r) -> set[str]:
@@ -396,7 +404,10 @@ class Members:
         return any(t["chamber"] == chamber and t["session_year"] == self.session
                    for t in self.recs[mid].get("terms", []))
 
-    def resolve(self, chamber: str, v: dict) -> str | None:
+    def resolve(self, chamber: str, v: dict, date: str | None = None) -> str | None:
+        for o in self.overrides:
+            if (o["chamber"], o["palegis_bio_id"]) == (chamber, v["bio_id"]) and (date or "") >= o["from_date"]:
+                return o["member_id"]
         # A bio ID names a person, but a sitting member's pre-2023 terms can be a separate record (see
         # docs/ORGANIZATION.md), so the bio ID counts only if that record served in this chamber and session.
         mid = self.by_bio.get(v["bio_id"])
@@ -504,7 +515,7 @@ def parse(args):
                     odd_words[v["vote"]] += 1
                 blank.append(v["name"])
                 continue
-            mid = members.resolve(chamber, v)
+            mid = members.resolve(chamber, v, got["rc"].get("date"))
             if not mid:
                 unresolved[(chamber, v["bio_id"], v["name"], v["district"])] += 1
                 blank.append(v["name"])

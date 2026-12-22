@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -199,6 +200,37 @@ class MemberIdentity(unittest.TestCase):
             now = m.resolve("house", "131", "M. MACKENZIE", "R", "2025")
             then = m.resolve("house", "134", "MACKENZIE", "R", "2019")
             self.assertNotEqual(now, then)
+
+    def test_a_seat_that_passed_to_a_relative_stays_with_whoever_held_it(self):
+        with Roster([("Brandon Markosek", "Markosek", "house", "25", "D", "1825")]) as r:
+            m = I.Members(r.path, ROOT / "members")
+            got = {y: m.resolve("house", "25", "MARKOSEK", "D", y) for y in ("2015", "2017", "2019", "2025")}
+            self.assertEqual(got, {"2015": "markosek_joseph", "2017": "markosek_joseph",
+                                   "2019": "markosek", "2025": "markosek"})
+
+    def test_a_known_bio_id_is_never_given_to_someone_elses_name(self):
+        with Roster([("Brandon Markosek", "Markosek", "house", "25", "D", "1825")]) as r:
+            m = I.Members(r.path)
+            self.assertEqual(m.resolve("house", "25", "Joseph Markosek", "D", "2017", bio_id="86"), "markosek_joseph")
+            self.assertEqual(m.resolve("house", "25", "Brandon Markosek", "D", "2019", bio_id="1825"), "markosek")
+
+    def test_two_holders_with_one_surname_in_a_session_need_an_override(self):
+        with Roster([("Jeanne McNeill", "McNeill", "house", "133", "D", "1793")]) as r:
+            m = I.Members(r.path, ROOT / "members")
+            self.assertEqual(m.resolve("house", "133", "McNEILL", "D", "2017"), "mcneill_daniel")
+            self.assertEqual(m.resolve("house", "133", "J. McNEILL", "D", "2017"), "mcneill")
+            m.overrides = {}
+            with self.assertRaises(SystemExit):
+                m.resolve("house", "133", "McNEILL", "D", "2017")
+
+    def test_no_two_members_share_a_bio_id_and_a_session(self):
+        seen = collections.defaultdict(list)
+        for f in sorted((ROOT / "members").glob("*.toml")):
+            r = tomllib.loads(f.read_text())
+            for t in r["terms"]:
+                if r.get("palegis_bio_id"):
+                    seen[(r["palegis_bio_id"], t["chamber"], t["session_year"])].append(r["member_id"])
+        self.assertEqual({k: v for k, v in seen.items() if len(v) > 1}, {})
 
     def test_two_districts_under_one_map_are_reported(self):
         with Roster() as r:

@@ -31,8 +31,30 @@ Caveats that travel with the data. Read these before drawing conclusions.
 - Names were matched to a single roster snapshot, Transit Forward Philly's
   2025–26 legislators. The order:
   1. palegis bio ID;
-  2. chamber and district, if the surname agreed;
-  3. chamber and surname, if that was unique.
+  2. the member already recorded in that seat in that session, if the surname
+     agreed;
+  3. chamber and district, if the surname agreed;
+  4. chamber and surname, if that was unique.
+- **Five House seats passed between people with one surname,** and until
+  2026-12-22 the earlier holder's sessions were filed under the later one, or
+  the reverse. palegis's rosters and bios say who held each:
+
+  | District | Sessions | Holder |
+  |---|---|---|
+  | 25 | 2015, 2017 | Joseph F. Markosek (`markosek_joseph`), then Brandon Markosek (`markosek`) |
+  | 133 | 2015, 2017 | Daniel T. McNeill (`mcneill_daniel`), who died on 2017-09-08, then Jeanne McNeill (`mcneill`) |
+  | 159 | 2015 | Thaddeus Kirkland (`kirkland_thaddeus`), then Brian Kirkland (`kirkland`) |
+  | 35 | 2015, 2017 | Marc J. Gergely (`gergely_marc`); Matthew Gergely (`gergely`) from 2023 |
+  | 190 | 2021 | Amen Brown (`brown_amen`); Vanessa Lowery Brown (`brown_h190`) held it in 2015 and 2017 |
+
+  - In 2017-18 palegis prints Daniel McNeill as `McNEILL` and Jeanne McNeill as
+    `J. McNEILL`. Some bills introduced after his death still carry his name.
+  - palegis's floor roll calls list Daniel McNeill through 2018. Those votes are
+    Jeanne McNeill's (`harvester/voter_overrides.csv`).
+  - Roll calls loaded before this fix have no vote for the earlier Markosek,
+    McNeill, Kirkland and Gergely, or for Jeanne McNeill on the floor in 2018.
+    Each such roll call's `note` names who is missing. Harvesting 2015-16 and
+    2017-18 again fills them in.
 - **Twelve people aren't in that snapshot,** because they left before it
   was taken. Examples are Siegel, DiSanto, Grove and Ecker. They're kept by
   the name palegis printed, and each record has a `note` saying so. One has
