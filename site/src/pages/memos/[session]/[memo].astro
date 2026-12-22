@@ -55,7 +55,7 @@ const paragraphs = m.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
   <h2>The memo</h2>
   <div class="memo">{paragraphs.map((p) => <p>{p}</p>)}</div>
-  <p class="small muted">Text as palegis.us publishes it. <a href={m.url}>Memo on palegis.us</a> · <a href={`https://github.com/phila-urban-future/pa-legislature-data/blob/main/memos/${m.session_year}/${m.memo_id}.toml`}>record</a></p>
+  <p class="small muted">Text as palegis.us publishes it. <a href={m.url}>Memo on palegis.us</a> · <a href={`https://github.com/phila-urban-future/pa-legislature/blob/main/memos/${m.session_year}/${m.memo_id}.toml`}>record</a></p>
   {temple && <CapCredit />}
 </Layout>
 <style>

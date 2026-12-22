@@ -11,7 +11,7 @@ export interface CapTopic { code: string; major: string; name: string }
 
 export const CAP_CREDIT = {
   text: "Temple topics are the Comparative Agendas Project codes from Temple University\u2019s Pennsylvania Policy Database Project (Joseph P. McLaughlin, principal investigator), used under CC BY-NC-SA 4.0. Bills Temple coded through 2016 carry its codes; newer bills and memos are a computer\u2019s best match, trained on Temple\u2019s work, and are sometimes wrong.",
-  about: "https://github.com/phila-urban-future/pa-legislature-data/tree/main/taxonomy/cap",
+  about: "https://github.com/phila-urban-future/pa-legislature/tree/main/taxonomy/cap",
   temple: "https://comparativeagendas.net/pennsylvania",
   license: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 };

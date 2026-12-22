@@ -15,7 +15,7 @@ const pageTitle = `${title} \u00b7 Pennsylvania General Assembly record`;
 type Page = [string, string, string[]?];
 const sections: [string, Page[]][] = [
   ["Overview", [["/", "Overview"]]],
-  ["Legislation", [["/memos/", "Memos"], ["/bills/", "Bills"], ["/votes/", "Votes"], ["/issues/", "Subjects"]]],
+  ["Legislation", [["/memos/", "Memos"], ["/bills/", "Bills"], ["/votes/", "Votes"], ["/issues/", "Issues"]]],
   ["Members", [["/reps/", "Find yours"], ["/members/", "All members"], ["/districts/", "Districts"], ["/leadership/", "Leadership"]]],
   ["Analysis", [["/blog/", "Blog"], ["/memos/stats/", "Memo stats"], ["/bills/partners/", "Partners", ["/memos/partners/"]]]],
   ["Data", [["/data/", "Data"]]],
@@ -88,10 +88,10 @@ const fonts = theme === "newsprint"
         <p class="site-footer__text">
         A product of the Center for Philadelphia&rsquo;s Urban Future. <a href="https://cpuf.org/">cpuf.org</a><br />
         Built from the records in
-        <a href="https://github.com/phila-urban-future/pa-legislature-data">phila-urban-future/pa-legislature-data</a>.
+        <a href="https://github.com/phila-urban-future/pa-legislature">phila-urban-future/pa-legislature</a>.
         Source: <a href="https://www.palegis.us/">palegis.us</a>. Data licensed
         <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-        Read the <a href="https://github.com/phila-urban-future/pa-legislature-data/blob/main/docs/DATA_NOTES.md">data notes</a> before drawing conclusions.
+        Read the <a href="https://github.com/phila-urban-future/pa-legislature/blob/main/docs/DATA_NOTES.md">data notes</a> before drawing conclusions.
         </p>
       </div>
     </footer>

@@ -39,7 +39,7 @@ const rest = rows.filter((r) => r.area.id === "ceremonial" || r.area.id === "oth
 
   <h2 class="group" style="margin-top:32px">Every subject</h2>
   <p class="lede">Every {sessionLabel(session)} bill and resolution, sorted into one subject area. The areas are the same ones CPUF uses for Philadelphia City Council, so a subject can be followed in both places.</p>
-  <p class="small muted">Areas are computed from the statute or act a bill amends, words in its title and its committee, by the open rules in the repository&rsquo;s <a href="https://github.com/phila-urban-future/pa-legislature-data/tree/main/taxonomy">taxonomy</a> folder. Nobody tagged them by hand, so some are wrong.</p>
+  <p class="small muted">Areas are computed from the statute or act a bill amends, words in its title and its committee, by the open rules in the repository&rsquo;s <a href="https://github.com/phila-urban-future/pa-legislature/tree/main/taxonomy">taxonomy</a> folder. Nobody tagged them by hand, so some are wrong.</p>
 
   <div class="grid areas">
     {policy.map((r) => (

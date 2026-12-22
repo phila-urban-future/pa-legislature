@@ -6,7 +6,7 @@ import { CAP_CREDIT } from "../../lib/cap";
 const { bills, members, districts, committees } = getStore();
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const memoSessions = [...new Set(memos().map((m) => m.session_year))].sort().reverse();
-const repo = "https://github.com/phila-urban-future/pa-legislature-data";
+const repo = "https://github.com/phila-urban-future/pa-legislature";
 ---
 <Layout title="Data">
   <h1>The data</h1>
