@@ -11,6 +11,12 @@ The two come from different palegis publications: action tallies from the Bill H
 with a tally that no stored roll call of the same chamber, day and tally accounts for. Each roll call accounts for
 one action. A roll call stored without a date can match any day.
 
+The House adopts uncontested resolutions on the day's master roll call, whose palegis page names no bill. So an
+adopted resolution with no roll call of its own is accounted for when its tally equals the tally of that chamber's
+master roll call that day (scripts/master_roll_calls.csv, from harvester/rollcalls.py). That is weaker evidence than a
+roll call on the resolution: the counts agree, but no page says the resolution was adopted on it. How many rest on
+it is printed.
+
 The baseline (scripts/reconcile_baseline.csv) lists exceptions already known. Being listed there does not mean a
 row has been explained. The exit status is 0 however many exceptions there are, and 2 if the check could not run.
 """
@@ -29,45 +35,55 @@ import tomllib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BILLS = os.path.join(ROOT, "bills")
 BASELINE = os.path.join(ROOT, "scripts", "reconcile_baseline.csv")
+MASTER = os.path.join(ROOT, "scripts", "master_roll_calls.csv")
 COLUMNS = ["check", "key", "detail"]
 
 
-def check_bill(bill_key: str, bill: dict) -> tuple[int, list[tuple[str, str]]]:
-    """(actions with a tally, [(key, detail)]) for one bill record."""
+def check_bill(bill_key: str, bill: dict, master=frozenset()) -> tuple[int, list[tuple[str, str]], int]:
+    """(actions with a tally, [(key, detail)], tallies accounted for by a master roll call) for one bill record.
+    `master` holds the (chamber, date, tally) of each master roll call."""
     rcs = bill.get("roll_calls", [])
     free = collections.Counter((r["chamber"], str(r.get("date") or ""), r["tally"]) for r in rcs)
-    tallies = [(a["chamber"], str(a.get("date") or ""), re.sub(r"\s", "", a["tally"]))
+    resolution = re.search(r"/[hs]r\d", bill_key)
+    tallies = [(a["chamber"], str(a.get("date") or ""), re.sub(r"\s", "", a["tally"]),
+                bool(resolution and re.match(r"adopted\b", a.get("action", ""), re.I)))
                for a in bill.get("actions", []) if a.get("tally")]
     # Dated matches first, so an undated roll call is not used up by an action that has its own.
     unmatched = []
-    for k in tallies:
-        if free[k]:
-            free[k] -= 1
+    for *k, adopted in tallies:
+        if free[tuple(k)]:
+            free[tuple(k)] -= 1
         else:
-            unmatched.append(k)
-    out, nth = [], collections.Counter()
-    for chamber, date, tally in unmatched:
+            unmatched.append((*k, adopted))
+    out, nth, by_master = [], collections.Counter(), 0
+    for chamber, date, tally, adopted in unmatched:
         if free[chamber, "", tally]:
             free[chamber, "", tally] -= 1
+            continue
+        own = any(r["chamber"] == chamber and r.get("kind") == "floor" and str(r.get("date") or "") == date
+                  for r in rcs)
+        if adopted and not own and (chamber, date, tally) in master:
+            by_master += 1
             continue
         nth[chamber, date, tally] += 1
         same_day = sorted(f"{r.get('kind', '?')} {r['tally']}" for r in rcs
                           if r["chamber"] == chamber and str(r.get("date") or "") == date)
         detail = "roll calls that day: " + ", ".join(same_day) if same_day else "no roll call that day"
         out.append((f"{bill_key}|{chamber}|{date}|{tally}|{nth[chamber, date, tally]}", detail))
-    return len(tallies), out
+    return len(tallies), out, by_master
 
 
-def check_tally(bills_dir: str) -> tuple[int, list[tuple[str, str]]]:
-    rows, out = 0, []
+def check_tally(bills_dir: str, master=frozenset()) -> tuple[int, list[tuple[str, str]], int]:
+    rows, out, by_master = 0, [], 0
     for path in sorted(glob.glob(os.path.join(bills_dir, "*", "*.toml"))):
         with open(path, "rb") as fh:
             bill = tomllib.load(fh)
         session, name = path[:-len(".toml")].split(os.sep)[-2:]
-        n, found = check_bill(f"{session}/{name}", bill)
+        n, found, m = check_bill(f"{session}/{name}", bill, master)
         rows += n
         out += found
-    return rows, out
+        by_master += m
+    return rows, out, by_master
 
 
 def compare(results: dict, baseline: set[tuple]) -> list[dict]:
@@ -94,12 +110,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--bills", default=BILLS)
     ap.add_argument("--baseline", default=BASELINE)
+    ap.add_argument("--master", default=MASTER)
     ap.add_argument("--json", help="also write the verdicts here")
     ap.add_argument("--update-baseline", action="store_true")
     args = ap.parse_args()
 
     try:
-        results = {"tally": check_tally(args.bills)}
+        master = {(r["chamber"], r["date"], r["tally"]) for r in read(args.master)}
+        rows, found, by_master = check_tally(args.bills, master)
+        results = {"tally": (rows, found)}
     except (OSError, KeyError, tomllib.TOMLDecodeError) as e:
         print(f"reconcile: cannot run: {e!r}", file=sys.stderr)
         return 2
@@ -115,6 +134,7 @@ def main() -> int:
 
     baseline = ({tuple(r[c] for c in COLUMNS) for r in read(args.baseline)}
                 if os.path.exists(args.baseline) else set())
+    print(f"{by_master:,} adopted resolutions accounted for only by the day's master roll call")
     for v in (verdicts := compare(results, baseline)):
         print(f"{v['check']}: {v['rows']:,} checked, {v['exceptions']} exceptions, "
               f"{len(v['new'])} new, {len(v['gone'])} gone")

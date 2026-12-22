@@ -6,6 +6,7 @@ The fixtures are palegis pages saved gzipped, as the harvester caches them.
 import collections
 import gzip
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -45,6 +46,26 @@ class FloorTest(unittest.TestCase):
         self.assertEqual(len(g["voters"]), 50)
         self.assertEqual(collections.Counter(v["vote"] for v in g["voters"])["No Vote"], 3)
         self.assertTrue(all(v["vote"] in R.VOTE for v in g["voters"]))
+
+
+class MasterRollCallTest(unittest.TestCase):
+    def test_page_names_no_bill(self):
+        g = R.parse_floor(page("house-floor-1539"), "house", "2025", 1539)
+        self.assertEqual((g["rc"]["motion"], g["bill"], g["rc"]["date"]), (R.MASTER, None, "2026-10-20"))
+        self.assertEqual(R.tally(g["voters"]), "203-0")
+
+    def test_saving_keeps_rows_that_are_not_in_the_cache(self):
+        def row(n, tally):
+            return {"session": "2025", "chamber": "house", "rc_number": n, "date": "2026-10-20", "tally": tally,
+                    "url": "u", "motion": R.MASTER}
+        with tempfile.TemporaryDirectory() as d:
+            path = str(Path(d) / "m.csv")
+            self.assertEqual(R.save_master([row(9, "1-0"), row(10, "2-0")], path), 2)
+            self.assertEqual(R.save_master([row(10, "3-0")], path), 1)
+            before = Path(path).read_text()
+            self.assertEqual([x.split(",")[2:5:2] for x in before.splitlines()[1:]], [["9", "1-0"], ["10", "3-0"]])
+            self.assertEqual(R.save_master([row(10, "3-0")], path), 0)
+            self.assertEqual(Path(path).read_text(), before)
 
 
 class CommitteeTest(unittest.TestCase):
