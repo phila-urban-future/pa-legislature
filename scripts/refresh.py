@@ -62,7 +62,7 @@ def download(url: str) -> bytes | None:
     req = urllib.request.Request(url, headers={"User-Agent": R.UA})
     for attempt in range(3):
         try:
-            with opener.open(req, timeout=120) as r:
+            with opener.open(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             location = e.headers.get("Location", "")
