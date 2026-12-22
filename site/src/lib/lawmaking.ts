@@ -35,7 +35,9 @@ export interface SessionStats {
 const weight = (b: Bill) => (areaOf(b)?.area_id === "ceremonial" ? 1 : 5);
 function reachedStages(b: Bill): boolean[] {
   const s = stageOf(b);
-  return [true, s.step >= 2, s.passed.includes(b.chamber), b.outcome === "passed"];
+  const law = b.outcome === "passed", passed = law || s.passed.includes(b.chamber);
+  // Ever reported, not where it is now: most reported bills go to Appropriations next.
+  return [true, passed || s.reported, passed, law];
 }
 const median = (xs: number[]) => {
   if (!xs.length) return 0;

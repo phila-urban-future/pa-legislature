@@ -15,10 +15,21 @@ export interface Stage {
   /** Chamber the bill is in now (the last chamber with an action). */
   where?: Chamber;
   committee?: string;
+  /** Chambers it passed and that didn't then undo the vote. */
   passed: Chamber[];
+  /** Its own chamber's committee sent it to the floor at some point, wherever it is now. */
+  reported: boolean;
 }
 
+// "Third consideration and defeated on final passage" and "Vote on final passage reconsidered" also say "final passage".
+// A defeat isn't a passage, and a reconsidered vote no longer stands: only a later vote can pass the bill.
 const FINAL = /final passage/i;
+const UNDONE = /reconsider/i;
+const LOST = /defeated/i;
+/** True when this action's text records the bill passing a chamber. */
+export const isPassage = (text: string) => FINAL.test(text) && !UNDONE.test(text) && !LOST.test(text);
+/** A committee sending the bill to the floor. "Reported with request to re-refer to" only hands it to another committee. */
+export const isReport = (text: string) => /^Reported/i.test(text) && !/request to re-refer/i.test(text);
 const REFER = /^(Referred to|Re-referred to|Re-committed to)/i;
 const REPORT = /^(Reported|Re-reported)/i;
 const TABLE = /^Laid on the table/i;
@@ -31,30 +42,39 @@ export function stageOf(b: Bill): Stage {
   let committee: string | undefined;
   let reported = false;
   let tabled = false;
+  let lost = false;
+  let everReported = false;
   for (const a of actions) {
     const text = a.action ?? a.full_action;
     if (a.chamber === "house" || a.chamber === "senate") {
-      if (a.chamber !== where) { where = a.chamber; committee = undefined; reported = false; tabled = false; }
+      if (a.chamber !== where) { where = a.chamber; committee = undefined; reported = false; tabled = false; lost = false; }
+      if (a.chamber === b.chamber && isReport(text)) everReported = true;
       if (REFER.test(text)) { committee = a.body; reported = false; }
       else if (REPORT.test(text)) { committee = undefined; reported = true; }
       else if (TABLE.test(text)) tabled = true;
       else if (UNTABLE.test(text)) tabled = false;
-      if (FINAL.test(text) && !passed.includes(a.chamber)) passed.push(a.chamber);
+      if (isPassage(text)) { lost = false; if (!passed.includes(a.chamber)) passed.push(a.chamber); }
+      else if (FINAL.test(text) && a.action !== "Undefined Action") { // "Motion to reconsider" alone changes nothing
+        lost = LOST.test(text) && !UNDONE.test(text);
+        if (passed.includes(a.chamber)) passed.splice(passed.indexOf(a.chamber), 1);
+      }
       if (isResolution(b) && /^Adopted/i.test(text) && !passed.includes(a.chamber)) passed.push(a.chamber);
     }
   }
   const resolution = isResolution(b);
+  const facts = { where, passed, reported: everReported };
 
   if (b.outcome === "passed") {
-    return { label: resolution ? "Adopted" : `Became law${b.act_number ? ` · Act ${b.act_number}` : ""}`, step: 5, tone: "law", where, passed };
+    return { label: resolution ? "Adopted" : `Became law${b.act_number ? ` · Act ${b.act_number}` : ""}`, step: 5, tone: "law", ...facts };
   }
-  if (b.outcome === "vetoed") return { label: "Vetoed", step: 4, tone: "dead", where, passed };
+  if (b.outcome === "vetoed") return { label: "Vetoed", step: 4, tone: "dead", ...facts };
 
   let label: string;
   let step: number;
   let tone: Tone;
   const W = where ? cap(where) : "";
-  if (passed.length >= 2) { label = "Passed both chambers"; step = 4; tone = "active"; }
+  if (lost) { label = `Defeated on the ${W} floor`; step = passed.length ? 3 : 2; tone = "dead"; }
+  else if (passed.length >= 2) { label = "Passed both chambers"; step = 4; tone = "active"; }
   else if (committee) {
     label = `${passed.length ? `Passed ${cap(passed[0])}, in ` : "In "}${W} ${titleCase(committee)}`;
     step = passed.length ? 3 : 1; tone = passed.length ? "active" : "stalled";
@@ -66,8 +86,8 @@ export function stageOf(b: Bill): Stage {
   else if (reported) { label = `On the ${W} floor`; step = 2; tone = "warm"; }
   else { label = actions.length ? `Introduced in ${cap(b.chamber)}` : "Introduced"; step = 0; tone = "stalled"; }
 
-  if (b.outcome === "died") return { label: `Died · ${label.charAt(0).toLowerCase()}${label.slice(1)}`, step, tone: "dead", where, committee, passed };
-  return { label, step, tone, where, committee, passed };
+  if (b.outcome === "died") return { label: `Died · ${label.charAt(0).toLowerCase()}${label.slice(1)}`, step, tone: "dead", committee, ...facts };
+  return { label, step, tone, committee, ...facts };
 }
 
 export const STEP_LABELS_BILL = ["Introduced", "Committee", "Floor", "Passed one chamber", "Passed both", "Law"];

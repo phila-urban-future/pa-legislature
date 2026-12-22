@@ -4,6 +4,7 @@
 // sites, so one reader can follow an issue across them) and as one RSS feed per issue, /alerts/<issue>.xml.
 import { type Bill, billLabel, cap, getStore, isResolution, memos, termFor } from "./data";
 import { CPUF_FLAGS, cpufBill, cpufIssues, cpufMemo } from "./cpuf";
+import { isPassage, isReport } from "./stage";
 
 export type EventKind = "memo" | "introduced" | "out_of_committee" | "passed_chamber" | "signed";
 export interface IssueEvent {
@@ -28,8 +29,6 @@ export interface IssueEvent {
 }
 const WEIGHT: Record<EventKind, number> = { memo: 1, introduced: 1, out_of_committee: 2, passed_chamber: 3, signed: 5 };
 
-const REPORT = /^(Reported|Re-reported)/i;
-const FINAL = /final passage/i;
 const SIGNED = /^Approved by the Governor/i;
 
 function billEvents(b: Bill, topics: string[]): IssueEvent[] {
@@ -51,8 +50,8 @@ function billEvents(b: Bill, topics: string[]): IssueEvent[] {
   for (const a of acts) {
     const text = a.action ?? a.full_action;
     const ch = a.chamber === "house" || a.chamber === "senate" ? a.chamber : undefined;
-    if (ch && REPORT.test(text) && !seen.has(`r${ch}`)) { seen.add(`r${ch}`); out.push(...ev("out_of_committee", a.date, `${label} out of committee in the ${cap(ch)}`, `/${ch}`)); }
-    if (ch && (FINAL.test(text) || (res && /^Adopted/i.test(text))) && !seen.has(`p${ch}`)) {
+    if (ch && isReport(text) && !seen.has(`r${ch}`)) { seen.add(`r${ch}`); out.push(...ev("out_of_committee", a.date, `${label} out of committee in the ${cap(ch)}`, `/${ch}`)); }
+    if (ch && (isPassage(text) || (res && /^Adopted/i.test(text))) && !seen.has(`p${ch}`)) {
       seen.add(`p${ch}`); out.push(...ev("passed_chamber", a.date, `${label} ${res ? "adopted by" : "passed"} the ${cap(ch)}`, `/${ch}`));
     }
     if (a.chamber === "governor" && SIGNED.test(a.full_action) && !seen.has("signed")) seen.add("signed"), out.push(...ev("signed", a.date, `${label} signed into law${b.act_number ? ` (Act ${b.act_number})` : ""}`));
