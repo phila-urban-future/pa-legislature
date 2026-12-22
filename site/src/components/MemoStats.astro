@@ -10,7 +10,7 @@ interface Props { memos: Memo[] }
 const { memos } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const S = await memoStats(memos, base);
-const { total, nBoth, revived, days, perDay, areaRows, housingRows, regionRows, topCirc } = S;
+const { total, nBoth, revived, days, perDay, areaRows, housingRows, transportRows, regionRows, topCirc } = S;
 const peak = Math.max(1, ...perDay.map((x) => x.house + x.senate));
 const circulatorsSize = S.nCirculating;
 ---
@@ -27,10 +27,15 @@ const circulatorsSize = S.nCirculating;
 
   {areaRows.length > 0 && <>
     <h3>By issue</h3>
-    <p class="small muted">Subject areas are assigned by rules and are sometimes wrong. Select a bar to see its memos.</p>
-    <BarChart id="chart-issue" rows={areaRows} colors={COLORS} legend={MIX_LEGEND} />
-    <h3>Housing, by kind</h3>
-    <BarChart id="chart-housing" rows={housingRows} colors={COLORS} legend={MIX_LEGEND} />
+    <div class="pick" role="group" aria-label="Choose an issue">
+      <button type="button" data-view="all" aria-pressed="true">All subjects</button>
+      <button type="button" data-view="housing" aria-pressed="false">Housing</button>
+      <button type="button" data-view="transport" aria-pressed="false">Transportation</button>
+    </div>
+    <p class="small muted">Topics are assigned by rules and reviewed lists, and are sometimes wrong. Select a bar to see its memos.</p>
+    <div data-panel="all"><BarChart id="chart-issue" rows={areaRows} colors={COLORS} legend={MIX_LEGEND} /></div>
+    <div data-panel="housing" hidden><BarChart id="chart-housing" rows={housingRows} colors={COLORS} legend={MIX_LEGEND} /></div>
+    <div data-panel="transport" hidden><BarChart id="chart-transport" rows={transportRows} colors={COLORS} legend={MIX_LEGEND} /></div>
   </>}
 
   {regionRows.length > 0 && <>
@@ -58,7 +63,17 @@ const circulatorsSize = S.nCirculating;
   <BarChart id="chart-circ" rows={topCirc.map((c) => ({ label: c.name, segs: [{ key: c.party, n: c.n }] }))} colors={COLORS} />
   <p class="small"><a href={`${base}/memos/stats/`}>Filter these charts by issue and region →</a> · <a href={`${base}/memos/`}>All memos →</a></p>
 </section>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".pick button");
+  for (const b of buttons) b.addEventListener("click", () => {
+    for (const x of buttons) x.setAttribute("aria-pressed", String(x === b));
+    for (const p of document.querySelectorAll<HTMLElement>("[data-panel]")) p.hidden = p.dataset.panel !== b.dataset.view;
+  });
+</script>
 <style>
+  .pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .pick button { font: inherit; font-size: 0.9rem; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 999px; background: #fff; color: var(--accent); cursor: pointer; }
+  .pick button[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .mstats { margin: 8px 0 36px; }
   .mstats h3 { margin: 22px 0 4px; }
   .mstats__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0 4px; }

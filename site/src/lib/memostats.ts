@@ -41,6 +41,8 @@ export async function memoStats(memos: Memo[], base: string) {
     .sort((a, b) => b[1].ms.length - a[1].ms.length)
     .map(([id, a]) => ({ label: a.name, href: `${base}/memos/?topic=area:${id}`, segs: tally(a.ms) }));
   const housingRows = HOUSING.map(([k, label]) => ({ label, href: `${base}/memos/?topic=housing:${k}`, segs: tally(memos.filter((m) => topics.get(m.memo_id)?.housing === k)) }));
+  const transportRows = ([["transit", "Transit"], ["street_safety", "Street safety"], ["roads_pricing_ev", "Roads, pricing and EVs"]] as const)
+    .map(([k, label]) => ({ label, href: `${base}/memos/?topic=urbanism:${k}`, segs: tally(memos.filter((m) => topics.get(m.memo_id)?.urb === k)) }));
   const byRegion = new Map<string, Memo[]>();
   for (const m of memos) {
     const lead = m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
@@ -51,7 +53,7 @@ export async function memoStats(memos: Memo[], base: string) {
   const perDay = days.map((d) => ({ d, house: memos.filter((m) => m.circulated_date === d && m.chamber === "house").length, senate: memos.filter((m) => m.circulated_date === d && m.chamber === "senate").length }));
   const topCirc = [...circulators.values()].sort((a, b) => b.n - a.n).slice(0, 12);
   return {
-    total, nBoth, revived, days, perDay, areaRows, housingRows, regionRows, topCirc,
+    total, nBoth, revived, days, perDay, areaRows, housingRows, transportRows, regionRows, topCirc,
     nHouse: memos.filter((m) => m.chamber === "house").length, nSenate: memos.filter((m) => m.chamber === "senate").length,
     nCirculating: circulators.size, first: fmtDate(days[0]), last: fmtDate(days[days.length - 1]),
   };
