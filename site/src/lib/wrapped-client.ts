@@ -1,75 +1,138 @@
 // Browser side of Wrapped: the scroll-driven picture, and the 1080 x 1350 share cards.
 
-export interface Square { group: string; colors: string[]; keep: boolean }
-const OFF = "#ded3c8";
-const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+/** One item. `c` is its color at each step (an index into the palette), `drop` the step by which it has fallen away
+ *  (0 = never), `g` its group in the last step (-1 = none). */
+export interface Square { c: number[]; drop: number; g: number }
+export interface Story { squares: Square[]; palette: string[]; groups: string[]; counts: number[] }
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
-const ease = (x: number) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const ease = (x: number) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+/** Settles a little past 1 and back, so squares land instead of stopping. */
+const land = (x: number) => { const y = clamp(x) - 1; return 1 + 2.1 * y * y * y + 1.1 * y * y; };
+/** A fixed pseudo-random number per square, so scrolling back up replays the same motion in reverse. */
+const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+const SHADES = 16;
 
-/** One square per item. Every step but the last recolors the same grid; the last drops the grayed squares and
- *  regroups the rest under labels. `colors` has one color per step ("" = grayed out). */
-export function story(el: HTMLElement, squares: Square[], groups: string[]) {
+/** Everything on screen is a function of one number, t: -1 as the stage scrolls into view, 0 at the first step, 1 at
+ *  the second, and so on. Squares assemble on the way in, fall off the grid between steps, and in the last step fly
+ *  into their groups. */
+export function story(el: HTMLElement, { squares, palette, groups, counts }: Story) {
   const canvas = el.querySelector("canvas")!, box = canvas.parentElement!, track = el.querySelector<HTMLElement>("[data-track]")!;
+  const stage = track.firstElementChild as HTMLElement, count = el.querySelector<HTMLElement>("[data-count]")!, bar = el.querySelector<HTMLElement>("[data-bar]")!;
   const caps = [...el.querySelectorAll<HTMLElement>("[data-cap]")], dots = [...el.querySelectorAll<HTMLElement>("[data-dot]")];
-  const x = canvas.getContext("2d")!, last = caps.length - 1, still = matchMedia("(prefers-reduced-motion: reduce)");
-  const cols = squares.map((s) => s.colors.map((c) => hex(c || OFF)));
-  let W = 0, H = 0, sa = 0, sb = 0, a: number[][] = [], b: (number[] | null)[] = [], labels: [string, number][] = [];
+  const x = canvas.getContext("2d")!, last = caps.length - 1, still = matchMedia("(prefers-reduced-motion: reduce)"), N = squares.length;
+  const rgb = palette.map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+  // Color strings are made once: building thousands per frame is what makes a canvas like this stutter.
+  const shades = palette.map((_, a) => palette.map((_, b) => Array.from({ length: SHADES + 1 }, (_, s) => `rgb(${rgb[a].map((v, i) => Math.round(mix(v, rgb[b][i], s / SHADES))).join()})`)));
+  const r1 = squares.map((_, i) => rnd(i, 1)), r2 = squares.map((_, i) => rnd(i, 2) - 0.5);
+  const ghost = document.createElement("canvas");
+  let W = 0, H = 0, D = 1, M = 0, sa = 0, sb = 0, ax: number[] = [], ay: number[] = [], bx: number[] = [], by: number[] = [], wave: number[] = [], late: number[] = [], labels: [string, number][] = [];
 
   function layout() {
-    const d = Math.min(3, devicePixelRatio || 1);
+    D = Math.min(2, devicePixelRatio || 1);
     W = box.clientWidth; H = box.clientHeight;
-    canvas.width = W * d; canvas.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    // The canvas is wider than its box by a margin, so squares in flight aren't cut off at the edge.
+    M = -canvas.offsetLeft;
+    canvas.width = Math.round((W + 2 * M) * D); canvas.height = Math.round((H + 2 * M) * D);
+    ghost.width = Math.round(W * D); ghost.height = Math.round(H * D);
     // The biggest square that fits every item in the box, capped so a short list doesn't turn into tiles.
-    sa = 72; while (Math.ceil(squares.length / Math.floor(W / sa)) * sa > H && sa > 1) sa -= 0.25;
-    const per = Math.floor(W / sa);
-    a = squares.map((_, i) => [(i % per) * sa, Math.floor(i / per) * sa]);
-    const sets = groups.map((g) => [g, squares.map((s, i) => (s.keep && s.group === g ? i : -1)).filter((i) => i >= 0)] as [string, number[]]).filter(([, s]) => s.length);
+    sa = 72; while (Math.ceil(N / Math.floor(W / sa)) * sa > H && sa > 1) sa -= 0.25;
+    const per = Math.floor(W / sa), rows = Math.ceil(N / per);
+    ax = squares.map((_, i) => (i % per) * sa); ay = squares.map((_, i) => Math.floor(i / per) * sa);
+    wave = squares.map((_, i) => ((i % per) / per + Math.floor(i / per) / rows) / 2 * 0.8 + r1[i] * 0.2);
+    const sets = groups.map((g, k) => [g, squares.flatMap((s, i) => (s.g === k ? [i] : []))] as [string, number[]]).filter(([, m]) => m.length);
     const tall = (s: number) => sets.reduce((h, [, m]) => h + 20 + Math.ceil(m.length / Math.floor(W / s)) * s + 10, 0);
     sb = 48; while (tall(sb) > H && sb > 2) sb -= 0.25;
-    b = squares.map(() => null); labels = [];
+    bx = []; by = []; late = []; labels = [];
     let y = 0; const pb = Math.floor(W / sb);
-    for (const [g, m] of sets) {
+    sets.forEach(([g, m], j) => {
       labels.push([`${g} · ${m.length.toLocaleString()}`, y + 13]); y += 20;
-      m.forEach((i, k) => { b[i] = [(k % pb) * sb, y + Math.floor(k / pb) * sb]; });
+      m.forEach((i, k) => { bx[i] = (k % pb) * sb; by[i] = y + Math.floor(k / pb) * sb; late[i] = (j / sets.length) * 0.65 + (k / m.length) * 0.35; });
       y += Math.ceil(m.length / pb) * sb + 10;
-    }
+    });
+    // The imprint every square leaves on the grid, drawn once.
+    const gx = ghost.getContext("2d")!; gx.setTransform(D, 0, 0, D, 0, 0); gx.fillStyle = "rgba(255,255,255,.09)";
+    const gap = gapOf(sa); for (let i = 0; i < N; i++) gx.fillRect(ax[i], ay[i], sa - gap, sa - gap);
   }
+  const gapOf = (s: number) => (s > 14 ? 2 : s > 5 ? 1.2 : 0.8);
+  /** A square centered in its cell, scaled and turned about its middle. */
+  function sq(px: number, py: number, cell: number, scale: number, turn: number) {
+    const s = (cell - gapOf(cell)) * scale, c = (cell - gapOf(cell)) / 2;
+    if (!turn || s < 3) { x.fillRect(px + c - s / 2, py + c - s / 2, s, s); return; }
+    const cos = Math.cos(turn) * D, sin = Math.sin(turn) * D;
+    x.setTransform(cos, sin, -sin, cos, (px + c + M) * D, (py + c + M) * D);
+    x.fillRect(-s / 2, -s / 2, s, s);
+    x.setTransform(D, 0, 0, D, M * D, M * D);
+  }
+
+  let step = -1, said = "";
   function paint(t: number) {
-    if (!a.length) return; // a scroll (a #wrapped link, say) can arrive before the first layout
-    const k = Math.min(last - 1, Math.floor(t)), f = t - k, n = Math.max(1, squares.length - 1), end = k === last - 1;
-    x.clearRect(0, 0, W, H);
-    for (let i = 0; i < squares.length; i++) {
-      const q = ease((f - 0.15 - (i / n) * 0.35) / 0.4), c0 = cols[i][k], c1 = cols[i][k + 1], to = b[i];
-      if (end && !to && q >= 1) continue;
-      const e = end && to ? q : 0, s = mix(sa, sb, e), gap = s > 14 ? 2 : s > 5 ? 1 : 0.5;
-      x.globalAlpha = end && !to ? 1 - q : 1;
-      x.fillStyle = `rgb(${mix(c0[0], c1[0], q)},${mix(c0[1], c1[1], q)},${mix(c0[2], c1[2], q)})`;
-      x.fillRect(to ? mix(a[i][0], to[0], e) : a[i][0], to ? mix(a[i][1], to[1], e) : a[i][1], s - gap, s - gap);
+    if (!ax.length) return; // a scroll (a #wrapped link, say) can arrive before the first layout
+    const k = Math.max(0, Math.min(last - 1, Math.floor(t))), f = Math.max(0, t - k), inn = clamp(t + 1), end = k === last - 1;
+    x.setTransform(D, 0, 0, D, M * D, M * D); x.globalAlpha = 1; x.clearRect(-M, -M, W + 2 * M, H + 2 * M);
+    const ga = ease((inn - 0.2) / 0.6) * (end ? 1 - ease((f - 0.1) / 0.4) : 1);
+    if (ga > 0) { x.globalAlpha = ga; x.drawImage(ghost, 0, 0, W, H); }
+    for (let i = 0; i < N; i++) {
+      const s = squares[i];
+      if (s.drop && s.drop <= k) continue;
+      const c0 = s.c[k], c1 = s.c[k + 1];
+      if (inn < 1) { // assembling: dropping into place from above, a wave across the grid
+        const q = clamp((inn - 0.25 - wave[i] * 0.4) / 0.33);
+        if (!q) continue;
+        x.globalAlpha = Math.min(1, q * 2.5); x.fillStyle = shades[c0][c0][0];
+        sq(ax[i] + r2[i] * 50 * (1 - q) * (1 - q), ay[i] - (1 - land(q)) * (60 + r1[i] * 90), sa, mix(0.4, 1, q), 0);
+      } else if (s.drop === k + 1) { // falling: lets go at its own moment, speeds up, tumbles, fades
+        const q = clamp((f - 0.1 - r1[i] * 0.38) / 0.42);
+        if (q >= 1) continue;
+        x.globalAlpha = 1 - q * q * q; x.fillStyle = shades[c0][c0][0];
+        sq(ax[i] + r2[i] * 90 * q, ay[i] + q * q * (H * 0.55 + 80) - Math.sin(Math.min(1, q * 4) * Math.PI) * 4, sa, 1 - 0.35 * q, r2[i] * 7 * q);
+      } else if (end && s.g >= 0) { // flying to its group
+        const p = clamp((f - 0.12 - late[i] * 0.3) / 0.46), q = ease(p), up = Math.sin(p * Math.PI);
+        x.globalAlpha = 1; x.fillStyle = shades[c0][c1][Math.round(q * SHADES)];
+        sq(mix(ax[i], bx[i], q) + up * r2[i] * W * 0.22, mix(ay[i], by[i], q) - up * (6 + r1[i] * Math.min(H * 0.12, ay[i] * 0.5 + 14)), mix(sa, sb, q), 1 + up * 0.25, up * r2[i] * 2.4);
+      } else { // staying: takes its new color as the wave passes, with a small pop
+        const q = c0 === c1 ? 0 : clamp((f - 0.14 - wave[i] * 0.4) / 0.26);
+        x.globalAlpha = 1; x.fillStyle = shades[c0][c1][Math.round(ease(q) * SHADES)];
+        sq(ax[i], ay[i], sa, 1 + Math.sin(q * Math.PI) * (sa < 14 ? 0.5 : 0.16), 0);
+      }
     }
     if (end) {
-      x.globalAlpha = ease((f - 0.6) / 0.3); x.fillStyle = "#1c1419"; x.font = "600 13px system-ui, sans-serif";
-      for (const [l, y] of labels) x.fillText(l, 0, y, W);
+      x.fillStyle = "#fff"; x.font = "600 13px system-ui, sans-serif";
+      labels.forEach(([l, y], j) => { const q = ease((f - 0.42 - (j / labels.length) * 0.2) / 0.22); if (q) { x.globalAlpha = q; x.fillText(l, (1 - q) * -14, y, W); } });
     }
-    x.globalAlpha = 1;
+    const n = Math.round(mix(counts[k], counts[k + 1], ease((f - 0.14) / 0.72)) * (inn < 1 ? ease((inn - 0.3) / 0.65) : 1)).toLocaleString();
+    if (n !== said) count.textContent = said = n;
+    // Captions drift up through the frame with the scroll. Between steps there is a beat with only the count moving.
+    const tc = Math.max(0, t);
     caps.forEach((c, i) => {
-      const o = ease((0.5 - Math.abs(t - i)) / 0.12);
-      c.style.opacity = String(o); c.style.visibility = o > 0.02 ? "visible" : "hidden";
+      const d = tc - i, o = ease((0.42 - Math.abs(d)) / 0.2);
+      c.style.visibility = o > 0.01 ? "visible" : "hidden";
+      if (o > 0.01) { c.style.opacity = o.toFixed(3); c.style.transform = `translate3d(0,${(-Math.sign(d) * Math.max(0, Math.abs(d) - 0.12) * 110).toFixed(1)}px,0)`; }
     });
-    dots.forEach((d, i) => d.classList.toggle("on", i === Math.round(t)));
+    bar.style.transform = `scaleX(${(tc / last).toFixed(4)})`;
+    const now = Math.round(tc);
+    if (now !== step) { step = now; dots.forEach((d, i) => { d.classList.toggle("on", i <= now); if (i === now) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); }); }
   }
-  let target = 0, shown = 0, raf = 0;
+
+  let target = -1, shown = -1, raf = 0, then = 0;
   const measure = () => {
-    const r = track.getBoundingClientRect(), span = r.height - innerHeight;
-    target = span > 0 ? clamp(-r.top / span) * last : 0;
-    if (still.matches) target = Math.round(target);
+    // The stage's own height, not innerHeight: that jumps when a phone's address bar hides.
+    const top = track.getBoundingClientRect().top, vh = stage.offsetHeight, span = track.offsetHeight - vh;
+    target = top > 0 ? -clamp(top / vh) : clamp(-top / span) * last;
+    if (still.matches) target = Math.max(0, Math.round(target));
   };
-  const frame = () => {
-    shown = still.matches || Math.abs(target - shown) < 0.002 ? target : shown + (target - shown) * 0.2;
+  // The picture glides to the scroll position. The glide is timed in milliseconds, so it feels the same at 60 and 120 Hz.
+  const frame = (now: number) => {
+    const dt = Math.min(50, now - then || 16); then = now;
+    shown = still.matches || Math.abs(target - shown) < 0.0008 ? target : target + (shown - target) * Math.exp(-dt / 85);
     paint(shown);
     raf = shown !== target ? requestAnimationFrame(frame) : 0;
   };
-  addEventListener("scroll", () => { measure(); if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  addEventListener("scroll", () => { measure(); if (!raf && target !== shown) { then = 0; raf = requestAnimationFrame(frame); } }, { passive: true });
+  dots.forEach((d, i) => d.addEventListener("click", () => {
+    const top = track.getBoundingClientRect().top + scrollY, span = track.offsetHeight - stage.offsetHeight;
+    scrollTo({ top: top + (span * i) / last, behavior: still.matches ? "auto" : "smooth" });
+  }));
   // The caption's height can change the picture's box, so watch the box itself and not just the window.
   new ResizeObserver(() => { layout(); measure(); shown = target; paint(shown); }).observe(box);
 }

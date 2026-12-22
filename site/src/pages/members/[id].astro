@@ -213,4 +213,6 @@ for (const c of co) { if (!coBySession.has(c.bill.session_year)) coBySession.set
   .colist a { white-space: nowrap; }
   .colist a.far { font-weight: 700; }
   details summary { cursor: pointer; color: var(--link); }
+  /* Closed lists hold up to 100,000 elements. Left out of the page until opened, they don't slow scrolling. */
+  details:not([open]) > :not(summary) { display: none; }
 </style>

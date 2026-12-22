@@ -61,18 +61,20 @@ const cards: Card[] = [
     lines: [`${almost.length} bills passed both chambers and still didn't become law.`], note: "Co-sponsors other than the prime sponsor. Bills that pass both chambers in different forms need another vote." }),
 ];
 
-const SC = ["#a89ca2", "#b98aa6", "#6a1a49", "#047857"];
-const squares: Square[] = [...B].sort((a, b) => far(b) - far(a)).map((b) => { const f = far(b); return { group: f === 3 ? subject(b) : "", keep: f === 3, colors: ["#6b6468", f >= 1 ? SC[1] : "", f >= 2 ? SC[2] : "", f === 3 ? SC[3] : "", f === 3 ? SC[3] : ""] }; });
+// Squares run in the order the bills were introduced. Palette: 0 introduced · 1 reported · 2 passed · 3 law. A bill
+// falls away at the step it didn't reach.
+const intro = new Map(B.map((b) => [b, (b.actions ?? []).map((a) => a.date).filter(Boolean).sort()[0] ?? ""]));
+const squares: Square[] = [...B].sort((a, b) => intro.get(a)!.localeCompare(intro.get(b)!)).map((b) => { const f = far(b); return { c: [0, 1, 2, 3, 3], drop: f === 3 ? 0 : f + 1, g: f === 3 ? subjects.findIndex(([s]) => s === subject(b)) : -1 }; });
 const captions = [
-  { k: "Introduced", html: `<p class="n">${n(B.length)}</p><p>bills introduced in the House and Senate in ${WRAPPED_LABEL}. Each square is one.</p><p class="fine">Plus ${n(R)} resolutions, which don't go to the governor.</p>` },
-  { k: "Left committee", html: `<p class="n">${n(reported)}</p><p>got out of a committee. The other ${n(B.length - reported)} never did.</p>` },
-  { k: "Passed a chamber", html: `<p class="n">${n(passed)}</p><p>passed the chamber they started in.</p><p class="fine">Democrats ran the House and Republicans ran the Senate. Each majority decides which bills get a vote.</p>` },
-  { k: "Became law", html: `<p class="n">${n(laws.length)}</p><p>became law: about 1 in ${oneIn}.</p><p class="fine">Every bill that reached the governor was signed.</p>` },
+  { k: "Introduced", html: `<p><span class="sr">${n(B.length)} </span>bills introduced in the House and Senate in ${WRAPPED_LABEL}. Each square is one, in the order they came in.</p><p class="fine">Plus ${n(R)} resolutions, which don't go to the governor.</p>` },
+  { k: "Left committee", html: `<p><span class="sr">${n(reported)} </span>got out of a committee. The other ${n(B.length - reported)} never did.</p>` },
+  { k: "Passed a chamber", html: `<p><span class="sr">${n(passed)} </span>passed the chamber they started in.</p><p class="fine">Democrats ran the House and Republicans ran the Senate. Each majority decides which bills get a vote.</p>` },
+  { k: "Became law", html: `<p><span class="sr">${n(laws.length)} </span>became law: about 1 in ${oneIn}.</p><p class="fine">Every bill that reached the governor was signed.</p>` },
   { k: "What they do", html: `<p>The ${n(laws.length)} new laws, by subject.</p><p class="fine">${byParty("D")} were sponsored by Democrats and ${byParty("R")} by Republicans.</p>` },
 ];
 const people = [...members.values()].filter((m) => seat(m) && all.some((b) => b.prime_sponsor === m.member_id)).sort((a, b) => sortName(a.full_name).localeCompare(sortName(b.full_name)));
-// Array rows as compact strings: the page carries 4,194 squares.
-const data = { groups: subjects.map(([s]) => s), sq: squares.map((s) => [s.group, s.colors]), cards, logo: `${base}/cpuf-logo-horizontal-white.svg` };
+// Two small numbers per square: the page carries 4,194 of them.
+const data = { groups: subjects.map(([s]) => s), counts: [B.length, reported, passed, laws.length, laws.length], palette: ["#d9b9cc", "#91cfa7", "#fbb571", "#ffe587"], sq: squares.map((s) => [s.drop, s.g]), cards, logo: `${base}/cpuf-logo-horizontal-white.svg` };
 ---
 <Layout title={`${WRAPPED_LABEL} Wrapped`} image="wrapped" description={`${n(B.length)} bills, ${n(laws.length)} laws. The Pennsylvania legislature's ${WRAPPED_LABEL} session in one scroll, with a version for every member.`}>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;600&display=swap" />
@@ -86,8 +88,8 @@ const data = { groups: subjects.map(([s]) => s), sq: squares.map((s) => [s.group
       <a href={`${base}/reps/`}>Not sure who yours is?</a>
     </form>
   </section>
-  <div id="session">
-    <WrappedStage name="Every bill, step by step" meta={`Pennsylvania General Assembly · ${WRAPPED_LABEL} session`} captions={captions} source="From palegis.us · data.cpuf.org/pa-legislature/wrapped"
+  <div id="session" class="full">
+    <WrappedStage name="Every bill, step by step" meta={`Pennsylvania General Assembly · ${WRAPPED_LABEL} session`} first={B.length} captions={captions} source="From palegis.us · data.cpuf.org/pa-legislature/wrapped"
       alt={`${n(B.length)} bills introduced, ${n(reported)} left committee, ${n(passed)} passed a chamber, ${n(laws.length)} became law`} />
   </div>
   <h2>Share the highlights</h2>
@@ -119,14 +121,14 @@ const data = { groups: subjects.map(([s]) => s), sq: squares.map((s) => [s.group
 <script>
   import { shareCard, story } from "../../lib/wrapped-client";
   const D = JSON.parse(document.getElementById("w-data")!.textContent!);
-  story(document.getElementById("session")!, D.sq.map(([group, colors]: [string, string[]]) => ({ group, colors, keep: !!group })), D.groups);
+  story(document.getElementById("session")!, { ...D, squares: D.sq.map(([drop, g]: [number, number]) => ({ c: [0, 1, 2, 3, 3], drop, g })) });
   document.querySelectorAll<HTMLButtonElement>("[data-card]").forEach((b) => b.addEventListener("click", () => shareCard(D.cards[Number(b.dataset.card)], D.logo)));
   const who = document.getElementById("who") as HTMLSelectElement;
   who.addEventListener("change", () => { if (who.value) location.href = `../members/${who.value}/#wrapped`; });
 </script>
 <style>
-  .hero { background: var(--accent); color: #fff; border-radius: 12px; padding: 40px 32px; }
-  .hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 14px; color: #ffe587; }
+  .hero { background: var(--accent); color: #fff; margin-top: -24px; padding: clamp(40px, 9vh, 96px) 0; box-shadow: 0 0 0 100vmax var(--accent); clip-path: inset(0 -100vmax); }
+  .hero h1 { font-size: clamp(2.1rem, 8.4vw, 5.6rem); line-height: 1.1; margin: 0 0 14px; color: #ffe587; }
   .hero__k { font-weight: 600; margin: 0 0 6px; }
   .hero p { max-width: 640px; font-size: 1.1rem; }
   .hero form { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 20px; }

@@ -1,7 +1,7 @@
 ---
 // One member's 2025–26 session in four scroll steps (what they introduced, bills and resolutions apart, resolutions set
 // aside, how far the bills got), then a few figures and a one-image share card. Rules are in lib/wrapped.ts.
-import type { Member } from "../lib/data";
+import { type Bill, type Member, firstActionDate } from "../lib/data";
 import { WRAPPED, WRAPPED_LABEL, billLabel, far, floor, isCeremonial, loyalty, memberWrap, seat, subject, title } from "../lib/wrapped";
 import WrappedStage from "./WrappedStage.astro";
 import type { Card, Square } from "../lib/wrapped-client";
@@ -12,23 +12,25 @@ const w = memberWrap(m);
 const t = seat(m);
 const Ch = t?.chamber === "senate" ? "Senate" : "House";
 const pl = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
-const C = { bill: "#6a1a49", res: "#b45309", cer: "#d9a441", law: "#047857", pass: "#6a1a49", rep: "#b98aa6", none: "#a89ca2" };
+const C = { all: "#d9b9cc", bill: "#ffffff", res: "#fbb571", cer: "#91cfa7", law: "#ffe587", pass: "#fbb571", rep: "#91cfa7", none: "#b58aa3" };
 const FAR = ["Never left committee", `Left committee, never passed the ${Ch}`, `Passed the ${Ch}, didn't become law`, "Became law"];
 const FARC = [C.none, C.rep, C.pass, C.law];
 const seatLine = t ? `${t.party === "D" ? "Democrat" : t.party === "R" ? "Republican" : ""}, ${Ch} District ${t.district} · ${WRAPPED_LABEL} session` : "";
-let squares: Square[] = [], captions: { k: string; html: string }[] = [], card: Card | null = null;
+let squares: Square[] = [], counts: number[] = [], captions: { k: string; html: string }[] = [], card: Card | null = null;
 if (w && t) {
   const cer = w.resolutions.filter(isCeremonial), res = w.resolutions.filter((b) => !isCeremonial(b)), N = w.bills.length + w.resolutions.length;
+  // Palette: 0 everything · 1 bills · 2 policy resolutions · 3 ceremonial · 4-7 how far a bill got.
+  const byDate = (xs: Bill[]) => [...xs].sort((a, b) => (firstActionDate(a) ?? "").localeCompare(firstActionDate(b) ?? ""));
   squares = [
-    ...[...w.bills].sort((a, b) => far(b) - far(a)).map((b) => ({ group: FAR[far(b)], keep: true, colors: ["#6b6468", C.bill, C.bill, FARC[far(b)]] })),
-    ...res.map(() => ({ group: "", keep: false, colors: ["#6b6468", C.res, "", ""] })),
-    ...cer.map(() => ({ group: "", keep: false, colors: ["#6b6468", C.cer, "", ""] })),
+    ...byDate(w.bills).map((b) => ({ c: [0, 1, 1, 4 + far(b)], drop: 0, g: 3 - far(b) })),
+    ...res.map(() => ({ c: [0, 2, 2, 2], drop: 2, g: -1 })), ...cer.map(() => ({ c: [0, 3, 3, 3], drop: 2, g: -1 })),
   ];
+  counts = [N, N, w.bills.length, w.bills.length];
   const passed = w.far[2] + w.far[3], T = w.typical;
   captions = [
-    { k: "Everything", html: `<p class="n">${N}</p><p>${N === 1 ? "bill or resolution" : "bills and resolutions"} introduced as prime sponsor in ${WRAPPED_LABEL}. Each square is one.</p>` },
+    { k: "Everything", html: `<p><span class="sr">${N} </span>${N === 1 ? "bill or resolution" : "bills and resolutions"} introduced as prime sponsor in ${WRAPPED_LABEL}. Each square is one.</p>` },
     { k: "What kind", html: `<ul><li><i style="background:${C.bill}"></i>Bills: <b>${w.bills.length}</b></li><li><i style="background:${C.res}"></i>Resolutions on policy, studies and rules: <b>${res.length}</b></li><li><i style="background:${C.cer}"></i>Ceremonial resolutions: <b>${cer.length}</b></li></ul>` },
-    { k: "Set aside", html: w.resolutions.length ? `<p>${pl(w.resolutions.length, "resolution")} grayed out, ${w.adopted} of them adopted.</p><p class="fine">Resolutions honor people, order studies, set rules or state a position. They don't go to the governor.</p>` : `<p>No resolutions to set aside: everything they introduced was a bill.</p>` },
+    { k: "Set aside", html: w.resolutions.length ? `<p>${pl(w.resolutions.length, "resolution")} set aside, ${w.adopted} of them adopted.</p><p class="fine">Resolutions honor people, order studies, set rules or state a position. They don't go to the governor.</p>` : `<p>No resolutions to set aside: everything they introduced was a bill.</p>` },
     { k: "How far they got", html: w.bills.length ? `<p>Of ${pl(w.bills.length, "bill")}, <b>${passed}</b> passed the ${Ch} and <b>${w.far[3]}</b> became law.</p><ul>${[3, 2, 1, 0].filter((f) => w.far[f]).map((f) => `<li><i style="background:${FARC[f]}"></i>${FAR[f]}: <b>${w.far[f]}</b></li>`).join("")}</ul><p class="fine">The median ${T.of} introduced ${T.bills}, passed ${T.passed} and saw ${T.laws} become law. The majority party decides which bills get a vote: Democrats in the House, Republicans in the Senate.</p>` : `<p>No bills of their own this session.</p>` },
   ];
   const mx = w.subjects[0]?.[1] ?? 1;
@@ -45,14 +47,14 @@ if (w && t) {
   };
 }
 const moved = w ? w.bills.filter((b) => far(b) >= 2).sort((a, b) => far(b) - far(a)) : [];
-const data = { squares, groups: [FAR[3], FAR[2], FAR[1], FAR[0]], card, logo: `${base}/cpuf-logo-horizontal-white.svg` };
+const data = { squares, counts, palette: [C.all, C.bill, C.res, C.cer, ...FARC], groups: [FAR[3], FAR[2], FAR[1], FAR[0]], card, logo: `${base}/cpuf-logo-horizontal-white.svg` };
 ---
 {w && t && card && (
   <section class="mw" id="wrapped">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;600&display=swap" />
     <div class="mw__head"><h2>{WRAPPED_LABEL} Wrapped</h2><button type="button" id="mw-share">Share card</button></div>
     {w.sharedWith.length > 0 && <p class="note small">{w.sharedWith.join(" and ")} also held this seat during the session, so these counts cover only part of it.</p>}
-    <WrappedStage name={m.full_name} meta={seatLine} captions={captions} source="Bills and resolutions as prime sponsor, from palegis.us · data.cpuf.org/pa-legislature"
+    <WrappedStage name={m.full_name} meta={seatLine} first={counts[0]} captions={captions} source="Bills and resolutions as prime sponsor, from palegis.us · data.cpuf.org/pa-legislature"
       alt={`${w.bills.length} bills and ${w.resolutions.length} resolutions introduced; ${w.far[2] + w.far[3]} bills passed the ${Ch} and ${w.far[3]} became law`} />
     <div class="stats">
       {w.split && w.split.cast >= 20 && <div class="stat"><div class="stat__n">{loyalty(w.split)}</div><div class="stat__l">voted with their party, on the {w.split.cast} final-passage votes they cast where the parties split ({floor().decisions[t.chamber]} in the {Ch})</div></div>}
@@ -72,7 +74,7 @@ const data = { squares, groups: [FAR[3], FAR[2], FAR[1], FAR[0]], card, logo: `$
   const el = document.getElementById("wrapped");
   if (el) {
     const D = JSON.parse(document.getElementById("mw-data")!.textContent!);
-    story(el, D.squares, D.groups);
+    story(el, D);
     document.getElementById("mw-share")!.addEventListener("click", () => shareCard(D.card, D.logo));
   }
 </script>
