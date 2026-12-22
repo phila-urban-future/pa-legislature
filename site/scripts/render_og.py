@@ -16,6 +16,7 @@ CARDS = {
     "bills": ("Bills and issues", "Every Pennsylvania bill by subject: sponsors, status and the votes behind it."),
     "votes": ("How lawmakers voted", "Search roll calls by topic, bill title or lawmaker, with a seat chart for every vote."),
     "legislators": ("Pennsylvania legislators", "Members, districts and leadership, with the bills and votes behind each name."),
+    "wrapped": ("PA Legislature Wrapped 2025–26", "Every bill, what became law, and a version for each legislator."),
     "data": ("Open data", "Pennsylvania General Assembly records, free to download and reuse."),
 }
 logo = "data:image/svg+xml;base64," + base64.b64encode((HERE / "public/cpuf-logo-horizontal-white.svg").read_bytes()).decode()

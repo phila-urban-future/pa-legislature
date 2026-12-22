@@ -1,0 +1,53 @@
+---
+// The pinned stage both Wrapped stories scroll through: a header, the picture (a canvas, painted by
+// lib/wrapped-client.ts), one caption per step, and a source line, so any screenshot stands on its own.
+interface Props { name: string; meta: string; captions: { k: string; html: string }[]; source: string; alt: string }
+const { name, meta, captions, source, alt } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<div class="ws" data-track style={`height:${captions.length * 110}vh`}>
+  <div class="ws__stage">
+    <header class="ws__pin">
+      <div><div class="ws__name">{name}</div><div class="ws__meta">{meta}</div></div>
+      <ol aria-hidden="true">{captions.map((_, i) => <li data-dot class={i ? "" : "on"}>{i + 1}</li>)}</ol>
+    </header>
+    <div class="ws__body">
+      <div class="ws__fig"><canvas role="img" aria-label={alt}></canvas></div>
+      <div class="ws__caps">{captions.map((c, i) => <div class="ws__cap" data-cap style={i ? "opacity:0" : ""}><p class="ws__k">{c.k}</p><Fragment set:html={c.html} /></div>)}</div>
+    </div>
+    <footer class="ws__sign"><img src={`${base}/favicon.svg`} alt="" width="16" height="16" /> <span>{source}</span></footer>
+  </div>
+</div>
+<style>
+  .ws { position: relative; margin: 8px 0 20px; }
+  .ws__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: 18px 0 12px; background: var(--bg); }
+  .ws__pin { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 3px solid var(--accent); padding-bottom: 8px; }
+  .ws__name { font-family: var(--heading); font-weight: 600; font-size: clamp(1.1rem, 2.6vw, 1.7rem); line-height: 1.15; color: var(--accent); }
+  .ws__meta { font-weight: 600; font-size: .9rem; margin-top: 4px; }
+  .ws__pin ol { list-style: none; display: flex; gap: 5px; margin: 0; padding: 0; }
+  .ws__pin li { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 700; color: var(--muted); background: var(--panel); }
+  .ws__pin li.on { background: var(--accent); color: #fff; }
+  .ws__body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; min-height: 0; }
+  .ws__fig { min-height: 0; position: relative; overflow: hidden; }
+  .ws__fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ws__caps { display: grid; align-items: center; }
+  .ws__cap { grid-area: 1 / 1; }
+  .ws__k { font-size: .78rem !important; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 0 0 6px !important; }
+  .ws__cap :global(p) { font-size: 1.2rem; line-height: 1.4; margin: 0 0 10px; }
+  .ws__cap :global(.n) { font-family: var(--heading); font-size: 2.8rem; line-height: 1.1; color: var(--accent); margin: 0 0 6px; }
+  .ws__cap :global(.fine) { font-size: .92rem; color: var(--muted); }
+  .ws__cap :global(ul) { list-style: none; margin: 0 0 10px; padding: 0; }
+  .ws__cap :global(li) { margin: 5px 0; }
+  .ws__cap :global(i) { display: inline-block; width: .8em; height: .8em; margin-right: 7px; border-radius: 2px; }
+  .ws__sign { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+  @media (max-width: 760px) {
+    .ws__body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
+    .ws__cap { align-self: start; }
+    .ws__cap :global(p) { font-size: 1rem; margin-bottom: 6px; }
+    .ws__cap :global(.n) { font-size: 1.9rem; }
+    .ws__cap :global(.fine) { font-size: .82rem; }
+    .ws__cap :global(ul) { font-size: .92rem; }
+    .ws__cap :global(li) { margin: 2px 0; }
+    .ws__pin li { width: 20px; height: 20px; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import MemberWrapped from "../../components/MemberWrapped.astro";
 import { districtPath, type Member, areaName, areaOf, billLabel, cap, fmtDate, getStore, leadership, memos, rollCallId, rollCallLabel, sessionLabel } from "../../lib/data";
 import { stageOf } from "../../lib/stage";
 import { againstParty } from "../../lib/votes";
@@ -53,6 +54,8 @@ for (const c of co) { if (!coBySession.has(c.bill.session_year)) coBySession.set
     </ul>
     {myMemos.length > 12 && <p class="small"><a href={`${base}/memos/?q=${encodeURIComponent(m.full_name.split(" ").at(-1) ?? "")}`}>All {myMemos.length} memos →</a></p>}
   </>}
+
+  <MemberWrapped m={m} />
 
   <h2>Lawmaking</h2>
   {!featured ? <p class="muted">No bills in the record yet{t.session_year > (getStore().sessions[0] ?? "") ? `: first seated in ${sessionLabel(t.session_year)}, which hasn't started` : ""}.</p> : <>

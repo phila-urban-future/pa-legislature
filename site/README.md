@@ -34,6 +34,7 @@ example one with a branch's data loaded. It defaults to the parent folder.
 | `src/pages/districts/[map]/[id].astro` | District page: who held it, Census facts, overlapping districts |
 | `src/pages/bills/index/[session].json.ts` | One compact index per session, which the bill list fetches as needed and filters in the browser |
 | `src/pages/memos/stats.astro` | The session so far from its memos: by issue, region and day, and who is circulating the most. One compact row per memo is written into the page, and the filters recount every chart in the browser |
+| `src/pages/wrapped/`, `src/components/MemberWrapped.astro` | The 2025–26 session, wrapped: the whole legislature, and a section on each member's page. The counting rules are in `src/lib/wrapped.ts`; the scroll picture and the share-card images are drawn in the browser by `src/lib/wrapped-client.ts` |
 | `src/lib/cap.ts` | Temple University's Comparative Agendas Project topics for memos and bills, from `taxonomy/cap/`. CC BY-NC-SA 4.0: any page that shows them shows `CAP_CREDIT` |
 | `src/pages/data/shapes/...` | District shapes, coordinates rounded to about a meter |
 
