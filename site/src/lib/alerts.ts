@@ -4,6 +4,7 @@
 // sites, so one reader can follow an issue across them) and as one RSS feed per issue, /alerts/<issue>.xml.
 import { type Bill, billLabel, cap, getStore, isResolution, memos, termFor } from "./data";
 import { CPUF_FLAGS, cpufBill, cpufIssues, cpufMemo } from "./cpuf";
+import { PASS, UNPASS } from "./stage";
 
 export type EventKind = "memo" | "introduced" | "out_of_committee" | "passed_chamber" | "signed";
 export interface IssueEvent {
@@ -29,7 +30,6 @@ export interface IssueEvent {
 const WEIGHT: Record<EventKind, number> = { memo: 1, introduced: 1, out_of_committee: 2, passed_chamber: 3, signed: 5 };
 
 const REPORT = /^(Reported|Re-reported)/i;
-const FINAL = /final passage/i;
 const SIGNED = /^Approved by the Governor/i;
 
 function billEvents(b: Bill, topics: string[]): IssueEvent[] {
@@ -48,15 +48,18 @@ function billEvents(b: Bill, topics: string[]): IssueEvent[] {
   out.push(...ev("introduced", acts[0]?.date, `${label} introduced in the ${cap(b.chamber)}`));
   // Only the first time out of committee in each chamber; later re-reports are routine.
   const seen = new Set<string>();
+  // The date each chamber first passed it. A defeat or reconsideration sets `stands` to false, and a later passage sets it
+  // back, so a bill passed again keeps its one event and its first date. Only passages that still stand become events.
+  const passed = new Map<string, { date: string; stands: boolean }>();
   for (const a of acts) {
     const text = a.action ?? a.full_action;
     const ch = a.chamber === "house" || a.chamber === "senate" ? a.chamber : undefined;
     if (ch && REPORT.test(text) && !seen.has(`r${ch}`)) { seen.add(`r${ch}`); out.push(...ev("out_of_committee", a.date, `${label} out of committee in the ${cap(ch)}`, `/${ch}`)); }
-    if (ch && (FINAL.test(text) || (res && /^Adopted/i.test(text))) && !seen.has(`p${ch}`)) {
-      seen.add(`p${ch}`); out.push(...ev("passed_chamber", a.date, `${label} ${res ? "adopted by" : "passed"} the ${cap(ch)}`, `/${ch}`));
-    }
+    if (ch && UNPASS.test(text)) { const p = passed.get(ch); if (p) p.stands = false; }
+    else if (ch && (PASS.test(text) || (res && /^Adopted/i.test(text)))) passed.set(ch, { date: passed.get(ch)?.date ?? a.date!, stands: true });
     if (a.chamber === "governor" && SIGNED.test(a.full_action) && !seen.has("signed")) seen.add("signed"), out.push(...ev("signed", a.date, `${label} signed into law${b.act_number ? ` (Act ${b.act_number})` : ""}`));
   }
+  for (const [ch, p] of passed) if (p.stands) out.push(...ev("passed_chamber", p.date, `${label} ${res ? "adopted by" : "passed"} the ${cap(ch)}`, `/${ch}`));
   return out;
 }
 

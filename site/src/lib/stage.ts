@@ -24,8 +24,8 @@ export interface Stage {
 // Final passage, and the two ways it is undone. "Third consideration and defeated on final passage" and "Vote on final
 // passage reconsidered" both name final passage without passing anything; a later "Final passage" counts again.
 // A "Motion to reconsider final passage" is only a request, so it matches neither.
-const PASS = /^(Third consideration and )?final passage/i;
-const UNPASS = /(defeated on final passage|final passage,? reconsidered)/i;
+export const PASS = /^(Third consideration and )?final passage/i;
+export const UNPASS = /(defeated on final passage|final passage,? reconsidered)/i;
 const REFER = /^(Referred to|Re-referred to|Re-committed to)/i;
 const REPORT = /^(Reported|Re-reported)/i;
 const TABLE = /^Laid on the table/i;
