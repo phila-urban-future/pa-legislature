@@ -40,7 +40,7 @@ names and conventions. The data comes from
 | Folder | One file per | Count |
 |---|---|---:|
 | [`bills/`](bills) `<session_year>/<bill_id>.toml` | bill or resolution, with its sponsors, printer's numbers, actions, amendments and roll calls | 31,506 |
-| [`members/`](members) `<member_id>.toml` | legislator, with their seats | 530 |
+| [`members/`](members) `<member_id>.toml` | legislator, with their seats | 527 |
 | [`districts/`](districts) `<map>/<district_id>.toml` | House or Senate district under the 2022 map, with population, counties, municipalities and Census facts | 253 |
 | [`district_shapes/`](district_shapes) `<map>/<chamber>.geojson` | district boundaries, one file per chamber | 2 |
 | [`committees/`](committees) `<chamber>/<code>.toml` | House or Senate committee, with its name and palegis page in each session, 2023-24 and 2025-26 | 56 |
@@ -64,7 +64,9 @@ Bill IDs follow palegis's URLs: `bills/2025/hb2186.toml` is
   not to a name.
 - palegis prints sponsors by surname (`M. MACKENZIE`) and roll calls by
   full name. Two senators are named Ward (`ward_judy` and `ward_kim`).
-- Joining on display names silently merges or splits people.
+- Joining on display names silently merges or splits people. Relatives can hold the
+  same seat in turn: `markosek_joseph` held House 25 through 2017–18, and his son
+  `markosek` has held it since.
 - Each member's `terms` give the chamber and district held in each session.
   `(map, chamber, district)` joins to `districts/`.
 

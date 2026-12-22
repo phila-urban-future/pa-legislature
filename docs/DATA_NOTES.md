@@ -38,6 +38,12 @@ Caveats that travel with the data. Read these before drawing conclusions.
   the name palegis printed, and each record has a `note` saying so. One has
   no `palegis_bio_id`.
 - Terms list the sessions a member was seen in, not start and end dates.
+- **Relatives in one seat.** palegis's sponsor lists print a surname only, so a
+  seat that passes between relatives looks like one person. Until 2026-12-22,
+  Brandon Markosek (palegis bio 1825) had the 2015-16 and 2017-18 record of his
+  father, Joseph F. Markosek (bio 86). They are now `markosek` and
+  `markosek_joseph`. The importer matches a name to whoever held the seat in that
+  session, and stops if nothing shows who did.
 
 ## Bills
 
