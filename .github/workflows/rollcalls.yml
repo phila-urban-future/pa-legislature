@@ -1,6 +1,11 @@
 # Harvest floor and committee roll calls into the bills sheet (harvester/rollcalls.py).
 #
-# Run it by hand with one or more session years, e.g. "2025 2023 2021 2019 2017 2015". Each run works on
+# Scheduled: hourly on weekdays, for the current session (SCHEDULED_SESSION below; change it with SESSION in
+# bills.yml at the start of a session). While the session has no votes a run only reads palegis's index pages.
+# It commits only when a roll call changed. A vote on a bill that isn't loaded yet stays in the page cache, and
+# a later run attaches it. This is the only scheduler for roll calls. Don't run a hand load beside it.
+#
+# By hand: run it with one or more session years, e.g. "2025 2023 2021 2019 2017 2015". Each run works on
 # the first: it fetches for up to five hours, keeps the fetched pages in actions/cache, loads what it has
 # into bills/<session>/, and pushes. It then starts the next run itself: the same sessions while pages are
 # left, the rest of the list once the first is done. Sessions go one at a time, never in parallel, to keep
@@ -10,11 +15,19 @@
 # A run stops starting others if it fetched nothing or palegis stopped answering; it still loads and
 # keeps what it got. Dispatch it again to resume.
 #
+# Every run that isn't a pull request is in one concurrency group, so scheduled and backfill runs never overlap;
+# they wait for each other in turn. Other jobs push to main meanwhile (the hourly bill refresh above all), and a
+# bill record holds both their fields and the roll calls, so when main has moved the load is redone on the new
+# main, not rebased.
+#
 # On a pull request that touches the harvester, it fetches three pages and parses, without loading or
 # pushing.
 name: rollcalls
 
 on:
+  schedule:
+    - cron: "7 13-23 * * 1-5"   # :07 past each hour, 8am to 6pm Eastern (EST), Monday to Friday
+    - cron: "7 0-4 * * 2-6"     # 7pm to 11pm Eastern (EST), Monday to Friday, for late session days
   workflow_dispatch:
     inputs:
       sessions:
@@ -40,20 +53,25 @@ permissions:
 concurrency:
   # One group for every backfill run, so runs never overlap and each restores the cache the last one saved.
   # (Named for the first backfill's group, which runs started before this change are still in.)
+  # queue: max keeps every waiting run. By default a new waiting run cancels the one already waiting, so a
+  # scheduled run could cancel a backfill's next run and end the chain.
   group: rollcalls-${{ github.event_name == 'pull_request' && 'pr' || '2025' }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   rollcalls:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:
+      SCHEDULED_SESSION: "2027"
       SESSIONS: ${{ inputs.session || inputs.sessions || '2025' }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Pick the session
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then SESSIONS="$SCHEDULED_SESSION"; fi
           set -- $SESSIONS
           echo "SESSION=$1" >> "$GITHUB_ENV"
           shift
@@ -64,7 +82,7 @@ jobs:
           python-version: "3.12"
 
       - name: Restore the roll-call page cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: build/cache/rollcalls
           key: rollcalls-${{ env.SESSION }}-${{ github.run_id }}
@@ -75,32 +93,70 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             python harvester/rollcalls.py fetch --session "$SESSION" --limit 3
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            # Short, so a run ends before the next one is due; what's left is fetched then.
+            python harvester/rollcalls.py fetch --session "$SESSION" --max-minutes 45
           else
             python harvester/rollcalls.py fetch --session "$SESSION" --max-minutes 290
           fi
 
-      - name: Parse
+      # Saved under a key made from what it holds, so an hour with nothing new saves no new copy. Saved before
+      # the load, so a failed load doesn't lose the pages.
+      - name: Save the roll-call page cache
+        if: steps.fetch.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: build/cache/rollcalls
+          key: rollcalls-${{ env.SESSION }}-${{ hashFiles(format('build/cache/rollcalls/{0}/*.html.gz', env.SESSION), format('build/cache/rollcalls/{0}/missing.json', env.SESSION)) }}
+
+      - name: Parse (pull requests)
+        if: github.event_name == 'pull_request'
         run: python harvester/rollcalls.py parse --session "$SESSION"
 
       - name: Load and push
+        id: push
         if: github.event_name != 'pull_request'
         run: |
-          pip install --quiet gitsheets==0.8.0
+          if ! ls build/cache/rollcalls/"$SESSION"/*.html.gz > /dev/null 2>&1; then
+            echo "no roll calls for $SESSION yet"
+            exit 0
+          fi
+          pip install --quiet -r requirements.txt
           git config user.name "cpuf-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          before=$(git rev-parse HEAD)
-          python scripts/load.py build/ndjson --partitions "$SESSION" \
-            --message "palegis roll calls ${SESSION} $(date -u +%Y-%m-%dT%H:%MZ)"
-          if [ "$(git rev-parse HEAD)" != "$before" ]; then
-            for attempt in 1 2 3; do
-              git pull --rebase --quiet origin main && git push origin HEAD:main && exit 0
-              sleep 10
-            done
-            echo "could not push the roll-call commit after 3 tries" >&2
-            exit 1
-          else
-            echo "no roll-call changes"
-          fi
+          # parse writes whole bill records from the checkout, so if main moves before the push, start again
+          # from it instead of rebasing: the roll calls are added to the records that are there now.
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            rm -rf build/ndjson
+            python harvester/rollcalls.py parse --session "$SESSION"
+            # Votes can be listed before any of their bills is loaded here.
+            if [ ! -s build/ndjson/bills.ndjson ]; then
+              echo "no bills for $SESSION yet"
+              exit 0
+            fi
+            python scripts/load.py build/ndjson --partitions "$SESSION" \
+              --message "palegis roll calls ${SESSION} $(date -u +%Y-%m-%dT%H:%MZ)"
+            if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+              echo "no roll-call changes"
+              exit 0
+            fi
+            if git push --quiet origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "could not push the roll-call commit after 5 tries" >&2
+          exit 1
+
+      # A push made with GITHUB_TOKEN doesn't start other workflows, so ask for the site build directly.
+      - name: Rebuild the site
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main
 
       - name: Start the next run
         if: github.event_name == 'workflow_dispatch' && inputs.continue
