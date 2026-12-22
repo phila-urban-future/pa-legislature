@@ -114,6 +114,17 @@ NEW_ISSUES = {
     "data_centers": [r"data cent(?:er|re)s?"],
     "ai": [r"AI", r"artificial intelligence", r"deepfakes?", r"generative", r"algorithmic", r"machine learning",
            r"chatbots?", r"synthetic media"],
+    # The Right-to-Know Law is written with hyphens; "right to know" without them is usually something else.
+    # "public records" alone is mostly deeds, ballots and archives, so it is left out.
+    "open_data": [r"open data", r"public data", r"data portals?", r"Right-to-Know", r"open records?", r"data transparency",
+                  r"data[- ]sharing", r"machine[- ]readable (?:data|format|file)s?", r"searchable (?:budget )?databases?",
+                  r"publicly accessible (?:\w+ ){0,2}(?:databases?|dashboards?)"],
+    # "wiretapping and electronic surveillance" is a Title 18 chapter, so "electronic surveillance" is left out.
+    "digital_privacy": [r"(?:data|digital|consumer|online) privacy", r"consumer data", r"personal data", r"data brokers?", r"data breach\w*",
+                        r"Breach of Personal Information", r"biometrics?", r"facial recognition", r"license plate (?:readers?|recognition)",
+                        r"automated surveillance", r"mass surveillance", r"video surveillance", r"surveillance (?:cameras?|technolog\w*|pricing)",
+                        r"cell site simulators?", r"mobile tracking", r"geolocation", r"location data"],
+    "drones": [r"drones?", r"unmanned (?:aerial|aircraft)\w*", r"personal delivery devices?", r"delivery (?:robots?|drones?)"],
     "broadband": [r"broadband", r"high[- ]speed internet", r"internet access"],
     "cannabis": [r"cannabis", r"marijuana", r"adult[- ]use"],
     "covid": [r"COVID", r"coronavirus", r"SARS-CoV", r"pandemic"],

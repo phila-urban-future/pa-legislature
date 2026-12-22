@@ -75,7 +75,7 @@ Temple's topics are built to compare governments across decades, so they don't s
 
 An issue comes from **words** (patterns in `issue_rules.py`, matched against a bill's title, or a memo's title and its first 60 words) or from **Temple's subtopic** where one lines up (zoning 1402, low-income and rural housing 1404 and 1406, homelessness 1409, mass transit 1001, alternative transportation 1008). A subtopic counts when it is Temple's own code or a confident guess (score 0 or more). `basis` says which, issue by issue: `zoning_supply:words+cap`.
 
-**Flags** mark subjects that are new since Temple stopped coding in 2016 (`short_term_rentals`, `data_centers`, `ai`, `broadband`, `cannabis`, `covid`) and bills that only name a road, bridge or building after someone (`naming`, 531 bills). A naming bill does not count toward Roads & highways. A resolution that only recognizes a person, day or group gets no row.
+**Flags** mark subjects that are new since Temple stopped coding in 2016 (`short_term_rentals`, `data_centers`, `ai`, `open_data`, `digital_privacy`, `drones`, `broadband`, `cannabis`, `covid`) and bills that only name a road, bridge or building after someone (`naming`, 531 bills). A naming bill does not count toward Roads & highways. A resolution that only recognizes a person, day or group gets no row.
 
 The rules have been checked against samples of each issue, not by hand against a full list. The tests check that the files are exactly what the rules give, so a rule change must be rebuilt in the same commit.
 

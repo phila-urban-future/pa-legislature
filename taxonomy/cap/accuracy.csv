@@ -1,3 +1,4 @@
 date,test,n,topic_match,subtopic_match,share_score_0_or_more,topic_match_score_0_or_more,topic_match_score_below_0,note
 2026-12-17,"Temple 2015-16 bills, model trained on 1979-2014",5363,0.894,0.759,0.886,0.941,0.526,pass 1: bill titles and memo openings
 2026-12-18,"Temple 2015-16 bills, model trained on 1979-2014",5363,0.894,0.759,0.886,0.941,0.526,"Claude codes the bills and memos the model is unsure of (claude_labels.csv). Blind test on 300 of the 2015-16 bills: model where sure, Claude where unsure, topic 91.7%, subtopic 80.8%; model alone 90.4%, 80.8%."
+2026-12-22,"Temple 2015-16 bills, model trained on 1979-2014",5363,0.894,0.759,0.886,0.941,0.526,147 new memos labeled; model unchanged
