@@ -158,7 +158,6 @@ committee_code = 44
 date = "2015-07-21"
 kind = "committee"
 motion = "Report Bill As Committed (passed)"
-note = "No vote recorded for: Joseph Markosek."
 rc_number = 869
 tally = "32-0"
 url = "https://www.palegis.us/house/committees/roll-call-votes/vote-list/vote-summary?committeecode=44&rollcallid=869&sessYr=2015&sessInd=0"
@@ -187,6 +186,7 @@ james = "Ayes"
 kauffman = "Ayes"
 kinsey = "Ayes"
 lawrence = "Ayes"
+markosek_joseph = "Ayes"
 parker_h200 = "Ayes"
 pickett = "Ayes"
 reed = "Ayes"
@@ -210,7 +210,7 @@ role = "co"
 seq = 1
 
 [[sponsors]]
-member_id = "mcneill"
+member_id = "mcneill_daniel"
 palegis_name = "McNEILL"
 role = "co"
 seq = 2

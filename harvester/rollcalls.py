@@ -425,6 +425,29 @@ class Members:
         return mid
 
 
+OVERRIDES = os.path.join(ROOT, "harvester", "rollcall_overrides.csv")
+
+
+def overrides(session: str, path: str = OVERRIDES) -> dict[tuple[str, str], tuple[str, str]]:
+    """(chamber, bio ID palegis lists) -> (first date it is wrong, bio ID of the member who held the seat)."""
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {(r["chamber"], r["listed_palegis_bio_id"]): (r["from_date"], r["actual_palegis_bio_id"])
+                for r in csv.DictReader(fh) if r["session_year"] == session}
+
+
+def correct(voters: list[dict], chamber: str, date: str | None, fixes: dict, members: Members) -> int:
+    """Give a vote palegis lists under a former member to whoever held the seat, per rollcall_overrides.csv.
+    Skipped when the page lists that person too. Returns how many votes changed hands."""
+    listed = {v["bio_id"] for v in voters}
+    n = 0
+    for v in voters:
+        since, actual = fixes.get((chamber, v["bio_id"]), (None, None))
+        if since and date and date >= since and actual not in listed:
+            v["bio_id"], v["name"] = actual, members.recs[members.by_bio[actual]]["full_name"]
+            n += 1
+    return n
+
+
 def bill_records(session: str) -> dict[str, dict]:
     out = {}
     for f in glob.glob(os.path.join(ROOT, "bills", session, "*.toml")):
@@ -469,6 +492,7 @@ def save_master(rows: list[dict], path: str = MASTER_FILE) -> int:
 def parse(args):
     d = cache_dir(args.session)
     members = Members(args.session)
+    fixes = overrides(args.session)
     bills = bill_records(args.session)
     harvested = collections.defaultdict(list)
     stats = collections.Counter()
@@ -497,6 +521,9 @@ def parse(args):
         if not got["bill"] or got["bill"] not in bills:
             stats[f"{kind}: not on a bill in the sheet"] += 1
             continue
+        moved = correct(got["voters"], chamber, got["rc"].get("date"), fixes, members)
+        if moved:
+            stats[f"{kind}: vote moved by rollcall_overrides.csv"] += moved
         votes, blank = {}, []
         for v in got["voters"]:
             if v["vote"] not in VOTE:

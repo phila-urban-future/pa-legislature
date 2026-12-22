@@ -2,7 +2,7 @@ bill_id = "hb420"
 chamber = "house"
 outcome = "died"
 palegis_id = "20150HB0420"
-prime_sponsor = "kirkland"
+prime_sponsor = "kirkland_thaddeus"
 session_year = "2015"
 status = "Referred to JUDICIARY, Feb. 9, 2015 [House]"
 title = "An Act amending Title 18 (Crimes and Offenses) of the Pennsylvania Consolidated Statutes, in wiretapping and electronic surveillance, providing for law enforcement use of cameras worn on the body."
@@ -23,7 +23,7 @@ pn = "0455"
 seq = 1
 
 [[sponsors]]
-member_id = "kirkland"
+member_id = "kirkland_thaddeus"
 palegis_name = "KIRKLAND"
 role = "prime"
 seq = 0
@@ -89,7 +89,7 @@ role = "co"
 seq = 10
 
 [[sponsors]]
-member_id = "mcneill"
+member_id = "mcneill_daniel"
 palegis_name = "McNEILL"
 role = "co"
 seq = 11

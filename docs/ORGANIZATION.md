@@ -79,9 +79,15 @@ The harvester history is on the `import-harvester` branch, PR #1.
 - palegis prints sponsors as surnames (`WATRO`, `M. MACKENZIE`) with party,
   chamber and district. Roll calls print full names. Resolve both to a
   `member_id`, in this order:
-  1. palegis bio ID;
-  2. chamber and district, if the surname agrees;
-  3. chamber and surname.
+  1. who held that seat in that session, if the surname agrees and no bio ID
+     disagrees;
+  2. palegis bio ID;
+  3. chamber and district, if the surname agrees;
+  4. chamber and surname.
+- **A surname and a district don't identify a person across sessions.** A seat can
+  pass from parent to child or between spouses. If a match rests on a surname alone
+  in a session where nothing shows the person served, `import_palegis.py` stops.
+  Pass that session's official roster (`harvester/roster.py`) with `--seated`.
 - Keep the printed name next to the ID, as Philly keeps `legistar_name`.
   Here the field is `palegis_name`.
 - `member_id` is the surname, lowercased. When two legislators share a
