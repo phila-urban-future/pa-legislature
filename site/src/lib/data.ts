@@ -28,6 +28,8 @@ export interface Bill {
   outcome: "passed" | "vetoed" | "died" | "pending"; act_number?: number; url: string;
   cosponsorship_memo_url?: string; cosponsorship_memo_title?: string;
   prime_sponsor?: string; sponsors?: Sponsor[];
+  /** Eastern date the scheduled refresh first saw the bill; absent on bills loaded before it. */
+  first_seen?: string;
   printers_numbers?: { seq: number; pn: string; pdf_url?: string }[];
   actions?: Action[];
   amendments?: { number: string; chamber?: Chamber; date?: string; amends_pn?: string; url?: string }[];

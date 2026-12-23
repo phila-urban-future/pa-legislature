@@ -27,11 +27,12 @@ export interface IssueEvent {
   /** 1 routine … 5 big. */
   weight: number;
 }
-const WEIGHT: Record<EventKind, number> = { memo: 1, introduced: 1, out_of_committee: 2, passed_chamber: 3, signed: 5 };
+export const WEIGHT: Record<EventKind, number> = { memo: 1, introduced: 1, out_of_committee: 2, passed_chamber: 3, signed: 5 };
 
 const SIGNED = /^Approved by the Governor/i;
 
-function billEvents(b: Bill, topics: string[]): IssueEvent[] {
+/** One bill's events. The wide feed (follow.ts) builds on these, so an event has the same id in both files. */
+export function billEvents(b: Bill, topics: string[]): IssueEvent[] {
   const prime = b.prime_sponsor;
   const term = prime ? termFor(getStore().members.get(prime), b.session_year, b.chamber) : undefined;
   const places = term?.district ? [`pa-${term.chamber}-${term.district}`] : [];
