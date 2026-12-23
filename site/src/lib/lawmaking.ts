@@ -8,6 +8,8 @@
 //     ceremonial bills; there is no "substantive and significant" tier here);
 //   - four stages, not five: introduced, reported from committee, passed its chamber,
 //     became law (the record doesn't separate action in committee from reporting out).
+//   - budget bills (yearly appropriations, state-related universities, the capital budget) are left out:
+//     the Appropriations chairs sponsor them because of the job. scoreAll and rankAll count them.
 // For each stage, a member's weighted count is divided by the chamber's total; the
 // average of those shares, times the number of members seated in the chamber, is the
 // score. The chamber average is 1.0 by construction.
@@ -26,12 +28,18 @@ export interface SessionStats {
   reached: number[];      // bills reaching each stage
   score: number | null;   // lawmaking score, chamber average 1.0
   rank: number | null;    // 1 = highest in the chamber
+  budget: number;         // of `bills`, how many are budget bills
+  scoreAll: number | null; // the score and rank if budget bills counted too
+  rankAll: number | null;
   of: number;             // members ranked in the chamber
   partyRank: number | null;
   partyOf: number;
   median: number[];       // chamber's median member, bills reaching each stage
 }
 
+/** Budget bills: yearly appropriations and supplements to them, funding for state-related universities, and the capital budget. */
+export const isBudget = (b: Bill) => /^An Act (?:making (?:an )?appropriations?\b|to provide (?:appropriations|from the General Fund)\b|providing for (?:funding for|the capital budget))/i.test(b.title)
+  || /^A Supplement to the act of\b.*\bappropriation/is.test(b.title);
 const weight = (b: Bill) => (areaOf(b)?.area_id === "ceremonial" ? 1 : 5);
 function reachedStages(b: Bill): boolean[] {
   const s = stageOf(b);
@@ -72,14 +80,17 @@ export function lawmaking(): Map<string, SessionStats> {
     const [session, chamber] = key.split("/") as [string, Chamber];
     const rows = people.map(({ m, party }) => {
       const own = primeBills.get(`${m.member_id}/${session}/${chamber}`) ?? [];
-      const reached = [0, 0, 0, 0], weighted = [0, 0, 0, 0];
-      for (const b of own) reachedStages(b).forEach((ok, i) => { if (ok) { reached[i]++; weighted[i] += weight(b); } });
-      return { m, party, own, reached, weighted, res: primeRes.get(`${m.member_id}/${session}/${chamber}`) ?? 0 };
+      const reached = [0, 0, 0, 0], weighted = [0, 0, 0, 0], weightedAll = [0, 0, 0, 0];
+      for (const b of own) reachedStages(b).forEach((ok, i) => { if (ok) { reached[i]++; weightedAll[i] += weight(b); if (!isBudget(b)) weighted[i] += weight(b); } });
+      return { m, party, own, reached, weighted, weightedAll, budget: own.filter(isBudget).length, res: primeRes.get(`${m.member_id}/${session}/${chamber}`) ?? 0 };
     });
-    const totals = [0, 1, 2, 3].map((i) => rows.reduce((s, r) => s + r.weighted[i], 0));
-    const used = totals.map((t, i) => (t > 0 ? i : -1)).filter((i) => i >= 0);
-    const scored = sessionsWithBills.has(session) && used.length > 0;
-    const scores = rows.map((r) => (scored ? (used.reduce((s, i) => s + r.weighted[i] / totals[i], 0) / used.length) * rows.length : null));
+    const score = (counts: number[][]) => {
+      const totals = [0, 1, 2, 3].map((i) => counts.reduce((s, c) => s + c[i], 0));
+      const used = totals.map((t, i) => (t > 0 ? i : -1)).filter((i) => i >= 0);
+      return counts.map((c) => (sessionsWithBills.has(session) && used.length ? (used.reduce((s, i) => s + c[i] / totals[i], 0) / used.length) * rows.length : null));
+    };
+    const scores = score(rows.map((r) => r.weighted)), scoresAll = score(rows.map((r) => r.weightedAll));
+    const scored = scores[0] !== null;
     const order = rows.map((r, i) => ({ i, s: scores[i] ?? -1, party: r.party })).sort((a, b) => b.s - a.s);
     const med = [0, 1, 2, 3].map((i) => median(rows.map((r) => r.reached[i])));
     rows.forEach((r, i) => {
@@ -87,6 +98,8 @@ export function lawmaking(): Map<string, SessionStats> {
       cache!.set(`${r.m.member_id}/${session}/${chamber}`, {
         session, chamber, party: r.party, bills: r.own, resolutions: r.res, reached: r.reached,
         score: scores[i] === null ? null : Math.round(scores[i]! * 100) / 100,
+        budget: r.budget, scoreAll: scoresAll[i] === null ? null : Math.round(scoresAll[i]! * 100) / 100,
+        rankAll: scored ? 1 + scoresAll.filter((s) => s! > scoresAll[i]!).length : null,
         rank: scored ? order.findIndex((o) => o.i === i) + 1 : null, of: rows.length,
         partyRank: scored ? samePartyOrder.findIndex((o) => o.i === i) + 1 : null, partyOf: samePartyOrder.length,
         median: med,
