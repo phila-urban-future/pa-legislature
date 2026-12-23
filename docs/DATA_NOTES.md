@@ -55,6 +55,11 @@ Caveats that travel with the data. Read these before drawing conclusions.
 
   The importer matches a name to whoever held the seat in that
   session, and stops if nothing shows who did.
+- **Every sponsor has a term** in the bill's session and chamber. `scripts/check_terms.py`, run by `scripts/check.sh`,
+  fails if one doesn't. The harvester drops the votes of a member with no term, and rankings leave the member out.
+- **Jordan and Keith Harris, 2023-24.** Until 2026-12-22 neither had a 2023 term, so 2,417 of Jordan Harris's votes
+  and 178 of Keith Harris's were missing. They were restored from the difference between each roll call's stored
+  tally and its stored votes. 38 of those roll calls were compared with palegis's pages and all matched.
 
 ## Bills
 

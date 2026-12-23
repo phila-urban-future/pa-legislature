@@ -8,7 +8,8 @@
 # plan_load.py, and round-trips each partition through `upsert --dry-run`. A
 # dry run over a large sheet in one batch is slow and memory-hungry enough to
 # kill a CI runner; a year at a time is not. plan_load.py also confirms the
-# export has no record a reload would delete.
+# export has no record a reload would delete. check_terms.py checks across sheets
+# that every sponsor has a term in the bill's session and chamber.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
@@ -26,6 +27,7 @@ done
 python3 scripts/plan_load.py "$work/ndjson" "$work/plan" > /dev/null
 
 fail=0
+python3 scripts/check_terms.py "$work/ndjson" || fail=1
 for sheet in $sheets; do
   if [ -s "$work/plan/$sheet.delete" ]; then
     echo "::error::$sheet: export is missing records that are committed"

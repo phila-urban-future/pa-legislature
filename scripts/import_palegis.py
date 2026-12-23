@@ -159,6 +159,7 @@ class Members:
         self.holders = defaultdict(list)  # (chamber, session) -> [holder of a seat then: see add_holder]
         self.checked = sponsor_names()
         self.by_surname = {}  # (member_id, chamber, session, district) -> printed name, for surname-only matches
+        self.sheet = {}      # member_id -> the whole committed record
         for f in sorted(Path(roster_dir).glob("*/*.toml")):
             r = tomllib.loads(f.read_text())
             m = re.search(r"/bio/(\d+)/", r.get("palegis_bio_url", ""))
@@ -188,6 +189,7 @@ class Members:
             for t in c.get("terms", []):
                 self.add_holder(t["chamber"], t["session_year"], t.get("district"), c["member_id"], bio,
                                 [c["full_name"], *c.get("palegis_names", [])], c)
+            self.sheet[c["member_id"]] = c
             if c.get("note"):
                 first, last = name_parts((c.get("palegis_names") or [c["full_name"]])[0])
                 self.committed.append({"member_id": c["member_id"], "full_name": c["full_name"], "last": last,
@@ -353,13 +355,17 @@ class Members:
         return out
 
     def records(self):
+        """One record per person met in this import. A load replaces a member's whole record, so terms and printed
+        names already committed are carried over: an import of some sessions must not erase a member's others."""
         for mid, rec in sorted(self.people.items()):
             p = rec["person"]
+            old = self.sheet.get(mid, {})
+            terms = {(t["chamber"], t["session_year"]): t for t in old.get("terms", [])} | rec["terms"]
             out = {"member_id": mid, "full_name": p["full_name"],
-                   "palegis_names": sorted(rec["palegis_names"]),
-                   "terms": sorted(rec["terms"].values(), key=lambda t: (t["session_year"], t["chamber"]))}
-            if p.get("bio_id"):
-                out["palegis_bio_id"] = p["bio_id"]
+                   "palegis_names": sorted(rec["palegis_names"] | set(old.get("palegis_names", []))),
+                   "terms": sorted(terms.values(), key=lambda t: (t["session_year"], t["chamber"]))}
+            if p.get("bio_id") or old.get("palegis_bio_id"):
+                out["palegis_bio_id"] = p.get("bio_id") or old["palegis_bio_id"]
             if p.get("note"):
                 out["note"] = p["note"]
             yield mid, out
