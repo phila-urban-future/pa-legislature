@@ -24,7 +24,13 @@ const memoRows = all.filter((m) => m.session_year === memoSession).flatMap((m) =
   return [{ c: m.chamber, t: capMemo(m.memo_id)?.major ?? "", k: keys }];
 });
 const years = [...sessions, ...(memoSession ? [memoSession] : [])];
-const payload = { base, rows, people, sessions, years, labels: years.map(sessionLabel), topics, memoRows, memoPeople };
+// Everyone who served in the sessions covered, for the legislator picker.
+const roster = [...members.values()].flatMap((m) => {
+  const party: Record<string, string> = {};
+  for (const t of [...m.terms].sort((x, y) => x.session_year.localeCompare(y.session_year))) if (sessions.includes(t.session_year) && t.party) party[t.chamber] = t.party;
+  return Object.keys(party).length ? [{ id: m.member_id, name: m.full_name, party }] : [];
+}).sort((a, b) => a.name.split(" ").pop()!.localeCompare(b.name.split(" ").pop()!));
+const payload = { base, roster, rows, people, sessions, years, labels: years.map(sessionLabel), topics, memoRows, memoPeople };
 ---
 <Layout title="Partners" description="Which Pennsylvania legislators work together: joint memos and co-sponsored bills, by issue and by years.">
   <h1>Partners</h1>
@@ -32,6 +38,8 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
   <form class="filters" id="f" onsubmit="return false">
     <label class="small">From <select name="from">{years.map((s, i) => <option value={i} selected={i === 0}>{sessionLabel(s)}</option>)}</select></label>
     <label class="small">to <select name="to">{years.map((s, i) => <option value={i} selected={i === years.length - 1}>{sessionLabel(s)}</option>)}</select></label>
+    <label class="small">Rank by <select name="rank"><option value="">Stands out (durable)</option><option value="most">Most bills together</option></select></label>
+    <select name="who" aria-label="Legislator"><option value="">All legislators</option></select>
     <select name="topic" aria-label="Issue"><option value="">All issues</option>{topics.map((t) => <option value={t.code}>{t.name}</option>)}</select>
     <select name="mix" aria-label="Parties"><option value="DR">Across the aisle</option><option value="DD">Democrats</option><option value="RR">Republicans</option></select>
     <select name="chamber" aria-label="Chamber"><option value="house">House</option><option value="senate">Senate</option></select>
@@ -39,18 +47,22 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
   </form>
 
   <section id="bills">
+    <div id="gwrap">
     <h2>Who builds partnerships on which issue</h2>
     <p class="small muted" id="gnote">Loading…</p>
     <div class="bgrid-wrap"><table class="bgrid" id="grid"></table></div>
     <CapCredit />
+    </div>
     <h2 id="plist">Bill partners</h2>
     <p class="small muted" id="sum" aria-live="polite"></p>
-    <p class="small dkey"><span><i class="sx sx--up"></i> <span id="kup"></span></span> <span><i class="sx sx--in"></i> <span id="kin"></span></span> <span><i class="sx sx--out"></i> Not both serving or sponsoring</span> <span class="muted">One mark per session, oldest first.</span></p>
+    <p class="small dkey" id="dkey"><span><i class="sx sx--up"></i> <span id="kup"></span></span> <span><i class="sx sx--in"></i> <span id="kin"></span></span> <span><i class="sx sx--out"></i> Not both serving or sponsoring</span> <span class="muted">One mark per session, oldest first.</span></p>
     <div id="list"></div>
     <p><button type="button" class="reset" id="more" hidden></button></p>
+    <div id="bwrap">
     <h2 id="bridges">Bridge builders</h2>
     <p class="small muted" id="bnote"></p>
     <ol id="blist"></ol>
+    </div>
     <p class="small muted"><a href={`${base}/bills/partners.csv`} download>Download every durable pair (CSV)</a></p>
   </section>
 
@@ -63,6 +75,7 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
 
   <details class="small" id="how">
     <summary>How this is counted</summary>
+    <p><b>Most bills together</b> is a plain count: the bills both sponsored in the years chosen. It favors busy sponsors and members of the same party. <b>Stands out</b> corrects for both:</p>
     <p>Two members of the same party share far more bills than a Democrat and a Republican do, so each pair is measured against pairs of the same party mix in the same chamber and session, allowing for how many bills each sponsors. A session counts when the pair shared at least 5 bills and at least twice the typical number. A pair is durable with 3 such sessions, or 2 out of 2. On a single issue, where counts are smaller, sessions are pooled: at least 4 shared bills, at least twice typical, spread over 3 sessions or 2 of 2. With only one session selected the test is looser: that session alone. Resolutions are left out.</p>
     <p>Joint memos are co-sponsorship memos the two members circulated together.</p>
   </details>
@@ -94,7 +107,44 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
       if (sel.length) bills(v, sel, sel.length === 1 ? D.labels[from] : `${D.labels[from]} to ${D.labels[from + sel.length - 1]}`);
       if (!$("memos").hidden) memos(v);
     };
+    // The legislator picker lists whoever is in the loaded data.
+    const names = (c) => {
+      const cur = f.who.value;
+      f.who.innerHTML = `<option value="">All legislators</option>` + D.roster.filter((m) => m.party[c]).map((m) => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.party[c])})</option>`).join("");
+      f.who.value = D.roster.some((m) => m.id === cur && m.party[c]) ? cur : "";
+    };
+    const most = {};
+    const plain = (v, sel, span) => {
+      const key = `${v.chamber}-${v.mix}-${v.topic || "all"}`, d = most[key];
+      if (!d) {
+        $("list").innerHTML = ""; $("sum").textContent = "Loading…"; $("more").hidden = true;
+        if (d === undefined) { most[key] = null;
+          fetch(`${D.base}/partners/most/${key}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then((x) => { most[key] = x; draw(); })
+            .catch(() => { delete most[key]; $("sum").textContent = "Couldn’t load that view. Reload to try again."; }); }
+        return;
+      }
+      const who = f.who.value, idx = sel.map((s) => D.sessions.indexOf(s));
+      const list = d.rows.filter((r) => (!v.now || r[2]) && (!who || d.ids[r[0]] === who || d.ids[r[1]] === who))
+        .map((r) => ({ a: d.ids[r[0]], b: d.ids[r[1]], x: idx.map((i) => r[3 + i]) }))
+        .map((p) => ({ ...p, o: p.x.reduce((n, k) => n + Math.max(0, k), 0) }))
+        .filter((p) => p.o > 0).sort((x, y) => y.o - x.o);
+      const tname = v.topic ? ` on ${D.topics.find((t) => t.code === v.topic).name.toLowerCase()}` : "";
+      $("sum").textContent = `${list.length.toLocaleString()} pairs with a bill together${tname}, ${span}. Most first. Darker marks are sessions with more shared bills.`;
+      const max = Math.max(1, ...list.flatMap((p) => p.x));
+      $("list").innerHTML = list.slice(0, all ? list.length : 20).map((p) => {
+        const a = d.people[p.a], b = d.people[p.b];
+        const strip = p.x.map((k, i) => k < 0 ? `<i class="sx sx--out" title="${sel[i]}: not both sponsoring"></i>` : k === 0 ? `<i class="sx sx--in" title="${sel[i]}: no bills together"></i>` : `<i class="sx" style="background:rgba(106,26,73,${(0.25 + 0.75 * k / max).toFixed(2)})" title="${sel[i]}: ${k} bills together"></i>`).join("");
+        return `<div class="dur__row"><span class="dur__who">${link(p.a, a.name, a.party[v.chamber] ?? "")} + ${link(p.b, b.name, b.party[v.chamber] ?? "")}</span><span class="dur__strip">${strip}</span><span class="small"><b>${p.o.toLocaleString()}</b> bill${p.o === 1 ? "" : "s"} together</span></div>`;
+      }).join("") || `<p class="muted">No pairs match.</p>`;
+      $("more").hidden = list.length <= 20; $("more").textContent = all ? "Show fewer" : `Show all ${list.length.toLocaleString()}`;
+    };
     const bills = (v, sel, span) => {
+      const byCount = v.rank === "most";
+      for (const id of ["gwrap", "bwrap", "dkey"]) $(id).hidden = byCount;
+      $("plist").textContent = byCount ? "Most bills together" : "Bill partners";
+      if (byCount) return plain(v, sel, span);
+      names(v.chamber);
       const single = sel.length === 1, word = single ? "partners that session" : "durable partners";
       const tname = v.topic ? D.topics.find((t) => t.code === v.topic).name : "";
       // the grid
@@ -132,13 +182,14 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
       const set = v.topic ? T?.[v.topic] : D;
       if (!set) return;
       let list = pick(set, v, sel, v.topic);
+      focus = focus || f.who.value;
       if (focus) list = list.filter((p) => p.r.a === focus || p.r.b === focus);
-      $("sum").textContent = `${list.length.toLocaleString()} ${word}${tname ? ` on ${tname.toLowerCase()}` : ""}, ${span}.${focus ? " Showing one member; change any filter to clear." : ""}`;
+      $("sum").textContent = `${list.length.toLocaleString()} ${word}${tname ? ` on ${tname.toLowerCase()}` : ""}, ${span}.${focus ? " Showing one member." : ""}`;
       $("list").innerHTML = list.slice(0, all ? list.length : 20).map(({ r, o, up, sv }) => {
         const a = set.people[r.a], b = set.people[r.b];
         const strip = sel.map((s) => { const x = r.s[s]; return `<i class="sx ${!x ? "sx--out" : x[2] ? "sx--up" : "sx--in"}" title="${s}: ${x ? `${x[0]} bills together, typical about ${Math.round(x[1] * 10) / 10}` : "not both serving"}"></i>`; }).join("");
         return `<div class="dur__row"><span class="dur__who">${link(r.a, a.name, a.party[r.c] ?? "")} + ${link(r.b, b.name, b.party[r.c] ?? "")}</span><span class="dur__strip">${strip}</span><span class="small"><b>${o}</b> bills together</span></div>`;
-      }).join("") || `<p class="muted">No pairs match.</p>`;
+      }).join("") || `<p class="muted">No pairs stand out here. “Most bills together”, under Rank by, shows who they do work with.</p>`;
       $("more").hidden = list.length <= 20; $("more").textContent = all ? "Show fewer" : `Show all ${list.length.toLocaleString()}`;
     };
     const memos = (v) => {
@@ -170,13 +221,14 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
     };
     f.addEventListener("change", (e) => {
       all = false; focus = null;
+      if (e.target.name === "mix" || e.target.name === "chamber") f.who.value = "";
       const u = new URL(location.href);
       if (f.topic.value) u.searchParams.set("topic", f.topic.value); else u.searchParams.delete("topic");
       history.replaceState(null, "", u);
       if (e.target.name === "mix" || e.target.name === "chamber") load(); else draw();
     });
     $("more").addEventListener("click", () => { all = !all; draw(); });
-    $("grid").addEventListener("click", (e) => { const b = e.target.closest("button[data-m]"); if (!b) return; f.topic.value = b.dataset.t; focus = b.dataset.m; draw(); $("plist").scrollIntoView({ behavior: "smooth" }); });
+    $("grid").addEventListener("click", (e) => { const b = e.target.closest("button[data-m]"); if (!b) return; f.topic.value = b.dataset.t; f.who.value = ""; focus = b.dataset.m; draw(); $("plist").scrollIntoView({ behavior: "smooth" }); });
     const start = new URLSearchParams(location.search).get("topic");
     if (start && D.topics.some((t) => t.code === start)) f.topic.value = start;
     load();

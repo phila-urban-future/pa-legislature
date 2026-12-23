@@ -174,3 +174,9 @@ export function candidatePairs(major?: string) {
   const spread = (p: Tally) => !!major && p.o >= TOPIC_MIN && p.sessions.filter(anyShared).length >= 2;
   return finish(tally(keep), (p) => p.sessions.some(counts) || spread(p), major ? anyShared : counts);
 }
+
+/** Every pair with at least one bill together, for the "most bills together" view: raw counts, no bar to clear. */
+export function sharingPairs(major?: string) {
+  const keep = major ? (b: Bill) => capBill(b.session_year, b.bill_id)?.major === major : () => true;
+  return finish(tally(keep), (p) => p.o > 0, (x) => x.o > 0);
+}
