@@ -1,0 +1,17 @@
+bills = ["hb1873"]
+chamber = "house"
+date = "2025-10-06"
+description = "Public hearing on House Bill 1873 (McNeill)."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "5031"
+meeting_key = "2025-10-06-house-48"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1873, Reasonable Independence for Children."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5031"
+
+[[committees]]
+chamber = "house"
+code = 48

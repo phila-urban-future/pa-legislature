@@ -1,0 +1,16 @@
+bills = ["hb1077", "hb2265", "hr404", "hr405", "hr414", "hr428", "hr430", "hr432", "hr435", "hr443", "hr447", "hr458"]
+chamber = "house"
+date = "2026-03-25"
+description = "Voting meeting on HB 1077 , HB 2265 , HR 404 , HR 405 , HR 414 , HR 428 , HR 430 , HR 432 , HR 435 , HR 443 , HR 447 , HR 458 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5420"
+meeting_key = "2026-03-25-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5420"
+
+[[committees]]
+chamber = "house"
+code = 55

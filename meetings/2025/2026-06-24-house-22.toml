@@ -1,0 +1,16 @@
+bills = ["hb2226", "hb2652", "hb2653", "sb1210"]
+chamber = "house"
+date = "2026-06-24"
+description = "Voting meeting on HB 2226 , HB 2652 , HB 2653 , SB 1210 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5678"
+meeting_key = "2026-06-24-house-22"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5678"
+
+[[committees]]
+chamber = "house"
+code = 22

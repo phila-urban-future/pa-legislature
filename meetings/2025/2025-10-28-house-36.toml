@@ -1,0 +1,16 @@
+bills = ["hb468", "hb1113", "hb1304", "hb1417", "hr153", "hr162", "hr342", "hr347", "hr348"]
+chamber = "house"
+date = "2025-10-28"
+description = "Voting meeting on HB 468 , HB 1113 , HB 1304 , HB 1417 , HR 153 , HR 162 , HR 342 , HR 347 , HR 348 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5090"
+meeting_key = "2025-10-28-house-36"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5090"
+
+[[committees]]
+chamber = "house"
+code = 36

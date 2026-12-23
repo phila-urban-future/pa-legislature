@@ -1,0 +1,16 @@
+bills = ["hb1741", "hb1768", "hb2034", "hr327"]
+chamber = "house"
+date = "2025-11-17"
+description = "Voting meeting on HB 1741 , HB 1768 , HB 2034 , HR 327 ."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5141"
+meeting_key = "2025-11-17-house-2"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5141"
+
+[[committees]]
+chamber = "house"
+code = 2

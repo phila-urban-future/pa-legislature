@@ -1,0 +1,16 @@
+bills = ["hr356", "sb533"]
+chamber = "house"
+date = "2025-11-18"
+description = "Voting meeting on HR 356 , SB 533 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5135"
+meeting_key = "2025-11-18-house-18"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5135"
+
+[[committees]]
+chamber = "house"
+code = 18

@@ -1,0 +1,16 @@
+bills = ["hr7", "hr209"]
+chamber = "house"
+date = "2025-05-12"
+description = "Voting meeting on HR 7 , HR 209 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4625"
+meeting_key = "2025-05-12-house-32"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4625"
+
+[[committees]]
+chamber = "house"
+code = 32

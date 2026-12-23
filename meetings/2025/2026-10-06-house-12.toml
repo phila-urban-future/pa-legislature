@@ -1,0 +1,16 @@
+bills = ["hb2785", "hb2786", "hb2787", "hb2788", "hr138"]
+chamber = "house"
+date = "2026-10-06"
+description = "Voting meeting on HB 2785 , HB 2786 , HB 2787 , HB 2788 , HR 138 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5829"
+meeting_key = "2026-10-06-house-12"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5829"
+
+[[committees]]
+chamber = "house"
+code = 12

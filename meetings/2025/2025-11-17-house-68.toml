@@ -1,0 +1,17 @@
+bills = ["hb634"]
+chamber = "house"
+date = "2025-11-17"
+description = "Public hearing on HB 634 ."
+kind = "hearing"
+location = "Room 515, Irvis Office"
+meeting_id = "5121"
+meeting_key = "2025-11-17-house-68"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 634, panic alarms in schools."
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5121"
+
+[[committees]]
+chamber = "house"
+code = 68

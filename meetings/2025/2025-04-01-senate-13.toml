@@ -1,0 +1,16 @@
+bills = ["sb101", "sb113", "sb176"]
+chamber = "senate"
+date = "2025-04-01"
+description = "(to consider Senate Bills No. 101 , 113 and 176 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "4491"
+meeting_key = "2025-04-01-senate-13"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4491"
+
+[[committees]]
+chamber = "senate"
+code = 13

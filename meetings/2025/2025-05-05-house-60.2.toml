@@ -1,0 +1,16 @@
+bills = ["hb282", "hb605", "hb1042", "hb1098", "sb475", "hr214"]
+chamber = "house"
+date = "2025-05-05"
+description = "Voting meeting on HB 282 , HB 605 , HB 1042 , HB 1098 , SB 475 , HR 214 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "4572"
+meeting_key = "2025-05-05-house-60.2"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4572"
+
+[[committees]]
+chamber = "house"
+code = 60

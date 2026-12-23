@@ -1,0 +1,16 @@
+bills = ["hb501", "hb589", "sb349"]
+chamber = "house"
+date = "2025-06-02"
+description = "Voting meeting on HB 501 , HB 589 , SB 349 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "4667"
+meeting_key = "2025-06-02-house-70"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4667"
+
+[[committees]]
+chamber = "house"
+code = 70

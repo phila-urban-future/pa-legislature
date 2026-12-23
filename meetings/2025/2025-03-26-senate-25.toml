@@ -1,0 +1,16 @@
+bills = ["sb207", "sb211", "sb473"]
+chamber = "senate"
+date = "2025-03-26"
+description = "(to consider Senate Bills No. 207 , 211 and 473 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "4483"
+meeting_key = "2025-03-26-senate-25"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4483"
+
+[[committees]]
+chamber = "senate"
+code = 25

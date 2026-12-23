@@ -1,0 +1,17 @@
+bills = ["hb2340"]
+chamber = "house"
+date = "2026-04-16"
+description = "Public hearing on HB 2340 and any other business that comes before the committee.."
+kind = "hearing"
+location = "Sherman Street Beer Company, 1825 E Tremont St, Allentown, PA 18109"
+meeting_id = "5474"
+meeting_key = "2026-04-16-house-16"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 2340, the Malt Beverage Tax Credit Program."
+time = "1:00 PM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5474"
+
+[[committees]]
+chamber = "house"
+code = 16

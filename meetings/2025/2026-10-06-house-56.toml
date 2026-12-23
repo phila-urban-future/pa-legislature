@@ -1,0 +1,16 @@
+bills = ["hb1939", "hr627"]
+chamber = "house"
+date = "2026-10-06"
+description = "Voting meeting on HB 1939 , HR 627 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "5824"
+meeting_key = "2026-10-06-house-56"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5824"
+
+[[committees]]
+chamber = "house"
+code = 56

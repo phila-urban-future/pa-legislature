@@ -1,0 +1,16 @@
+bills = ["sb803", "sb1277", "sb1278", "sb1279", "sb1281"]
+chamber = "senate"
+date = "2026-05-06"
+description = "(to consider Senate Bills No. 803 , 1277 , 1278 , 1279 and 1281 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "5560"
+meeting_key = "2026-05-06-senate-35"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5560"
+
+[[committees]]
+chamber = "senate"
+code = 35

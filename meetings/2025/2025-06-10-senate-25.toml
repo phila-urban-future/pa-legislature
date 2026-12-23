@@ -1,0 +1,16 @@
+bills = ["sb527", "hb416"]
+chamber = "senate"
+date = "2025-06-10"
+description = "(meeting to consider Senate Bill No. 527 ; and House Bill No. 416 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "4712"
+meeting_key = "2025-06-10-senate-25"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4712"
+
+[[committees]]
+chamber = "senate"
+code = 25

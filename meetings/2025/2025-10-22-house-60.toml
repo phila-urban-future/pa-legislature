@@ -1,0 +1,16 @@
+bills = ["hb670", "hb1640", "hb1641", "hb1643", "hb1957", "hb2005"]
+chamber = "house"
+date = "2025-10-22"
+description = "Voting meeting on HB 670 , HB 1640 , HB 1641 , HB 1643 , HB 1957 , HB 2005 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5060"
+meeting_key = "2025-10-22-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5060"
+
+[[committees]]
+chamber = "house"
+code = 60

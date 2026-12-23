@@ -1,0 +1,16 @@
+bills = ["hb973", "hb2320", "hb2361", "hr136", "hr368"]
+chamber = "house"
+date = "2026-04-29"
+description = "Voting meeting on HB 973 , HB 2320 , HB 2361 , HR 136 , HR 368 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "5525"
+meeting_key = "2026-04-29-house-30"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5525"
+
+[[committees]]
+chamber = "house"
+code = 30

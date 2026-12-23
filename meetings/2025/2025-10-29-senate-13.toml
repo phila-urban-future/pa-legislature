@@ -1,0 +1,16 @@
+bills = ["sb743", "hb274"]
+chamber = "senate"
+date = "2025-10-29"
+description = "(to consider Senate Bill No. 743 ; House Bill No. 274 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "5116"
+meeting_key = "2025-10-29-senate-13"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5116"
+
+[[committees]]
+chamber = "senate"
+code = 13

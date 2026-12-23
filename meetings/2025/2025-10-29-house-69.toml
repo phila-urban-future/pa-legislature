@@ -1,0 +1,17 @@
+bills = ["hb1539"]
+chamber = "house"
+date = "2025-10-29"
+description = "Public hearing on HB 1539 ."
+kind = "hearing"
+location = "Room B31, Main Capitol"
+meeting_id = "5073"
+meeting_key = "2025-10-29-house-69"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1539, transitioning to electric school buses."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5073"
+
+[[committees]]
+chamber = "house"
+code = 69

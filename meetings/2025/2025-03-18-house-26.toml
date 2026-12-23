@@ -1,0 +1,16 @@
+bills = ["hb200", "hb265"]
+chamber = "house"
+date = "2025-03-18"
+description = "Voting meeting on HB 200 , HB 265 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4413"
+meeting_key = "2025-03-18-house-26"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4413"
+
+[[committees]]
+chamber = "house"
+code = 26

@@ -1,0 +1,16 @@
+bills = ["hb211", "hb261", "hb1103"]
+chamber = "senate"
+date = "2025-06-24"
+description = "(to consider House Bills No. 211 , 261 and 1103 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "4754"
+meeting_key = "2025-06-24-senate-37"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4754"
+
+[[committees]]
+chamber = "senate"
+code = 37

@@ -1,0 +1,16 @@
+bills = ["sb599", "sb857", "sb1088", "sb1150", "sb1183"]
+chamber = "senate"
+date = "2026-06-02"
+description = "(to consider Senate Bills No. 599 , 857 , 1088 , 1150 and 1183 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (Live Streamed)"
+meeting_id = "5600"
+meeting_key = "2026-06-02-senate-41"
+session_year = "2025"
+status = "scheduled"
+time = "12:00 PM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5600"
+
+[[committees]]
+chamber = "senate"
+code = 41

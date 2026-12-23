@@ -1,0 +1,16 @@
+bills = ["hb80", "hb482", "sb115"]
+chamber = "house"
+date = "2025-06-17"
+description = "Voting meeting on HB 80 , HB 482 , SB 115 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4733"
+meeting_key = "2025-06-17-house-34"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4733"
+
+[[committees]]
+chamber = "house"
+code = 34

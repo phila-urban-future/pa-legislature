@@ -1,0 +1,17 @@
+bills = ["hb1260"]
+chamber = "house"
+date = "2025-10-06"
+description = "Public hearing on HB 1260 ."
+kind = "hearing"
+location = "Room 60, East Wing"
+meeting_id = "5007"
+meeting_key = "2025-10-06-house-69"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1260, Expanding Solar Energy Through E-Commerce Growth."
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5007"
+
+[[committees]]
+chamber = "house"
+code = 69

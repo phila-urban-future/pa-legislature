@@ -1,0 +1,17 @@
+bills = ["hb460"]
+chamber = "house"
+date = "2025-06-03"
+description = "Public hearing on HB 460 ."
+kind = "hearing"
+location = "Room 60, East Wing"
+meeting_id = "4668"
+meeting_key = "2025-06-03-house-48"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 460, age-appropriate curriculums on child abuse."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4668"
+
+[[committees]]
+chamber = "house"
+code = 48

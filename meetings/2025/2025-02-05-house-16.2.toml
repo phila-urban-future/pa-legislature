@@ -1,0 +1,17 @@
+bills = ["hb416", "hb422"]
+chamber = "house"
+date = "2025-02-05"
+description = "Public hearing on HB 416 , HB 422 and any other business that may come before the committee.."
+kind = "hearing"
+location = "Room B31, Main Capitol"
+meeting_id = "4351"
+meeting_key = "2025-02-05-house-16.2"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 416, Exempting Reparations to Holocaust Victims from Personal Income Tax, and House Bill 422, Tax Deduction for Living Organ Donors."
+time = "10:15 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4351"
+
+[[committees]]
+chamber = "house"
+code = 16

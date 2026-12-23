@@ -1,0 +1,16 @@
+bills = ["hr44", "sb184"]
+chamber = "house"
+date = "2025-02-03"
+description = "Voting meeting on HR 44 , SB 184 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "4334"
+meeting_key = "2025-02-03-house-34"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4334"
+
+[[committees]]
+chamber = "house"
+code = 34

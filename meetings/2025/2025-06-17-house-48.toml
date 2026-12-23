@@ -1,0 +1,16 @@
+bills = ["hb506", "hb1021", "hb1022", "hb1505", "hb1573", "hb1576", "hb1577", "hr142"]
+chamber = "house"
+date = "2025-06-17"
+description = "Voting meeting on HB 506 , HB 1021 , HB 1022 , HB 1505 , HB 1573 , HB 1576 , HB 1577 , HR 142 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "4726"
+meeting_key = "2025-06-17-house-48"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4726"
+
+[[committees]]
+chamber = "house"
+code = 48

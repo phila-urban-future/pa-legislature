@@ -1,0 +1,16 @@
+bills = ["hb502", "hb1239"]
+chamber = "house"
+date = "2025-06-25"
+description = "Voting meeting on HB 502 , HB 1239 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "4765"
+meeting_key = "2025-06-25-house-69"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4765"
+
+[[committees]]
+chamber = "house"
+code = 69

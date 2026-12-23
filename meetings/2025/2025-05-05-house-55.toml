@@ -1,0 +1,16 @@
+bills = ["hb1200"]
+chamber = "house"
+date = "2025-05-05"
+description = "Voting meeting on HB 1200 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4612"
+meeting_key = "2025-05-05-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4612"
+
+[[committees]]
+chamber = "house"
+code = 55

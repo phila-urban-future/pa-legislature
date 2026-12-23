@@ -1,0 +1,17 @@
+bills = ["hb1556", "hb1900"]
+chamber = "house"
+date = "2025-10-08"
+description = "Public hearing on HB 1556 , HB 1900 and any other business that comes before the committee.."
+kind = "hearing"
+location = "Room 523, Irvis Office"
+meeting_id = "5036"
+meeting_key = "2025-10-08-house-16"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1556, adding the Advanced Clean Energy Manufacturing Tax Credit to PA EDGE (Economic Development for a Growing Economy), and House Bill 1900, establishing a tax credit for teachers who incur out-of-picket classroom expenses."
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5036"
+
+[[committees]]
+chamber = "house"
+code = 16

@@ -1,0 +1,16 @@
+bills = ["sb88"]
+chamber = "senate"
+date = "2025-06-10"
+description = "(meeting to consider Senate Bill No. 88 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "4717"
+meeting_key = "2025-06-10-senate-37"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4717"
+
+[[committees]]
+chamber = "senate"
+code = 37

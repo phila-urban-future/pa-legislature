@@ -1,0 +1,16 @@
+bills = ["hb589", "hb1342", "hb1564", "hr88"]
+chamber = "house"
+date = "2025-06-26"
+description = "Voting meeting on HB 589 , HB 1342 , HB 1564 , HR 88 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4769"
+meeting_key = "2025-06-26-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4769"
+
+[[committees]]
+chamber = "house"
+code = 42

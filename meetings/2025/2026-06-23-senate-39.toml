@@ -1,0 +1,16 @@
+bills = ["sb890", "sb1212", "sb1400", "hb2443"]
+chamber = "senate"
+date = "2026-06-23"
+description = "(to consider Senate Bills No. 890 , 1212 and 1400 ; and House Bill No. 2443 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "5686"
+meeting_key = "2026-06-23-senate-39"
+session_year = "2025"
+status = "scheduled"
+time = "12:00 PM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5686"
+
+[[committees]]
+chamber = "senate"
+code = 39

@@ -1,0 +1,16 @@
+bills = ["hr201", "hr260", "hr303", "hr310", "hr314", "hr321", "sb146"]
+chamber = "house"
+date = "2025-09-29"
+description = "Voting meeting on HR 201 , HR 260 , HR 303 , HR 310 , HR 314 , HR 321 , SB 146 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5021"
+meeting_key = "2025-09-29-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5021"
+
+[[committees]]
+chamber = "house"
+code = 42

@@ -1,0 +1,17 @@
+bills = ["hb1957"]
+chamber = "house"
+date = "2025-10-22"
+description = "Public hearing on HB 1957 ."
+kind = "hearing"
+location = "Room 140, Main Capitol"
+meeting_id = "5063"
+meeting_key = "2025-10-22-house-60.2"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1957, a Joint Resolution proposing an amendment to the PA Constitution enshrining the right to personal reproductive liberty."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5063"
+
+[[committees]]
+chamber = "house"
+code = 60

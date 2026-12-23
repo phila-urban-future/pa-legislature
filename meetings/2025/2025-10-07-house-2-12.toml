@@ -1,0 +1,21 @@
+bills = ["hb1768"]
+chamber = "house"
+date = "2025-10-07"
+description = "Joint public hearing on HB 1768 The Keystone Fresh Act."
+kind = "hearing"
+location = "Room 515, Irvis Office"
+meeting_id = "5001"
+meeting_key = "2025-10-07-house-2-12"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committees heard testimony on House Bill 1768, the Keystone Fresh Act, which establishes the Local Food Purchasing Incentive Grant Program, the Keystone Producer Grant Program, the Keystone Assistance Grant Program and the Keystone Fresh Farm to School Account."
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5001"
+
+[[committees]]
+chamber = "house"
+code = 2
+
+[[committees]]
+chamber = "house"
+code = 12

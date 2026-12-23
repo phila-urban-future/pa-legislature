@@ -1,0 +1,16 @@
+bills = ["hb2082", "hb2083", "hr552", "hr576"]
+chamber = "house"
+date = "2026-06-25"
+description = "Voting meeting on HB 2082 , HB 2083 , HR 552 , HR 576 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5677"
+meeting_key = "2026-06-25-house-65"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5677"
+
+[[committees]]
+chamber = "house"
+code = 65

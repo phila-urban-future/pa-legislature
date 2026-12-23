@@ -1,0 +1,17 @@
+bills = ["hb502"]
+chamber = "house"
+date = "2025-06-09"
+description = "Public hearing on HB 502 and any other business that may come before the committee.."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "4678"
+meeting_key = "2025-06-09-house-69"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 502, reliable energy siting and electric transition board."
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4678"
+
+[[committees]]
+chamber = "house"
+code = 69

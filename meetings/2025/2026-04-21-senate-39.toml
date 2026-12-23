@@ -1,0 +1,16 @@
+bills = ["sb45", "sb1235", "sb1259", "sb1284"]
+chamber = "senate"
+date = "2026-04-21"
+description = "(to consider Senate Bills No. 45 , 1235 , 1259 and 1284 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "5509"
+meeting_key = "2026-04-21-senate-39"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5509"
+
+[[committees]]
+chamber = "senate"
+code = 39

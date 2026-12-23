@@ -1,0 +1,16 @@
+bills = ["hb96", "hb722", "hb1057", "hb1103", "sb202"]
+chamber = "house"
+date = "2025-04-08"
+description = "Voting meeting on HB 96 , HB 722 , HB 1057 , HB 1103 , SB 202 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "4521"
+meeting_key = "2025-04-08-house-6"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4521"
+
+[[committees]]
+chamber = "house"
+code = 6

@@ -1,0 +1,16 @@
+bills = ["hb1244", "hb1346", "hb1827", "hb2545"]
+chamber = "house"
+date = "2026-09-29"
+description = "Public hearing on HB 1244 , HB 1346 , HB 1827 , and HB 2545 ."
+kind = "hearing"
+location = "Room 140, Main Capitol"
+meeting_id = "5764"
+meeting_key = "2026-09-29-house-32"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5764"
+
+[[committees]]
+chamber = "house"
+code = 32

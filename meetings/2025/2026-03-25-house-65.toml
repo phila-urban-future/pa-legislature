@@ -1,0 +1,17 @@
+bills = ["hb2303"]
+chamber = "house"
+date = "2026-03-25"
+description = "Public hearing on The purpose of the hearing is to discuss House Bill 2303, sponsored by Representative Lindsay Powell.."
+kind = "hearing"
+location = "Room 140, Main Capitol"
+meeting_id = "5436"
+meeting_key = "2026-03-25-house-65"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 2303, Compliance Regulations for Short-Term Rentals."
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5436"
+
+[[committees]]
+chamber = "house"
+code = 65

@@ -1,0 +1,16 @@
+bills = ["sb535", "sb536", "sb842"]
+chamber = "senate"
+date = "2025-06-11"
+description = "(meeting to consider Senate Bills No. 535 , 536 and 842 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "4718"
+meeting_key = "2025-06-11-senate-7"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4718"
+
+[[committees]]
+chamber = "senate"
+code = 7

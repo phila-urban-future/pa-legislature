@@ -1,0 +1,16 @@
+bills = ["hb2440", "hb2460", "hr496"]
+chamber = "house"
+date = "2026-05-06"
+description = "Voting meeting on HB 2440 , HB 2460 , HR 496 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5540"
+meeting_key = "2026-05-06-house-18"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5540"
+
+[[committees]]
+chamber = "house"
+code = 18

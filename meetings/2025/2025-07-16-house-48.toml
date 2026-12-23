@@ -1,0 +1,16 @@
+bills = ["hr211", "hr256", "sb766"]
+chamber = "house"
+date = "2025-07-16"
+description = "Voting meeting on HR 211 , HR 256 , SB 766 and any other business that may come before the committee."
+kind = "voting"
+location = "CANCELLED"
+meeting_id = "4826"
+meeting_key = "2025-07-16-house-48"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4826"
+
+[[committees]]
+chamber = "house"
+code = 48

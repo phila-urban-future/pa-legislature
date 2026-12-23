@@ -1,0 +1,16 @@
+bills = ["hb97", "hb102", "hb783", "hb1091", "hb1145", "hb1319", "sb255", "sb302", "sb327"]
+chamber = "house"
+date = "2025-06-17"
+description = "Voting meeting on HB 97 , HB 102 , HB 783 , HB 1091 , HB 1145 , HB 1319 , SB 255 , SB 302 , SB 327 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4740"
+meeting_key = "2025-06-17-house-60.2"
+session_year = "2025"
+status = "scheduled"
+time = "At the Conclusion of Session"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4740"
+
+[[committees]]
+chamber = "house"
+code = 60

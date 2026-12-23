@@ -1,0 +1,17 @@
+bills = ["hb1413"]
+chamber = "house"
+date = "2026-02-10"
+description = "Public hearing on House Bill1413."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "5249"
+meeting_key = "2026-02-10-house-28"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1413, Implementing Recommendations from the Stop- and-Go Legislative Task Force."
+time = "1:00 PM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5249"
+
+[[committees]]
+chamber = "house"
+code = 28

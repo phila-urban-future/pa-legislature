@@ -1,0 +1,16 @@
+bills = ["hr646"]
+chamber = "house"
+date = "2026-10-07"
+description = "Voting meeting on HR 646 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5847"
+meeting_key = "2026-10-07-house-65"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5847"
+
+[[committees]]
+chamber = "house"
+code = 65

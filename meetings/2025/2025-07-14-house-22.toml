@@ -1,0 +1,16 @@
+bills = ["hb1704"]
+chamber = "house"
+date = "2025-07-14"
+description = "Voting meeting on HB 1704 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4830"
+meeting_key = "2025-07-14-house-22"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4830"
+
+[[committees]]
+chamber = "house"
+code = 22

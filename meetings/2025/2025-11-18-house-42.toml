@@ -1,0 +1,16 @@
+bills = ["hr354", "hr369"]
+chamber = "house"
+date = "2025-11-18"
+description = "Voting meeting on HR 354 , HR 369 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5160"
+meeting_key = "2025-11-18-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5160"
+
+[[committees]]
+chamber = "house"
+code = 42

@@ -1,0 +1,17 @@
+bills = ["hb501"]
+chamber = "house"
+date = "2025-05-19"
+description = "Public hearing on PRESS legislation/ HB 501 ."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "4642"
+meeting_key = "2025-05-19-house-70"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 501, PRESS legislation: Pennsylvania Reliable Energy Sustainability Standards."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4642"
+
+[[committees]]
+chamber = "house"
+code = 70

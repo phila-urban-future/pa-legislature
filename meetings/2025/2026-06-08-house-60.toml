@@ -1,0 +1,16 @@
+bills = ["hb1585", "hb1913", "hb2244", "hb2245", "hb2281", "hb2299", "hb2392", "hb2462", "hr519", "hr547"]
+chamber = "house"
+date = "2026-06-08"
+description = "Voting meeting on HB 1585 , HB 1913 , HB 2244 , HB 2245 , HB 2281 , HB 2299 , HB 2392 , HB 2462 , HR 519 , HR 547 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5617"
+meeting_key = "2026-06-08-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5617"
+
+[[committees]]
+chamber = "house"
+code = 60

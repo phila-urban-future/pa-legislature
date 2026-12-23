@@ -1,0 +1,16 @@
+bills = ["hb2645", "sb1240"]
+chamber = "house"
+date = "2026-06-24"
+description = "Voting meeting on HB 2645 , SB 1240 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5673"
+meeting_key = "2026-06-24-house-34"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5673"
+
+[[committees]]
+chamber = "house"
+code = 34

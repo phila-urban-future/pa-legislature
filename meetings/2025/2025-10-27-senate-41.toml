@@ -1,0 +1,16 @@
+bills = ["sb125"]
+chamber = "senate"
+date = "2025-10-27"
+description = "(public hearing to consider Senate Bill No. 125 )"
+kind = "hearing"
+location = "Hearing Room 1, North Office Bldg., (LIVE STREAMED)"
+meeting_id = "5095"
+meeting_key = "2025-10-27-senate-41"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5095"
+
+[[committees]]
+chamber = "senate"
+code = 41

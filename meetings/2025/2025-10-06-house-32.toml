@@ -1,0 +1,16 @@
+bills = ["hb1528", "hb1894", "hr330"]
+chamber = "house"
+date = "2025-10-06"
+description = "Voting meeting on HB 1528 , HB 1894 , HR 330 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5037"
+meeting_key = "2025-10-06-house-32"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5037"
+
+[[committees]]
+chamber = "house"
+code = 32

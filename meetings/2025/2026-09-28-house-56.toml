@@ -1,0 +1,16 @@
+bills = ["hb1345", "hr612", "hr613", "hr615", "hr635", "sb115"]
+chamber = "house"
+date = "2026-09-28"
+description = "Voting meeting on HB 1345 , HR 612 , HR 613 , HR 615 , HR 635 , SB 115 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "5778"
+meeting_key = "2026-09-28-house-56"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5778"
+
+[[committees]]
+chamber = "house"
+code = 56

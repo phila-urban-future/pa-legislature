@@ -1,0 +1,16 @@
+bills = ["hr387", "hr395", "hr401"]
+chamber = "house"
+date = "2026-02-02"
+description = "Voting meeting on HR 387 , HR 395 , HR 401 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5324"
+meeting_key = "2026-02-02-house-65"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5324"
+
+[[committees]]
+chamber = "house"
+code = 65

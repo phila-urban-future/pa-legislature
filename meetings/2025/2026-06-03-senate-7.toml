@@ -1,0 +1,16 @@
+bills = ["sb1260", "sb1353", "hb1646"]
+chamber = "senate"
+date = "2026-06-03"
+description = "(to consider Senate Bills No. 1260 and 1353 ; and House Bill No. 1646 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "5603"
+meeting_key = "2026-06-03-senate-7"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5603"
+
+[[committees]]
+chamber = "senate"
+code = 7

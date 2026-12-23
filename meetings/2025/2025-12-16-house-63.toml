@@ -1,0 +1,16 @@
+bills = ["hb1191", "hb1522", "hr372"]
+chamber = "house"
+date = "2025-12-16"
+description = "Voting meeting on HB 1191 (Rep. Matzie), HB 1522 (Rep. Cepeda-Freytiz) and HR 372 (Rep. Matzie) and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5224"
+meeting_key = "2025-12-16-house-63"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5224"
+
+[[committees]]
+chamber = "house"
+code = 63

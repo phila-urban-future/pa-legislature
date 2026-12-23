@@ -1,0 +1,16 @@
+bills = ["hb469", "hb513", "hb562", "hb802", "hr157", "sb686"]
+chamber = "house"
+date = "2025-12-15"
+description = "Voting meeting on HB 469 , HB 513 , HB 562 , HB 802 , HR 157 , SB 686 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5226"
+meeting_key = "2025-12-15-house-71"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5226"
+
+[[committees]]
+chamber = "house"
+code = 71
