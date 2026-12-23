@@ -70,7 +70,7 @@ const payload = { base, roster, rows, people, sessions, years, labels: years.map
     <h2>Joint memos, {sessionLabel(memoSession!)}</h2>
     <p class="small muted" id="msum"></p>
     <div class="table-scroll"><table class="list sortable" id="mlist"></table></div>
-    <p class="small"><a href={`${base}/memos/partners/`}>More on joint memos: regions, bridge builders and who works together more than chance →</a></p>
+    <p class="small"><a href={`${base}/memos/partners/`}>More on joint memos: regions, bridge builders and who works together more than chance&nbsp;→</a></p>
   </section>
 
   <details class="small" id="how">
@@ -236,6 +236,8 @@ const payload = { base, roster, rows, people, sessions, years, labels: years.map
   </script>
 </Layout>
 <style is:global>
+  .reset { font: inherit; font-size: 0.9rem; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 6px; background: var(--card); color: var(--accent); cursor: pointer; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 16px 0 8px; }
   .bgrid-wrap { overflow-x: auto; }
   .bgrid { border-collapse: separate; border-spacing: 3px; }
   .bgrid thead th { font-size: 0.75rem; font-weight: 500; color: var(--muted); vertical-align: bottom; max-width: 86px; }

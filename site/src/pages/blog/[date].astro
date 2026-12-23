@@ -63,7 +63,7 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
       {cards.map((c) => (
         <figure class="card">
           <a href={c.href}><img src={c.src} alt={`${c.label}: co-sponsorship memos through ${weekday(post.date)}`} loading="lazy" width="540" height="675" /></a>
-          <figcaption class="small"><a href={c.href}><b>{c.label}</b></a> · <a href={c.href}>View chart →</a></figcaption>
+          <figcaption class="small"><a href={c.href}><b>{c.label}</b></a> · <a href={c.href}>View chart&nbsp;→</a></figcaption>
         </figure>
       ))}
     </div>
@@ -109,21 +109,21 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
             <li><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}>{m.title}</a> <span class="muted small">{lead(m)?.palegis_name}, {cap(m.chamber)}</span></li>
           ))}
         </ul>
-        {g.ms.length > 5 && <p class="small"><a href={`${base}/memos/?q=&topic=area:${[...groups.entries()].find(([, v]) => v === g)?.[0]}`}>and {g.ms.length - 5} more →</a></p>}
+        {g.ms.length > 5 && <p class="small"><a href={`${base}/memos/?q=&topic=area:${[...groups.entries()].find(([, v]) => v === g)?.[0]}`}>and {g.ms.length - 5} more&nbsp;→</a></p>}
       </section>
     ))}
   </>}
 
-  <p class="small"><a href={`${base}/memos/`}>Search every memo, with filters →</a></p>
+  <p class="small"><a href={`${base}/memos/`}>Search every memo, with filters&nbsp;→</a></p>
   <nav class="blog-nav small">
     {older ? <a href={`${base}/blog/${older.date}/`}>← {weekday(older.date)}</a> : <span></span>}
-    {newer ? <a href={`${base}/blog/${newer.date}/`}>{weekday(newer.date)} →</a> : <span></span>}
+    {newer ? <a href={`${base}/blog/${newer.date}/`}>{weekday(newer.date)}&nbsp;→</a> : <span></span>}
   </nav>
   <Signup />
 </Layout>
 <style>
   .draft-banner { background: #fff4d6; border: 1px solid #e6c766; padding: 8px 12px; border-radius: 6px; }
-  .mstats__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 14px 0 4px; }
+  .mstats__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 45%), 1fr)); gap: 10px; margin: 14px 0 4px; }
   h2 { margin-top: 28px; }
   .pace { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; padding: 4px 0 2px; }
   .pace__col { flex: 1 0 34px; text-align: center; opacity: .55; }

@@ -154,7 +154,8 @@ const fonts = theme === "newsprint"
   .site-footer__text { margin: 0; flex: 1 1 320px; }
   .site-footer a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 
-  .chip { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); white-space: nowrap; }
+  /* 12px corners look like a full pill on one line and stay clear of the letters when a long label wraps. */
+  .chip { display: inline-block; max-width: 100%; font-size: 0.75rem; line-height: 1.4; font-weight: 600; padding: 2px 9px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
   .tone-law { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
   .tone-active { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
   .tone-warm { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
@@ -174,7 +175,7 @@ const fonts = theme === "newsprint"
   .table-scroll { overflow-x: auto; }
   .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .note { background: #fff4cc; border: 1px solid #ebd67a; border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; }
-  dl.facts { display: grid; grid-template-columns: minmax(7em, max-content) minmax(0, 1fr); gap: 4px 16px; margin: 0; }
+  dl.facts { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: 4px 16px; margin: 0; }
   dl.facts dd { overflow-wrap: anywhere; }
   dl.facts dt { color: var(--muted); }
   dl.facts dd { margin: 0; }
@@ -189,4 +190,36 @@ const fonts = theme === "newsprint"
   .subnav__inner { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 8px; padding-bottom: 8px; font-size: 0.9rem; }
   .subnav a { color: var(--muted); }
   .subnav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+  /* Dropdowns and text boxes: one look everywhere, never wider than their container. :where() lets a page override it. */
+  :where(select, input[type="search"], input[type="text"], input:not([type])) { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+  select, input { max-width: 100%; }
+  @media (max-width: 640px) {
+    .site-nav { gap: 12px 16px; }
+    .subnav__inner { gap: 8px 18px; padding-top: 10px; padding-bottom: 10px; }
+    /* Phones: 16px text stops iOS from zooming in on a tapped field, and 42px is an easy tap. */
+    select, input[type="search"], input[type="text"], input[type="email"], input:not([type]) { font-size: 16px !important; min-height: 42px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    /* A list table with class "stack" turns each row into an entry: first and last cells share the top line, the rest go
+       underneath. The headings stay as a row of sort buttons. */
+    table.stack, table.stack tbody { display: block; }
+    table.stack thead tr { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    table.stack thead { display: block; }
+    table.stack th { padding: 4px 0; border: 0; }
+    table.stack tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    table.stack tbody tr[hidden] { display: none; }
+    table.stack td { grid-column: 1 / -1; padding: 0; border: 0; }
+    table.stack td:first-child { grid-column: 1; grid-row: 1; }
+    table.stack td:last-child { grid-column: 2; grid-row: 1; color: var(--muted); font-size: 0.8rem; }
+    #bills td br { display: none; }
+    #bills td .muted { margin-left: 6px; }
+    #bills td:nth-child(4) { margin-top: 6px; }
+    #memos td:first-child { color: var(--muted); font-size: 0.8rem; }
+    /* Filter forms: two even columns, with the search box and checkboxes on their own row. */
+    form.filters.filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+    form.filters.filters > * { width: 100%; min-width: 0; }
+    form.filters.filters > input, form.filters.filters > button, form.filters.filters > label:has(input), form.filters.filters > label:has([name="rank"]) { grid-column: 1 / -1; }
+    form.filters.filters > label:has(select) { display: flex; flex-direction: column; gap: 3px; }
+    form.filters.filters > label select { width: 100%; }
+  }
 </style>

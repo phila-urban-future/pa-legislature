@@ -43,14 +43,14 @@ const nextParty = (c: string, p: string) => seatedNext.filter((m) => m.terms.som
           <div>
             <h3>Floor leaders</h3>
             <ul class="small">{nextLeaders.map((p) => <li>{cap(p.chamber)} {p.role}: {p.member_id ? <a href={`${base}/members/${p.member_id}/`}>{p.holder_name}</a> : p.holder_name}{p.status !== "Announced" && p.status !== "Elected" && <span class="muted"> ({p.status.toLowerCase()})</span>}</li>)}</ul>
-            <p class="small"><a href={`${base}/leadership/`}>All caucus leaders →</a></p>
+            <p class="small"><a href={`${base}/leadership/`}>All caucus leaders&nbsp;→</a></p>
           </div>
         )}
         {nextMemos.length > 0 && (
           <div>
             <h3>Newest memos</h3>
             <ul class="small">{nextMemos.slice(0, 6).map((x) => <li><a href={`${base}/memos/${x.session_year}/${x.memo_id}/`}>{x.title}</a> <span class="muted">· {cap(x.chamber)}, {fmtDate(x.circulated_date)}</span></li>)}</ul>
-            <p class="small"><a href={`${base}/memos/`}>All memos →</a></p>
+            <p class="small"><a href={`${base}/memos/`}>All memos&nbsp;→</a></p>
           </div>
         )}
       </div>
@@ -98,17 +98,17 @@ const nextParty = (c: string, p: string) => seatedNext.filter((m) => m.terms.som
       </tbody>
     </table>
   </div>
-  <p class="small"><a href={`${base}/votes/`}>All roll calls →</a></p>
+  <p class="small"><a href={`${base}/votes/`}>All roll calls&nbsp;→</a></p>
 
   {furthest.length > 0 && <>
     <h2>Furthest along, still pending</h2>
     <div class="grid">{furthest.map(({ b }) => <BillCard bill={b} />)}</div>
-    <p class="small"><a href={`${base}/bills/?session=${current}&step=3`}>Every bill that has passed a chamber →</a></p>
+    <p class="small"><a href={`${base}/bills/?session=${current}&step=3`}>Every bill that has passed a chamber&nbsp;→</a></p>
   </>}
 
   <h2>Most recent action</h2>
   <div class="grid">{recentlyMoved.map((b) => <BillCard bill={b} />)}</div>
-  <p class="small"><a href={`${base}/bills/?session=${current}`}>All {sessionLabel(current)} bills →</a></p>
+  <p class="small"><a href={`${base}/bills/?session=${current}`}>All {sessionLabel(current)} bills&nbsp;→</a></p>
 
   <h2>What&rsquo;s in the record</h2>
   <p class="small">
