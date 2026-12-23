@@ -64,7 +64,9 @@ Bill IDs follow palegis's URLs: `bills/2025/hb2186.toml` is
   not to a name.
 - palegis prints sponsors by surname (`M. MACKENZIE`) and roll calls by
   full name. Two senators are named Ward (`ward_judy` and `ward_kim`).
-- Joining on display names silently merges or splits people.
+- Joining on display names silently merges or splits people. Relatives can hold the
+  same seat in turn: `markosek_joseph` held House 25 through 2017–18, and his son
+  `markosek` has held it since.
 - Each member's `terms` give the chamber and district held in each session.
   `(map, chamber, district)` joins to `districts/`.
 

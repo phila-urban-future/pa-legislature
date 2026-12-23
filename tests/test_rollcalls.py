@@ -119,6 +119,21 @@ class EdgeCaseTest(unittest.TestCase):
         self.assertEqual(m.resolve("house", v), "smith_h5")
         self.assertEqual(m.learned, {}, "a bio ID another record has is never copied")
 
+    def test_a_vote_listed_under_a_member_who_died_goes_to_the_successor(self):
+        m = self.members()
+        fixes = R.overrides("2017")
+        m.recs["mcneill"] = {"full_name": "Jeanne McNeill"}
+        m.by_bio["1793"] = "mcneill"
+
+        def moved(date, *bios):
+            voters = [{"bio_id": b, "name": "x"} for b in bios]
+            R.correct(voters, "house", date, fixes, m)
+            return [v["bio_id"] for v in voters]
+        self.assertEqual(moved("2018-02-05", "1641", "5"), ["1793", "5"])
+        self.assertEqual(moved("2017-06-30", "1641"), ["1641"])
+        self.assertEqual(moved("2018-02-05", "1641", "1793"), ["1641", "1793"])
+        self.assertEqual(R.overrides("2025"), {})
+
 
 if __name__ == "__main__":
     unittest.main()

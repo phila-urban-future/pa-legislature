@@ -1,0 +1,40 @@
+---
+// Every member of a chamber as one square, stacked by lawmaking score, with one of them picked out.
+interface Props { scores: { id: string; score: number }[]; id: string; name: string; label: string }
+const { scores, id, name, label } = Astro.props;
+const STEP = 0.25, CAP = 4, PER = scores.length > 100 ? 3 : 2, P = 9, S = 7.5;
+const nb = CAP / STEP + 1, BW = PER * P + 3;
+const bin = (s: number) => Math.min(nb - 1, Math.floor(s / STEP + 1e-9));
+const bins = Array.from({ length: nb }, () => [] as string[]);
+for (const s of scores) if (s.id !== id) bins[bin(s.score)].push(s.id);
+const me = scores.find((s) => s.id === id)!, mb = bin(me.score);
+const rows = Math.max(...bins.map((b, i) => Math.ceil((b.length + (i === mb ? 1 : 0)) / PER)));
+const W = nb * BW, H = rows * P;
+const xy = (b: number, i: number) => [b * BW + (i % PER) * P, H - (Math.floor(i / PER) + 1) * P + (P - S)];
+const [mx, my] = xy(mb, bins[mb].length);
+const range = (i: number) => (i === nb - 1 ? `${CAP.toFixed(2)} or more` : `${(i * STEP).toFixed(2)} to ${((i + 1) * STEP - 0.01).toFixed(2)}`);
+const at = (100 * (mx + S / 2)) / W;
+---
+<figure class="sf">
+  <div class="sf__plot">
+    <span class="sf__tag" style={at > 55 ? `right:calc(${100 - at}% - 6px)` : `left:calc(${at}% - 6px)`}><b>{name}</b> {me.score.toFixed(2)}</span>
+    <span class="sf__stem" style={`left:${at}%;height:calc((100% - 20px) * ${(my / H).toFixed(4)})`}></span>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+      {bins.map((b, i) => b.length > 0 && <g><title>{b.length} other {b.length === 1 ? "member" : "members"} scored {range(i)}</title><rect x={i * BW} y="0" width={BW} height={H} fill="transparent" /><path d={b.map((_, k) => { const [x, y] = xy(i, k); return `M${x} ${y}h${S}v${S}h-${S}z`; }).join("")} /></g>)}
+      <rect class="me" x={mx} y={my} width={S} height={S}><title>{name}: {me.score.toFixed(2)}</title></rect>
+    </svg>
+  </div>
+  <div class="sf__x">{[0, 1, 2, 3].map((v) => <span style={`left:${(100 * (v / STEP) * BW) / W}%`}>{v === 1 ? "1 average" : v}</span>)}<span style={`left:${(100 * (nb - 1) * BW) / W}%`}>{CAP}+</span></div>
+</figure>
+<style>
+  .sf { margin: 0; max-width: 620px; }
+  .sf__plot { position: relative; padding-top: 20px; }
+  .sf svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  .sf path { fill: #c9b7bd; }
+  .sf g:hover path { fill: #a98c98; }
+  .sf .me { fill: var(--accent); }
+  .sf__tag { position: absolute; top: 0; font-size: 0.8rem; line-height: 1.2; white-space: nowrap; }
+  .sf__stem { position: absolute; top: 20px; width: 1px; background: var(--accent); }
+  .sf__x { position: relative; height: 20px; font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .sf__x span { position: absolute; white-space: nowrap; }
+</style>

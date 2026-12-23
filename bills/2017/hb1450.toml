@@ -87,7 +87,6 @@ committee_code = 30
 date = "2017-06-28"
 kind = "committee"
 motion = "Report Bill As Committed (passed)"
-note = "No vote recorded for: Daniel McNeill."
 rc_number = 793
 tally = "27-0"
 url = "https://www.palegis.us/house/committees/roll-call-votes/vote-list/vote-summary?committeecode=30&rollcallid=793&sessYr=2017&sessInd=0"
@@ -109,6 +108,7 @@ kavulich = "Ayes"
 kim_h103 = "Ayes"
 kulik = "Ayes"
 maloney = "Ayes"
+mcneill_daniel = "Ayes"
 mehaffie = "Ayes"
 miller_brett = "Ayes"
 rader = "Ayes"
@@ -193,7 +193,7 @@ role = "co"
 seq = 11
 
 [[sponsors]]
-member_id = "mcneill"
+member_id = "mcneill_daniel"
 palegis_name = "McNEILL"
 role = "co"
 seq = 12
