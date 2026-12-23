@@ -1,0 +1,16 @@
+bills = ["hb81", "hb825", "hr85"]
+chamber = "house"
+date = "2025-03-17"
+description = "Voting meeting on HB 81 , HB 825 , HR 85 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4441"
+meeting_key = "2025-03-17-house-63"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4441"
+
+[[committees]]
+chamber = "house"
+code = 63

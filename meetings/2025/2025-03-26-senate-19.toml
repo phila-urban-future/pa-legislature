@@ -1,0 +1,16 @@
+bills = ["sb65", "sb185", "sb481"]
+chamber = "senate"
+date = "2025-03-26"
+description = "(to consider Senate Bills No. 65 , 185 and 481 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "4477"
+meeting_key = "2025-03-26-senate-19"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4477"
+
+[[committees]]
+chamber = "senate"
+code = 19

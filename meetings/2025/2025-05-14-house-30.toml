@@ -1,0 +1,16 @@
+bills = ["hb985", "hb1194", "hb1282", "hb1318", "hr173"]
+chamber = "house"
+date = "2025-05-14"
+description = "Voting meeting on HB 985 , HB 1194 , HB 1282 , HB 1318 , HR 173 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4632"
+meeting_key = "2025-05-14-house-30"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4632"
+
+[[committees]]
+chamber = "house"
+code = 30

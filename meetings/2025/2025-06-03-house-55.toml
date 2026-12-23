@@ -1,0 +1,16 @@
+bills = ["hb425", "hb583", "hb1460"]
+chamber = "house"
+date = "2025-06-03"
+description = "Voting meeting on HB 425 , HB 583 , HB 1460 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4652"
+meeting_key = "2025-06-03-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4652"
+
+[[committees]]
+chamber = "house"
+code = 55

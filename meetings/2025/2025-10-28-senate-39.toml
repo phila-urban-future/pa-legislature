@@ -1,0 +1,16 @@
+bills = ["sb911", "sb1050", "hb1176", "hb1425"]
+chamber = "senate"
+date = "2025-10-28"
+description = "(to consider Senate Bills No. 911 and 1050 ; and House Bills No. 1176 and 1425 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "5111"
+meeting_key = "2025-10-28-senate-39"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5111"
+
+[[committees]]
+chamber = "senate"
+code = 39

@@ -1,0 +1,16 @@
+bills = ["hb404", "hb535", "hb618", "hb755"]
+chamber = "house"
+date = "2025-03-17"
+description = "Voting meeting on HB 404 , HB 535 , HB 618 , HB 755 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4399"
+meeting_key = "2025-03-17-house-22"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4399"
+
+[[committees]]
+chamber = "house"
+code = 22

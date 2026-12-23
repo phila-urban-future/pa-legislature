@@ -1,0 +1,16 @@
+bills = ["hb151", "hb2490", "hb2492", "hb2527", "hr525"]
+chamber = "house"
+date = "2026-06-24"
+description = "Voting meeting on HB 151 , HB 2490 , HB 2492 , HB 2527 , HR 525 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5665"
+meeting_key = "2026-06-24-house-48"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5665"
+
+[[committees]]
+chamber = "house"
+code = 48

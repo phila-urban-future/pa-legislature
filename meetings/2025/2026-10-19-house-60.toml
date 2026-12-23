@@ -1,0 +1,16 @@
+bills = ["sb1431"]
+chamber = "house"
+date = "2026-10-19"
+description = "Voting meeting on SB 1431 and any other business that may come before the committee.."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5865"
+meeting_key = "2026-10-19-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5865"
+
+[[committees]]
+chamber = "house"
+code = 60

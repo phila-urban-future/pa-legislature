@@ -1,0 +1,16 @@
+bills = ["hb1941", "hb2479", "hb2582"]
+chamber = "house"
+date = "2026-06-22"
+description = "Voting meeting on HB 1941 , HB 2479 , HB 2582 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5660"
+meeting_key = "2026-06-22-house-38"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5660"
+
+[[committees]]
+chamber = "house"
+code = 38

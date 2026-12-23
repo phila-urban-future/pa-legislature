@@ -1,0 +1,16 @@
+bills = ["hr570", "hr571", "hr572", "hr573", "hr574", "hr575", "hr577", "hr578"]
+chamber = "house"
+date = "2026-06-24"
+description = "Voting meeting on HR 570 , HR 571 , HR 572 , HR 573 , HR 574 , HR 575 , HR 577 , HR 578 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "5676"
+meeting_key = "2026-06-24-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "10:15 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5676"
+
+[[committees]]
+chamber = "house"
+code = 55

@@ -1,0 +1,16 @@
+bills = ["hr267"]
+chamber = "house"
+date = "2025-06-23"
+description = "Voting meeting on HR 267 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "4768"
+meeting_key = "2025-06-23-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4768"
+
+[[committees]]
+chamber = "house"
+code = 42

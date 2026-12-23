@@ -1,0 +1,16 @@
+bills = ["hb1534"]
+chamber = "house"
+date = "2025-06-04"
+description = "Public hearing on HB 1534 and any other business that may come before the Committee."
+kind = "hearing"
+location = "Room 515, Irvis Office"
+meeting_id = "4674"
+meeting_key = "2025-06-04-house-16"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4674"
+
+[[committees]]
+chamber = "house"
+code = 16

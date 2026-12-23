@@ -1,0 +1,16 @@
+bills = ["hr416", "hr422", "hr437", "hr440", "hr445", "hr446"]
+chamber = "house"
+date = "2026-03-25"
+description = "Voting meeting on HR 416 , HR 422 , HR 437 , HR 440 , HR 445 , HR 446 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5439"
+meeting_key = "2026-03-25-house-65.2"
+session_year = "2025"
+status = "scheduled"
+time = "9:15 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5439"
+
+[[committees]]
+chamber = "house"
+code = 65

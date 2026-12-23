@@ -1,0 +1,16 @@
+bills = ["hr375"]
+chamber = "house"
+date = "2026-03-23"
+description = "Voting meeting on HR 375 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "5414"
+meeting_key = "2026-03-23-house-71.2"
+session_year = "2025"
+status = "scheduled"
+time = "9:15 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5414"
+
+[[committees]]
+chamber = "house"
+code = 71

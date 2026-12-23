@@ -1,0 +1,17 @@
+bills = ["hb1939"]
+chamber = "house"
+date = "2026-08-18"
+description = "Public hearing on House Bill 1939."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "5731"
+meeting_key = "2026-08-18-house-56"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1939, ID/A Market Index for Direct Support Professionals (DSP) Services."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5731"
+
+[[committees]]
+chamber = "house"
+code = 56

@@ -1,0 +1,16 @@
+bills = ["sb253", "sb323", "sb396"]
+chamber = "senate"
+date = "2025-04-01"
+description = "(to consider Senate Bills No. 253 , 323 and 396 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "4494"
+meeting_key = "2025-04-01-senate-25"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4494"
+
+[[committees]]
+chamber = "senate"
+code = 25

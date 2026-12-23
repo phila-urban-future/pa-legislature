@@ -1,0 +1,16 @@
+bills = ["hb463", "hb804", "hb921", "hb967", "hb1216"]
+chamber = "house"
+date = "2025-05-06"
+description = "Voting meeting on HB 463 , HB 804 , HB 921 , HB 967 , HB 1216 ."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "4584"
+meeting_key = "2025-05-06-house-63"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4584"
+
+[[committees]]
+chamber = "house"
+code = 63

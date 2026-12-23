@@ -1,0 +1,21 @@
+bills = ["hr157"]
+chamber = "house"
+date = "2025-11-17"
+description = "Joint public hearing on HR 157 ."
+kind = "hearing"
+location = "Room B31, Main Capitol"
+meeting_id = "5125"
+meeting_key = "2025-11-17-house-42-71"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committees heard testimony on House Resolution 157, Urging Congress to Pass the PTSD (post-traumatic stress disorder) Treatment Act for Veterans."
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5125"
+
+[[committees]]
+chamber = "house"
+code = 71
+
+[[committees]]
+chamber = "house"
+code = 42

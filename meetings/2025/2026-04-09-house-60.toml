@@ -1,0 +1,16 @@
+bills = ["hb72", "hb443", "hb1104", "hb1247", "hb1550", "hb2102", "hb2106", "hb2277", "hb2279", "hb2356"]
+chamber = "house"
+date = "2026-04-09"
+description = "Voting meeting on HB 72 , HB 443 , HB 1104 , HB 1247 , HB 1550 , HB 2102 , HB 2106 , HB 2277 , HB 2279 , HB 2356 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5468"
+meeting_key = "2026-04-09-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "2:00 PM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5468"
+
+[[committees]]
+chamber = "house"
+code = 60

@@ -1,0 +1,17 @@
+bills = ["hb1451"]
+chamber = "house"
+date = "2026-02-11"
+description = "Public hearing on House Bill 1451."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "5250"
+meeting_key = "2026-02-11-house-28"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1451, which allows for third party delivery companies to obtain a license from the Pennsylvania Liquor Control Board to deliver beer and wine to consumers 21 years of age or older from retail licensees."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5250"
+
+[[committees]]
+chamber = "house"
+code = 28

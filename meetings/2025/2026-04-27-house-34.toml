@@ -1,0 +1,16 @@
+bills = ["hb1106", "hb1127", "hb2302"]
+chamber = "house"
+date = "2026-04-27"
+description = "Voting meeting on HB 1106 , HB 1127 , HB 2302 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5499"
+meeting_key = "2026-04-27-house-34"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5499"
+
+[[committees]]
+chamber = "house"
+code = 34

@@ -1,0 +1,16 @@
+bills = ["hb1492", "hb1874"]
+chamber = "house"
+date = "2025-09-29"
+description = "Voting meeting on HB 1492 , HB 1874 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5011"
+meeting_key = "2025-09-29-house-64"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5011"
+
+[[committees]]
+chamber = "house"
+code = 64

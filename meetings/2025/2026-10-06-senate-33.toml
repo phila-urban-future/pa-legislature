@@ -1,0 +1,16 @@
+bills = ["sb865", "sb1145", "sb1147", "sb1196", "sb1424"]
+chamber = "senate"
+date = "2026-10-06"
+description = "(to consider Senate Bills No. 865 , 1145 , 1147 , 1196 and 1424 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "5846"
+meeting_key = "2026-10-06-senate-33"
+session_year = "2025"
+status = "scheduled"
+time = "12:30 PM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5846"
+
+[[committees]]
+chamber = "senate"
+code = 33

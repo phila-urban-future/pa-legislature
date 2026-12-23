@@ -1,0 +1,16 @@
+bills = ["hb635", "hr50", "hr61"]
+chamber = "house"
+date = "2025-03-19"
+description = "Voting meeting on HB 635 , HR 50 , HR 61 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "4414"
+meeting_key = "2025-03-19-house-65"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4414"
+
+[[committees]]
+chamber = "house"
+code = 65

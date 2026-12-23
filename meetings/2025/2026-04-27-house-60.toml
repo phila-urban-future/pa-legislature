@@ -1,0 +1,16 @@
+bills = ["hb99", "hb888", "hb1944", "hb1945", "hb2028", "hb2190", "hr480"]
+chamber = "house"
+date = "2026-04-27"
+description = "Voting meeting on HB 99 , HB 888 , HB 1944 , HB 1945 , HB 2028 , HB 2190 , HR 480 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5514"
+meeting_key = "2026-04-27-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5514"
+
+[[committees]]
+chamber = "house"
+code = 60

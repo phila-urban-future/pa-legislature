@@ -1,0 +1,16 @@
+bills = ["sb922", "sb998", "hr650"]
+chamber = "house"
+date = "2026-10-19"
+description = "Voting meeting on SB 922 , SB 998 , HR 650 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5862"
+meeting_key = "2026-10-19-house-12"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5862"
+
+[[committees]]
+chamber = "house"
+code = 12

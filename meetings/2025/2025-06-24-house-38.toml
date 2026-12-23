@@ -1,0 +1,16 @@
+bills = ["sb78", "hb649", "hb1093"]
+chamber = "house"
+date = "2025-06-24"
+description = "Voting meeting on SB 78 , HB 649 , HB 1093 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4775"
+meeting_key = "2025-06-24-house-38"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4775"
+
+[[committees]]
+chamber = "house"
+code = 38

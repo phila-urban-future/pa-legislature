@@ -1,0 +1,16 @@
+bills = ["hr256", "sb766"]
+chamber = "house"
+date = "2025-07-09"
+description = "Voting meeting on HR 256 , SB 766 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "4816"
+meeting_key = "2025-07-09-house-48"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4816"
+
+[[committees]]
+chamber = "house"
+code = 48

@@ -1,0 +1,16 @@
+bills = ["sb923", "sb980", "sb1261", "hb453", "hb1261"]
+chamber = "senate"
+date = "2026-04-21"
+description = "(to consider Senate Bills No. 923 , 980 and 1261 ; and House Bills No. 453 and 1261 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "5501"
+meeting_key = "2026-04-21-senate-21"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5501"
+
+[[committees]]
+chamber = "senate"
+code = 21

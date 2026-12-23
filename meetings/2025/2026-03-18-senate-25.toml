@@ -1,0 +1,16 @@
+bills = ["sb100", "sb124"]
+chamber = "senate"
+date = "2026-03-18"
+description = "(to consider Senate Bills No. 100 and 124 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "5405"
+meeting_key = "2026-03-18-senate-25"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5405"
+
+[[committees]]
+chamber = "senate"
+code = 25

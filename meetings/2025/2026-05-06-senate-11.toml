@@ -1,0 +1,16 @@
+bills = ["sb469", "sb1313"]
+chamber = "senate"
+date = "2026-05-06"
+description = "(to consider Senate Bills No. 469 and 1313 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "5557"
+meeting_key = "2026-05-06-senate-11"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5557"
+
+[[committees]]
+chamber = "senate"
+code = 11

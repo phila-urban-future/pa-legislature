@@ -1,0 +1,16 @@
+bills = ["hr250", "hr581", "hr655", "hr658", "hr659", "hr663"]
+chamber = "house"
+date = "2026-10-20"
+description = "Informational meeting on HR 250 , HR 581 , HR 655 , HR 658 , HR 659 , HR 663 and any other business that may come before the committee."
+kind = "informational"
+location = "Room B31, Main Capitol"
+meeting_id = "5880"
+meeting_key = "2026-10-20-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5880"
+
+[[committees]]
+chamber = "house"
+code = 42

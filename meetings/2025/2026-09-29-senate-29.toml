@@ -1,0 +1,16 @@
+bills = ["sb1035"]
+chamber = "senate"
+date = "2026-09-29"
+description = "(to consider Senate Bill No. 1035 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "5788"
+meeting_key = "2026-09-29-senate-29"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5788"
+
+[[committees]]
+chamber = "senate"
+code = 29

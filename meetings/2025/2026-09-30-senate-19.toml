@@ -1,0 +1,16 @@
+bills = ["sb1466", "sb1476", "hb71", "hb593", "hb2336", "hb2437"]
+chamber = "senate"
+date = "2026-09-30"
+description = "(to consider Senate Bills No. 1466 and 1476 ; and House Bills No. 71 , 593 , 2336 and 2437 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "5822"
+meeting_key = "2026-09-30-senate-19"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5822"
+
+[[committees]]
+chamber = "senate"
+code = 19

@@ -1,0 +1,16 @@
+bills = ["sb1095", "sb899"]
+chamber = "senate"
+date = "2025-11-18"
+description = "(to consider Senate Bills No. 1095 and 899 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "5157"
+meeting_key = "2025-11-18-senate-33"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5157"
+
+[[committees]]
+chamber = "senate"
+code = 33

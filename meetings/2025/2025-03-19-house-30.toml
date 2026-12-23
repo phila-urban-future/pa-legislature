@@ -1,0 +1,16 @@
+bills = ["hb438", "hb620", "hb754", "hb797", "hb822", "hb858", "hr118"]
+chamber = "house"
+date = "2025-03-19"
+description = "Voting meeting on HB 438 , HB 620 , HB 754 , HB 797 , HB 822 , HB 858 , HR 118 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "4447"
+meeting_key = "2025-03-19-house-30"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4447"
+
+[[committees]]
+chamber = "house"
+code = 30

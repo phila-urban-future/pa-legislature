@@ -1,0 +1,16 @@
+bills = ["hb1503", "hb1551", "hb1552", "hb1572", "hb1575"]
+chamber = "house"
+date = "2025-06-11"
+description = "Voting meeting on HB 1503 , HB 1551 , HB 1552 , as well as a committee discussion on HB 1572 and HB 1575 , and any other business that may come before the committee.."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "4705"
+meeting_key = "2025-06-11-house-16"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4705"
+
+[[committees]]
+chamber = "house"
+code = 16

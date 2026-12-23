@@ -1,0 +1,16 @@
+bills = ["sb482", "hb1600"]
+chamber = "senate"
+date = "2026-03-18"
+description = "(to consider Senate Bill No. 482 ; House Bill No. 1600 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "5419"
+meeting_key = "2026-03-18-senate-1"
+session_year = "2025"
+status = "canceled"
+time = "9:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5419"
+
+[[committees]]
+chamber = "senate"
+code = 1

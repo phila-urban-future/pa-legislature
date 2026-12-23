@@ -1,0 +1,20 @@
+chamber = "house"
+date = "2026-09-24"
+description = 'Joint informational meeting regarding "From Combat to Careers".'
+kind = "informational"
+location = "Room G50, Irvis Office"
+meeting_id = "5768"
+meeting_key = "2026-09-24-house-21-42"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committees heard testimony regarding veterans entering or reentering the workforce."
+time = "11:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5768"
+
+[[committees]]
+chamber = "house"
+code = 42
+
+[[committees]]
+chamber = "senate"
+code = 21

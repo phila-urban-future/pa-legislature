@@ -1,0 +1,17 @@
+bills = ["hb2429"]
+chamber = "house"
+date = "2026-04-28"
+description = "Public hearing on HB 2429 ."
+kind = "hearing"
+location = "Room 60, East Wing"
+meeting_id = "5516"
+meeting_key = "2026-04-28-house-69"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 2429, Electric Distribution System Capacity Maps."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5516"
+
+[[committees]]
+chamber = "house"
+code = 69

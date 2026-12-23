@@ -1,0 +1,16 @@
+bills = ["hb2309"]
+chamber = "house"
+date = "2026-06-17"
+description = "Public hearing on HB 2309 ."
+kind = "hearing"
+location = "Room 205, Ryan Office"
+meeting_id = "5585"
+meeting_key = "2026-06-17-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5585"
+
+[[committees]]
+chamber = "house"
+code = 55

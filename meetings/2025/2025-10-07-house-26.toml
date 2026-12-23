@@ -1,0 +1,16 @@
+bills = ["hb1825", "hb1826"]
+chamber = "house"
+date = "2025-10-07"
+description = "Voting meeting on HB 1825 , HB 1826 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5035"
+meeting_key = "2025-10-07-house-26"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5035"
+
+[[committees]]
+chamber = "house"
+code = 26

@@ -1,0 +1,16 @@
+bills = ["hb300", "hb632", "hb1311", "hb1315", "hb1800", "hb1902", "hb1905", "hr393"]
+chamber = "house"
+date = "2026-03-10"
+description = "Voting meeting on HB 300 , HB 632 , HB 1311 , HB 1315 , HB 1800 , HB 1902 , HB 1905 , HR 393 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5391"
+meeting_key = "2026-03-10-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5391"
+
+[[committees]]
+chamber = "house"
+code = 60

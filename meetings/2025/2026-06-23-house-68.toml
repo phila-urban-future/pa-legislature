@@ -1,0 +1,16 @@
+bills = ["hb634", "hb2006", "hr560"]
+chamber = "house"
+date = "2026-06-23"
+description = "Voting meeting on HB 634 , HB 2006 , HR 560 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5672"
+meeting_key = "2026-06-23-house-68"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5672"
+
+[[committees]]
+chamber = "house"
+code = 68

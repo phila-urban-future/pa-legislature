@@ -1,0 +1,16 @@
+bills = ["sb69", "sb293", "sb743", "sb867"]
+chamber = "senate"
+date = "2025-10-22"
+description = "(to consider Senate Bills No. 69 , 293 , 743 and 867 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "5065"
+meeting_key = "2025-10-22-senate-13"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5065"
+
+[[committees]]
+chamber = "senate"
+code = 13

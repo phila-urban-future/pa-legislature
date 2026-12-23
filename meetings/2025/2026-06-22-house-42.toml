@@ -1,0 +1,16 @@
+bills = ["hb996", "hb2398", "hr520", "hr562", "hr566"]
+chamber = "house"
+date = "2026-06-22"
+description = "Voting meeting on HB 996 , HB 2398 , HR 520 , HR 562 , HR 566 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5664"
+meeting_key = "2026-06-22-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5664"
+
+[[committees]]
+chamber = "house"
+code = 42

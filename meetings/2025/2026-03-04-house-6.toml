@@ -1,0 +1,16 @@
+bills = ["hb2175"]
+chamber = "house"
+date = "2026-03-04"
+description = "Voting meeting on HB 2175 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5365"
+meeting_key = "2026-03-04-house-6"
+session_year = "2025"
+status = "scheduled"
+time = "9:45 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5365"
+
+[[committees]]
+chamber = "house"
+code = 6

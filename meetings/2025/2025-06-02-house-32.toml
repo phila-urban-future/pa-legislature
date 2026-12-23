@@ -1,0 +1,17 @@
+bills = ["hb1310"]
+chamber = "house"
+date = "2025-06-02"
+description = "Public hearing on HB 1310 ."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "4650"
+meeting_key = "2025-06-02-house-32"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1310, Budget Adjustment Factor for nursing homes."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4650"
+
+[[committees]]
+chamber = "house"
+code = 32

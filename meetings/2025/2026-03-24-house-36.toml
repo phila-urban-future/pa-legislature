@@ -1,0 +1,16 @@
+bills = ["hb336", "hb2003", "hb2187", "hr441", "hr454", "hr456", "sb848"]
+chamber = "house"
+date = "2026-03-24"
+description = "Voting meeting on HB 336 , HB 2003 , HB 2187 , HR 441 , HR 454 , HR 456 , SB 848 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5435"
+meeting_key = "2026-03-24-house-36"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5435"
+
+[[committees]]
+chamber = "house"
+code = 36

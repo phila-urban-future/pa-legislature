@@ -1,0 +1,16 @@
+bills = ["sb997", "sb1058"]
+chamber = "house"
+date = "2026-02-03"
+description = "Voting meeting on SB 997 , SB 1058 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5334"
+meeting_key = "2026-02-03-house-38"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5334"
+
+[[committees]]
+chamber = "house"
+code = 38

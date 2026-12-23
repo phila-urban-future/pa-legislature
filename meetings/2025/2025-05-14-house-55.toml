@@ -1,0 +1,16 @@
+bills = ["hb704", "hr229", "hr232"]
+chamber = "house"
+date = "2025-05-14"
+description = "Voting meeting on HB 704 , HR 229 , HR 232 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4622"
+meeting_key = "2025-05-14-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "8:45 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4622"
+
+[[committees]]
+chamber = "house"
+code = 55

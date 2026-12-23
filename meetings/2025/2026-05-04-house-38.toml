@@ -1,0 +1,16 @@
+bills = ["hb2214", "hb2266", "hb2336", "hb2337", "hb2469"]
+chamber = "house"
+date = "2026-05-04"
+description = "Voting meeting on HB 2214 , HB 2266 , HB 2336 , HB 2337 , HB 2469 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5533"
+meeting_key = "2026-05-04-house-38"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5533"
+
+[[committees]]
+chamber = "house"
+code = 38

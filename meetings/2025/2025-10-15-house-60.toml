@@ -1,0 +1,16 @@
+bills = ["hb608", "hb879", "hb1604", "hb1716", "hb1822", "hb1930", "hb1932", "hb1933", "hb1934", "sb65"]
+chamber = "house"
+date = "2025-10-15"
+description = "Voting meeting on HB 608 , HB 879 , HB 1604 , HB 1716 , HB 1822 , HB 1930 , HB 1932 , HB 1933 , HB 1934 , SB 65 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5056"
+meeting_key = "2025-10-15-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5056"
+
+[[committees]]
+chamber = "house"
+code = 60

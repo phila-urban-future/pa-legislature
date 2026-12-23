@@ -1,0 +1,16 @@
+bills = ["hb1291", "hb1485", "hb2146", "hb2177", "hb2179"]
+chamber = "house"
+date = "2026-02-04"
+description = "Voting meeting on HB 1291 , HB 1485 , HB 2146 , HB 2177 , HB 2179 and any other business that may come before the committee.."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "5331"
+meeting_key = "2026-02-04-house-30"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5331"
+
+[[committees]]
+chamber = "house"
+code = 30

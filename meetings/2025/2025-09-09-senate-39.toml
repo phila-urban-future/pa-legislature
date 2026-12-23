@@ -1,0 +1,16 @@
+bills = ["sb111", "sb914", "hb18", "hb414", "hb1406"]
+chamber = "senate"
+date = "2025-09-09"
+description = "(to consider Senate Bills No. 111 and 914 ; and House Bills No. 18 , 414 and 1406 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "4992"
+meeting_key = "2025-09-09-senate-39"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4992"
+
+[[committees]]
+chamber = "senate"
+code = 39

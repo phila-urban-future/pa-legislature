@@ -1,0 +1,16 @@
+bills = ["hb2840", "sb1212"]
+chamber = "house"
+date = "2026-10-07"
+description = "Voting meeting on HB 2840 , SB 1212 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5851"
+meeting_key = "2026-10-07-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5851"
+
+[[committees]]
+chamber = "house"
+code = 60

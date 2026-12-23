@@ -1,0 +1,16 @@
+bills = ["hb1401", "hb1402", "hb1403", "hb1404", "hb1405", "hb1407"]
+chamber = "house"
+date = "2025-05-12"
+description = "Voting meeting on HB 1401 , 1402 , 1403 , 1404 , 1405 , 1407 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4621"
+meeting_key = "2025-05-12-house-12"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4621"
+
+[[committees]]
+chamber = "house"
+code = 12

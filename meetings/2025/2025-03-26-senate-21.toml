@@ -1,0 +1,16 @@
+bills = ["sb90", "sb91", "sb138", "sb457", "sb466"]
+chamber = "senate"
+date = "2025-03-26"
+description = "(to consider Senate Bills No. 90 , 91 , 138 , 457 and 466 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "4467"
+meeting_key = "2025-03-26-senate-21"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4467"
+
+[[committees]]
+chamber = "senate"
+code = 21

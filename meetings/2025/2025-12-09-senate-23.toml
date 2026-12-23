@@ -1,0 +1,16 @@
+bills = ["sb116", "sb974", "sb1014"]
+chamber = "senate"
+date = "2025-12-09"
+description = "(to consider Senate Bills No. 116 , 974 and 1014 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "5219"
+meeting_key = "2025-12-09-senate-23"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5219"
+
+[[committees]]
+chamber = "senate"
+code = 23

@@ -1,0 +1,16 @@
+bills = ["hb1176", "sb520", "hr36", "hr59", "hr189"]
+chamber = "house"
+date = "2025-07-09"
+description = "Voting meeting on HB 1176 , SB 520 , HR 36 , HR 59 , HR 189 , and any other business that may come before the committee."
+kind = "voting"
+location = "CANCELLED"
+meeting_id = "4820"
+meeting_key = "2025-07-09-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4820"
+
+[[committees]]
+chamber = "house"
+code = 60

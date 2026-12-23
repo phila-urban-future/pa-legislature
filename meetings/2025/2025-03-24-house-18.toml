@@ -1,0 +1,16 @@
+bills = ["hb103", "hb159"]
+chamber = "house"
+date = "2025-03-24"
+description = "Voting meeting on HB 103 , HB 159 and any other business that may come before the committee.."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "4456"
+meeting_key = "2025-03-24-house-18"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4456"
+
+[[committees]]
+chamber = "house"
+code = 18

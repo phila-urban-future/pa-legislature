@@ -1,0 +1,16 @@
+bills = ["hb41", "hb169", "hb276", "hr166"]
+chamber = "house"
+date = "2025-05-12"
+description = "Voting meeting on HB 41 , HB 169 , HB 276 , HR 166 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "4597"
+meeting_key = "2025-05-12-house-71"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4597"
+
+[[committees]]
+chamber = "house"
+code = 71

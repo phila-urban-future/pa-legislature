@@ -1,0 +1,16 @@
+bills = ["sb64", "sb308", "sb417", "sb511", "sb534"]
+chamber = "senate"
+date = "2025-04-01"
+description = "(to consider Senate Bills No. 64 , 308 , 417 , 511 and 534 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "4495"
+meeting_key = "2025-04-01-senate-21"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4495"
+
+[[committees]]
+chamber = "senate"
+code = 21

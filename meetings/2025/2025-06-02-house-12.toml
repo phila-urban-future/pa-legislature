@@ -1,0 +1,16 @@
+bills = ["hr169"]
+chamber = "house"
+date = "2025-06-02"
+description = "Voting meeting on Consider HR 169 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4661"
+meeting_key = "2025-06-02-house-12"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4661"
+
+[[committees]]
+chamber = "house"
+code = 12

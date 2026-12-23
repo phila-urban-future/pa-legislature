@@ -1,0 +1,16 @@
+bills = ["hb306", "hb2145", "sb992", "hr152", "hr361"]
+chamber = "house"
+date = "2026-04-28"
+description = "Voting meeting on HB 306 , HB 2145 , SB 992 , HR 152 and HR 361 and any other business that may come before the committee.."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5524"
+meeting_key = "2026-04-28-house-63"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5524"
+
+[[committees]]
+chamber = "house"
+code = 63

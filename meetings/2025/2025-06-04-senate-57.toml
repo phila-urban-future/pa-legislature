@@ -1,0 +1,16 @@
+bills = ["sb245", "sb333", "sb444"]
+chamber = "senate"
+date = "2025-06-04"
+description = "(to consider Senate Bills No. 245 , 333 and 444 )"
+kind = "voting"
+location = "Rules Committee, Conference Room"
+meeting_id = "4682"
+meeting_key = "2025-06-04-senate-57"
+session_year = "2025"
+status = "scheduled"
+time = "Off the Floor"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4682"
+
+[[committees]]
+chamber = "senate"
+code = 57

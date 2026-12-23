@@ -1,0 +1,16 @@
+bills = ["hb818", "hb986", "hb1020", "hb1037", "hb1062"]
+chamber = "house"
+date = "2025-04-08"
+description = "Voting meeting on HB 818 , HB 986 , HB 1020 , HB 1037 , HB 1062 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "4510"
+meeting_key = "2025-04-08-house-64"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4510"
+
+[[committees]]
+chamber = "house"
+code = 64

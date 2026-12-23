@@ -1,0 +1,16 @@
+bills = ["hb1244", "hb1346", "hb1827", "hb2545", "hr623"]
+chamber = "house"
+date = "2026-09-29"
+description = "Voting meeting on HB 1244 , HB 1346 , HB 1827 , HB 2545 , HR 623 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5781"
+meeting_key = "2026-09-29-house-32.2"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5781"
+
+[[committees]]
+chamber = "house"
+code = 32

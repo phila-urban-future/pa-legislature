@@ -1,0 +1,17 @@
+bills = ["hb1580"]
+chamber = "house"
+date = "2026-06-02"
+description = "Public hearing on HB 1580 ."
+kind = "hearing"
+location = "Room 60, East Wing"
+meeting_id = "5583"
+meeting_key = "2026-06-02-house-26"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1580, creating workplace heat protections."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5583"
+
+[[committees]]
+chamber = "house"
+code = 26

@@ -7,7 +7,7 @@ import { type Bill, billLabel, cap, fmtDate, getStore, rollCallId, rollCallLabel
 import { stageOf } from "../../../lib/stage";
 import { CAP_CREDIT } from "../../../lib/cap";
 import { cpufBill, cpufName } from "../../../lib/cpuf";
-import { VOTE_ORDER, areaName, areaOf, countyOf, memoForBill, sortName } from "../../../lib/data";
+import { MEETING_KIND, MEETING_OFF, VOTE_ORDER, meetingCommittees, meetingsForBill, areaName, areaOf, countyOf, memoForBill, sortName } from "../../../lib/data";
 import { VOTE_COLORS } from "../../../lib/maps";
 import { basisText } from "../../../lib/issues";
 import { COSPONSOR_FILL, PRIME_FILL, sponsorMap } from "../../../lib/maps";
@@ -34,6 +34,7 @@ const floor = [...(bill.roll_calls ?? [])].filter((rc) => rc.kind === "floor" &&
 const party = sponsors.reduce<Record<string, number>>((acc, s) => ((acc[s.party ?? "?"] = (acc[s.party ?? "?"] ?? 0) + 1), acc), {});
 
 // Floor votes first, newest first; then committee votes.
+const meetings = meetingsForBill(bill);
 const rollCalls = [...(bill.roll_calls ?? [])].sort((a, b) =>
   (a.kind === b.kind ? 0 : a.kind === "floor" ? -1 : 1) || (b.date ?? "").localeCompare(a.date ?? ""));
 const actions = [...(bill.actions ?? [])].sort((a, b) => a.seq - b.seq);
@@ -110,6 +111,14 @@ const latestPn = [...pns].sort((a, b) => Number(a.pn) - Number(b.pn)).at(-1);
         </tbody>
       </table>
     </div>
+  </>}
+
+  {meetings.length > 0 && <>
+    <h2>Committee meetings</h2>
+    <ul class="small">
+      {meetings.map((m) => <li>{fmtDate(m.date)}: {meetingCommittees(m)} {MEETING_KIND[m.kind]}{MEETING_OFF[m.status] && <> <span class="chip">{MEETING_OFF[m.status]}</span></>} · <a href={m.url}>palegis.us</a></li>)}
+    </ul>
+    <p class="small muted">Meetings whose notice names this bill. Committees sometimes skip a listed bill or take up another.</p>
   </>}
 
   <h2>Roll calls</h2>

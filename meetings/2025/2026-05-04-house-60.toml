@@ -1,0 +1,16 @@
+bills = ["hb910", "hb1616", "hb2243", "hb2252", "hb2443", "hb2474"]
+chamber = "house"
+date = "2026-05-04"
+description = "Voting meeting on HB 910 , HB 1616 , HB 2243 , HB 2252 , HB 2443 , HB 2474 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "5537"
+meeting_key = "2026-05-04-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5537"
+
+[[committees]]
+chamber = "house"
+code = 60

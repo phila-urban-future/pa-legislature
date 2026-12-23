@@ -1,0 +1,16 @@
+bills = ["hb587", "hb1096", "hb1157"]
+chamber = "house"
+date = "2025-04-23"
+description = "Voting meeting on HB 587 , HB 1096 , HB 1157 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "4544"
+meeting_key = "2025-04-23-house-2"
+session_year = "2025"
+status = "scheduled"
+time = "10:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4544"
+
+[[committees]]
+chamber = "house"
+code = 2

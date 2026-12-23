@@ -1,0 +1,16 @@
+bills = ["hr522", "hr539", "hr595", "hr601", "hr611", "hr633", "hr634"]
+chamber = "house"
+date = "2026-09-30"
+description = "Voting meeting on HR 522 , HR 539 , HR 595 , HR 601 , HR 611 , HR 633 , HR 634 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5795"
+meeting_key = "2026-09-30-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5795"
+
+[[committees]]
+chamber = "house"
+code = 42

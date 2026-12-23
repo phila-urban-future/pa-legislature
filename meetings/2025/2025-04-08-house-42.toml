@@ -1,0 +1,16 @@
+bills = ["hb1102", "hb1126", "hb1144", "hr180"]
+chamber = "house"
+date = "2025-04-08"
+description = "Voting meeting on HB 1102 , HB 1126 , HB 1144 , HR 180 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "4529"
+meeting_key = "2025-04-08-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4529"
+
+[[committees]]
+chamber = "house"
+code = 42

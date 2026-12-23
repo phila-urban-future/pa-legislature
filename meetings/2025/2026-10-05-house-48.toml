@@ -1,0 +1,17 @@
+bills = ["hb2123"]
+chamber = "house"
+date = "2026-10-05"
+description = "Public hearing on House Bill 2123."
+kind = "hearing"
+location = "Room 515, Irvis Office"
+meeting_id = "5815"
+meeting_key = "2026-10-05-house-48"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony regarding House Bill 2123, prohibiting unlicensed adoption intermediaries."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5815"
+
+[[committees]]
+chamber = "house"
+code = 48
