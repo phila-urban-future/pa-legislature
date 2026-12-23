@@ -5,7 +5,7 @@ last 90 days and are rebuilt with the site.
 
 | File | Covers | Format |
 |---|---|---|
-| `/alerts/events.json` and `/alerts/<issue>.xml` | Bills and memos on a CPUF issue or flag. The weekly roundup reads this | `cpuf-alerts/1` |
+| `/alerts/events.json` and `/alerts/<issue>.xml` | Bills and memos on a CPUF issue or flag | `cpuf-alerts/1` |
 | `/alerts/all.json` | Every bill and memo | `cpuf-alerts/2` |
 
 They are separate because readers of the first expect every event to have an issue. An event in both has the same `id`.
