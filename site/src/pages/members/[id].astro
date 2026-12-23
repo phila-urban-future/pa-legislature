@@ -162,7 +162,7 @@ const crossCols = oldest.map((s) => { const r = rec(s), v = crossRate(r), k = ty
           <tbody>{counted.map((s) => { const r = rec(s); return (
             <tr>
               <td data-v={s.session}>{sessionLabel(s.session)}</td><td>{cap(s.chamber)}</td>
-              {s.reached.map((n) => <td>{n}</td>)}
+              {s.reached.map((n, i) => { const k = i === 3 ? s.bills.filter((b) => b.outcome === "passed" && isBudget(b)).length : 0; return <td data-v={n}>{n}{k > 0 && <span class="muted"> ({k} budget)</span>}</td>; })}
               <td data-v={breakRate(r) ?? -1}>{r ? `${r.broke} of ${r.cast.toLocaleString()}` : "–"}</td>
               <td data-v={crossRate(r) ?? -1}>{r ? `${r.coOther} of ${r.co.toLocaleString()}` : "–"}</td>
             </tr>); })}</tbody>
