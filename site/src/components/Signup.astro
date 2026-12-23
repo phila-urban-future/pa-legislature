@@ -34,7 +34,7 @@ const issues = areas().areas.filter((a) => !["city_property", "ceremonial", "oth
         <fieldset class="signup__issues">
           <legend class="small">Issues you care about (optional)</legend>
           {issues.map((a) => (
-            <label class="small"><input type="checkbox" name="tag" value={a.name} /> {a.name}</label>
+            <label class="small"><input type="checkbox" name="tag" value={a.name} />{" "}{a.name}</label>
           ))}
         </fieldset>
       )}
