@@ -7,7 +7,7 @@ const path = Astro.url.pathname.slice(base.length);
 // The preview image shown when a page is shared (public/og/, made by scripts/render_og.py), by section.
 const SECTION_IMAGE: Record<string, string> = {
   memos: "memos", blog: "memos", bills: "bills", issues: "bills", votes: "votes", members: "legislators", reps: "legislators",
-  districts: "legislators", leadership: "legislators", rankings: "legislators", data: "data",
+  districts: "legislators", leadership: "legislators", data: "data",
 };
 // An image starting with "/" is a path under the site (a blog chart); anything else names a file in public/og/.
 const ogImage = new URL(image?.startsWith("/") ? `${base}${image}.png` : `${base}/og/${image ?? SECTION_IMAGE[path.split("/")[1]] ?? "default"}.png`, Astro.site ?? Astro.url).href;
@@ -16,7 +16,7 @@ type Page = [string, string, string[]?];
 const sections: [string, Page[]][] = [
   ["Overview", [["/", "Overview"]]],
   ["Legislation", [["/memos/", "Memos"], ["/bills/", "Bills"], ["/votes/", "Votes"], ["/issues/", "Issues"]]],
-  ["Members", [["/reps/", "Find yours"], ["/members/", "All members"], ["/rankings/", "Rankings"], ["/districts/", "Districts"], ["/leadership/", "Leadership"]]],
+  ["Members", [["/reps/", "Find yours"], ["/members/", "All members"], ["/districts/", "Districts"], ["/leadership/", "Leadership"]]],
   ["Analysis", [["/blog/", "Blog"], ["/wrapped/", "2025–26 Wrapped"], ["/memos/stats/", "Memo stats"], ["/partners/", "Partners", ["/bills/partners/", "/memos/partners/"]]]],
   ["Data", [["/data/", "Data"]]],
   ["About", [["/about/", "About"]]],
