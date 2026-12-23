@@ -20,8 +20,8 @@ export function job(p: Post): string | undefined {
   if (/^Minority Leader/.test(r)) return "Leads the minority party on the floor and in negotiations. The majority decides which bills get a vote, so few of the leader's own bills are likely to move.";
   if (/Whip$/.test(r)) return "Counts votes and rounds up support for the caucus's position. That work doesn't show up in a count of sponsored bills.";
   if (/^Appropriations/.test(r) && !/Vice/.test(r)) return inMajority(p)
-    ? "Leads the committee that handles the state budget and reviews what bills would cost. The yearly budget bills usually carry the chair's name, so they're left out of the score and rank here."
-    : "The minority party's lead on the state budget. The post comes with sponsoring budget bills, so they're left out of the score and rank here.";
+    ? "Leads the committee that handles the state budget and reviews what bills would cost. The yearly budget bills usually carry the chair's name, and they're included in the counts here."
+    : "The minority party's lead on the state budget. The post comes with sponsoring budget bills, and they're included in the counts here.";
   if (/ Majority Chair$/.test(r)) return "Decides which bills the committee takes up, including other members'. The numbers here count only the bills with this member's own name on them.";
   if (/ Minority Chair$/.test(r)) return "Leads the minority party's members on the committee. The majority chair decides which bills it takes up.";
   return undefined;
