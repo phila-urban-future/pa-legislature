@@ -19,6 +19,8 @@ export function getStaticPaths() {
 interface Props { m: Member }
 const { m } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// The last Pennsylvania session the Center for Effective Lawmaking has scored (checked December 2026). Move it up when they add one.
+const CEL_THROUGH = "2023";
 const durable = durablePairs().pairs.filter((p) => p.mix === "DR" && (p.a === m.member_id || p.b === m.member_id))
   .map((p) => { const id = p.a === m.member_id ? p.b : p.a; const o = getStore().members.get(id); return { id, name: o?.full_name ?? id, party: (o?.terms ?? []).filter((t) => t.chamber === p.chamber).at(-1)?.party ?? "", up: p.up }; });
 const { sponsoredBy, votesBy } = getStore();
@@ -167,6 +169,7 @@ const crossCols = oldest.map((s) => { const r = rec(s), v = crossRate(r), k = ty
         </table></div>
       </details>
     </>}
+    {m.terms.some((x) => x.session_year <= CEL_THROUGH) && <p class="small muted cel">Looking for a ranking? This site doesn&rsquo;t publish one. The Center for Effective Lawmaking, a research center at the University of Virginia and Vanderbilt University, has <a href="https://thelawmakers.org/find-representatives">its own effectiveness scores</a>: choose State, then PA. They run through {sessionLabel(CEL_THROUGH)} and also measure only a member&rsquo;s own bills.</p>}
     <details class="more method small">
       <summary>How these are counted</summary>
       <p>Each bill counts for its prime sponsor at every step it reached: introduced, reported from committee, passed its chamber, became law. A bill counts as reported once a committee sends it to the floor, even if another committee gets it next. A bill voted down on the floor doesn&rsquo;t count as passed. Every bill counts the same, whether it renames a bridge or funds the state.</p>
@@ -355,6 +358,7 @@ const crossCols = oldest.map((s) => { const r = rec(s), v = crossRate(r), k = ty
   .roles .chip { margin-right: 6px; }
   .nums td { font-variant-numeric: tabular-nums; }
   .method p { max-width: 760px; }
+  .cel { max-width: 760px; margin: 14px 0 0; }
   .colist { display: flex; flex-wrap: wrap; gap: 2px 10px; }
   .colist a { white-space: nowrap; }
   .colist a.far { font-weight: 700; }
