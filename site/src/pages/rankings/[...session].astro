@@ -1,5 +1,5 @@
 ---
-// Every member of each chamber in order of lawmaking score, one page per session. The latest scored session is /rankings/.
+// Every member of each chamber in order of bill progress score, one page per session. The latest scored session is /rankings/.
 import Layout from "../../layouts/Layout.astro";
 import { type Chamber, getStore, sessionLabel, sortName } from "../../lib/data";
 import { lawmaking } from "../../lib/lawmaking";
@@ -25,9 +25,27 @@ const chambers = (["house", "senate"] as Chamber[]).map((c) => {
 });
 const cols = ["Introduced", "Out of committee", "Passed chamber", "Became law"];
 ---
-<Layout title={`Lawmaking rankings, ${sessionLabel(y)}`} description={`Every Pennsylvania legislator ranked by how far their bills got in ${sessionLabel(y)}.`}>
-  <h1>Lawmaking rankings</h1>
-  <p class="lede">Every legislator, ranked by how many bills they sponsored and how far those bills got. 1.00 is the chamber average.</p>
+<Layout title={`Bill progress rankings, ${sessionLabel(y)}`} description={`Every Pennsylvania legislator ranked by how many bills they introduced and how far those got in ${sessionLabel(y)}. Not a grade of their overall work.`}>
+  <h1>Bill progress rankings</h1>
+  <div class="measures" id="measures">
+    <p class="lede"><b>This measures one thing:</b> how many bills a member introduced under their own name, and how far those bills got. It isn&rsquo;t a ranking of the best and worst legislators.</p>
+    <div class="cols">
+      <div><h2>What counts</h2>
+        <ul>
+          <li>Bills where they&rsquo;re the prime sponsor, the first name on the bill</li>
+          <li>Each step a bill reached: introduced, out of committee, passed its chamber, became law</li>
+          <li>Ceremonial bills, like naming a bridge, count a fifth as much</li>
+        </ul></div>
+      <div><h2>What doesn&rsquo;t</h2>
+        <ul>
+          <li>Whether a bill was good, bad or important</li>
+          <li>Bills they co-sponsored, amended, negotiated or moved for someone else, or whose language ended up in another bill</li>
+          <li>Votes, budget talks, hearings and help for constituents</li>
+          <li>Budget bills, which Appropriations chairs sponsor as part of the job</li>
+        </ul></div>
+    </div>
+    <p><b>Read a low score with care.</b> The Speaker and party leaders often score near zero because their job is moving other people&rsquo;s bills. The majority party decides which bills move, so its members have an edge. A score of 1.00 is the chamber average.</p>
+  </div>
   <nav class="years" aria-label="Session">{years.map((v, i) => <a href={`${base}/rankings/${i ? `${v}/` : ""}`} aria-current={v === y ? "page" : undefined}>{sessionLabel(v)}</a>)}</nav>
   <fieldset class="pick" hidden><legend class="sr">Chamber</legend>
     {chambers.map((x, i) => <label><input type="radio" name="chamber" value={x.c} checked={i === 0} />{" "}<span>{x.label}</span></label>)}
@@ -36,14 +54,14 @@ const cols = ["Introduced", "Out of committee", "Passed chamber", "Became law"];
     <section id={x.c}>
       <h2>{x.label}, {sessionLabel(y)}</h2>
       <div class="ends">
-        <p><span class="small muted">First</span><br />{x.top.map((r, i) => <>{i > 0 && ", "}<a href={`${base}/members/${r.m.member_id}/`}>{r.m.full_name}</a></>)} <span class="muted">{x.top[0].s.score!.toFixed(2)}</span></p>
-        <p><span class="small muted">Last, of members there all session</span><br />{x.bottom.length > 6 ? `${x.bottom.length} members tied` : x.bottom.map((r, i) => <>{i > 0 && ", "}<a href={`${base}/members/${r.m.member_id}/`}>{r.m.full_name}</a>{r.posts[0] && <span class="muted small"> ({r.posts[0].role})</span>}</>)} <span class="muted">{x.bottom[0].s.score!.toFixed(2)}</span></p>
+        <p><span class="small muted">Highest bill progress score</span><br />{x.top.map((r, i) => <>{i > 0 && ", "}<a href={`${base}/members/${r.m.member_id}/`}>{r.m.full_name}</a></>)} <span class="muted">{x.top[0].s.score!.toFixed(2)}</span></p>
+        <p><span class="small muted">Lowest, of members there all session</span><br />{x.bottom.length > 6 ? `${x.bottom.length} members tied` : x.bottom.map((r, i) => <>{i > 0 && ", "}<a href={`${base}/members/${r.m.member_id}/`}>{r.m.full_name}</a>{r.posts[0] && <span class="muted small"> ({r.posts[0].role})</span>}</>)} <span class="muted">{x.bottom[0].s.score!.toFixed(2)}</span></p>
       </div>
       <div class="table-scroll">
         <table class="list sortable ranks">
           <thead><tr>
             <th aria-sort="ascending">Rank</th><th data-name>Member</th>
-            <th class="n">Score</th>
+            <th class="n">Bill progress score</th>
             {cols.map((h, i) => <th class={`n c${i}`}>{h}</th>)}
           </tr></thead>
           <tbody>
@@ -61,15 +79,7 @@ const cols = ["Introduced", "Out of committee", "Passed chamber", "Became law"];
       </div>
     </section>
   ))}
-  <h2>Before you call someone last</h2>
-  <ul class="notes">
-    <li>The score counts only bills with the member&rsquo;s own name on them as prime sponsor. It misses amendments, budget talks, constituent work and bills they moved for someone else.</li>
-    <li>Speakers and other leaders often score low because their job is moving other people&rsquo;s bills. Titles are shown for 2025&ndash;26 only.</li>
-    <li>Members of the majority party have an edge, since it decides which bills move.</li>
-    <li>People who served part of a session are marked, and had less time to pass anything.</li>
-    <li>Budget bills count in the bill columns but not in the score, because the Appropriations chairs sponsor them as part of the job.</li>
-  </ul>
-  <p class="small muted">Each member&rsquo;s page explains how the score works. Members with the same score share a rank.</p>
+  <p class="small muted">Members with the same score share a rank. People who served part of the session are marked; they had less time to pass anything. Titles are shown for 2025&ndash;26 only. Budget bills count in the bill columns but not in the score. The full method is on each member&rsquo;s page, under &ldquo;How the bill progress score works.&rdquo;</p>
 </Layout>
 <style>
   .lede { font-size: 1.05rem; max-width: 720px; }
@@ -89,8 +99,13 @@ const cols = ["Introduced", "Out of committee", "Passed chamber", "Became law"];
   .ends p { margin: 0 0 12px; font-weight: 600; }
   .ranks .n { text-align: right; font-variant-numeric: tabular-nums; }
   .ranks .r { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .notes { max-width: 720px; }
-  .notes li { margin-bottom: 6px; }
+  .measures { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--card); padding: 16px 20px; max-width: 900px; scroll-margin-top: 16px; }
+  .measures .lede { margin: 0 0 12px; max-width: none; }
+  .measures p:last-child { margin: 10px 0 0; }
+  .measures h2 { font-size: 0.95rem; margin: 0 0 4px; }
+  .measures ul { margin: 0; padding-left: 18px; font-size: 0.93rem; }
+  .measures li { margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 32px; }
   @media (max-width: 640px) { .ranks .c0, .ranks .c1, .ranks .c2 { display: none; } }
 </style>
 <script>

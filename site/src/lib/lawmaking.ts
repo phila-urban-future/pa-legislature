@@ -1,6 +1,6 @@
 // Per-member lawmaking statistics, computed once for every session and chamber.
 //
-// The lawmaking score follows the approach of the Center for Effective Lawmaking's
+// The bill progress score follows the approach of the Center for Effective Lawmaking's
 // State Legislative Effectiveness Scores (thelawmakers.org), simplified to what this
 // record holds:
 //   - bills only (no resolutions), credited to the prime sponsor;
@@ -26,7 +26,7 @@ export interface SessionStats {
   bills: Bill[];          // prime-sponsored bills (not resolutions)
   resolutions: number;    // prime-sponsored resolutions
   reached: number[];      // bills reaching each stage
-  score: number | null;   // lawmaking score, chamber average 1.0
+  score: number | null;   // bill progress score, chamber average 1.0
   rank: number | null;    // 1 = highest in the chamber; members with the same score share a rank
   tied: number;           // how many others share it
   budget: number;         // of `bills`, how many are budget bills

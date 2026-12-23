@@ -1,5 +1,5 @@
 ---
-// Every member of a chamber as one square, stacked by lawmaking score, with one of them picked out.
+// Every member of a chamber as one square, stacked by bill progress score, with one of them picked out.
 interface Props { scores: { id: string; score: number }[]; id: string; name: string; label: string }
 const { scores, id, name, label } = Astro.props;
 const STEP = 0.25, CAP = 4, PER = scores.length > 100 ? 3 : 2, P = 9, S = 7.5;
