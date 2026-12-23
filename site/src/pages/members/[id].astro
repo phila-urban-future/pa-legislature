@@ -186,7 +186,7 @@ const scoreCols = oldest.map((s) => ({ label: lab(s), value: s.score, text: s.sc
       </div>}
     </div>
     {durable.length > 0 && <details class="more"><summary>{count(durable.length, "lasting partner")} across the aisle</summary>
-      <p class="small">Members of the other party they&rsquo;ve worked with session after session (<a href={`${base}/bills/partners/`}>how this is counted</a>):</p>
+      <p class="small">Members of the other party they&rsquo;ve worked with session after session (<a href={`${base}/partners/`}>how this is counted</a>):</p>
       <ul class="small plain">{durable.map((p) => <li><a href={`${base}/members/${p.id}/`}>{p.name}</a> <span class={`party-${p.party}`}>{p.party}</span> <span class="muted">{p.up} sessions</span></li>)}</ul></details>}
   </section>}
 

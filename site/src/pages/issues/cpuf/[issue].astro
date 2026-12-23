@@ -93,7 +93,7 @@ const feed = `${base}/alerts/${issue.id}.xml`;
 
   {topSponsors.length > 0 && <>
     <h2>Who sponsors them</h2>
-    <p class="small muted">Prime sponsors of the most bills on this issue since {sessionLabel(sessions.at(-1)!)}. To see who works across the aisle on it, see <a href={`${base}/bills/partners/?topic=${capTopic}`}>durable partners on {issue.group === "housing" ? "housing and community development" : "transportation"}</a>.</p>
+    <p class="small muted">Prime sponsors of the most bills on this issue since {sessionLabel(sessions.at(-1)!)}. To see who works across the aisle on it, see <a href={`${base}/partners/?topic=${capTopic}`}>durable partners on {issue.group === "housing" ? "housing and community development" : "transportation"}</a>.</p>
     <table class="list">
       <thead><tr><th>Member</th><th>Bills</th><th>Passed a chamber</th></tr></thead>
       <tbody>{topSponsors.map((m) => (
