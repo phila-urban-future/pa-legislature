@@ -68,7 +68,7 @@ const data = { squares, counts, palette: [C.all, C.bill, C.res, C.cer, ...FARC],
       {/* Astro drops a lone space between tags in a component whose top level is an expression, like this one: write {" "}. */}
       <ul class="mw__list small">{moved.map((b) => <li><a href={`${base}/bills/${b.session_year}/${b.bill_id}/`}><b>{billLabel(b.bill_id)}</b>{" "}{title(b)}</a><span class="mw__sub"><span class="muted">{subject(b)}</span>{far(b) === 3 && <span class="chip tone-law">Act {b.act_number ?? ""}</span>}</span></li>)}</ul>
     </>}
-    <p class="small muted">Bills that hadn&rsquo;t passed when the session ended on November 30, 2026 died with it. <a href={`${base}/wrapped/`}>The whole legislature, wrapped, and how this is counted →</a></p>
+    <p class="small muted">Bills that hadn&rsquo;t passed when the session ended on November 30, 2026 died with it. <a href={`${base}/wrapped/`}>The whole legislature, wrapped, and how this is counted&nbsp;→</a></p>
     <script type="application/json" id="mw-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
   </section>
 )}
@@ -84,7 +84,7 @@ const data = { squares, counts, palette: [C.all, C.bill, C.res, C.cer, ...FARC],
 <style>
   .mw__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; }
   .mw__head h2 { margin: 0; }
-  .mw__head button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  .mw__head button { flex: none; white-space: nowrap; font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
   .mw__who { font-size: 1rem; line-height: 1.4; }
   .mw__list { padding-left: 18px; max-width: 860px; }
   .mw__list li { margin: 9px 0; }

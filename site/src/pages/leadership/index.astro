@@ -57,8 +57,9 @@ const asOf = now.map((p) => p.as_of).sort().at(-1);
   .past { margin-top: 36px; }
   .past summary { cursor: pointer; font-size: 1.2rem; font-weight: 600; color: var(--link); }
   .lede { font-size: 1.05rem; max-width: 760px; }
-  .caucuses { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .caucuses { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
   .caucus { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--card); }
   .caucus h3 { margin: 4px 0 6px; font-size: 0.95rem; }
   .caucus td:last-child { text-align: right; white-space: nowrap; }
+  @media (max-width: 640px) { .caucus td { padding: 8px 6px; } .caucus td:first-child { padding-left: 0; } .caucus td:last-child { padding-right: 0; } }
 </style>

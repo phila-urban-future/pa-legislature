@@ -52,7 +52,7 @@ const feed = `${base}/alerts/${issue.id}.xml`;
   <h1>{issue.name}</h1>
   <p class="lede">{issue.about}.</p>
   <p>{bills.filter((x) => !isRes(x.b.type)).length.toLocaleString()} bills since {sessionLabel(sessions.at(-1)!)}, {now.length.toLocaleString()} bills and resolutions this session.
-    <a href={`${base}/bills/?session=${current}&cpuf=${issue.id}`}>See and filter them →</a>
+    <a href={`${base}/bills/?session=${current}&cpuf=${issue.id}`}>See and filter them&nbsp;→</a>
     <a class="small" href={`${base}/issues/cpuf/${issue.id}.csv`} download>Download every session (CSV)</a></p>
 
   <aside class="follow">
@@ -106,7 +106,7 @@ const feed = `${base}/alerts/${issue.id}.xml`;
     <h2>Co-sponsorship memos</h2>
     <p class="small muted">Bills legislators plan to introduce. <a href={`${base}/memos/?topic=cpuf:${issue.id}`}>Filter the memo list</a>.</p>
     <ul class="memos">{memoList.slice(0, 15).map((m) => <li><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}>{m.title}</a> <span class="muted small">· {fmtDate(m.circulated_date)}</span></li>)}</ul>
-    {memoList.length > 15 && <p class="small"><a href={`${base}/memos/?topic=cpuf:${issue.id}`}>All {memoList.length} memos →</a></p>}
+    {memoList.length > 15 && <p class="small"><a href={`${base}/memos/?topic=cpuf:${issue.id}`}>All {memoList.length} memos&nbsp;→</a></p>}
   </>}
 
   <h2>Other CPUF issues</h2>

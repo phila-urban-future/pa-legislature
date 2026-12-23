@@ -1,0 +1,37 @@
+chamber = "senate"
+circulated_date = "2026-12-23"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-23T17:19:00Z"
+memo_id = "51254"
+prime_sponsor = "boscola"
+session_year = "2027"
+text = """
+In the near future, we will introduce a resolution designating October 1, 2027, as “Pennsylvania Latino and Latina Physician Day” in the Commonwealth.
+
+As Pennsylvania’s Latino population continues to grow, Latino and Latina physicians remain underrepresented in the medical profession. Increasing representation within our physician workforce can help address language barriers, improve patient-provider relationships and expand access to culturally responsive health care.
+
+This resolution recognizes the contributions of Latino and Latina physicians throughout Pennsylvania, raises awareness of their continued underrepresentation in medicine and encourages future generations to pursue careers in the medical profession.
+
+Please join us in cosponsoring this resolution.
+
+Prior Cosponsors included Senators Miller, Hughes, Fontana, Tartaglione, Schwank, Costa, Haywood, Street, Cappelletti and Malone."""
+title = "Resolution Designating October 1st, 2027 as Pennsylvania Latino and Latina Physician Day"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51254"
+
+[[sponsors]]
+district = "18"
+member_id = "boscola"
+palegis_bio_id = "179"
+palegis_name = "Lisa Boscola"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "14"
+member_id = "miller_nick"
+palegis_bio_id = "2009"
+palegis_name = "Nick Miller"
+party = "D"
+role = "prime"
+seq = 1

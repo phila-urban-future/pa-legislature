@@ -1,0 +1,49 @@
+chamber = "senate"
+circulated_date = "2026-12-23"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-23T17:03:00Z"
+memo_id = "51252"
+prime_sponsor = "boscola"
+session_year = "2027"
+text = """
+As digital payment options become increasingly common, some retail businesses have stopped accepting cash, limiting consumer choice and creating barriers for those who lack access to traditional banking services or prefer to pay with cash.
+
+According to the Federal Reserve's
+
+2026
+
+Diary of Consumer Payment Choice, approximately one in seven consumer payments is still made using cash, with lower-income households and older adults relying more heavily on cash than other consumers.
+
+In the near future, we plan to reintroduce legislation requiring businesses to accept cash for in-person retail purchases of goods and services under $500, while allowing businesses to establish reasonable, clearly posted restrictions on large currency denominations.
+
+Similar consumer protections are already in effect in Philadelphia and
+
+ten states
+
+, including our neighboring states of New Jersey, Delaware, Maryland and New York.
+
+Our legislation is not intended to discourage innovation in payment technologies, but rather to preserve cash as a viable payment option and ensure consumers are not excluded from everyday retail transactions.
+
+Please join us in cosponsoring this legislation to protect consumer choice in Pennsylvania.
+
+Previous Cosponsors (SB 1005, 2025-26): Argall, Fontana, Kane, Gebhard, Pennycuick, Vogel, Laughlin, Mastriano and Dush."""
+title = "Ending Retail Cash & Coin Bans"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51252"
+
+[[sponsors]]
+district = "18"
+member_id = "boscola"
+palegis_bio_id = "179"
+palegis_name = "Lisa Boscola"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "29"
+member_id = "argall"
+palegis_bio_id = "69"
+palegis_name = "David Argall"
+party = "R"
+role = "prime"
+seq = 1

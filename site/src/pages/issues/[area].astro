@@ -24,7 +24,7 @@ const earlier = sessions.slice(1).map((s) => ({ s, n: areasForSession(s).find((r
   <p class="small muted"><a href={`${base}/issues/`}>Issues</a></p>
   <h1>{area.name}</h1>
   <p>{row.count.toLocaleString()} bills and resolutions in the {sessionLabel(session)} session: {row.passedChamber.toLocaleString()} passed a chamber and {row.law.toLocaleString()} became law or were adopted.
-    <a href={`${base}/bills/?session=${session}&area=${area.id}`}>See and filter all of them →</a></p>
+    <a href={`${base}/bills/?session=${session}&area=${area.id}`}>See and filter all of them&nbsp;→</a></p>
 
   {furthest.length > 0 && <>
     <h2>Furthest along</h2>

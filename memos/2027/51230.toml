@@ -1,0 +1,35 @@
+chamber = "house"
+circulated_date = "2026-12-23"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-23T14:50:00Z"
+memo_id = "51230"
+prime_sponsor = "kutz"
+session_year = "2027"
+text = """
+In the near future, we plan to introduce legislation requiring institutions of higher education to provide enrolled students with at least 45 days' notice of any tuition increase before issuing a tuition bill.
+
+The notice would be required to include both the dollar amount and percentage increase compared to the prior academic year.
+
+As higher education costs continue to rise, students and families deserve sufficient time to adjust their financial plans and prepare for additional expenses. This legislation will promote transparency and accountability while helping students make informed decisions regarding their education.
+
+Please join us in co-sponsoring this legislation."""
+title = "Providing Advance Notice of Higher Education Tuition Increases"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51230"
+
+[[sponsors]]
+district = "87"
+member_id = "kutz"
+palegis_bio_id = "1955"
+palegis_name = "Thomas Kutz"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "105"
+member_id = "fleming"
+palegis_bio_id = "1960"
+palegis_name = "Justin Fleming"
+party = "D"
+role = "prime"
+seq = 1
