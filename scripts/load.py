@@ -35,9 +35,9 @@ import tomllib
 
 import gitsheets
 
-SHEETS = ["members", "bills", "districts", "committees", "memos", "leadership"]
+SHEETS = ["members", "bills", "districts", "committees", "memos", "leadership", "meetings"]
 # Sheets partitioned by session_year; --partitions scopes these and leaves the rest whole.
-SESSIONED = {"bills", "memos", "leadership"}
+SESSIONED = {"bills", "memos", "leadership", "meetings"}
 # A member_id is permanent, so a load never deletes a member record. These sheets are add-and-update only: a
 # record the import does not have (a refresh that covers one session sees only that session's members) is
 # kept, not deleted and not an error.

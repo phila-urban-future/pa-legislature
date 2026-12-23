@@ -3,16 +3,16 @@
 // Published as /alerts/all.json. Everything here is read from the records; only `topics` is matched by computer.
 import {
   type Action, type Bill, type Chamber, type RollCall,
-  billLabel, cap, committeeName, getStore, memos, rollCallId,
+  type CommitteeMeeting, MEETING_KIND, billLabel, cap, committeeMeetings, committeeName, fmtDate, getStore, meetingCommittees, memos, rollCallId,
 } from "./data";
 import { type EventKind, WEIGHT, billEvents } from "./alerts";
 import { cpufBill, cpufMemo } from "./cpuf";
 
-export type FollowKind = EventKind | "referred" | "vote" | "concurred" | "failed" | "vetoed";
+export type FollowKind = EventKind | "referred" | "vote" | "concurred" | "failed" | "vetoed" | "meeting_scheduled" | "meeting_changed" | "meeting_off";
 export interface FollowEvent {
   id: string;
   date: string;
-  /** Eastern date the record first showed the bill, on "introduced" when it is known. */
+  /** When the record first showed it: an Eastern date on "introduced" (when known), a UTC time on a committee meeting. */
   seen?: string;
   kind: FollowKind;
   title: string;
@@ -25,8 +25,10 @@ export interface FollowEvent {
   /** The lead sponsor. */
   people: string[];
   cosponsors: string[];
-  /** The bill, e.g. "pa/2025/hb2227". Absent on a memo. */
+  /** The bill, e.g. "pa/2025/hb2227". Absent on a memo or meeting. */
   bill?: string;
+  /** On a committee meeting: the bills its notice names. */
+  bills?: string[];
   /** The memo itself, or the memo a bill was circulated as, e.g. "pa/memo/2025/48047". */
   memos: string[];
   /** Committees where it happened, e.g. "pa-house-committee-50". */
@@ -34,6 +36,8 @@ export interface FollowEvent {
   tally?: string;
   /** palegis's page for the vote. */
   vote_url?: string;
+  /** The roll call in /alerts/votes.json, which has each member's vote. */
+  roll_call?: string;
   weight: number;
 }
 
@@ -122,13 +126,44 @@ function followBill(b: Bill, since: string): FollowEvent[] {
     const committees = rc.kind === "committee" && rc.committee_code != null ? [committeeId(rc.chamber, rc.committee_code)] : [];
     // The vote that moved the bill goes on that event instead of standing as a second one.
     const moved = [...out.values()].find((e) => sameVote(e, rc, committees[0]));
-    if (moved) { moved.tally = rc.tally; moved.vote_url = rc.url; continue; }
+    if (moved) { moved.tally = rc.tally; moved.vote_url = rc.url; moved.roll_call = `${key}/vote/${rollCallId(rc)}`; continue; }
     const where = rc.kind === "floor" ? `${cap(rc.chamber)} floor` : `${cap(rc.chamber)} ${committeeName(rc.chamber, rc.committee_code, b.session_year)}`;
     const motion = rc.motion ? `: ${rc.motion.replace(/\s*\((passed|failed)\)$/i, "")}` : "";
     add({ id: `${key}/vote/${rollCallId(rc)}`, date: rc.date, kind: "vote", title: `${label}, ${where} vote${motion} (${rc.tally})`,
-      committees, tally: rc.tally, vote_url: rc.url, weight: 1 });
+      committees, tally: rc.tally, vote_url: rc.url, roll_call: `${key}/vote/${rollCallId(rc)}`, weight: 1 });
   }
   return [...out.values()];
+}
+
+/** A committee meeting seen on the schedule before it was held, and the latest change to it. Meetings first seen in
+ *  the archive are history, not notice, so they are left out. */
+function followMeeting(m: CommitteeMeeting): FollowEvent[] {
+  if (!m.first_seen_utc) return [];
+  const what = `${meetingCommittees(m)} ${MEETING_KIND[m.kind]} on ${fmtDate(m.date)}`;
+  const key = `pa/meeting/${m.session_year}/${m.meeting_key}`;
+  const shared = { date: m.date, about: m.description ?? "", path: `/meetings/#${m.meeting_key}`, topics: [], places: [], people: [], cosponsors: [],
+    memos: [], bills: (m.bills ?? []).map((b) => `pa/${m.session_year}/${b}`), committees: m.committees.map((c) => committeeId(c.chamber, c.code)) };
+  const out: FollowEvent[] = [{ ...shared, id: key, seen: m.first_seen_utc, kind: "meeting_scheduled", title: `${what}${m.time ? `, ${m.time}` : ""}`, weight: 3 }];
+  if (m.changed_utc) {
+    const off = { canceled: "canceled", postponed: "postponed", removed: "taken off the schedule" }[m.status as string];
+    out.push({ ...shared, id: `${key}/${m.changed_utc}`, seen: m.changed_utc, kind: off ? "meeting_off" : "meeting_changed", weight: 3,
+      title: off ? `${what} ${off}` : `${what}: ${m.previous_time ? `now ${m.time}, was ${m.previous_time}` : "back on the schedule"}` });
+  }
+  return out;
+}
+
+/** Every roll call of the `days` before the newest event, with each member's vote. Kept apart from the events, which
+ *  would be many times larger with it. */
+export function followVotes(days: number) {
+  const { cutoff } = windowOf(days);
+  return getStore().bills.flatMap((b) => (b.roll_calls ?? []).filter((rc) => rc.date && rc.date >= cutoff && Object.keys(rc.votes).length).map((rc) => {
+    const votes: Record<string, string[]> = {};
+    for (const [id, v] of Object.entries(rc.votes)) (votes[v] ??= []).push(id);
+    const key = `pa/${b.session_year}/${b.bill_id}`;
+    return { id: `${key}/vote/${rollCallId(rc)}`, date: rc.date!, bill: key, chamber: rc.chamber,
+      ...(rc.kind === "committee" && rc.committee_code != null ? { committee: committeeId(rc.chamber, rc.committee_code) } : {}),
+      motion: rc.motion ?? "", tally: rc.tally, vote_url: rc.url, votes };
+  })).sort((x, y) => y.date.localeCompare(x.date) || x.id.localeCompare(y.id));
 }
 
 /** True when a roll call is the vote behind an event. Other votes (amendments, tabling) stand on their own. */
@@ -144,14 +179,20 @@ function sameVote(e: FollowEvent, rc: RollCall, committee: string | undefined): 
   return e.kind === "concurred" && e.id.includes(`/concurred/${rc.chamber}/`) && /concur/i.test(m);
 }
 
-/** Every event in the `days` before the newest one, newest first. */
-export function followEvents(days: number): { newest: string; events: FollowEvent[] } {
+function windowOf(days: number): { newest: string; cutoff: string } {
   const { bills } = getStore();
   // Count back from the newest event rather than the build date, so a rebuild of old records stays the same.
   let newest = memos()[0]?.circulated_date.slice(0, 10) ?? "1970-01-01";
   for (const b of bills) for (const a of b.actions ?? []) if (a.date && a.date > newest && !a.full_action.startsWith("(Remarks")) newest = a.date;
   const cutoff = new Date(Date.parse(`${newest}T00:00:00Z`) - days * 864e5).toISOString().slice(0, 10);
-  const out: FollowEvent[] = [];
+  return { newest, cutoff };
+}
+
+/** Every event in the `days` before the newest one, newest first. */
+export function followEvents(days: number): { newest: string; events: FollowEvent[] } {
+  const { bills } = getStore();
+  const { newest, cutoff } = windowOf(days);
+  const out: FollowEvent[] = committeeMeetings().filter((m) => m.date >= cutoff).flatMap(followMeeting);
   for (const b of bills) {
     const live = (b.actions ?? []).some((a) => a.date && a.date >= cutoff) || (b.roll_calls ?? []).some((r) => r.date && r.date >= cutoff);
     if (live) out.push(...followBill(b, cutoff).filter((e) => e.date >= cutoff));

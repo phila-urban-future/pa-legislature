@@ -1,0 +1,60 @@
+---
+// House and Senate committee meetings: what is coming up, then everything held in the session, filtered by committee.
+// The page can sit between builds, so a script moves meetings from "Coming up" to "Held" by the reader's own date.
+import Layout from "../../layouts/Layout.astro";
+import MeetingRow from "../../components/MeetingRow.astro";
+import { cap, committeeMeetings, committeeName, sessionLabel } from "../../lib/data";
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+const all = committeeMeetings();
+const ahead = all.filter((m) => m.date >= today);
+const past = all.filter((m) => m.date < today);
+// The latest session with meetings held; the one before stays in the data.
+const session = past.at(-1)?.session_year ?? "";
+const held = past.filter((m) => m.session_year === session).reverse();
+const seen = new Map([...held, ...ahead].flatMap((m) => m.committees.map((c) => [`${c.chamber}-${c.code}`, { ...c, name: committeeName(c.chamber, c.code, m.session_year) }] as const)));
+const options = (["house", "senate"] as const).map((ch) => ({ ch, list: [...seen].filter(([, c]) => c.chamber === ch).sort((a, b) => a[1].name.localeCompare(b[1].name)) }));
+---
+<Layout title="Committee meetings" description="Pennsylvania House and Senate committee meetings and public hearings: when, where and which bills.">
+  <h1>Committee meetings</h1>
+  <p class="lede">House and Senate committee meetings and public hearings, and the bills each one was called on.</p>
+  <form class="filters" id="filters" onsubmit="return false">
+    <select name="committee" aria-label="Committee"><option value="">Any committee</option>
+      {options.map(({ ch, list }) => <optgroup label={cap(ch)}>{list.map(([id, c]) => <option value={id}>{c.name}</option>)}</optgroup>)}
+    </select>
+    <select name="kind" aria-label="Kind of meeting"><option value="">Any kind</option><option value="voting">Voting meetings</option><option value="hearing">Hearings</option><option value="informational">Informational meetings</option></select>
+  </form>
+  <h2>Coming up</h2>
+  <p class="muted" id="none" hidden={ahead.length > 0}>Nothing is on the legislature&rsquo;s schedule.</p>
+  <ul class="list" id="ahead">{ahead.map((m) => <MeetingRow m={m} />)}</ul>
+  <h2>Held in {sessionLabel(session)}</h2>
+  <p class="small muted" id="count">{held.length.toLocaleString()} meetings</p>
+  <ul class="list" id="held">{held.map((m) => <MeetingRow m={m} />)}</ul>
+  <p class="small muted">From palegis.us: each chamber&rsquo;s committee schedule and archive. The bills are the ones the notice names; committees sometimes skip one or take up another. Check palegis.us before you go.</p>
+</Layout>
+<style>
+  .list { list-style: none; margin: 0; padding: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .filters select { max-width: 100%; }
+</style>
+<script>
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+  const ahead = document.getElementById("ahead")!, held = document.getElementById("held")!;
+  for (const li of [...ahead.querySelectorAll<HTMLElement>(".mt")]) if (li.dataset.date! < today) held.prepend(li);
+  const form = document.getElementById("filters") as HTMLFormElement;
+  const show = () => {
+    const committee = (form.elements.namedItem("committee") as HTMLSelectElement).value, kind = (form.elements.namedItem("kind") as HTMLSelectElement).value;
+    const n = (list: HTMLElement) => {
+      let k = 0;
+      for (const li of list.querySelectorAll<HTMLElement>(".mt")) {
+        li.hidden = (!!committee && !li.dataset.committees!.split(" ").includes(committee)) || (!!kind && li.dataset.kind !== kind);
+        if (!li.hidden) k++;
+      }
+      return k;
+    };
+    document.getElementById("none")!.hidden = n(ahead) > 0;
+    const h = n(held);
+    document.getElementById("count")!.textContent = `${h.toLocaleString()} meeting${h === 1 ? "" : "s"}`;
+  };
+  form.addEventListener("change", show);
+  show();
+</script>
