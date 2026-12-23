@@ -101,7 +101,21 @@ Caveats that travel with the data. Read these before drawing conclusions.
   - palegis's "No Vote" (or "Not Voting") is stored as `Not voting`.
     Philly has no equivalent.
   - The House's "Leave" is stored as `Excused`.
-- `tally` is Yea-Nay counted from the member votes stored.
+- `tally` is Yea-Nay counted from palegis's page. It counts everyone listed there, matched to a member or not, so
+  a tally higher than the votes stored means a vote is missing here.
+- **A vote missing from a roll call** is explained in its `note`. "No vote recorded for" means palegis left it blank.
+  "Vote left out, voter not matched to a member record" means the harvester couldn't tell who it was: a gap here, to
+  be fixed in `members/`. Until 2026-12-23 both had the first wording.
+- **Votes restored on 2026-12-23.** The harvester had dropped these votes and noted that none was recorded:
+  - Kristin Phillips-Hill, House 93, 2015-16 and 2017-18 (`phillips_hill_h93`): all her House votes. palegis's House
+    pages call her Kristin Hill, under a different bio ID (1690) from her Senate one (1801).
+  - Dom and Paul Costa in 2017-18, Fred and Mark Keller in 2019-20: committee votes. Committee pages give no
+    district, and the harvester read them before the floor pages that tell two members with one surname and party apart.
+  - Leslie Acosta: three votes on January 3, 2017, all on leave. She had no 2017 term. palegis's 2017-18 roster lists
+    her in House 197 along with Emilio Vazquez, who succeeded her.
+
+  Where every missing vote on a roll call went the same way, it was worked out from the tally. The other 135 roll calls were
+  read from palegis's pages. 137 of the roll calls settled by tally were also compared with their pages, and all matched.
 - Harvested roll calls don't repeat each member's printed name
   (`palegis_names`): every vote points to a `members/` record, which has it.
   Roll calls loaded earlier from PA Housing Votes keep theirs until the
