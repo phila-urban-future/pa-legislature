@@ -1,0 +1,16 @@
+bills = ["hb179", "hr5", "hr221"]
+chamber = "house"
+date = "2025-06-16"
+description = "Voting meeting on HB 179 , HR 5 , HR 221 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "4730"
+meeting_key = "2025-06-16-house-2"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4730"
+
+[[committees]]
+chamber = "house"
+code = 2

@@ -1,0 +1,20 @@
+bills = ["sb1015"]
+chamber = "senate"
+date = "2026-04-08"
+description = "(joint public hearing to explore blockchain, virtual currency, and the protections offered in Senate Bill 1015)"
+kind = "hearing"
+location = "Hearing Room 1, North Office Bldg., (LIVE STREAMED)"
+meeting_id = "5454"
+meeting_key = "2026-04-08-senate-5-37"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5454"
+
+[[committees]]
+chamber = "senate"
+code = 37
+
+[[committees]]
+chamber = "senate"
+code = 5

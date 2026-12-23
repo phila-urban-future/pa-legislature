@@ -1,0 +1,16 @@
+bills = ["hb372", "hb923"]
+chamber = "house"
+date = "2025-03-24"
+description = "Voting meeting on HB 372 , HB 923 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "4459"
+meeting_key = "2025-03-24-house-32"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4459"
+
+[[committees]]
+chamber = "house"
+code = 32

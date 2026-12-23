@@ -1,0 +1,16 @@
+bills = ["hb37", "hb1262", "hr452", "hr469"]
+chamber = "house"
+date = "2026-04-14"
+description = "Voting meeting on HB 37 , HB 1262 , HR 452 , HR 469 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5487"
+meeting_key = "2026-04-14-house-36"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5487"
+
+[[committees]]
+chamber = "house"
+code = 36

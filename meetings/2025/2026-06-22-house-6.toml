@@ -1,0 +1,16 @@
+bills = ["hb2013", "hb2643"]
+chamber = "house"
+date = "2026-06-22"
+description = "Voting meeting on HB 2013 , HB 2643 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5663"
+meeting_key = "2026-06-22-house-6"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5663"
+
+[[committees]]
+chamber = "house"
+code = 6

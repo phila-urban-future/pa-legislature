@@ -1,0 +1,16 @@
+bills = ["sb406", "sb906", "sb1215"]
+chamber = "senate"
+date = "2026-06-10"
+description = "(to consider Senate Bill No. 406 , 906 and 1215 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "5647"
+meeting_key = "2026-06-10-senate-13"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5647"
+
+[[committees]]
+chamber = "senate"
+code = 13

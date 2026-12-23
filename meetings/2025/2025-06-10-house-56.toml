@@ -1,0 +1,16 @@
+bills = ["hb1100", "hb1590", "hr253", "hb348"]
+chamber = "house"
+date = "2025-06-10"
+description = "Voting meeting on HB 1100 , HB 1590 , HR 253 and the re-referral of HB 348 to the House Health Committee, and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4710"
+meeting_key = "2025-06-10-house-56"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4710"
+
+[[committees]]
+chamber = "house"
+code = 56

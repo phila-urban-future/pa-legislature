@@ -1,0 +1,16 @@
+bills = ["sb73", "sb330", "sb398", "sb416", "sb665", "sb766", "sb840"]
+chamber = "senate"
+date = "2025-06-10"
+description = "(meeting to consider Senate Bills No. 73 , 330 , 398 , 416 , 665 , 766 and 840 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "4713"
+meeting_key = "2025-06-10-senate-31"
+session_year = "2025"
+status = "scheduled"
+time = "12:30 PM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4713"
+
+[[committees]]
+chamber = "senate"
+code = 31

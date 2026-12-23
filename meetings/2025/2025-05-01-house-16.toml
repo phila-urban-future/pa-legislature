@@ -1,0 +1,17 @@
+bills = ["hb500"]
+chamber = "house"
+date = "2025-05-01"
+description = "Public hearing on HB 500 and any other business before the Committee.."
+kind = "hearing"
+location = "Room 523, Irvis Office"
+meeting_id = "4573"
+meeting_key = "2025-05-01-house-16"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 500."
+time = "1:00 PM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4573"
+
+[[committees]]
+chamber = "house"
+code = 16

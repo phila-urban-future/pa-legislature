@@ -1,0 +1,16 @@
+bills = ["hb1830", "hb1862"]
+chamber = "senate"
+date = "2026-06-03"
+description = "(to consider House Bills No. 1830 and 1862 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "5604"
+meeting_key = "2026-06-03-senate-19"
+session_year = "2025"
+status = "scheduled"
+time = "10:15 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5604"
+
+[[committees]]
+chamber = "senate"
+code = 19

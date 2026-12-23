@@ -1,0 +1,16 @@
+bills = ["sb129", "sb130", "sb144", "sb146", "sb173"]
+chamber = "senate"
+date = "2025-01-28"
+description = "(to consider Senate Bills No. 129 , 130 , 144 , 146 and 173 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "4323"
+meeting_key = "2025-01-28-senate-21"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4323"
+
+[[committees]]
+chamber = "senate"
+code = 21

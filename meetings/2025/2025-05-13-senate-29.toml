@@ -1,0 +1,16 @@
+bills = ["hb1200"]
+chamber = "senate"
+date = "2025-05-13"
+description = "(to consider House Bill No. 1200 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "4645"
+meeting_key = "2025-05-13-senate-29"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4645"
+
+[[committees]]
+chamber = "senate"
+code = 29

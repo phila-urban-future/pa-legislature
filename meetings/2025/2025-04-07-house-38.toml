@@ -1,0 +1,16 @@
+bills = ["hb541", "hb1085", "hb1093"]
+chamber = "house"
+date = "2025-04-07"
+description = "Voting meeting on HB 541 , HB 1085 , HB 1093 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "4512"
+meeting_key = "2025-04-07-house-38"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4512"
+
+[[committees]]
+chamber = "house"
+code = 38

@@ -1,0 +1,16 @@
+bills = ["hb322", "hb543", "hb804", "hr34"]
+chamber = "house"
+date = "2025-04-07"
+description = "Voting meeting on HB 322 , HB 543 , HB 804 , HR 34 ."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "4499"
+meeting_key = "2025-04-07-house-63"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4499"
+
+[[committees]]
+chamber = "house"
+code = 63

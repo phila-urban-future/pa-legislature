@@ -1,0 +1,16 @@
+bills = ["hb1342", "hb1347", "hr227"]
+chamber = "house"
+date = "2025-06-03"
+description = "Voting meeting on HB 1342 , HB 1347 , HR 227 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "4663"
+meeting_key = "2025-06-03-house-65"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4663"
+
+[[committees]]
+chamber = "house"
+code = 65

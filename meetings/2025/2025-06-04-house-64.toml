@@ -1,0 +1,16 @@
+bills = ["hb1406", "hb1498"]
+chamber = "house"
+date = "2025-06-04"
+description = "Voting meeting on HB 1406 , HB 1498 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "4666"
+meeting_key = "2025-06-04-house-64"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4666"
+
+[[committees]]
+chamber = "house"
+code = 64

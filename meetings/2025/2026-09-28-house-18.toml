@@ -1,0 +1,16 @@
+bills = ["hb2782", "hr610", "hr624"]
+chamber = "house"
+date = "2026-09-28"
+description = "Voting meeting on HB 2782 , HR 610 , HR 624 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5777"
+meeting_key = "2026-09-28-house-18"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5777"
+
+[[committees]]
+chamber = "house"
+code = 18

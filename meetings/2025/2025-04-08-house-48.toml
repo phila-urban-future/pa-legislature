@@ -1,0 +1,16 @@
+bills = ["hr149", "hr150"]
+chamber = "house"
+date = "2025-04-08"
+description = "Voting meeting on HR 149 , HR 150 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4513"
+meeting_key = "2025-04-08-house-48"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4513"
+
+[[committees]]
+chamber = "house"
+code = 48

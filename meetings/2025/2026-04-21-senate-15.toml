@@ -1,0 +1,16 @@
+bills = ["sb1287", "hb1442"]
+chamber = "senate"
+date = "2026-04-21"
+description = "(to consider Senate Bill No. 1287 ; House Bill No. 1442 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "5507"
+meeting_key = "2026-04-21-senate-15"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5507"
+
+[[committees]]
+chamber = "senate"
+code = 15

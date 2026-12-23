@@ -1,0 +1,16 @@
+bills = ["sb250", "sb598", "sb698", "sb1293", "sb1294"]
+chamber = "senate"
+date = "2026-04-20"
+description = "(to consider Senate Bills No. 250 , 598 , 698 , 1293 and 1294 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "5504"
+meeting_key = "2026-04-20-senate-23"
+session_year = "2025"
+status = "scheduled"
+time = "Off the floor"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=5504"
+
+[[committees]]
+chamber = "senate"
+code = 23

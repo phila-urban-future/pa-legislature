@@ -1,0 +1,20 @@
+chamber = "house"
+date = "2025-05-07"
+description = "Joint public hearing on Improvements to Pennsylvania's Ignition Interlock Law."
+kind = "hearing"
+location = "Hearing Room #1, North Office"
+meeting_id = "4611"
+meeting_key = "2025-05-07-house-19-38"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committees heard testimony on improvements to PA's Ignition Interlock Law."
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4611"
+
+[[committees]]
+chamber = "house"
+code = 38
+
+[[committees]]
+chamber = "senate"
+code = 19

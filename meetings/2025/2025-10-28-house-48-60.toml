@@ -1,0 +1,21 @@
+bills = ["hb144", "hb1385", "hb1936"]
+chamber = "house"
+date = "2025-10-28"
+description = "Joint public hearing on Juvenile Justice Awareness; HB 144 (Krajewski), HB 1385 (Kinkead), and HB 1936 (Bellmon).."
+kind = "hearing"
+location = "Room 523, Irvis Office"
+meeting_id = "5076"
+meeting_key = "2025-10-28-house-48-60"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committees heard testimony on juvenile justice awareness."
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5076"
+
+[[committees]]
+chamber = "house"
+code = 48
+
+[[committees]]
+chamber = "house"
+code = 60

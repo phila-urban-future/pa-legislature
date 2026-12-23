@@ -1,0 +1,16 @@
+bills = ["hb331", "hb808", "hb994", "hb1344", "hb1412"]
+chamber = "house"
+date = "2025-06-02"
+description = "Voting meeting on HB 331 , HB 808 , HB 994 , HB 1344 , HB 1412 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "4660"
+meeting_key = "2025-06-02-house-60.2"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4660"
+
+[[committees]]
+chamber = "house"
+code = 60

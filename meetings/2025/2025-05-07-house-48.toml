@@ -1,0 +1,17 @@
+bills = ["hb928"]
+chamber = "house"
+date = "2025-05-07"
+description = "Public hearing on HB 928 ."
+kind = "hearing"
+location = "Room 60, East Wing"
+meeting_id = "4583"
+meeting_key = "2025-05-07-house-48"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 928."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4583"
+
+[[committees]]
+chamber = "house"
+code = 48

@@ -1,0 +1,16 @@
+bills = ["hb162", "hb209", "hb369", "hb388", "hb424"]
+chamber = "house"
+date = "2025-02-05"
+description = "Voting meeting on HB 162 , HB 209 , HB 369 , HB 388 , HB 424 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "4347"
+meeting_key = "2025-02-05-house-30"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4347"
+
+[[committees]]
+chamber = "house"
+code = 30

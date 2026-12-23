@@ -1,0 +1,16 @@
+bills = ["hb2123", "hb2163"]
+chamber = "house"
+date = "2026-02-04"
+description = "Voting meeting on HB 2123 , HB 2163 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5329"
+meeting_key = "2026-02-04-house-34"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5329"
+
+[[committees]]
+chamber = "house"
+code = 34

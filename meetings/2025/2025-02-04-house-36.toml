@@ -1,0 +1,16 @@
+bills = ["hb439", "hr12", "hr22", "hr23", "hr28", "hr30"]
+chamber = "house"
+date = "2025-02-04"
+description = "Voting meeting on HB 439 , HR 12 , HR 22 , HR 23 , HR 28 , HR 30 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "4348"
+meeting_key = "2025-02-04-house-36"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4348"
+
+[[committees]]
+chamber = "house"
+code = 36

@@ -1,0 +1,16 @@
+bills = ["hb167", "hb355", "hb591", "hb615"]
+chamber = "house"
+date = "2025-03-25"
+description = "Voting meeting on HB 167 , HB 355 , HB 591 , HB 615 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "4455"
+meeting_key = "2025-03-25-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4455"
+
+[[committees]]
+chamber = "house"
+code = 60

@@ -1,0 +1,16 @@
+bills = ["hb95", "hr425"]
+chamber = "house"
+date = "2026-03-25"
+description = "Voting meeting on HB 95 , HR 425 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5442"
+meeting_key = "2026-03-25-house-68"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5442"
+
+[[committees]]
+chamber = "house"
+code = 68

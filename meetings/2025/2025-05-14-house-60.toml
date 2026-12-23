@@ -1,0 +1,16 @@
+bills = ["hb150", "hb526", "hb940", "hb956", "hb1425"]
+chamber = "house"
+date = "2025-05-14"
+description = "Voting meeting on HB 150 , HB 526 , HB 940 , HB 956 , HB 1425 , and any other business that may come before the committee."
+kind = "voting"
+location = "Room 140, Main Capitol"
+meeting_id = "4638"
+meeting_key = "2025-05-14-house-60"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4638"
+
+[[committees]]
+chamber = "house"
+code = 60

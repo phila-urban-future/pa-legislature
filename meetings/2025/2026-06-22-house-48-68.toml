@@ -1,0 +1,20 @@
+bills = ["hb2108"]
+chamber = "house"
+date = "2026-06-22"
+description = "Joint public hearing on HB 2108 ."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "5659"
+meeting_key = "2026-06-22-house-48-68"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5659"
+
+[[committees]]
+chamber = "house"
+code = 48
+
+[[committees]]
+chamber = "house"
+code = 68

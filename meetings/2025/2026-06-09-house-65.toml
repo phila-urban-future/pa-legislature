@@ -1,0 +1,16 @@
+bills = ["hb1090", "hr444", "hr498", "hr533", "hr544", "hr553", "hr554", "hr557"]
+chamber = "house"
+date = "2026-06-09"
+description = "Voting meeting on HB 1090 , HR 444 , HR 498 , HR 533 , HR 544 , HR 553 , HR 554 , HR 557 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5610"
+meeting_key = "2026-06-09-house-65"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5610"
+
+[[committees]]
+chamber = "house"
+code = 65

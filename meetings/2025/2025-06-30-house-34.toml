@@ -1,0 +1,16 @@
+bills = ["hb1646", "sb838", "sb842"]
+chamber = "house"
+date = "2025-06-30"
+description = "Voting meeting on HB 1646 , SB 838 , SB 842 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "4799"
+meeting_key = "2025-06-30-house-34"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4799"
+
+[[committees]]
+chamber = "house"
+code = 34

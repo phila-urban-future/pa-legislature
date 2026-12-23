@@ -1,0 +1,16 @@
+bills = ["sb255", "sb520"]
+chamber = "senate"
+date = "2025-04-01"
+description = "(to consider Senate Bills No. 255 and 520 )"
+kind = "voting"
+location = "Rules Committee, Conference Room"
+meeting_id = "4501"
+meeting_key = "2025-04-01-senate-39"
+session_year = "2025"
+status = "scheduled"
+time = "Off the Floor"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4501"
+
+[[committees]]
+chamber = "senate"
+code = 39

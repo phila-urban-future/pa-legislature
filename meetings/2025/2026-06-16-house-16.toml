@@ -1,0 +1,16 @@
+bills = ["hb2193", "hb2610", "hb2295"]
+chamber = "house"
+date = "2026-06-16"
+description = "Voting meeting on HB 2193 , HB 2610 , followed by a committee discussion on HB 2295 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5652"
+meeting_key = "2026-06-16-house-16"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5652"
+
+[[committees]]
+chamber = "house"
+code = 16

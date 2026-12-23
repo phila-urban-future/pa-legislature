@@ -1,0 +1,16 @@
+bills = ["hr408", "hb1805", "hb2300", "hb2305"]
+chamber = "house"
+date = "2026-03-25"
+description = "Voting meeting on HR 408 , followed by a Committee Discussion on HB 1805 , HB 2300 , HB 2305 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5444"
+meeting_key = "2026-03-25-house-16"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5444"
+
+[[committees]]
+chamber = "house"
+code = 16

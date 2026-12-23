@@ -28,6 +28,8 @@ export interface Bill {
   outcome: "passed" | "vetoed" | "died" | "pending"; act_number?: number; url: string;
   cosponsorship_memo_url?: string; cosponsorship_memo_title?: string;
   prime_sponsor?: string; sponsors?: Sponsor[];
+  /** Eastern date the scheduled refresh first saw the bill; absent on bills loaded before it. */
+  first_seen?: string;
   printers_numbers?: { seq: number; pn: string; pdf_url?: string }[];
   actions?: Action[];
   amendments?: { number: string; chamber?: Chamber; date?: string; amends_pn?: string; url?: string }[];
@@ -269,6 +271,41 @@ let postCache: Post[] | null = null;
 export function leadership(): Post[] {
   postCache ??= readSheet<Post>("leadership");
   return postCache;
+}
+export interface CommitteeMeeting {
+  meeting_key: string; meeting_id?: string; session_year: string; chamber: Chamber; committees: { chamber: Chamber; code: number }[];
+  date: string; time?: string; location?: string; kind: "voting" | "hearing" | "informational" | "other";
+  status: "scheduled" | "canceled" | "postponed" | "removed"; description?: string; summary?: string; bills?: string[]; url: string;
+  /** Set when a check saw the meeting on the schedule before it was held. */
+  first_seen_utc?: string; changed_utc?: string; previous_time?: string;
+}
+let meetingCache: CommitteeMeeting[] | null = null;
+/** Every committee meeting in the record, oldest first. */
+export function committeeMeetings(): CommitteeMeeting[] {
+  meetingCache ??= readSheet<CommitteeMeeting>("meetings").sort((a, b) => a.date.localeCompare(b.date) || clock(a.time) - clock(b.time) || a.meeting_key.localeCompare(b.meeting_key));
+  return meetingCache;
+}
+/** Minutes after midnight; "Call of Chair" and "Off the Floor" sort after the day's timed meetings. */
+export const clock = (t?: string) => { const m = /(\d+):(\d+)\s*([AP])M/i.exec(t ?? ""); return m ? (Number(m[1]) % 12 + (m[3].toUpperCase() === "P" ? 12 : 0)) * 60 + Number(m[2]) : 1440; };
+/** "House Judiciary and Transportation". */
+export function meetingCommittees(m: CommitteeMeeting): string {
+  const name = (c: CommitteeMeeting["committees"][number]) => committeeName(c.chamber, c.code, m.session_year);
+  const one = m.committees.every((c) => c.chamber === m.committees[0].chamber);
+  return one ? `${cap(m.committees[0].chamber)} ${m.committees.map(name).join(" and ")}` : m.committees.map((c) => `${cap(c.chamber)} ${name(c)}`).join(" and ");
+}
+export const MEETING_KIND = { voting: "voting meeting", hearing: "hearing", informational: "informational meeting", other: "meeting" } as const;
+export const MEETING_OFF: Record<string, string> = { canceled: "Canceled", postponed: "Postponed", removed: "Taken off the schedule" };
+let byBillCache: Map<string, CommitteeMeeting[]> | null = null;
+/** Meetings whose notice names a bill, oldest first. */
+export function meetingsForBill(b: Bill): CommitteeMeeting[] {
+  if (!byBillCache) {
+    byBillCache = new Map();
+    for (const m of committeeMeetings()) for (const id of m.bills ?? []) {
+      const k = `${m.session_year}/${id}`;
+      byBillCache.set(k, [...(byBillCache.get(k) ?? []), m]);
+    }
+  }
+  return byBillCache.get(billKey(b)) ?? [];
 }
 /** The memo a bill was circulated as: by introduced_as, else by the memoID in the bill's memo link. */
 export function memoForBill(b: Bill): Memo | undefined {

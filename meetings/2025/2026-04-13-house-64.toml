@@ -1,0 +1,16 @@
+bills = ["hb344", "hb558", "hb711", "hb2109", "hb2186", "hb2355", "hb2357", "hb2367"]
+chamber = "house"
+date = "2026-04-13"
+description = "Voting meeting on HB 344 , HB 558 , HB 711 , HB 2109 , HB 2186 , HB 2355 , HB 2357 , HB 2367 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5489"
+meeting_key = "2026-04-13-house-64"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5489"
+
+[[committees]]
+chamber = "house"
+code = 64

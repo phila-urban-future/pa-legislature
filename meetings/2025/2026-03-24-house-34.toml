@@ -1,0 +1,16 @@
+bills = ["sb331"]
+chamber = "house"
+date = "2026-03-24"
+description = "Voting meeting on SB 331 and any other business that may come before the committee."
+kind = "voting"
+location = "Room B31, Main Capitol"
+meeting_id = "5437"
+meeting_key = "2026-03-24-house-34"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5437"
+
+[[committees]]
+chamber = "house"
+code = 34

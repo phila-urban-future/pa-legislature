@@ -1,0 +1,26 @@
+---
+// One committee meeting: when, who, what for, and links to the bills its notice names.
+import { type CommitteeMeeting, MEETING_KIND, MEETING_OFF, billLabel, cap, fmtDate, getStore, meetingCommittees } from "../lib/data";
+interface Props { m: CommitteeMeeting }
+const { m } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const { billsByKey } = getStore();
+const off = MEETING_OFF[m.status];
+const bills = (m.bills ?? []).filter((b) => billsByKey.has(`${m.session_year}/${b}`));
+---
+<li class={`mt${off ? " mt--off" : ""}`} id={m.meeting_key} data-date={m.date} data-kind={m.kind} data-committees={m.committees.map((c) => `${c.chamber}-${c.code}`).join(" ")}>
+  <div class="mt__when"><b>{fmtDate(m.date)}</b><br /><span class="small muted">{m.time}{m.previous_time && ` (was ${m.previous_time})`}</span></div>
+  <div>
+    <b>{meetingCommittees(m)}</b> <span class="muted">{cap(MEETING_KIND[m.kind])}</span> {off && <span class="chip">{off}</span>}
+    {m.description && <div class="small">{m.description}</div>}
+    {bills.length > 0 && <div class="small">Bills: {bills.map((b, i) => <>{i > 0 && ", "}<a href={`${base}/bills/${m.session_year}/${b}/`}>{billLabel(b)}</a></>)}</div>}
+    <div class="small muted">{m.location && <>{m.location} · </>}<a href={m.url}>palegis.us</a></div>
+  </div>
+</li>
+<style>
+  .mt { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .mt--off b { text-decoration: line-through; }
+  .mt:target { background: var(--panel); }
+  .mt[hidden] { display: none; }
+  @media (max-width: 560px) { .mt { grid-template-columns: 1fr; gap: 4px; } }
+</style>

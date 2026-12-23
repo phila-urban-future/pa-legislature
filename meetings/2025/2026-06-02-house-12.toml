@@ -1,0 +1,16 @@
+bills = ["hb1919"]
+chamber = "house"
+date = "2026-06-02"
+description = "Voting meeting on HB 1919 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "5587"
+meeting_key = "2026-06-02-house-12"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5587"
+
+[[committees]]
+chamber = "house"
+code = 12

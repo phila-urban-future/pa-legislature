@@ -1,0 +1,16 @@
+bills = ["sb115", "sb256", "sb411"]
+chamber = "senate"
+date = "2025-04-01"
+description = "(to consider Senate Bills No. 115 , 256 and 411 )"
+kind = "voting"
+location = "Room 8E-A, East Wing, (LIVE STREAMED)"
+meeting_id = "4497"
+meeting_key = "2025-04-01-senate-33"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4497"
+
+[[committees]]
+chamber = "senate"
+code = 33

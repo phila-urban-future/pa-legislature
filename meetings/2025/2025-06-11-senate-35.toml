@@ -1,0 +1,16 @@
+bills = ["sb62", "sb345", "sb815", "hb96", "hb734"]
+chamber = "senate"
+date = "2025-06-11"
+description = "(meeting to consider Senate Bill No. 62 , 345 and 815 : and House Bill No. 96 and 734 )"
+kind = "voting"
+location = "Room 8E-A, East Wing (LIVE STREAMED)"
+meeting_id = "4716"
+meeting_key = "2025-06-11-senate-35"
+session_year = "2025"
+status = "scheduled"
+time = "9:30 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4716"
+
+[[committees]]
+chamber = "senate"
+code = 35

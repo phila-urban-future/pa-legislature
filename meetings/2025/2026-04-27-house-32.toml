@@ -1,0 +1,17 @@
+bills = ["hb2435"]
+chamber = "house"
+date = "2026-04-27"
+description = "Public hearing on HB 2435 ."
+kind = "hearing"
+location = "Room 515, Irvis Office"
+meeting_id = "5515"
+meeting_key = "2026-04-27-house-32"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 2435, dementia training for emergency personnel."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5515"
+
+[[committees]]
+chamber = "house"
+code = 32

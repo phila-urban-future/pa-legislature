@@ -1,0 +1,16 @@
+bills = ["hb1923", "hr385"]
+chamber = "house"
+date = "2026-01-28"
+description = "Voting meeting on HB 1923 , HR 385 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5318"
+meeting_key = "2026-01-28-house-26"
+session_year = "2025"
+status = "scheduled"
+time = "11:30 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5318"
+
+[[committees]]
+chamber = "house"
+code = 26

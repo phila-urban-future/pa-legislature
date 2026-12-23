@@ -1,0 +1,16 @@
+bills = ["hb2123", "hb2601", "hb2695", "sb1372"]
+chamber = "house"
+date = "2026-10-07"
+description = "Voting meeting on HB 2123 , HB 2601 , HB 2695 , SB 1372 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5825"
+meeting_key = "2026-10-07-house-48"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5825"
+
+[[committees]]
+chamber = "house"
+code = 48

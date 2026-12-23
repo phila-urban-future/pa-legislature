@@ -1,0 +1,16 @@
+bills = ["sb1218"]
+chamber = "house"
+date = "2026-03-23"
+description = "Voting meeting on SB 1218 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5428"
+meeting_key = "2026-03-23-house-28"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5428"
+
+[[committees]]
+chamber = "house"
+code = 28

@@ -33,9 +33,11 @@ SHEETS = {
               lambda r: (r["session_year"], f'{r["session_year"]}/{r["memo_id"]}')),
     "leadership": ("leadership", "toml",
                    lambda r: (r["session_year"], f'{r["session_year"]}/{r["chamber"]}/{r["post_id"]}')),
+    "meetings": ("meetings", "toml",
+                 lambda r: (r["session_year"], f'{r["session_year"]}/{r["meeting_key"]}')),
 }
 # Sheets partitioned by session_year, which a `partitions` scope applies to.
-SESSIONED = {"bills", "memos", "leadership"}
+SESSIONED = {"bills", "memos", "leadership", "meetings"}
 
 
 def committed_paths(root: str, ext: str) -> set[str]:

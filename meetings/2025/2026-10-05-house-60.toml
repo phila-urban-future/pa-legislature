@@ -1,0 +1,17 @@
+bills = ["hb1499"]
+chamber = "house"
+date = "2026-10-05"
+description = "Public hearing on HB 1499 ."
+kind = "hearing"
+location = "Room 140, Main Capitol"
+meeting_id = "5770"
+meeting_key = "2026-10-05-house-60"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony regarding House Bill 1499, ensuring fairness in custody determinations."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5770"
+
+[[committees]]
+chamber = "house"
+code = 60

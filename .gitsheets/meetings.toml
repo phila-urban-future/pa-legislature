@@ -1,0 +1,92 @@
+# House and Senate committee meetings and public hearings, one record each,
+# from palegis.us: the committee schedule feeds for what is coming up, and the
+# committee archives for what was held. Built by harvester/meetings.py.
+# Partitioned by the year the session began.
+#
+# palegis gives a meeting its MeetingId only in the archive, so meeting_key is
+# ours: date, chamber and committee codes. It is assigned once and kept when the
+# archive entry arrives.
+[gitsheet]
+root = 'meetings'
+path = '${{ session_year }}/${{ meeting_key }}'
+
+[gitsheet.schema]
+type = 'object'
+required = ['meeting_key', 'session_year', 'chamber', 'committees', 'date', 'status', 'kind', 'url']
+additionalProperties = false
+
+[gitsheet.schema.properties.meeting_key]
+description = '<date>-<chamber>-<committee codes>, with -2, -3 for a second or third meeting that day.'
+type = 'string'
+pattern = '^[0-9]{4}-[0-9]{2}-[0-9]{2}-(house|senate)-[0-9]+(-[0-9]+)*(\.[0-9]+)?$'
+
+[gitsheet.schema.properties.meeting_id]
+description = "palegis's MeetingId, once the meeting is in the committee archives."
+type = 'string'
+pattern = '^[0-9]+$'
+
+[gitsheet.schema.properties.session_year]
+description = 'Year the session began. Used to partition the tree.'
+type = 'string'
+pattern = '^(19|20)[0-9]{2}$'
+
+[gitsheet.schema.properties.chamber]
+description = 'The chamber whose schedule or archive listed it.'
+enum = ['house', 'senate']
+
+[gitsheet.schema.properties.committees]
+description = 'The committees meeting; more than one for a joint meeting. Joins to committees/<chamber>/<code>.'
+type = 'array'
+minItems = 1
+items = { type = 'object', required = ['chamber', 'code'], additionalProperties = false, properties = { chamber = { enum = ['house', 'senate'] }, code = { type = 'integer', minimum = 1 } } }
+
+[gitsheet.schema.properties.date]
+type = 'string'
+pattern = '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+
+[gitsheet.schema.properties.time]
+description = 'As palegis prints it: a clock time, or "Call of Chair" or "Off the Floor" (during a break in session).'
+type = 'string'
+
+[gitsheet.schema.properties.location]
+type = 'string'
+
+[gitsheet.schema.properties.kind]
+description = 'Read from the description: voting (bills or nominations considered), hearing (public hearing), informational, or other.'
+enum = ['voting', 'hearing', 'informational', 'other']
+
+[gitsheet.schema.properties.status]
+description = 'removed: it was on the schedule and was taken off before its date. palegis does not say whether it was canceled or moved.'
+enum = ['scheduled', 'canceled', 'postponed', 'removed']
+
+[gitsheet.schema.properties.description]
+description = 'What the meeting was called for, as palegis prints it.'
+type = 'string'
+
+[gitsheet.schema.properties.summary]
+description = "palegis's summary of the testimony, on some hearings."
+type = 'string'
+
+[gitsheet.schema.properties.bills]
+description = 'bill_id of each bill or resolution the description names. Joins to bills/<session_year>/<bill_id>. The list is the notice: a committee can skip one or take up another.'
+type = 'array'
+items = { type = 'string', pattern = '^(hb|sb|hr|sr)[0-9]+$' }
+
+[gitsheet.schema.properties.url]
+description = "palegis's page for the meeting, or the chamber's schedule until it has one."
+type = 'string'
+format = 'uri'
+
+[gitsheet.schema.properties.first_seen_utc]
+description = 'The check that first saw the meeting on the schedule. Absent on a meeting first seen in the archive.'
+type = 'string'
+pattern = '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$'
+
+[gitsheet.schema.properties.changed_utc]
+description = 'The check that last saw the status or time change.'
+type = 'string'
+pattern = '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$'
+
+[gitsheet.schema.properties.previous_time]
+description = 'The time before it last changed.'
+type = 'string'

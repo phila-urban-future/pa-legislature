@@ -1,0 +1,16 @@
+bills = ["sb72", "sb581"]
+chamber = "senate"
+date = "2025-06-09"
+description = "(meeting to consider Senate Bills No. 72 and 581 )"
+kind = "voting"
+location = "Room 461, Main Capitol"
+meeting_id = "4704"
+meeting_key = "2025-06-09-senate-13"
+session_year = "2025"
+status = "scheduled"
+time = "12:30 PM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4704"
+
+[[committees]]
+chamber = "senate"
+code = 13

@@ -1,0 +1,68 @@
+# Keep House and Senate committee meetings fresh.
+#
+# Hourly on weekdays: read each chamber's committee schedule and its newest archive entries from palegis (six
+# requests), load what changed, push to main only when something did, and rebuild the site. GitHub starts few of
+# an hourly schedule's runs, so every run does the whole job.
+#
+# The back record was loaded once with `harvester/meetings.py --sessions 2025 --full`.
+#
+# On a pull request that touches the harvester, it fetches and parses without loading or pushing.
+name: meetings
+
+on:
+  schedule:
+    - cron: "37 11-23 * * 1-5"   # :37 past each hour, 6am to 6pm Eastern (EST)
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - harvester/meetings.py
+      - .github/workflows/meetings.yml
+
+permissions:
+  contents: write
+  actions: write   # to start the site build after a commit
+
+concurrency:
+  group: meetings
+  cancel-in-progress: false
+
+jobs:
+  meetings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Harvest
+        run: python harvester/meetings.py
+
+      - name: Load and push
+        id: push
+        if: github.event_name != 'pull_request'
+        run: |
+          pip install --quiet gitsheets==0.8.0
+          git config user.name "cpuf-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse HEAD)
+          sessions=$(python -c "import json; print(','.join(sorted({json.loads(l)['session_year'] for l in open('build/ndjson/meetings.ndjson')})))")
+          python scripts/load.py build/ndjson --partitions "$sessions" \
+            --message "palegis committee meetings $(date -u +%Y-%m-%dT%H:%MZ)"
+          if [ "$(git rev-parse HEAD)" = "$before" ]; then echo "no meeting changes"; exit 0; fi
+          # main can move while a run is harvesting. Meeting records don't overlap other changes, so replay on top.
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet origin main && git push origin HEAD:main && echo "pushed=true" >> "$GITHUB_OUTPUT" && exit 0
+            sleep 10
+          done
+          echo "could not push the meetings commit after 3 tries" >&2
+          exit 1
+
+      # A push made with GITHUB_TOKEN doesn't start other workflows, so ask for the build directly.
+      - name: Rebuild the site
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main

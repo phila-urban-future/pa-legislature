@@ -1,0 +1,16 @@
+bills = ["hr15", "hr355"]
+chamber = "house"
+date = "2025-10-27"
+description = "Voting meeting on HR 15 , HR 355 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5100"
+meeting_key = "2025-10-27-house-42"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5100"
+
+[[committees]]
+chamber = "house"
+code = 42

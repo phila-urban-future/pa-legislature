@@ -1,0 +1,16 @@
+bills = ["hb681", "hb1269", "hr188", "hr194", "hr199", "hr222", "hr225"]
+chamber = "house"
+date = "2025-05-07"
+description = "Voting meeting on HB 681 , HB 1269 , HR 188 , HR 194 , HR 199 , HR 222 , HR 225 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4594"
+meeting_key = "2025-05-07-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4594"
+
+[[committees]]
+chamber = "house"
+code = 55

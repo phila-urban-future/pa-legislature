@@ -1,0 +1,16 @@
+bills = ["hb1365", "hb2162", "hb2341", "hr475", "hr494", "hr502", "hr514", "hr518", "hr529", "hr531", "hr535", "hr538", "hr541", "hr542"]
+chamber = "house"
+date = "2026-06-02"
+description = "Voting meeting on HB 1365 , HB 2162 , HB 2341 , HR 475 , HR 494 , HR 502 , HR 514 , HR 518 , HR 529 , HR 531 , HR 535 , HR 538 , HR 541 , HR 542 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5545"
+meeting_key = "2026-06-02-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5545"
+
+[[committees]]
+chamber = "house"
+code = 55

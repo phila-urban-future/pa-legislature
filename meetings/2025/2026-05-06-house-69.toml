@@ -1,0 +1,16 @@
+bills = ["hb2264", "hb2429", "hb2450"]
+chamber = "house"
+date = "2026-05-06"
+description = "Voting meeting on HB 2264 , HB 2429 , HB 2450 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 60, East Wing"
+meeting_id = "5564"
+meeting_key = "2026-05-06-house-69"
+session_year = "2025"
+status = "scheduled"
+time = "Call of Chair"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5564"
+
+[[committees]]
+chamber = "house"
+code = 69

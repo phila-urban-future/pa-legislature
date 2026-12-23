@@ -1,0 +1,16 @@
+bills = ["hb375", "hb977", "hb1048", "hb1185", "hb1195", "hb1282", "hb1289", "hr212"]
+chamber = "house"
+date = "2025-05-07"
+description = "Voting meeting on HB 375 , HB 977 , HB 1048 , HB 1185 , HB 1195 , HB 1282 , HB 1289 , HR 212 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "4598"
+meeting_key = "2025-05-07-house-30"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4598"
+
+[[committees]]
+chamber = "house"
+code = 30

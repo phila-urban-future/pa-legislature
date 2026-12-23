@@ -1,0 +1,16 @@
+bills = ["sb83", "sb307", "sb344"]
+chamber = "senate"
+date = "2025-06-03"
+description = "(to consider Senate Bills No. 83 , 307 and 344 )"
+kind = "voting"
+location = "Room 8E-B, East Wing, (LIVE STREAMED)"
+meeting_id = "4676"
+meeting_key = "2025-06-03-senate-29"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/senate/committees/committee-archives/meeting-archive?MeetingId=4676"
+
+[[committees]]
+chamber = "senate"
+code = 29

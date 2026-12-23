@@ -1,0 +1,17 @@
+bills = ["hr52", "hr60"]
+chamber = "house"
+date = "2025-03-24"
+description = "Public hearing on HR 52 , HR 60 and any other business."
+kind = "hearing"
+location = "Room 515, Irvis Office"
+meeting_id = "4454"
+meeting_key = "2025-03-24-house-54"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Resolution 52, Designating March 2025 as Problem Gambling Awareness Month, and House Resolution 60, Study on Sports Betting and Marketing."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4454"
+
+[[committees]]
+chamber = "house"
+code = 54

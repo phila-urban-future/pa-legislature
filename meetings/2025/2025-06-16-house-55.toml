@@ -1,0 +1,16 @@
+bills = ["hb1212", "hb1234", "hr235", "hr255", "sb411"]
+chamber = "house"
+date = "2025-06-16"
+description = "Voting meeting on HB 1212 , HB 1234 , HR 235 , HR 255 , SB 411 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 205, Ryan Office"
+meeting_id = "4689"
+meeting_key = "2025-06-16-house-55"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=4689"
+
+[[committees]]
+chamber = "house"
+code = 55

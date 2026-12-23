@@ -1,0 +1,16 @@
+bills = ["hb2189"]
+chamber = "house"
+date = "2026-02-03"
+description = "Voting meeting on HB 2189 and any other business that may come before the committee."
+kind = "voting"
+location = "Room G50, Irvis Office"
+meeting_id = "5347"
+meeting_key = "2026-02-03-house-26"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5347"
+
+[[committees]]
+chamber = "house"
+code = 26

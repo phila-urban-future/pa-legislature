@@ -1,0 +1,16 @@
+bills = ["hb2603", "hb2637", "hb2666", "hr637"]
+chamber = "house"
+date = "2026-10-07"
+description = "Voting meeting on HB 2603 , HB 2637 , HB 2666 , HR 637 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5830"
+meeting_key = "2026-10-07-house-68"
+session_year = "2025"
+status = "scheduled"
+time = "9:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5830"
+
+[[committees]]
+chamber = "house"
+code = 68

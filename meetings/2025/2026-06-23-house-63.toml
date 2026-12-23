@@ -1,0 +1,16 @@
+bills = ["hb507", "hb550", "hb1135", "hb1213", "hb2184", "hb2377", "hb2626"]
+chamber = "house"
+date = "2026-06-23"
+description = "Voting meeting on HB 507 , HB 550 , HB 1135 , HB 1213 , HB 2184 , HB 2377 , HB 2626 and any other business that may come before the committee."
+kind = "voting"
+location = "Room 523, Irvis Office"
+meeting_id = "5671"
+meeting_key = "2026-06-23-house-63"
+session_year = "2025"
+status = "scheduled"
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5671"
+
+[[committees]]
+chamber = "house"
+code = 63

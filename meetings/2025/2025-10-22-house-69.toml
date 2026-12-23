@@ -1,0 +1,17 @@
+bills = ["hb1834"]
+chamber = "house"
+date = "2025-10-22"
+description = "Public hearing on HB 1834 ."
+kind = "hearing"
+location = "Room G50, Irvis Office"
+meeting_id = "5053"
+meeting_key = "2025-10-22-house-69"
+session_year = "2025"
+status = "scheduled"
+summary = "The Committee heard testimony on House Bill 1834, Data Centers and Consumers in Pennsylvania."
+time = "10:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5053"
+
+[[committees]]
+chamber = "house"
+code = 69

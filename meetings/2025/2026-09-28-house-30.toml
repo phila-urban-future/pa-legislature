@@ -1,0 +1,16 @@
+bills = ["hb2721", "sb1269", "sb1287"]
+chamber = "house"
+date = "2026-09-28"
+description = "Voting meeting on HB 2721 , SB 1269 , SB 1287 and any other business that may come before the committee.."
+kind = "voting"
+location = "Room 515, Irvis Office"
+meeting_id = "5786"
+meeting_key = "2026-09-28-house-30"
+session_year = "2025"
+status = "scheduled"
+time = "11:00 AM"
+url = "https://www.palegis.us/house/committees/meeting-archive?MeetingId=5786"
+
+[[committees]]
+chamber = "house"
+code = 30
