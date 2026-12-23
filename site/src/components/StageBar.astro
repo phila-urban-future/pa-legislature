@@ -1,11 +1,11 @@
 ---
 import { type Bill, isResolution } from "../lib/data";
-import { STEP_LABELS_BILL, STEP_LABELS_RES, stageOf } from "../lib/stage";
+import { STEP_LABELS_AMENDMENT, STEP_LABELS_BILL, STEP_LABELS_RES, isAmendment, stageOf } from "../lib/stage";
 interface Props { bill: Bill }
 const { bill } = Astro.props;
 const s = stageOf(bill);
-const labels = isResolution(bill) ? STEP_LABELS_RES : STEP_LABELS_BILL;
-const step = isResolution(bill) ? Math.min(s.step, 3) : s.step;
+const labels = isResolution(bill) ? STEP_LABELS_RES : isAmendment(bill) ? STEP_LABELS_AMENDMENT : STEP_LABELS_BILL;
+const step = isResolution(bill) ? Math.min(s.step, 3) : s.approved ? 5 : s.step;
 ---
 <ol class={`stagebar ${s.tone === "dead" ? "is-dead" : ""}`} aria-label="Progress">
   {labels.map((l, i) => <li class={i <= step ? "done" : ""} aria-current={i === step ? "step" : undefined}>{l}</li>)}

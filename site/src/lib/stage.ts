@@ -19,6 +19,8 @@ export interface Stage {
   passed: Chamber[];
   /** Its own chamber's committee sent it to the floor at some point, wherever it is now. */
   reported: boolean;
+  /** A proposed constitutional amendment that voters approved. */
+  approved?: boolean;
 }
 
 // "Third consideration and defeated on final passage" and "Vote on final passage reconsidered" also say "final passage".
@@ -30,6 +32,9 @@ const LOST = /defeated/i;
 export const isPassage = (text: string) => FINAL.test(text) && !UNDONE.test(text) && !LOST.test(text);
 /** A committee sending the bill to the floor. "Reported with request to re-refer to" only hands it to another committee. */
 export const isReport = (text: string) => /^Reported/i.test(text) && !/request to re-refer/i.test(text);
+/** A proposed constitutional amendment. It's numbered like a bill, but it never goes to the governor: it has to pass both
+ *  chambers in two sessions in a row and then win a statewide vote. */
+export const isAmendment = (b: Bill) => !isResolution(b) && /^\s*A Joint Resolution\b/i.test(b.title);
 const REFER = /^(Referred to|Re-referred to|Re-committed to)/i;
 const REPORT = /^(Reported|Re-reported)/i;
 const TABLE = /^Laid on the table/i;
@@ -69,6 +74,13 @@ export function stageOf(b: Bill): Stage {
   }
   if (b.outcome === "vetoed") return { label: "Vetoed", step: 4, tone: "dead", ...facts };
 
+  // An amendment filed as a pamphlet law resolution finished its work for the session, so it didn't die. The voters' answer is
+  // there only when palegis lists it. Step 4, not 5: it isn't an act, and "became law" counts leave it out.
+  if (isAmendment(b) && actions.some((a) => /^Pamphlet Laws Resolution/i.test(a.full_action))) {
+    const approved = actions.some((a) => /^Approved by the Electorate/i.test(a.full_action));
+    return { label: approved ? "Approved by voters" : "Passed both chambers", step: 4, tone: approved ? "law" : "active", approved, ...facts };
+  }
+
   let label: string;
   let step: number;
   let tone: Tone;
@@ -91,4 +103,5 @@ export function stageOf(b: Bill): Stage {
 }
 
 export const STEP_LABELS_BILL = ["Introduced", "Committee", "Floor", "Passed one chamber", "Passed both", "Law"];
+export const STEP_LABELS_AMENDMENT = [...STEP_LABELS_BILL.slice(0, 5), "Approved by voters"];
 export const STEP_LABELS_RES = ["Introduced", "Committee", "Floor", "Adopted"];

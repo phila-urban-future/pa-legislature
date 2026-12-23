@@ -173,6 +173,7 @@ const crossCols = oldest.map((s) => { const r = rec(s), v = crossRate(r), k = ty
     <details class="more method small">
       <summary>How these are counted</summary>
       <p>Each bill counts for its prime sponsor at every step it reached: introduced, reported from committee, passed its chamber, became law. A bill counts as reported once a committee sends it to the floor, even if another committee gets it next. A bill voted down on the floor doesn&rsquo;t count as passed. Every bill counts the same, whether it renames a bridge or funds the state.</p>
+      <p>Proposed constitutional amendments are included, because Pennsylvania numbers them like bills. They never count as becoming law: they have to pass both chambers in two sessions in a row and then go to the voters.</p>
       <p>Low numbers need care. The majority party decides which bills move, and leaders often introduce few bills because their work happens through other members&rsquo; bills.</p>
     </details>
   </>}
