@@ -91,13 +91,13 @@ committee_code = 22
 date = "2017-10-16"
 kind = "committee"
 motion = "Re-refer Bill To Another Committee (passed)"
-note = "No vote recorded for: Dom Costa."
 rc_number = 1014
 tally = "23-0"
 url = "https://www.palegis.us/house/committees/roll-call-votes/vote-list/vote-summary?committeecode=22&rollcallid=1014&sessYr=2017&sessInd=0"
 
 [roll_calls.votes]
 bizzarro = "Ayes"
+costa_h21 = "Ayes"
 culver_schlegel = "Ayes"
 davidson_h164 = "Ayes"
 davis = "Not voting"

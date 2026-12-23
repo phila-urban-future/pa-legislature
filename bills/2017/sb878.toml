@@ -225,13 +225,13 @@ committee_code = 22
 date = "2018-02-05"
 kind = "committee"
 motion = "Adopt Amendment (passed)"
-note = "No vote recorded for: Dom Costa."
 rc_number = 1239
 tally = "23-0"
 url = "https://www.palegis.us/house/committees/roll-call-votes/vote-list/vote-summary?committeecode=22&rollcallid=1239&sessYr=2017&sessInd=0"
 
 [roll_calls.votes]
 bizzarro = "Ayes"
+costa_h21 = "Ayes"
 culver_schlegel = "Ayes"
 davidson_h164 = "Ayes"
 davis = "Ayes"
@@ -264,13 +264,13 @@ committee_code = 22
 date = "2018-02-05"
 kind = "committee"
 motion = "Adopt Amendment (passed)"
-note = "No vote recorded for: Dom Costa."
 rc_number = 1240
 tally = "23-0"
 url = "https://www.palegis.us/house/committees/roll-call-votes/vote-list/vote-summary?committeecode=22&rollcallid=1240&sessYr=2017&sessInd=0"
 
 [roll_calls.votes]
 bizzarro = "Ayes"
+costa_h21 = "Ayes"
 culver_schlegel = "Ayes"
 davidson_h164 = "Ayes"
 davis = "Ayes"
@@ -303,13 +303,13 @@ committee_code = 22
 date = "2018-02-05"
 kind = "committee"
 motion = "Report Bill As Amended (passed)"
-note = "No vote recorded for: Dom Costa."
 rc_number = 1241
 tally = "22-1"
 url = "https://www.palegis.us/house/committees/roll-call-votes/vote-list/vote-summary?committeecode=22&rollcallid=1241&sessYr=2017&sessInd=0"
 
 [roll_calls.votes]
 bizzarro = "Ayes"
+costa_h21 = "Ayes"
 culver_schlegel = "Ayes"
 davidson_h164 = "Ayes"
 davis = "Ayes"
@@ -390,7 +390,6 @@ chamber = "house"
 date = "2018-04-09"
 kind = "floor"
 motion = "FP"
-note = "No vote recorded for: Kristin Hill."
 rc_number = 1058
 tally = "191-2"
 url = "https://www.palegis.us/house/roll-calls/summary?sessYr=2017&sessInd=0&rcNum=1058"
@@ -539,6 +538,7 @@ ortitay = "Ayes"
 pashinski = "Ayes"
 peifer = "Ayes"
 petrarca = "Ayes"
+phillips_hill_h93 = "Ayes"
 pickett = "Ayes"
 pyle = "Ayes"
 quigley = "Ayes"
