@@ -36,6 +36,9 @@ parse
     Their tallies go to scripts/master_roll_calls.csv, which scripts/reconcile.py
     reads. Members matched by district or name rather than palegis bio ID get
     that bio ID in build/ndjson/members.ndjson, so the next match is exact.
+    A voter with no vote on palegis's page and a voter who can't be matched to a
+    member are noted separately on the roll call (note_of); the second is a gap
+    here, to be fixed in members/, and the run warns about each one.
     It makes no requests.
 
 Load with: python scripts/load.py build/ndjson --partitions <session>
@@ -363,7 +366,9 @@ def parse_committee(page: str, chamber: str, session: str, code: int, n: int) ->
             party = hm.group(1)
             continue
         if i in bio_at and TITLE.match(L[i]) and bio_at[i] not in seen:
-            vote = next((L[j] for j in range(i + 1, min(i + 4, len(L))) if L[j] in VOTE), None)
+            # Stop at the next member, or a blank vote would be read as theirs.
+            end = next((j for j in range(i + 1, min(i + 4, len(L))) if j in bio_at), min(i + 4, len(L)))
+            vote = next((x for x in L[i + 1:end] if x in VOTE), None)
             seen.add(bio_at[i])
             voters.append({"bio_id": bio_at[i], "name": TITLE.sub("", L[i]), "party": party,
                            "district": None, "vote": vote})
@@ -457,6 +462,24 @@ def bill_records(session: str) -> dict[str, dict]:
     return out
 
 
+def page_order(path: str) -> tuple:
+    """Floor pages before committee pages. A committee page gives no district, so two members with one surname,
+    chamber and party can be told apart only by bio ID; a floor page gives the district, and so teaches the bio
+    ID. Read the other way round, 2017-18 lost Dom and Paul Costa's committee votes, 2019-20 Fred and Mark Keller's."""
+    base = os.path.basename(path)
+    return "-floor-" not in base, base
+
+
+def note_of(blank: list[str], unmatched: list[str]) -> str | None:
+    """Why a voter on palegis's page has no vote here. Blank is palegis's gap; unmatched is ours, to be fixed."""
+    parts = []
+    if blank:
+        parts.append(f"No vote recorded for: {', '.join(blank)}.")
+    if unmatched:
+        parts.append(f"Vote left out, voter not matched to a member record: {', '.join(unmatched)}.")
+    return " ".join(parts) or None
+
+
 def rc_key(rc: dict) -> tuple:
     return (rc["chamber"], rc["kind"], rc.get("committee_code"), rc.get("rc_number"))
 
@@ -500,7 +523,7 @@ def parse(args):
     odd_words = collections.Counter()
     cmte_ids = collections.defaultdict(set)
     master = []
-    for f in sorted(glob.glob(os.path.join(d, "*.html.gz"))):
+    for f in sorted(glob.glob(os.path.join(d, "*.html.gz")), key=page_order):
         base = os.path.basename(f)[:-len(".html.gz")]
         with gzip.open(f, "rt", encoding="utf-8") as fh:
             page = fh.read()
@@ -524,7 +547,7 @@ def parse(args):
         moved = correct(got["voters"], chamber, got["rc"].get("date"), fixes, members)
         if moved:
             stats[f"{kind}: vote moved by rollcall_overrides.csv"] += moved
-        votes, blank = {}, []
+        votes, blank, unmatched = {}, [], []
         for v in got["voters"]:
             if v["vote"] not in VOTE:
                 if v["vote"]:
@@ -534,15 +557,16 @@ def parse(args):
             mid = members.resolve(chamber, v)
             if not mid:
                 unresolved[(chamber, v["bio_id"], v["name"], v["district"])] += 1
-                blank.append(v["name"])
+                unmatched.append(f"{v['name']} (palegis bio {v['bio_id']})")
                 continue
             votes[mid] = VOTE[v["vote"]]
         if not votes:
             stats[f"{kind}: no member votes on the page"] += 1
             continue
         rc = {**got["rc"], "tally": tally(got["voters"]), "votes": dict(sorted(votes.items()))}
-        if blank:
-            rc["note"] = f"No vote recorded for: {', '.join(blank)}."
+        note = note_of(blank, unmatched)
+        if note:
+            rc["note"] = note
         harvested[got["bill"]].append(rc)
         stats[f"{kind}: on a bill"] += 1
     changed = 0
@@ -577,7 +601,8 @@ def parse(args):
     print(f"roll calls attached to {changed} bills; {len(members.learned)} members newly matched to a bio ID; "
           f"{len(unresolved)} voters unmatched", file=sys.stderr)
     for (ch, bio, name, dist), n in unresolved.most_common(25):
-        print(f"  unmatched: {ch} {name} (bio {bio}, district {dist}) on {n} roll calls", file=sys.stderr)
+        print(f"::warning::unmatched: {ch} {name} (bio {bio}, district {dist}) on {n} roll calls; their votes are "
+              "not stored. Add the bio ID or the session's term to their record in members/", file=sys.stderr)
     if unresolved and args.strict:
         sys.exit("unmatched voters; add them to members/ first")
 
