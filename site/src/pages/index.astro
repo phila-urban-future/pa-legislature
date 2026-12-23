@@ -82,8 +82,8 @@ const nextParty = (c: string, p: string) => seatedNext.filter((m) => m.terms.som
 
   <h2>Recent floor votes</h2>
   <div class="table-scroll">
-    <table class="list">
-      <thead><tr><th>Date</th><th>Bill</th><th>Vote</th><th>Tally</th><th>By party</th></tr></thead>
+    <table class="list sortable">
+      <thead><tr><th aria-sort="descending">Date</th><th>Bill</th><th>Vote</th><th>Tally</th><th data-nosort>By party</th></tr></thead>
       <tbody>
         {floor.slice(0, 10).map(({ bill, rc }) => (
           <tr>

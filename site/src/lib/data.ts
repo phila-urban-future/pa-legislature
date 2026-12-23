@@ -234,6 +234,14 @@ export function countyOf(chamber: Chamber, district: string | undefined, session
 }
 export const VOTE_ORDER: Record<string, number> = { Ayes: 0, Nays: 1, Excused: 2, "Not voting": 3 };
 
+/** "Zimmerman, David"; "Brown, Amen Jr." keeps a suffix (Jr., III) with the first names. */
+export function lastFirst(full: string): string {
+  const parts = full.replace(/,/g, "").split(/\s+/).filter(Boolean);
+  const suffix = /^(jr\.?|sr\.?|ii|iii|iv)$/i;
+  let i = parts.length - 1;
+  while (i > 0 && suffix.test(parts[i])) i--;
+  return `${parts[i]}, ${[...parts.slice(0, i), ...parts.slice(i + 1)].join(" ")}`;
+}
 /** "Zimmerman, David" for sorting people by last name; suffixes (Jr., III) are skipped. */
 export function sortName(full: string): string {
   const parts = full.replace(/,/g, "").split(/\s+/).filter(Boolean);

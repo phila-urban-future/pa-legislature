@@ -57,7 +57,7 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
   <section id="memos">
     <h2>Joint memos, {sessionLabel(memoSession!)}</h2>
     <p class="small muted" id="msum"></p>
-    <div class="table-scroll"><table class="list" id="mlist"></table></div>
+    <div class="table-scroll"><table class="list sortable" id="mlist"></table></div>
     <p class="small"><a href={`${base}/memos/partners/`}>More on joint memos: regions, bridge builders and who works together more than chance →</a></p>
   </section>
 
@@ -151,7 +151,7 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
         }
       const top = [...n].sort((x, y) => y[1] - x[1]).slice(0, 15);
       $("msum").textContent = `${n.size.toLocaleString()} pairs have put out a memo together. A different measure from bill partners: these are joint authors.`;
-      $("mlist").innerHTML = `<thead><tr><th>Members</th><th class="num">Joint memos</th></tr></thead><tbody>` + top.map(([k, c]) => `<tr><td>${k.split("|").map((id) => link(D.memoPeople[id].id, D.memoPeople[id].name, D.memoPeople[id].party)).join(" + ")}</td><td class="num">${c}</td></tr>`).join("") + "</tbody>";
+      $("mlist").innerHTML = `<thead><tr><th>Members</th><th class="num" aria-sort="descending">Joint memos</th></tr></thead><tbody>` + top.map(([k, c]) => `<tr><td>${k.split("|").map((id) => link(D.memoPeople[id].id, D.memoPeople[id].name, D.memoPeople[id].party)).join(" + ")}</td><td class="num">${c}</td></tr>`).join("") + "</tbody>";
     };
     const cache = {};
     const load = () => {

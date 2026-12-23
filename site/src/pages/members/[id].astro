@@ -1,12 +1,14 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import MemberWrapped from "../../components/MemberWrapped.astro";
-import { districtPath, type Member, areaName, areaOf, billLabel, cap, fmtDate, getStore, leadership, memos, rollCallId, rollCallLabel, sessionLabel } from "../../lib/data";
+import { districtPath, type Member, areaName, areaOf, billLabel, cap, fmtDate, getStore, memos, rollCallId, rollCallLabel, sessionLabel } from "../../lib/data";
 import { stageOf } from "../../lib/stage";
 import { againstParty } from "../../lib/votes";
-import { isBudget, title } from "../../lib/wrapped";
+import { title } from "../../lib/wrapped";
+import { otherRecord } from "../../lib/people";
+import { caucusName, job, postsOf } from "../../lib/roles";
 import { VOTE_COLORS } from "../../lib/maps";
-import { STAGES, aisle, byArea, lawmaking, memberSessions } from "../../lib/lawmaking";
+import { STAGES, aisle, byArea, lawmaking, memberSessions, isBudget } from "../../lib/lawmaking";
 import { durablePairs } from "../../lib/cosponsors";
 import { breakRate, crossRate, rateLabel, records, typical } from "../../lib/memberstats";
 import ScoreField from "../../components/ScoreField.astro";
@@ -31,13 +33,25 @@ const t = m.terms[m.terms.length - 1];
 const partyName = (p?: string) => (p === "D" ? "Democrat" : p === "R" ? "Republican" : p ?? "");
 const plural = (p?: string) => (p === "D" ? "Democrats" : p === "R" ? "Republicans" : "members");
 
-const roles = leadership().filter((p) => p.member_id === m.member_id).sort((a, b) => b.session_year.localeCompare(a.session_year));
+const roles = postsOf(m.member_id);
 const myMemos = memos().filter((x) => x.sponsors.some((s) => s.member_id === m.member_id));
 const sessions = memberSessions(m);
 const featured = sessions.find((s) => s.score !== null);
 // One line per bill: a bill can have several roll calls.
 const latestBreaks = breaks.filter((v, i) => breaks.findIndex((x) => x.bill === v.bill) === i).slice(0, 4);
 const scored = sessions.filter((s) => s.score !== null);
+// Headline numbers for the whole career, from both records when the person's service is split in two.
+const other = otherRecord(m.member_id);
+const allScored = [m, ...(other ? [other] : [])].flatMap((p) => memberSessions(p).filter((x) => x.score !== null).map((x) => ({ ...x, r: records().get(`${p.member_id}/${x.session}/${x.chamber}`) })));
+const sum = (f: (x: (typeof allScored)[number]) => number) => allScored.reduce((n, x) => n + f(x), 0);
+const years = allScored.map((x) => x.session).sort();
+const career = allScored.length > 1 ? {
+  from: years[0], to: years.at(-1)!, both: new Set(allScored.map((x) => x.chamber)).size > 1,
+  intro: sum((x) => x.reached[0]), passed: sum((x) => x.reached[2]), law: sum((x) => x.reached[3]),
+  budget: sum((x) => x.bills.filter((b) => b.outcome === "passed" && isBudget(b)).length),
+  broke: sum((x) => x.r?.broke ?? 0), cast: sum((x) => x.r?.cast ?? 0), co: sum((x) => x.r?.co ?? 0), coOther: sum((x) => x.r?.coOther ?? 0),
+} : undefined;
+const latestScored = [...lawmaking().values()].reduce((y, s) => (s.score !== null && s.session > y ? s.session : y), "");
 const oldest = [...scored].reverse();
 const rec = (s: { session: string; chamber: string }) => records().get(`${m.member_id}/${s.session}/${s.chamber}`);
 const lab = (s: { session: string; chamber: string }) => sessionLabel(s.session) + (new Set(scored.map((x) => x.chamber)).size > 1 ? ` ${s.chamber === "senate" ? "S" : "H"}` : "");
@@ -56,6 +70,10 @@ const count = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString(
 // The latest session's own bills that got furthest.
 const best = featured ? featured.bills.map((b) => ({ b, s: stageOf(b) })).filter((x) => x.s.step >= 2 || x.s.reported).sort((a, b) => b.s.step - a.s.step || a.b.bill_id.localeCompare(b.b.bill_id, "en", { numeric: true })).slice(0, 4) : [];
 const laws = featured ? featured.bills.filter((b) => b.outcome === "passed") : [], budget = laws.filter(isBudget).length;
+// Posts in the session the numbers below cover, grouped when they do the same job (one member can chair two committees).
+const held = featured ? postsOf(m.member_id, featured.session) : [];
+const jobs = [...new Set(held.map(job))].filter(Boolean).map((text) => ({ text, titles: held.filter((p) => job(p) === text) }));
+const swing = !!featured && featured.budget >= 3 && featured.rankAll !== featured.rank;
 const hasWrap = featured?.session === "2025" && (featured.bills.length + featured.resolutions) > 0 || sessions.some((s) => s.session === "2025" && s.bills.length + s.resolutions > 0);
 const breakCols = oldest.map((s) => { const r = rec(s), v = breakRate(r), k = typical("break", s.session, s.chamber, s.party); return { label: lab(s), value: v, text: rateLabel(v), tick: k, tip: `${sessionLabel(s.session)}: ${r ? `${r.broke} of ${r.cast.toLocaleString()} votes against most of their party` : "no votes in the record"}. Typical ${cap(s.chamber)} ${partyName(s.party)}: ${rateLabel(k)}` }; });
 const crossCols = oldest.map((s) => { const r = rec(s), v = crossRate(r), k = typical("cross", s.session, s.chamber, s.party); return { label: lab(s), value: v, text: rateLabel(v), tick: k, tip: `${sessionLabel(s.session)}: ${r ? `${r.coOther} of ${r.co.toLocaleString()} bills they co-sponsored came from the other party` : "no co-sponsorships in the record"}. Typical ${cap(s.chamber)} ${partyName(s.party)}: ${rateLabel(k)}` }; });
@@ -66,17 +84,44 @@ const scoreCols = oldest.map((s) => ({ label: lab(s), value: s.score, text: s.sc
   <h1>{m.full_name}</h1>
   <p><span class={`party-${t.party}`}>{partyName(t.party)}</span>, {cap(t.chamber)} District {t.district} · {sessionLabel(t.session_year)}
     {m.palegis_bio_id && <> · <a href={`https://www.palegis.us/${t.chamber}/members/bio/${m.palegis_bio_id}`}>palegis member page</a></>}</p>
-  {roles.length > 0 && <p class="roles">{roles.map((r) => <span class="chip">{r.role}, {r.caucus.replace(/ \((majority|minority)\)/, "")} · {sessionLabel(r.session_year)}{r.status !== "Elected" && r.status !== "Announced" ? ` (${r.status.toLowerCase()})` : ""}</span>)} <a class="small" href={`${base}/leadership/`}>Leadership</a></p>}
+  {roles.length > 0 && <p class="roles">{roles.map((r) => <span class="chip">{r.role}, {caucusName(r)} · {sessionLabel(r.session_year)}{r.status !== "Elected" && r.status !== "Announced" ? ` (${r.status.toLowerCase()})` : ""}</span>)} <a class="small" href={`${base}/leadership/`}>Leadership</a></p>}
+  {other && (() => { const ts = [...other.terms].sort((x, y) => x.session_year.localeCompare(y.session_year)), a = ts[0], z = ts.at(-1)!; return (
+    <p class="small">Their {cap(z.chamber)} District {z.district} record, {sessionLabel(a.session_year)}{a.session_year !== z.session_year && ` to ${sessionLabel(z.session_year)}`}, is on <a href={`${base}/members/${other.member_id}/`}>a separate page</a>.</p>); })()}
   {m.note && <p class="note small">{m.note}</p>}
 
   {featured && <>
-    <p class="over small muted">{sessionLabel(featured.session)} at a glance</p>
-    <div class="glance">
-      <a href="#lawmaking"><b>#{featured.rank}</b><span>of {featured.of} in the {cap(featured.chamber)} by lawmaking score</span></a>
-      <a href="#lawmaking"><b>{featured.reached[3]}</b><span>became law, of {count(featured.reached[0], "bill")} they introduced</span></a>
-      <a href="#votes"><b>{fr && fr.cast >= 20 ? fr.broke : "–"}</b><span>{fr && fr.cast >= 20 ? <>{fr.broke === 1 ? "vote" : "votes"} against most of their party, of {fr.cast.toLocaleString()} cast</> : "too few votes to compare with their party"}</span></a>
-      <a href="#colleagues"><b>{rateLabel(crossRate(fr))}</b><span>{fr && fr.co >= 20 ? <>of the {fr.co.toLocaleString()} bills they co-sponsored came from the other party</> : "too few co-sponsorships for a rate"}</span></a>
+    {career && <fieldset class="span" hidden><legend class="sr">Which years the headline numbers cover</legend>
+      <label><input type="radio" name="span" value="term" checked />{" "}<span>{sessionLabel(featured.session)}</span></label>
+      <label><input type="radio" name="span" value="career" />{" "}<span>Whole career</span></label>
+    </fieldset>}
+    <div id="span-term">
+      <p class="over small muted">{sessionLabel(featured.session)} at a glance</p>
+      <div class="glance">
+        <a href="#lawmaking"><b>#{featured.rank}</b><span>of {featured.of} in the {cap(featured.chamber)} for how far their own bills got{swing && ", not counting budget bills"}</span></a>
+        <a href="#bills"><b>{featured.reached[3]}</b><span>became law, of {count(featured.reached[0], "bill")} they introduced{budget > 0 && ` (${budget === featured.reached[3] ? budget === 1 ? "a budget bill" : "all budget bills" : count(budget, "budget bill")})`}</span></a>
+        <a href="#votes"><b>{fr && fr.cast >= 20 ? fr.broke : "–"}</b><span>{fr && fr.cast >= 20 ? <>{fr.broke === 1 ? "vote" : "votes"} against most of their party, of {fr.cast.toLocaleString()} cast</> : "too few votes to compare with their party"}</span></a>
+        <a href="#colleagues"><b>{rateLabel(crossRate(fr))}</b><span>{fr && fr.co >= 20 ? <>of the {fr.co.toLocaleString()} bills they co-sponsored came from the other party</> : "too few co-sponsorships for a rate"}</span></a>
+      </div>
+      <p class="means small muted">The rank measures one thing: the bills this member introduced under their own name, and how far those got. It isn&rsquo;t a grade of their work as a whole. <a href={`${base}/rankings/#measures`}>What it leaves out</a></p>
     </div>
+    {career && <div id="span-career">
+      <p class="over small muted">Whole career, {sessionLabel(career.from)} to {sessionLabel(career.to)}{career.both && ", House and Senate together"}</p>
+      <div class="glance">
+        <a href="#bills"><b>{career.law}</b><span>became law, of {count(career.intro, "bill")} they introduced{career.budget > 0 && ` (${career.budget === career.law ? career.budget === 1 ? "a budget bill" : "all budget bills" : count(career.budget, "budget bill")})`}</span></a>
+        <a href="#bills"><b>{career.passed}</b><span>passed the chamber they started in, including those that became law</span></a>
+        <a href="#votes"><b>{career.broke.toLocaleString()}</b><span>{career.broke === 1 ? "vote" : "votes"} against most of their party, of {career.cast.toLocaleString()} cast</span></a>
+        <a href="#colleagues"><b>{career.co >= 20 ? rateLabel((100 * career.coOther) / career.co) : "–"}</b><span>{career.co >= 20 ? `of the ${career.co.toLocaleString()} bills they co-sponsored came from the other party` : "too few co-sponsorships for a rate"}</span></a>
+      </div>
+      <p class="means small muted">{career.from === "2015" && "This record starts in 2015, so any service before that isn’t counted. "}There&rsquo;s no career rank, because each session&rsquo;s rank compares a different set of members. The rest of this page is {other ? "by session, from this record only" : "by session"}.</p>
+    </div>}
+    {jobs.length > 0 && <aside class="job">
+      <p class="over small muted">Their role in {sessionLabel(featured.session)}</p>
+      {jobs.map((j) => <p><b>{j.titles.map((p) => p.role).join("; ")}.</b>{" "}{j.text}</p>)}
+      {swing && <div class="job__n small">
+        <span><b>#{featured.rank}</b> without budget bills (score {featured.score!.toFixed(2)})</span>
+        <span><b>#{featured.rankAll}</b> with them (score {featured.scoreAll!.toFixed(2)})</span>
+      </div>}
+    </aside>}
   </>}
   <nav class="jump small" aria-label="On this page">
     {hasWrap && <a class="jump__w" href="#wrapped">Play their 2025–26 Wrapped</a>}
@@ -91,16 +136,16 @@ const scoreCols = oldest.map((s) => ({ label: lab(s), value: s.score, text: s.sc
   <section id="lawmaking">
   <h2>Lawmaking</h2>
   {!featured ? <p class="muted">No bills in the record yet{t.session_year > (getStore().sessions[0] ?? "") ? `: first seated in ${sessionLabel(t.session_year)}, which hasn't started` : ""}.</p> : <>
-    <p class="say">Their bills rank <b>#{featured.rank} of {featured.of}</b> in the {cap(featured.chamber)} for how far they got in {sessionLabel(featured.session)}, and #{featured.partyRank} of {featured.partyOf} {plural(featured.party)}.</p>
+    <p class="say">Their bills rank <b>#{featured.rank} of {featured.of}</b>{featured.tied > 0 && ` (tied with ${featured.tied} other${featured.tied > 1 ? "s" : ""})`} in the {cap(featured.chamber)} for how far they got in {sessionLabel(featured.session)}, and #{featured.partyRank} of {featured.partyOf} {plural(featured.party)}. <a href={`${base}/rankings/${featured.session === latestScored ? "" : `${featured.session}/`}#${featured.chamber}`}>See the full ranking</a>.</p>
     <div class="two">
       <div>
         <h3>Where they stand in the {cap(featured.chamber)}</h3>
-        <p class="small muted">Each square is a member, placed by lawmaking score.</p>
+        <p class="small muted">Each square is a member, placed by bill progress score: how many bills they introduced and how far those got.</p>
         <ScoreField scores={field} id={m.member_id} name={m.full_name} label={`${m.full_name} scored ${featured.score!.toFixed(2)}, #${featured.rank} of ${featured.of} in the ${cap(featured.chamber)}. The average is 1.00.`} />
         {scored.length > 1 && <>
-          <h3>Lawmaking score by session</h3>
+          <h3>Bill progress score by session</h3>
           <p class="small muted"><span class="key"><i class="tick"></i>chamber average, 1.00</span></p>
-          <SessionColumns cols={scoreCols} label="Lawmaking score by session" />
+          <SessionColumns cols={scoreCols} label="Bill progress score by session" />
         </>}
       </div>
       <div>
@@ -117,7 +162,7 @@ const scoreCols = oldest.map((s) => ({ label: lab(s), value: s.score, text: s.sc
           );
         })}
         {featured.resolutions > 0 && <p class="small muted">Plus {count(featured.resolutions, "resolution")}, not counted in the score.</p>}
-        {budget >= 3 && budget * 2 >= laws.length && <p class="small note">{budget === laws.length ? `All ${budget}` : `${budget} of the ${laws.length}`} that became law are budget bills, which the Appropriations chairs usually sponsor. They raise the score.</p>}
+        {budget >= 3 && budget * 2 >= laws.length && <p class="small note">{budget === laws.length ? `All ${budget}` : `${budget} of the ${laws.length}`} that became law are budget bills, which the Appropriations chairs usually sponsor. They&rsquo;re counted in these bars but not in the score or rank.</p>}
         {best.length > 0 && <>
           <h3>The ones that got furthest</h3>
           <ul class="items small">{best.map(({ b, s }) => <li><a href={`${base}/bills/${b.session_year}/${b.bill_id}/`}><b>{billLabel(b.bill_id)}</b> <span class="cl2">{title(b)}</span></a><span class={`chip tone-${s.tone}`}>{s.label}</span></li>)}</ul>
@@ -145,8 +190,8 @@ const scoreCols = oldest.map((s) => ({ label: lab(s), value: s.score, text: s.sc
       </details>
     </>}
     <details class="more method small">
-      <summary>How the score works</summary>
-      <p>It follows the Center for Effective Lawmaking&rsquo;s <a href="https://thelawmakers.org/">State Legislative Effectiveness Scores</a>, simplified to what this record holds. Each bill a member introduces as prime sponsor counts at every stage it reaches: introduced, reported from committee, passed its chamber, became law. A bill counts as reported once a committee sends it to the floor, even if another committee gets it next. A bill voted down on the floor doesn&rsquo;t count as passed. Ceremonial bills count 1 and all others 5. At each stage a member&rsquo;s count is divided by the whole chamber&rsquo;s, the shares are averaged, and the result is scaled so the chamber average is 1.00.</p>
+      <summary>How the bill progress score works</summary>
+      <p>It follows the Center for Effective Lawmaking&rsquo;s <a href="https://thelawmakers.org/">State Legislative Effectiveness Scores</a>, simplified to what this record holds. Each bill a member introduces as prime sponsor counts at every stage it reaches: introduced, reported from committee, passed its chamber, became law. A bill counts as reported once a committee sends it to the floor, even if another committee gets it next. A bill voted down on the floor doesn&rsquo;t count as passed. Ceremonial bills count 1 and all others 5. Budget bills (the yearly appropriations, funding for state-related universities and the capital budget) are left out, because the Appropriations chairs sponsor them as part of the job; until December 2026 they counted. At each stage a member&rsquo;s count is divided by the whole chamber&rsquo;s, the shares are averaged, and the result is scaled so the chamber average is 1.00.</p>
       <p>Differences from CEL&rsquo;s method: it has no separate tier for especially significant bills, it doesn&rsquo;t count action in committee short of a report, and subject areas (which mark ceremonial bills) are computed by rules. Leaders often score low because their work happens through other members&rsquo; bills. CEL publishes its own <a href="https://thelawmakers.org/uncategorized/announcing-the-release-of-the-207th-pennsylvania-general-assembly-state-legislative-effectiveness-scores-sles">scores for Pennsylvania&rsquo;s 2023&ndash;24 session</a>.</p>
     </details>
   </>}
@@ -267,17 +312,46 @@ const scoreCols = oldest.map((s) => ({ label: lab(s), value: s.score, text: s.sc
 
   <MemberWrapped m={m} />
 </Layout>
+<script>
+  // One session's headline numbers or the whole career's. Without this script, both show.
+  const box = document.querySelector<HTMLElement>(".span");
+  if (box) {
+    const radios = [...box.querySelectorAll<HTMLInputElement>("input")];
+    const show = () => radios.forEach((r) => { document.getElementById(`span-${r.value}`)!.hidden = !r.checked; });
+    radios.forEach((r) => r.addEventListener("change", show));
+    addEventListener("pageshow", show);
+    box.hidden = false;
+    show();
+  }
+</script>
 <style>
   section { margin-top: 44px; scroll-margin-top: 16px; }
   section h2 { margin: 0 0 6px; }
   section h3 { font-size: 0.95rem; margin: 22px 0 4px; }
   .say { max-width: 680px; margin: 0 0 8px; }
   .over { margin: 20px 0 6px; }
+  .means { max-width: 760px; margin: 8px 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .span { border: 0; margin: 18px 0 0; padding: 0; display: flex; }
+  .span[hidden] { display: none; }
+  .span label { position: relative; cursor: pointer; }
+  .span input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  .span span { display: block; padding: 7px 18px; border: 1px solid var(--accent); font-weight: 600; font-size: 0.95rem; color: var(--accent); }
+  .span label:first-of-type span { border-radius: 999px 0 0 999px; }
+  .span label:last-of-type span { border-radius: 0 999px 999px 0; border-left: 0; }
+  .span input:checked + span { background: var(--accent); color: #fff; }
+  .span input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
   .glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .glance a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-decoration: none; }
   .glance a:hover { border-color: var(--accent); }
   .glance b { font-family: var(--heading); font-size: 1.9rem; line-height: 1.1; color: var(--accent); }
   .glance span { font-size: 0.85rem; line-height: 1.35; color: var(--muted); }
+  .job { margin: 14px 0 0; padding: 14px 18px; border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; max-width: 860px; }
+  .job p { margin: 0 0 8px; }
+  .job p:last-child { margin-bottom: 0; }
+  .job .over { margin: 0 0 4px; }
+  .job__n { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .job__n b { font-family: var(--heading); font-size: 1.25rem; color: var(--accent); }
   .jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 16px 0 0; }
   .jump a { padding: 6px 0; }
   .jump__w { background: var(--accent); color: #fff; border-radius: 999px; padding: 7px 16px !important; font-weight: 600; text-decoration: none; }
