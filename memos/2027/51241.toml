@@ -1,0 +1,38 @@
+chamber = "house"
+circulated_date = "2026-12-23"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-23T15:21:00Z"
+last_updated_utc = "2026-12-23T15:22:00Z"
+memo_id = "51241"
+prime_sponsor = "zimmerman"
+session_year = "2027"
+text = """
+In the near future, I plan on re-introducing legislation that will allow construction sites that result in a land disturbance of more than one but less than five acres, to apply for a waiver of an otherwise required National Pollutant Discharge Elimination System (NPDES) Permit.
+
+In situations where construction sites have very little impact on the environment, the NPDES permit process puts an unnecessary financial burden on landowners. States that surround Pennsylvania already comply with the federal NPDES waiver program. Pennsylvanians should not be required to have an additional regulatory scheme added on top of them when they are already abiding by the restrictions the federal law mandates. This legislation will bring Pennsylvania’s NPDES program up to the same standards as the federal and surrounding state programs.
+
+We ask you to join us in cosponsoring this important piece of legislation that will align Pennsylvania’s NPDES permit program with federal standards.
+
+Previous cosponsors (HB 1208, 2025-2026):
+
+Miller, Gleim, Hamm, Stambaugh, Mentzer, Pickett, Rowe, Weaknecht, and Solomon"""
+title = "NPDES Permit Program (Comply with the NPDES Waiver Program that Exists at the Federal Level) (Prior HB 1208, 2025-2026)"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51241"
+
+[[sponsors]]
+district = "99"
+member_id = "zimmerman"
+palegis_bio_id = "1711"
+palegis_name = "David Zimmerman"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "100"
+member_id = "nissley"
+palegis_bio_id = "2070"
+palegis_name = "Dave Nissley"
+party = "R"
+role = "prime"
+seq = 1

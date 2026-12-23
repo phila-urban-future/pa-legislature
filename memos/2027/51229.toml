@@ -1,0 +1,25 @@
+chamber = "house"
+circulated_date = "2026-12-23"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-23T14:43:00Z"
+last_updated_utc = "2026-12-23T14:44:00Z"
+memo_id = "51229"
+prime_sponsor = "matzie"
+session_year = "2027"
+text = """
+This coming February marks the four-year anniversary of the catastrophe in East Palestine. Four years. Despite promises from the companies and nominal rule changes from the federal DOT, nothing has really changed. Nothing has been done, by statute, to make our towns and families any safer.
+
+In the PA House, we tried. Last session, Democrats and Republicans alike passed comprehensive rail safety legislation with 120 votes. Sadly, that died on the vine. And every indication from the federal government is that more and more will be left up to the states.
+
+So, we’ll try again. Soon, I’ll be introducing legislation identical to the bill we passed last session (the former HB 1191 if you want to refresh your memory). We can wait around for the next rail disaster, or we can try to prevent it. The choice is yours."""
+title = "Rail Safety"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51229"
+
+[[sponsors]]
+district = "16"
+member_id = "matzie"
+palegis_bio_id = "1173"
+palegis_name = "Robert Matzie"
+party = "D"
+role = "prime"
+seq = 0
