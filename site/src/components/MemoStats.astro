@@ -16,7 +16,7 @@ const circulatorsSize = S.nCirculating;
 ---
 <section class="mstats" id="memo-stats">
   <h2>What&rsquo;s being introduced so far</h2>
-  <p class="small"><a href={`${base}/memos/stats/`}>Open the full session stats, with filters by issue and region →</a></p>
+  <p class="small"><a href={`${base}/memos/stats/`}>Open the full session stats, with filters by issue and region&nbsp;→</a></p>
   <p class="small muted">From {total.toLocaleString()} co-sponsorship memos, {fmtDate(days[0])} to {fmtDate(days[days.length - 1])}. A memo is the earliest public sign of a bill. Bars are split by who is on the memo: Democrats only, both parties, or Republicans only.</p>
   <div class="mstats__nums">
     <div class="stat"><div class="stat__n">{total.toLocaleString()}</div><div class="stat__l">memos: {memos.filter((m) => m.chamber === "house").length.toLocaleString()} House, {memos.filter((m) => m.chamber === "senate").length.toLocaleString()} Senate</div></div>
@@ -61,7 +61,7 @@ const circulatorsSize = S.nCirculating;
 
   <h3>Who is circulating the most</h3>
   <BarChart id="chart-circ" rows={topCirc.map((c) => ({ label: c.name, segs: [{ key: c.party, n: c.n }] }))} colors={COLORS} />
-  <p class="small"><a href={`${base}/memos/stats/`}>Filter these charts by issue and region →</a> · <a href={`${base}/memos/`}>All memos →</a></p>
+  <p class="small"><a href={`${base}/memos/stats/`}>Filter these charts by issue and region&nbsp;→</a> · <a href={`${base}/memos/`}>All memos&nbsp;→</a></p>
 </section>
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>(".pick button");
@@ -76,7 +76,7 @@ const circulatorsSize = S.nCirculating;
   .pick button[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .mstats { margin: 8px 0 36px; }
   .mstats h3 { margin: 22px 0 4px; }
-  .mstats__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0 4px; }
+  .mstats__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 45%), 1fr)); gap: 10px; margin: 12px 0 4px; }
   .pace { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; padding: 4px 0 2px; }
   .pace__col { flex: 1 0 34px; text-align: center; }
   .pace__stack { display: flex; flex-direction: column; width: 100%; min-height: 1px; }

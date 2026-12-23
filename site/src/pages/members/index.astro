@@ -18,8 +18,8 @@ const rows = [...members.values()].map((m) => {
         {rows.map(({ m, t, sp, v }) => (
           <tr>
             <td data-v={sortName(m.full_name)}><a href={`${base}/members/${m.member_id}/`}>{m.full_name}</a></td>
-            <td data-v={`${cap(t.chamber)} ${t.district ?? ""}`}><span class={`party-${t.party}`}>{t.party ?? "?"}</span> · {cap(t.chamber)}{t.district && <> {districtPath(t) ? <a href={base + districtPath(t)}>{t.district}</a> : t.district}</>}</td>
-            <td>{sessionLabel(t.session_year)}</td>
+            <td data-v={`${cap(t.chamber)} ${t.district ?? ""}`} style="white-space:nowrap"><span class={`party-${t.party}`}>{t.party ?? "?"}</span> · {cap(t.chamber)}{t.district && <>{" "}{districtPath(t) ? <a href={base + districtPath(t)}>{t.district}</a> : t.district}</>}</td>
+            <td style="white-space:nowrap">{sessionLabel(t.session_year)}</td>
             <td>{sp}</td><td>{v}</td>
           </tr>
         ))}

@@ -67,7 +67,8 @@ const topics = areas().areas.filter((a) => a.id !== "city_property");
   .vr__bar span { display: block; height: 100%; }
   .vr__parties { font-size: 0.78rem; margin-top: 4px; color: var(--muted); }
   .vr__who { margin-top: 3px; font-size: 0.85rem; font-weight: 600; }
-  .chip2 { display: inline-block; font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); margin-left: 6px; white-space: nowrap; color: var(--ink); }
+  .chip2 { display: inline-block; font-size: 0.75rem; line-height: 1.4; padding: 2px 9px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); margin-left: 6px; white-space: nowrap; color: var(--ink); }
+  @media (max-width: 640px) { .chip2 { display: table; margin: 5px 0; } }
   .vmore { font: inherit; padding: 8px 18px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); cursor: pointer; font-weight: 600; }
   .vf__note { margin-top: 24px; max-width: 760px; }
   .lede { font-size: 1.05rem; max-width: 760px; }

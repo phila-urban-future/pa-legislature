@@ -288,7 +288,7 @@ const crossCols = oldest.map((s) => { const r = rec(s), v = crossRate(r), k = ty
     {[myMemos.slice(0, 4), myMemos.slice(4, 40)].map((list, k) => { const ul = (
       <ul class="items small">
         {list.map((x) => <li><a href={`${base}/memos/${x.session_year}/${x.memo_id}/`}>{x.title}</a><span class="muted">{fmtDate(x.circulated_date)}{x.sponsors[0]?.member_id !== m.member_id ? " · signed on" : ""}{x.introduced_as ? ` · introduced as ${billLabel(x.introduced_as)}` : ""}</span></li>)}
-      </ul>); return k === 0 ? ul : list.length > 0 && <details class="more"><summary>{list.length} more {list.length === 1 ? "memo" : "memos"}</summary>{ul}{myMemos.length > 40 && <p class="small"><a href={`${base}/memos/?q=${encodeURIComponent(m.full_name.split(" ").at(-1) ?? "")}`}>All {myMemos.length} memos →</a></p>}</details>; })}
+      </ul>); return k === 0 ? ul : list.length > 0 && <details class="more"><summary>{list.length} more {list.length === 1 ? "memo" : "memos"}</summary>{ul}{myMemos.length > 40 && <p class="small"><a href={`${base}/memos/?q=${encodeURIComponent(m.full_name.split(" ").at(-1) ?? "")}`}>All {myMemos.length} memos&nbsp;→</a></p>}</details>; })}
   </section>}
 
   <MemberWrapped m={m} />

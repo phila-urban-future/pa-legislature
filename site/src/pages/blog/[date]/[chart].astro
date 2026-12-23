@@ -47,11 +47,11 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
     <div class="chartpage__side">
       <h2>See it live</h2>
       <p class="small muted">This chart is a snapshot. <a href="#live">The live version below</a> and these views keep counting as new memos come in.</p>
-      <ul class="live">{card.live.map((l) => <li><a href={`${base}${l.href}`}>{l.label} →</a></li>)}</ul>
+      <ul class="live">{card.live.map((l) => <li><a href={`${base}${l.href}`}>{l.label}&nbsp;→</a></li>)}</ul>
 
       {prev || next ? <nav class="cardnav small">
         {prev ? <a href={`${base}/blog/${post.date}/${prev.slug}/`}>← {prev.label}</a> : <span></span>}
-        {next ? <a href={`${base}/blog/${post.date}/${next.slug}/`}>{next.label} →</a> : <span></span>}
+        {next ? <a href={`${base}/blog/${post.date}/${next.slug}/`}>{next.label}&nbsp;→</a> : <span></span>}
       </nav> : null}
     </div>
   </div>
