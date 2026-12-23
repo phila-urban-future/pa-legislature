@@ -3,7 +3,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import BillCard from "../../../components/BillCard.astro";
 import CapCredit from "../../../components/CapCredit.astro";
-import { fmtDate, getStore, lastAction, sessionLabel, termFor } from "../../../lib/data";
+import { fmtDate, getStore, lastAction, sessionLabel, sortName, termFor } from "../../../lib/data";
 import { stageOf } from "../../../lib/stage";
 import { type CpufIssue, CPUF_GROUPS, cpufBills, cpufIssues, cpufMemos } from "../../../lib/cpuf";
 import { KIND_NAMES, issueEvents } from "../../../lib/alerts";
@@ -66,8 +66,8 @@ const feed = `${base}/alerts/${issue.id}.xml`;
   </>}
 
   <h2>By session</h2>
-  <table class="list sessions">
-    <thead><tr><th>Session</th><th>Bills</th><th></th><th>Passed a chamber</th><th>Became law</th></tr></thead>
+  <table class="list sortable sessions">
+    <thead><tr><th aria-sort="descending">Session</th><th>Bills</th><th></th><th>Passed a chamber</th><th>Became law</th></tr></thead>
     <tbody>
       {bySession.map((r) => (
         <tr>
@@ -94,10 +94,10 @@ const feed = `${base}/alerts/${issue.id}.xml`;
   {topSponsors.length > 0 && <>
     <h2>Who sponsors them</h2>
     <p class="small muted">Prime sponsors of the most bills on this issue since {sessionLabel(sessions.at(-1)!)}. To see who works across the aisle on it, see <a href={`${base}/partners/?topic=${capTopic}`}>durable partners on {issue.group === "housing" ? "housing and community development" : "transportation"}</a>.</p>
-    <table class="list">
+    <table class="list sortable">
       <thead><tr><th>Member</th><th>Bills</th><th>Passed a chamber</th></tr></thead>
       <tbody>{topSponsors.map((m) => (
-        <tr><td><a href={`${base}/members/${m.id}/`}>{m.name}</a> <span class={`party-${m.party}`}>{m.party}</span> <span class="muted small">{m.chamber === "senate" ? "Senate" : m.chamber === "house" ? "House" : ""}</span></td><td>{m.n}</td><td>{m.passed}</td></tr>
+        <tr><td data-v={sortName(m.name)}><a href={`${base}/members/${m.id}/`}>{m.name}</a> <span class={`party-${m.party}`}>{m.party}</span> <span class="muted small">{m.chamber === "senate" ? "Senate" : m.chamber === "house" ? "House" : ""}</span></td><td>{m.n}</td><td>{m.passed}</td></tr>
       ))}</tbody>
     </table>
   </>}

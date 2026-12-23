@@ -37,8 +37,8 @@ const current = sessions[0];
   </form>
   <p class="small muted" id="count">Loading…</p>
   <div class="table-scroll">
-    <table class="list" id="bills">
-      <thead><tr><th>Bill</th><th>Title</th><th>Prime sponsor</th><th>Stage</th><th>Last action</th></tr></thead>
+    <table class="list sortable" id="bills" data-sort="page">
+      <thead><tr><th>Bill</th><th>Title</th><th>Prime sponsor</th><th>Stage</th><th aria-sort="descending">Last action</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -53,6 +53,12 @@ const current = sessions[0];
     const fmt = (d) => d ? new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
     const params = new URLSearchParams(location.search);
     for (const [k, v] of params) { const el = form.elements[k]; if (el) el.type === "checkbox" ? (el.checked = v === "1") : (el.value = v); }
+    // Clicking a heading sorts every matching bill, not just the ones on screen.
+    const last = (s) => { const w = String(s || "").replace(/,? (Jr|Sr|II|III|IV)\.?$/i, "").trim().split(/\s+/); return w.at(-1) + " " + w.join(" "); };
+    const keys = [(x) => x.id, (x) => x.title, (x) => last(x.prime), (x) => x.step, (x) => x.lastDate];
+    let sort = { col: 4, dir: -1 };
+    document.getElementById("bills").addEventListener("tablesort", (e) => { sort = e.detail; shown = PAGE; render(); });
+    const compare = (a, b) => (typeof a === "number" ? a - b : sort.col === 4 ? (a < b ? -1 : a > b ? 1 : 0) : a.localeCompare(b, "en", { numeric: true }));
     function render() {
       const fd = new FormData(form);
       const q = (fd.get("q") || "").toLowerCase().replace(/\s+/g, "");
@@ -66,8 +72,9 @@ const current = sessions[0];
         (!fd.get("area") || x.area === fd.get("area")) &&
         (!fd.get("cpuf") || (x.cpuf || "").split(" ").includes(fd.get("cpuf"))) &&
         (!q || x.id.includes(q) || qWords.every((w) => (x.title + " " + x.prime).toLowerCase().includes(w))));
-      r.sort((a, b) => b.lastDate.localeCompare(a.lastDate));
-      document.getElementById("count").textContent = `${r.length.toLocaleString()} match${r.length === 1 ? "" : "es"}, most recent action first`;
+      const keyed = r.map((x) => [keys[sort.col](x), x]).sort((a, b) => sort.dir * compare(a[0], b[0]) || b[1].lastDate.localeCompare(a[1].lastDate));
+      r.splice(0, r.length, ...keyed.map((k) => k[1]));
+      document.getElementById("count").textContent = `${r.length.toLocaleString()} match${r.length === 1 ? "" : "es"}${sort.col === 4 && sort.dir === -1 ? ", most recent action first" : ""}`;
       tbody.innerHTML = r.slice(0, shown).map((x) => `<tr>
         <td style="white-space:nowrap"><a href="${base}/bills/${x.session}/${x.id}/"><b>${esc(x.label)}</b></a><br><span class="muted small">${x.session}–${String(+x.session + 1).slice(2)}</span></td>
         <td class="small"><div class="clamp">${esc(x.title)}</div></td><td>${esc(x.prime)}${x.sponsors > 1 ? `<br><span class="muted small">+${x.sponsors - 1}</span>` : ""}</td>

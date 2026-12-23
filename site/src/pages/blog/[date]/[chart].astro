@@ -65,8 +65,8 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
     <p class="small muted">The memos the site&rsquo;s labels put under this topic, circulated through {fmtDate(post.date)}. {card.approx ? <>The chart&rsquo;s own count comes from CPUF&rsquo;s grouping by hand, so it may differ by a few.</> : <>Labels are reviewed after a chart is drawn, so this count can differ from the chart&rsquo;s by a few.</>}</p>
     {matched.length > LIST_MAX
       ? <p>Too many to list here. Explore them in the <a href={`${base}/memos/stats/`}>session stats</a>, or download the list below.</p>
-      : <div class="table-scroll"><table class="list">
-          <thead><tr><th>Circulated</th><th>Memo</th><th>Circulated by</th><th>Chamber</th></tr></thead>
+      : <div class="table-scroll"><table class="list sortable">
+          <thead><tr><th aria-sort="descending">Circulated</th><th>Memo</th><th>Circulated by</th><th>Chamber</th></tr></thead>
           <tbody>{matched.map((m) => (
             <tr><td style="white-space:nowrap">{fmtDate(m.circulated_date)}</td>
               <td><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}>{m.title}</a>{both(m) && <span class="chip chip--both" title="Signed by both Democrats and Republicans">D+R</span>}</td>

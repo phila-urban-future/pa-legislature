@@ -1,36 +1,82 @@
 ---
-// Makes every <table class="sortable"> sortable by clicking a column header.
-// Headers hold a <button>; cells may carry data-v with the value to sort by
-// (numbers sort as numbers). Included once, in the layout.
+// Makes every <table class="sortable"> sortable by clicking a column header, including tables a page's own
+// script fills in later. Included once, in the layout. In the markup:
+//   - headers get their button from here; <th data-nosort> has none, and aria-sort marks the starting order;
+//   - a cell can carry data-v with the value to sort by. Otherwise a column of numbers ("1,204", "12%", "3 (4%)")
+//     or dates sorts as such, and anything else as text;
+//   - <th data-name> is the column that breaks ties;
+//   - a table showing only the first rows of a longer list says data-sort="page": it gets a "tablesort" event
+//     (detail: col, dir) and its own script sorts the whole list.
 ---
 <script>
-  function sortBy(table: HTMLTableElement, col: number, th: HTMLElement) {
-    const dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
-    table.querySelectorAll("th").forEach((h) => h.removeAttribute("aria-sort"));
-    th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
-    const body = table.tBodies[0];
-    const key = (tr: HTMLTableRowElement) => {
-      const td = tr.cells[col];
-      return td?.dataset.v ?? td?.textContent?.trim() ?? "";
-    };
-    const rows = [...body.rows];
-    rows.sort((a, b) => {
-      const x = key(a), y = key(b);
-      const nx = Number(x), ny = Number(y);
-      const c = x !== "" && y !== "" && !isNaN(nx) && !isNaN(ny) ? nx - ny : x.localeCompare(y, "en", { numeric: true });
-      // Ties keep a stable, readable order: by name (column marked data-name).
-      if (c !== 0) return c * dir;
-      const n = table.querySelector<HTMLElement>("th[data-name]");
-      const i = n ? [...n.parentElement!.children].indexOf(n) : 0;
-      const nm = (tr: HTMLTableRowElement) => tr.cells[i]?.dataset.v ?? tr.cells[i]?.textContent ?? "";
-      return nm(a).localeCompare(nm(b));
-    });
-    body.append(...rows);
+  type Cell = number | string | null;
+  function cell(td?: HTMLTableCellElement): string { return (td?.dataset.v ?? td?.textContent ?? "").replace(/\s+/g, " ").trim(); }
+  const number = (s: string) => (/^[#+-]?[\d,]*\.?\d+%?( ?\(.*\))?$/.test(s) ? Number(s.replace(/\(.*$/, "").replace(/[#,%+\s]/g, "")) : NaN);
+  const date = (s: string) => (/^(\d{4}-\d\d-\d\d|[A-Z][a-z]{2,8}\.? \d{1,2}, \d{4})/.test(s) ? Date.parse(s) : NaN);
+  /** The column's values, all numbers or all text. Blanks and dashes are null and go last either way. */
+  function values(rows: HTMLTableRowElement[], col: number): Cell[] {
+    const raw = rows.map((r) => cell(r.cells[col])), blank = (s: string) => s === "" || s === "–" || s === "—";
+    const full = raw.filter((s) => !blank(s));
+    for (const read of [number, date]) if (full.length && full.every((s) => !isNaN(read(s)))) return raw.map((s) => (blank(s) ? null : read(s)));
+    return raw.map((s) => (blank(s) ? null : s));
   }
-  document.querySelectorAll<HTMLTableElement>("table.sortable").forEach((table) => {
-    table.querySelectorAll<HTMLElement>("thead th").forEach((th, col) => {
-      th.querySelector("button")?.addEventListener("click", () => sortBy(table, col, th));
+  function sortRows(table: HTMLTableElement, col: number, dir: number) {
+    const body = table.tBodies[0];
+    const rows = [...(body?.rows ?? [])];
+    if (rows.length < 2) return;
+    const v = values(rows, col);
+    const named = Math.max(0, headers(table).findIndex((h) => h.hasAttribute("data-name")));
+    const names = rows.map((r) => cell(r.cells[named]));
+    const order = rows.map((_, i) => i).sort((i, j) => {
+      const x = v[i], y = v[j];
+      if (x === null || y === null) return x === y ? names[i].localeCompare(names[j], "en", { numeric: true }) : x === null ? 1 : -1;
+      const c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true });
+      // Ties keep a stable, readable order.
+      return c ? c * dir : names[i].localeCompare(names[j], "en", { numeric: true });
     });
+    body.append(...order.map((i) => rows[i]));
+  }
+  const headers = (t: HTMLTableElement) => [...(t.tHead?.rows[0]?.cells ?? [])] as HTMLElement[];
+  function click(table: HTMLTableElement, th: HTMLElement) {
+    const col = headers(table).indexOf(th), was = th.getAttribute("aria-sort");
+    // The first click on a number puts the biggest on top; ranks, districts and words start from the beginning.
+    const first = () => {
+      const up = th.dataset.first === "up" || /^(#|rank|district)/i.test(th.textContent!.trim());
+      const v = values([...(table.tBodies[0]?.rows ?? [])], col).find((x) => x !== null);
+      return typeof v === "number" && !up ? -1 : 1;
+    };
+    const dir = was ? (was === "ascending" ? -1 : 1) : first();
+    headers(table).forEach((h) => h.removeAttribute("aria-sort"));
+    th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+    if (table.dataset.sort === "page") table.dispatchEvent(new CustomEvent("tablesort", { detail: { col, dir } }));
+    else sortRows(table, col, dir);
+  }
+  const watch = { childList: true, subtree: true };
+  document.querySelectorAll<HTMLTableElement>("table.sortable").forEach((table) => {
+    const dress = () => headers(table).forEach((th) => {
+      if (th.querySelector("button") || th.hasAttribute("data-nosort") || !th.textContent!.trim()) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.append(...th.childNodes);
+      th.append(b);
+    });
+    dress();
+    table.addEventListener("click", (e) => {
+      const th = (e.target as HTMLElement).closest<HTMLElement>("thead button")?.closest("th");
+      if (!th) return;
+      seen.disconnect();
+      click(table, th);
+      seen.observe(table, watch);
+    });
+    // A page script that redraws the rows (a filter, say) keeps the order the reader picked.
+    const seen = new MutationObserver(() => {
+      seen.disconnect();
+      dress();
+      const at = headers(table).findIndex((h) => h.hasAttribute("aria-sort"));
+      if (at >= 0 && table.dataset.sort !== "page") sortRows(table, at, headers(table)[at].getAttribute("aria-sort") === "ascending" ? 1 : -1);
+      seen.observe(table, watch);
+    });
+    seen.observe(table, watch);
   });
 </script>
 <style is:global>

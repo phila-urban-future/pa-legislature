@@ -1,7 +1,7 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import DistrictMap from "../../../components/DistrictMap.astro";
-import { type District, cap, getStore, holderOf, mapForSession, seatSession, sessionLabel } from "../../../lib/data";
+import { type District, cap, getStore, holderOf, mapForSession, seatSession, sessionLabel, sortName } from "../../../lib/data";
 
 export function getStaticPaths() {
   return [...getStore().districts.values()].map((d) => ({ params: { map: d.map, id: d.district_id }, props: { d } }));
@@ -57,9 +57,9 @@ const whole = (d.overlapping_districts ?? []).filter((o) =>
     {" "}Members shown hold the seat in the {sessionLabel(seat)} session.
   </p>
   <div class="table-scroll">
-    <table class="list nest">
+    <table class="list sortable nest">
       <thead><tr>
-        <th>{other} district</th>
+        <th data-first="up" data-name>{other} district</th>
         <th>{d.chamber === "senate" ? "Share of this Senate district" : "Share of this House district"}</th>
         <th>{d.chamber === "senate" ? "Share of the House district inside" : "Share of the Senate district"}</th>
         <th>{other === "House" ? "Representative" : "Senator"}</th>
@@ -68,9 +68,9 @@ const whole = (d.overlapping_districts ?? []).filter((o) =>
         {nest.map(({ o, now, before }) => (
           <tr>
             <td><a href={`${base}/districts/${d.map}/${o.chamber}-${o.district}/`}>{cap(o.chamber)} {o.district}</a></td>
-            <td><span class="bar"><i style={`width:${Math.round(share(o) * 100)}%`}></i></span> {pct(share(o))}</td>
+            <td data-v={share(o)}><span class="bar"><i style={`width:${Math.round(share(o) * 100)}%`}></i></span> {pct(share(o))}</td>
             <td>{pct(d.chamber === "senate" ? o.share_of_house_district : o.share_of_senate_district)}</td>
-            <td>
+            <td data-v={now ? sortName(now.member.full_name) : ""}>
               {now ? <><a href={`${base}/members/${now.member.member_id}/`}>{now.member.full_name}</a> <span class={`party-${now.term.party}`}>{now.term.party}</span></> : <span class="muted">—</span>}
               {before && <span class="muted small"><br />{sessionLabel(prev)}: {before.member.full_name} <span class={`party-${before.term.party}`}>{before.term.party}</span></span>}
             </td>

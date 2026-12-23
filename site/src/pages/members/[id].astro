@@ -39,6 +39,7 @@ const featured = sessions.find((s) => s.score !== null);
 // One line per bill: a bill can have several roll calls.
 const latestBreaks = breaks.filter((v, i) => breaks.findIndex((x) => x.bill === v.bill) === i).slice(0, 4);
 const scored = sessions.filter((s) => s.score !== null);
+const latestScored = [...lawmaking().values()].reduce((y, s) => (s.score !== null && s.session > y ? s.session : y), "");
 const oldest = [...scored].reverse();
 const rec = (s: { session: string; chamber: string }) => records().get(`${m.member_id}/${s.session}/${s.chamber}`);
 const lab = (s: { session: string; chamber: string }) => sessionLabel(s.session) + (new Set(scored.map((x) => x.chamber)).size > 1 ? ` ${s.chamber === "senate" ? "S" : "H"}` : "");
@@ -104,7 +105,7 @@ const scoreCols = oldest.map((s) => ({ label: lab(s), value: s.score, text: s.sc
   <section id="lawmaking">
   <h2>Lawmaking</h2>
   {!featured ? <p class="muted">No bills in the record yet{t.session_year > (getStore().sessions[0] ?? "") ? `: first seated in ${sessionLabel(t.session_year)}, which hasn't started` : ""}.</p> : <>
-    <p class="say">Their bills rank <b>#{featured.rank} of {featured.of}</b> in the {cap(featured.chamber)} for how far they got in {sessionLabel(featured.session)}, and #{featured.partyRank} of {featured.partyOf} {plural(featured.party)}.</p>
+    <p class="say">Their bills rank <b>#{featured.rank} of {featured.of}</b>{featured.tied > 0 && ` (tied with ${featured.tied} other${featured.tied > 1 ? "s" : ""})`} in the {cap(featured.chamber)} for how far they got in {sessionLabel(featured.session)}, and #{featured.partyRank} of {featured.partyOf} {plural(featured.party)}. <a href={`${base}/rankings/${featured.session === latestScored ? "" : `${featured.session}/`}#${featured.chamber}`}>See the full ranking</a>.</p>
     <div class="two">
       <div>
         <h3>Where they stand in the {cap(featured.chamber)}</h3>

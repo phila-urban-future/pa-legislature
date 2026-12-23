@@ -27,7 +27,8 @@ export interface SessionStats {
   resolutions: number;    // prime-sponsored resolutions
   reached: number[];      // bills reaching each stage
   score: number | null;   // lawmaking score, chamber average 1.0
-  rank: number | null;    // 1 = highest in the chamber
+  rank: number | null;    // 1 = highest in the chamber; members with the same score share a rank
+  tied: number;           // how many others share it
   budget: number;         // of `bills`, how many are budget bills
   scoreAll: number | null; // the score and rank if budget bills counted too
   rankAll: number | null;
@@ -39,7 +40,7 @@ export interface SessionStats {
 
 /** Budget bills: yearly appropriations and supplements to them, funding for state-related universities, and the capital budget. */
 export const isBudget = (b: Bill) => /^An Act (?:making (?:an )?appropriations?\b|to provide (?:appropriations|from the General Fund)\b|providing for (?:funding for|the capital budget))/i.test(b.title)
-  || /^A Supplement to the act of\b.*\bappropriation/is.test(b.title);
+  || /^A Supplement to the act of\b.*(?:General.{1,8}Appropriation Act|An act to provide (?:appropriations )?from the General Fund|University|grant of Public Lands).*/is.test(b.title) && /\bappropriation/i.test(b.title);
 const weight = (b: Bill) => (areaOf(b)?.area_id === "ceremonial" ? 1 : 5);
 function reachedStages(b: Bill): boolean[] {
   const s = stageOf(b);
@@ -91,6 +92,8 @@ export function lawmaking(): Map<string, SessionStats> {
     };
     const scores = score(rows.map((r) => r.weighted)), scoresAll = score(rows.map((r) => r.weightedAll));
     const scored = scores[0] !== null;
+    // Tiny differences are rounding in the division, not a different score.
+    const above = (list: (number | null)[], s: number) => 1 + list.filter((x) => x! > s + 1e-9).length;
     const order = rows.map((r, i) => ({ i, s: scores[i] ?? -1, party: r.party })).sort((a, b) => b.s - a.s);
     const med = [0, 1, 2, 3].map((i) => median(rows.map((r) => r.reached[i])));
     rows.forEach((r, i) => {
@@ -99,9 +102,9 @@ export function lawmaking(): Map<string, SessionStats> {
         session, chamber, party: r.party, bills: r.own, resolutions: r.res, reached: r.reached,
         score: scores[i] === null ? null : Math.round(scores[i]! * 100) / 100,
         budget: r.budget, scoreAll: scoresAll[i] === null ? null : Math.round(scoresAll[i]! * 100) / 100,
-        rankAll: scored ? 1 + scoresAll.filter((s) => s! > scoresAll[i]!).length : null,
-        rank: scored ? order.findIndex((o) => o.i === i) + 1 : null, of: rows.length,
-        partyRank: scored ? samePartyOrder.findIndex((o) => o.i === i) + 1 : null, partyOf: samePartyOrder.length,
+        rankAll: scored ? above(scoresAll, scoresAll[i]!) : null,
+        rank: scored ? above(scores, scores[i]!) : null, tied: scored ? scores.filter((x) => Math.abs(x! - scores[i]!) <= 1e-9).length - 1 : 0, of: rows.length,
+        partyRank: scored ? above(samePartyOrder.map((o) => o.s), scores[i]!) : null, partyOf: samePartyOrder.length,
         median: med,
       });
     });
