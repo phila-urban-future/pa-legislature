@@ -45,15 +45,27 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
     <CapCredit />
     <h2 id="plist">Bill partners</h2>
     <p class="small muted" id="sum" aria-live="polite"></p>
+    <p class="small dkey"><span><i class="sx sx--up"></i> <span id="kup"></span></span> <span><i class="sx sx--in"></i> <span id="kin"></span></span> <span><i class="sx sx--out"></i> Not both serving or sponsoring</span> <span class="muted">One mark per session, oldest first.</span></p>
     <div id="list"></div>
     <p><button type="button" class="reset" id="more" hidden></button></p>
+    <h2 id="bridges">Bridge builders</h2>
+    <p class="small muted" id="bnote"></p>
+    <ol id="blist"></ol>
+    <p class="small muted"><a href={`${base}/bills/partners.csv`} download>Download every durable pair (CSV)</a></p>
   </section>
 
   <section id="memos">
     <h2>Joint memos, {sessionLabel(memoSession!)}</h2>
     <p class="small muted" id="msum"></p>
     <div class="table-scroll"><table class="list" id="mlist"></table></div>
+    <p class="small"><a href={`${base}/memos/partners/`}>More on joint memos: regions, bridge builders and who works together more than chance →</a></p>
   </section>
+
+  <details class="small" id="how">
+    <summary>How this is counted</summary>
+    <p>Two members of the same party share far more bills than a Democrat and a Republican do, so each pair is measured against pairs of the same party mix in the same chamber and session, allowing for how many bills each sponsors. A session counts when the pair shared at least 5 bills and at least twice the typical number. A pair is durable with 3 such sessions, or 2 out of 2. On a single issue, where counts are smaller, sessions are pooled: at least 4 shared bills, at least twice typical, spread over 3 sessions or 2 of 2. With only one session selected the test is looser: that session alone. Resolutions are left out.</p>
+    <p>Joint memos are co-sponsorship memos the two members circulated together.</p>
+  </details>
 
   <script type="application/json" id="d" set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
   <script is:inline>
@@ -105,6 +117,17 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
           }).join("") + "</tr>";
         }).join("") + "</tbody>" : `<tbody><tr><td class="muted">No partnerships match these filters.</td></tr></tbody>`;
       }
+      $("kup").textContent = v.topic ? "Shared a bill on this issue that session" : "Far more joint bills than typical";
+      $("kin").textContent = v.topic ? "Both sponsored on it, none together" : "Served together, but not that session";
+      // bridge builders: most partners from the other party
+      const bs = v.topic ? T?.[v.topic] : D;
+      if (bs) {
+        const n = new Map();
+        for (const p of pick(bs, { ...v, mix: "DR" }, sel, v.topic)) for (const id of [p.r.a, p.r.b]) n.set(id, (n.get(id) ?? 0) + 1);
+        const top = [...n].sort((x, y) => y[1] - x[1] || bs.people[x[0]].name.localeCompare(bs.people[y[0]].name)).slice(0, 10);
+        $("bnote").textContent = `${v.chamber === "house" ? "House" : "Senate"} members with the most ${word} from the other party${tname ? ` on ${tname.toLowerCase()}` : ""}, ${span}.`;
+        $("blist").innerHTML = top.map(([id, k]) => `<li>${link(id, bs.people[id].name, bs.people[id].party[v.chamber] ?? "")} <span class="muted">· ${k}</span></li>`).join("") || `<li class="muted">None.</li>`;
+      }
       // the list
       const set = v.topic ? T?.[v.topic] : D;
       if (!set) return;
@@ -130,18 +153,33 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
       $("msum").textContent = `${n.size.toLocaleString()} pairs have put out a memo together. A different measure from bill partners: these are joint authors.`;
       $("mlist").innerHTML = `<thead><tr><th>Members</th><th class="num">Joint memos</th></tr></thead><tbody>` + top.map(([k, c]) => `<tr><td>${k.split("|").map((id) => link(D.memoPeople[id].id, D.memoPeople[id].name, D.memoPeople[id].party)).join(" + ")}</td><td class="num">${c}</td></tr>`).join("") + "</tbody>";
     };
-    f.addEventListener("change", () => { all = false; focus = null; draw(); });
+    const cache = {};
+    const load = () => {
+      const key = `${f.chamber.value}-${f.mix.value}`;
+      if (cache[key]) { T = cache[key]; return draw(); }
+      T = null; $("grid").innerHTML = ""; $("list").innerHTML = ""; $("blist").innerHTML = ""; $("gnote").textContent = "Loading…";
+      draw();
+      fetch(`${D.base}/partners/topics/${key}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(({ ids, people, topics }) => {
+        cache[key] = Object.fromEntries(Object.entries(topics).map(([code, list]) => [code, { people, rows: list.map(([c, a, b, m, now, x]) => {
+          const s = {};
+          for (let i = 0; i < x.length; i += 3) s[D.sessions[x[i]]] = [x[i + 1], x[i + 2], x[i + 1] > 0 ? 1 : 0];
+          return { c: c ? "senate" : "house", a: ids[a], b: ids[b], m, now, s };
+        }) }]));
+        if (key === `${f.chamber.value}-${f.mix.value}`) { T = cache[key]; draw(); }
+      }).catch(() => { $("gnote").textContent = "Couldn’t load the issue data. Reload to try again."; });
+    };
+    f.addEventListener("change", (e) => {
+      all = false; focus = null;
+      const u = new URL(location.href);
+      if (f.topic.value) u.searchParams.set("topic", f.topic.value); else u.searchParams.delete("topic");
+      history.replaceState(null, "", u);
+      if (e.target.name === "mix" || e.target.name === "chamber") load(); else draw();
+    });
     $("more").addEventListener("click", () => { all = !all; draw(); });
     $("grid").addEventListener("click", (e) => { const b = e.target.closest("button[data-m]"); if (!b) return; f.topic.value = b.dataset.t; focus = b.dataset.m; draw(); $("plist").scrollIntoView({ behavior: "smooth" }); });
-    draw();
-    fetch(`${D.base}/partners/topics.json`).then((r) => r.json()).then(({ ids, people, topics }) => {
-      T = Object.fromEntries(Object.entries(topics).map(([code, list]) => [code, { people, rows: list.map(([c, a, b, m, now, x]) => {
-        const s = {};
-        for (let i = 0; i < x.length; i += 3) s[D.sessions[x[i]]] = [x[i + 1], x[i + 2], x[i + 1] > 0 ? 1 : 0];
-        return { c: c ? "senate" : "house", a: ids[a], b: ids[b], m, now, s };
-      }) }]));
-      draw();
-    }).catch(() => { $("gnote").textContent = "Couldn’t load the issue data. Reload to try again."; });
+    const start = new URLSearchParams(location.search).get("topic");
+    if (start && D.topics.some((t) => t.code === start)) f.topic.value = start;
+    load();
   })();
   </script>
 </Layout>
@@ -153,6 +191,7 @@ const payload = { base, rows, people, sessions, years, labels: years.map(session
   .bgrid td { width: 64px; height: 30px; padding: 0; text-align: center; }
   .bgrid td button { width: 100%; height: 100%; border: 0; border-radius: 3px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .bgrid td.bg0 { background: rgba(106, 26, 73, 0.05); color: #bbb; }
+  .dkey { display: flex; flex-wrap: wrap; gap: 4px 16px; }
   .sx { display: inline-block; width: 14px; height: 14px; border-radius: 3px; box-sizing: border-box; }
   .sx--up { background: #6a1a49; }
   .sx--in { border: 2px solid #b9a7b1; }
