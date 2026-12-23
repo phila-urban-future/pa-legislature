@@ -1,0 +1,38 @@
+chamber = "senate"
+circulated_date = "2026-12-23"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-23T20:55:00Z"
+last_updated_utc = "2026-12-23T20:58:00Z"
+memo_id = "51256"
+prime_sponsor = "ward_kim"
+session_year = "2027"
+text = """
+We will soon introduce a condolence resolution honoring the life, service, and legacy of former Pennsylvania Senator Allen G. Kukovich, who passed away on December 22, 2026, at the age of 79.
+
+A native of Manor in Westmoreland County, Senator Kukovich devoted nearly three decades to public service on behalf of the people of Pennsylvania. He served ten terms in the Pennsylvania House of Representatives from 1977 to 1996 before representing the 39th Senatorial District in the Pennsylvania Senate from 1997 to 2004. Prior to his legislative service, he served in the Pennsylvania National Guard.
+
+Throughout his career, Senator Kukovich earned a reputation as a thoughtful, compassionate, and effective legislator. He was a leading advocate for children, seniors, individuals with disabilities, and working families. Among his most enduring accomplishments was his authorship of Pennsylvania's Children's Health Insurance Program (CHIP), landmark legislation that expanded access to health care for thousands of children and later served as a model for the federal CHIP program. He was also instrumental in advancing policies that promoted independence and dignity for Pennsylvanians with disabilities.
+
+Even after leaving elected office, Senator Kukovich remained deeply involved in civic and community affairs, generously sharing his experience and continuing to advocate for the people and causes he cared about most. His decades of service to the people of Pennsylvania and especially to the residents of Westmoreland County, leave a legacy that will not be forgotten. As we reflect on his many contributions to the Commonwealth, we extend our deepest sympathies to his family, friends, and all who mourn his passing.
+
+Please join us in honoring the life and service of former Senator Kukovich by cosponsoring this condolence resolution."""
+title = "Condolence Resolution Honoring Former Senator Allen G. Kukovich"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51256"
+
+[[sponsors]]
+district = "39"
+member_id = "ward_kim"
+palegis_bio_id = "1188"
+palegis_name = "Kim Ward"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "43"
+member_id = "costa"
+palegis_bio_id = "254"
+palegis_name = "Jay Costa"
+party = "D"
+role = "prime"
+seq = 1
