@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import MemoNav from "../../components/MemoNav.astro";
 import { regionGroup } from "../../lib/regions";
-import { cap, fmtDate, getStore, memos, sessionLabel } from "../../lib/data";
+import { cap, fmtDate, getStore, memos, sessionLabel, sortName } from "../../lib/data";
 import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
 import CapCredit from "../../components/CapCredit.astro";
 import { CPUF_FLAGS, CPUF_GROUPS, cpufIssues, cpufMemo } from "../../lib/cpuf";
@@ -96,18 +96,18 @@ const capOf = (id: string) => { const l = capMemo(id); return l ? [l.major, l.su
       <a class="small" href={`${base}/memos/${session}.csv`} download>or every memo this session</a>
     </div>
     <div class="table-scroll">
-      <table class="list" id="memos">
-        <thead><tr><th>Circulated</th><th>Memo</th><th>Circulated by</th><th>Chamber</th></tr></thead>
+      <table class="list sortable" id="memos">
+        <thead><tr><th aria-sort="descending">Circulated</th><th>Memo</th><th>Circulated by</th><th>Chamber</th></tr></thead>
         <tbody>
           {list.map((m) => { const lead = m.sponsors[0]; const more = m.sponsors.length - 1; return (
             <tr data-id={m.memo_id} data-chamber={m.chamber} data-party={lead?.party ?? ""} data-mix={mix(m)} data-region={regionOf(m)} data-by={leadName(m)} data-names={m.sponsors.map(name).join("|")} data-date={m.circulated_date} data-topics={tagsOf(m.memo_id)} data-cap={capOf(m.memo_id)} data-text={`${m.title} ${m.sponsors.map(name).join(" ")} ${m.text.slice(0, 600)}`.toLowerCase()}>
-              <td style="white-space:nowrap">{fmtDate(m.circulated_date)}</td>
-              <td><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}><b>{m.title}</b></a>{m.introduced_as && <span class="chip tone-active" style="margin-left:6px">Introduced</span>}
+              <td data-v={m.circulated_date} style="white-space:nowrap">{fmtDate(m.circulated_date)}</td>
+              <td data-v={m.title}><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}><b>{m.title}</b></a>{m.introduced_as && <span class="chip tone-active" style="margin-left:6px">Introduced</span>}
                 {(() => { const t = topicOf(m.memo_id); if (!t) return null; const area = t.area !== "other" && t.area !== "ceremonial" ? <button type="button" class="mtag" data-topic={`area:${t.area}`}>{t.areaName}</button> : null;
                   return (t.housing || t.urb || area) ? <div class="mtags">{t.housing && <button type="button" class="mtag mtag--h" data-topic={`housing:${t.housing}`}>Housing: {HOUSING[t.housing]?.split(":")[0]}</button>}{t.urb && <button type="button" class="mtag mtag--u" data-topic={`urbanism:${t.urb}`}>Urbanism: {URBANISM[t.urb] ?? t.urb}</button>}{!t.housing && !t.urb && area}</div> : null; })()}
                 {(() => { const l = capMemo(m.memo_id); if (!l) return null; const sure = capSure(l);
                   return <div class="mtags"><button type="button" class={`mtag mtag--cap${sure ? "" : " is-unsure"}`} data-capcode={l.sub || l.major} title={`Temple topic: ${capName(l.major)}${l.sub ? ` › ${capName(l.sub)}` : ""} (${capBasisText(l)})`}>Temple: {capShort(l)}{sure ? "" : "?"}</button></div>; })()}</td>
-              <td>{lead && <><button type="button" class="msp" data-sponsor={name(lead)}>{name(lead)}</button> <span class={`party-${lead.party}`}>{lead.party}</span></>}<div class="signers small">{m.sponsors.length === 1 ? "1 signer" : `${m.sponsors.length} signers`}{mix(m) === "both" ? <span class="chip chip--both" title="Signed by both Democrats and Republicans">D+R</span> : m.sponsors.length > 1 ? <span class="muted"> · {mix(m)} only</span> : null}</div></td>
+              <td data-v={lead ? sortName(name(lead)) : ""}>{lead && <><button type="button" class="msp" data-sponsor={name(lead)}>{name(lead)}</button> <span class={`party-${lead.party}`}>{lead.party}</span></>}<div class="signers small">{m.sponsors.length === 1 ? "1 signer" : `${m.sponsors.length} signers`}{mix(m) === "both" ? <span class="chip chip--both" title="Signed by both Democrats and Republicans">D+R</span> : m.sponsors.length > 1 ? <span class="muted"> · {mix(m)} only</span> : null}</div></td>
               <td>{cap(m.chamber)}</td>
             </tr>); })}
         </tbody>
@@ -136,7 +136,7 @@ const capOf = (id: string) => { const l = capMemo(id); return l ? [l.major, l.su
       }
       const wc = document.getElementById("mwith");
       wc.hidden = !wi.length; wc.textContent = wi.length ? `Naming ${wi.join(" and ")} ×` : "";
-      document.getElementById("mcount").textContent = `${n.toLocaleString()} shown, newest first`;
+      document.getElementById("mcount").textContent = `${n.toLocaleString()} shown`;
       const dl = document.getElementById("mdl");
       if (dl) { dl.disabled = !n; dl.textContent = `Download ${n === rows.length ? "all" : "these"} ${n.toLocaleString()} as CSV`; }
       if (push) {

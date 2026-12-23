@@ -6,7 +6,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Signup from "../../components/Signup.astro";
 import WrappedStage from "../../components/WrappedStage.astro";
-import { fmtDate, getStore, isResolution, sortName } from "../../lib/data";
+import { fmtDate, getStore, isResolution, lastFirst, sortName } from "../../lib/data";
 import { WRAPPED_LABEL, bills, billLabel, far, floor, party, passedBoth, seat, signedOn, subject, title } from "../../lib/wrapped";
 import type { Card, Square } from "../../lib/wrapped-client";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -53,6 +53,7 @@ const captions = [
   { k: "What they do", html: `<p>The ${n(laws.length)} new laws, by subject.</p><p class="fine">${byParty("D")} were sponsored by Democrats and ${byParty("R")} by Republicans.</p>` },
 ];
 const people = [...members.values()].filter((m) => seat(m) && all.some((b) => b.prime_sponsor === m.member_id)).sort((a, b) => sortName(a.full_name).localeCompare(sortName(b.full_name)));
+const chambers = [["house", "House"], ["senate", "Senate"]].map(([id, label]) => ({ id, label, people: people.map((m) => ({ m, s: seat(m)! })).filter((x) => x.s.chamber === id) }));
 // Two small numbers per square: the page carries 4,194 of them.
 const data = { groups: subjects.map(([s]) => s), counts: [B.length, reported, passed, laws.length, laws.length], palette: ["#d9b9cc", "#91cfa7", "#fbb571", "#ffe587"], sq: squares.map((s) => [s.drop, s.g]), cards, logo: `${base}/cpuf-logo-horizontal-white.svg` };
 ---
@@ -63,8 +64,10 @@ const data = { groups: subjects.map(([s]) => s), counts: [B.length, reported, pa
     <h1>{WRAPPED_LABEL} Wrapped</h1>
     <p>{n(B.length)} bills. {n(laws.length)} laws. {n(F.votes)} floor votes. Scroll for the session, or go straight to your legislator.</p>
     <form id="pick">
-      <label for="who">Find a legislator&rsquo;s Wrapped</label>
-      <select id="who"><option value="">Choose a name</option>{people.map((m) => { const s = seat(m)!; return <option value={m.member_id}>{m.full_name} ({s.party}, {s.chamber === "senate" ? "Senate" : "House"} {s.district})</option>; })}</select>
+      <fieldset><legend>Find a legislator&rsquo;s Wrapped</legend>
+        {chambers.map((c, i) => <label class="ch"><input type="radio" name="chamber" value={c.id} checked={i === 0} />{" "}<span>{c.label}</span></label>)}
+      </fieldset>
+      <select id="who" aria-label="Legislator"><option value="">Choose a name</option>{chambers.map((c) => <optgroup label={c.label} data-chamber={c.id}>{c.people.map(({ m, s }) => <option value={m.member_id}>{lastFirst(m.full_name)} ({s.party}, {s.district})</option>)}</optgroup>)}</select>
       <a href={`${base}/reps/`}>Not sure who yours is?</a>
     </form>
   </section>
@@ -103,6 +106,19 @@ const data = { groups: subjects.map(([s]) => s), counts: [B.length, reported, pa
   story(document.getElementById("session")!, { ...D, squares: D.sq.map(([drop, g]: [number, number]) => ({ c: [0, 1, 2, 3, 3], drop, g })) });
   document.querySelectorAll<HTMLButtonElement>("[data-card]").forEach((b) => b.addEventListener("click", () => shareCard(D.cards[Number(b.dataset.card)], D.logo)));
   const who = document.getElementById("who") as HTMLSelectElement;
+  // Only the picked chamber's members are in the list. Without this script, both are, under headings.
+  const groups = [...who.querySelectorAll<HTMLOptGroupElement>("optgroup")];
+  const radios = [...document.querySelectorAll<HTMLInputElement>('#pick input[name="chamber"]')];
+  const show = () => {
+    const c = radios.find((r) => r.checked)!.value;
+    who.options[0].textContent = `Choose a ${c === "senate" ? "senator" : "representative"}`;
+    groups.forEach((g) => (g.dataset.chamber === c ? who.append(g) : g.remove()));
+    who.value = "";
+  };
+  radios.forEach((r) => r.addEventListener("change", show));
+  show();
+  // Coming back with the browser's Back button can restore the other chamber's button after this has run.
+  addEventListener("pageshow", show);
   who.addEventListener("change", () => { if (who.value) location.href = `../members/${who.value}/#wrapped`; });
 </script>
 <style>
@@ -111,8 +127,16 @@ const data = { groups: subjects.map(([s]) => s), counts: [B.length, reported, pa
   .hero__k { font-weight: 600; margin: 0 0 6px; }
   .hero p { max-width: 640px; font-size: 1.1rem; }
   .hero form { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 20px; }
-  .hero label { font-weight: 600; flex-basis: 100%; }
-  .hero select { font: inherit; padding: 10px 12px; border-radius: 6px; border: 0; max-width: 100%; }
+  .hero fieldset { flex-basis: 100%; border: 0; margin: 0; padding: 0; display: flex; }
+  .hero legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+  .ch { position: relative; cursor: pointer; }
+  .ch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .ch span { display: block; padding: 9px 22px; border: 1px solid #fff; font-weight: 600; }
+  .ch:first-of-type span { border-radius: 999px 0 0 999px; }
+  .ch:last-of-type span { border-radius: 0 999px 999px 0; border-left: 0; }
+  .ch input:checked + span { background: #ffe587; color: var(--accent); border-color: #ffe587; }
+  .ch input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+  .hero select { font: inherit; min-width: min(100%, 300px); padding: 10px 12px; border-radius: 6px; border: 0; max-width: 100%; }
   .hero a { color: #fff; text-decoration: underline; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
   .wc { background: var(--accent); color: #fff; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; }

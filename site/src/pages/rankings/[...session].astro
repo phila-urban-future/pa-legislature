@@ -1,0 +1,124 @@
+---
+// Every member of each chamber in order of bill progress score, one page per session. The latest scored session is /rankings/.
+import Layout from "../../layouts/Layout.astro";
+import { type Chamber, getStore, sessionLabel, sortName } from "../../lib/data";
+import { lawmaking } from "../../lib/lawmaking";
+import { postsOf } from "../../lib/roles";
+import { partSession } from "../../lib/tenure";
+
+export function getStaticPaths() {
+  const years = [...new Set([...lawmaking().values()].filter((s) => s.score !== null).map((s) => s.session))].sort().reverse();
+  return years.map((y, i) => ({ params: { session: i ? y : undefined }, props: { y, years } }));
+}
+const { y, years } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const { members } = getStore();
+const chambers = (["house", "senate"] as Chamber[]).map((c) => {
+  const rows = [...lawmaking()].filter(([, s]) => s.session === y && s.chamber === c && s.score !== null).map(([k, s]) => {
+    const m = members.get(k.split("/")[0])!;
+    return { m, s, part: partSession(m.member_id, y, c), posts: postsOf(m.member_id, y), district: m.terms.find((t) => t.session_year === y && t.chamber === c)?.district };
+  }).sort((a, b) => a.s.rank! - b.s.rank! || a.m.full_name.localeCompare(b.m.full_name));
+  // First and last are picked from members there all session with a bill that counts (someone whose only bills are budget bills has no real place).
+  const full = rows.filter((r) => !r.part && !(r.s.score === 0 && r.s.budget > 0));
+  const low = Math.max(...full.map((r) => r.s.rank!));
+  return { c, label: c === "house" ? "House" : "Senate", rows, top: full.filter((r) => r.s.rank === full[0].s.rank), bottom: full.filter((r) => r.s.rank === low) };
+});
+const cols = ["Introduced", "Out of committee", "Passed chamber", "Became law"];
+---
+<Layout title={`Bill progress rankings, ${sessionLabel(y)}`} description={`Every Pennsylvania legislator ranked by how many bills they introduced and how far those got in ${sessionLabel(y)}. Not a grade of their overall work.`}>
+  <h1>Bill progress rankings</h1>
+  <div class="measures" id="measures">
+    <p class="lede"><b>This measures one thing:</b> how many bills a member introduced under their own name, and how far those bills got. It isn&rsquo;t a ranking of the best and worst legislators.</p>
+    <div class="cols">
+      <div><h2>What counts</h2>
+        <ul>
+          <li>Bills where they&rsquo;re the prime sponsor, the first name on the bill</li>
+          <li>Each step a bill reached: introduced, out of committee, passed its chamber, became law</li>
+          <li>Ceremonial bills, like naming a bridge, count a fifth as much</li>
+        </ul></div>
+      <div><h2>What doesn&rsquo;t</h2>
+        <ul>
+          <li>Whether a bill was good, bad or important</li>
+          <li>Bills they co-sponsored, amended, negotiated or moved for someone else, or whose language ended up in another bill</li>
+          <li>Votes, budget talks, hearings and help for constituents</li>
+          <li>Budget bills, which Appropriations chairs sponsor as part of the job</li>
+        </ul></div>
+    </div>
+    <p><b>Read a low score with care.</b> The Speaker and party leaders often score near zero because their job is moving other people&rsquo;s bills. The majority party decides which bills move, so its members have an edge. A score of 1.00 is the chamber average.</p>
+  </div>
+  <nav class="years" aria-label="Session">{years.map((v, i) => <a href={`${base}/rankings/${i ? `${v}/` : ""}`} aria-current={v === y ? "page" : undefined}>{sessionLabel(v)}</a>)}</nav>
+  <fieldset class="pick" hidden><legend class="sr">Chamber</legend>
+    {chambers.map((x, i) => <label><input type="radio" name="chamber" value={x.c} checked={i === 0} />{" "}<span>{x.label}</span></label>)}
+  </fieldset>
+  {chambers.map((x) => (
+    <section id={x.c}>
+      <h2>{x.label}, {sessionLabel(y)}</h2>
+      <div class="ends">
+        <p><span class="small muted">Highest bill progress score</span><br />{x.top.map((r, i) => <>{i > 0 && ", "}<a href={`${base}/members/${r.m.member_id}/`}>{r.m.full_name}</a></>)} <span class="muted">{x.top[0].s.score!.toFixed(2)}</span></p>
+        <p><span class="small muted">Lowest, of members there all session</span><br />{x.bottom.length > 6 ? `${x.bottom.length} members tied` : x.bottom.map((r, i) => <>{i > 0 && ", "}<a href={`${base}/members/${r.m.member_id}/`}>{r.m.full_name}</a>{r.posts[0] && <span class="muted small"> ({r.posts[0].role})</span>}</>)} <span class="muted">{x.bottom[0].s.score!.toFixed(2)}</span></p>
+      </div>
+      <div class="table-scroll">
+        <table class="list sortable ranks">
+          <thead><tr>
+            <th aria-sort="ascending">Rank</th><th data-name>Member</th>
+            <th class="n">Bill progress score</th>
+            {cols.map((h, i) => <th class={`n c${i}`}>{h}</th>)}
+          </tr></thead>
+          <tbody>
+            {x.rows.map(({ m, s, part, posts, district }) => (
+              <tr>
+                <td class="r" data-v={s.rank}>{s.rank}{s.tied > 0 && <span class="muted small" title={`Tied with ${s.tied} other${s.tied > 1 ? "s" : ""}`}> tie</span>}</td>
+                <td data-v={sortName(m.full_name)}><a href={`${base}/members/${m.member_id}/`}>{m.full_name}</a>{" "}<span class="small"><span class={`party-${s.party}`}>{s.party}</span>{district && <span class="muted"> · {district}</span>}</span>
+                  {(posts.length > 0 || part || s.budget > 0) && <div class="small muted">{[...posts.slice(0, 1).map((p) => p.role), s.budget > 0 && `${s.budget} budget bill${s.budget > 1 ? "s" : ""} left out of the score`, part && `Part of the session: ${part}`].filter(Boolean).join(" · ")}</div>}</td>
+                <td class="n"><b>{s.score!.toFixed(2)}</b></td>
+                {s.reached.map((v, i) => <td class={`n c${i}`}>{v}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+  <p class="small muted">Members with the same score share a rank. People who served part of the session are marked; they had less time to pass anything. Titles are shown for 2025&ndash;26 only. Budget bills count in the bill columns but not in the score. The full method is on each member&rsquo;s page, under &ldquo;How the bill progress score works.&rdquo;</p>
+</Layout>
+<style>
+  .lede { font-size: 1.05rem; max-width: 720px; }
+  .years { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0; }
+  .years a[aria-current] { font-weight: 700; text-decoration: none; border-bottom: 3px solid var(--accent); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pick { border: 0; margin: 0 0 8px; padding: 0; display: flex; }
+  .pick[hidden] { display: none; }
+  .pick label { position: relative; cursor: pointer; }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  .pick span { display: block; padding: 9px 24px; border: 1px solid var(--accent); font-weight: 600; color: var(--accent); }
+  .pick label:first-of-type span { border-radius: 999px 0 0 999px; }
+  .pick label:last-of-type span { border-radius: 0 999px 999px 0; border-left: 0; }
+  .pick input:checked + span { background: var(--accent); color: #fff; }
+  .pick input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+  .ends { display: flex; flex-wrap: wrap; gap: 6px 40px; }
+  .ends p { margin: 0 0 12px; font-weight: 600; }
+  .ranks .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ranks .r { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .measures { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--card); padding: 16px 20px; max-width: 900px; scroll-margin-top: 16px; }
+  .measures .lede { margin: 0 0 12px; max-width: none; }
+  .measures p:last-child { margin: 10px 0 0; }
+  .measures h2 { font-size: 0.95rem; margin: 0 0 4px; }
+  .measures ul { margin: 0; padding-left: 18px; font-size: 0.93rem; }
+  .measures li { margin-bottom: 4px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 32px; }
+  @media (max-width: 640px) { .ranks .c0, .ranks .c1, .ranks .c2 { display: none; } }
+</style>
+<script>
+  const pick = document.querySelector<HTMLElement>(".pick")!;
+  const radios = [...pick.querySelectorAll<HTMLInputElement>("input")];
+  const show = () => radios.forEach((r) => { document.getElementById(r.value)!.hidden = !r.checked; });
+  pick.hidden = false;
+  // A link can open on the Senate: /rankings/#senate. The session links keep the chamber.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".years a")];
+  const keep = () => { const c = radios.find((r) => r.checked)!.value; links.forEach((a) => { a.hash = c; }); };
+  const fromHash = () => { const r = radios.find((x) => `#${x.value}` === location.hash); if (r) r.checked = true; show(); keep(); };
+  radios.forEach((r) => r.addEventListener("change", () => { history.replaceState(null, "", `#${r.value}`); show(); keep(); }));
+  addEventListener("hashchange", fromHash);
+  addEventListener("pageshow", fromHash);
+  fromHash();
+</script>

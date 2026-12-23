@@ -83,23 +83,23 @@ const payload = { base, rows, people };
 
       <h2>Every partnership</h2>
       <p class="small muted">Pairs of members named on the same memos, most joint memos first. A memo with three members counts for each of its three pairs. Select a count to read the memos.</p>
-      <div class="table-scroll"><table class="list" id="ppairs">
-        <thead><tr><th>Members</th><th class="num">Joint memos</th><th>Regions</th></tr></thead>
+      <div class="table-scroll"><table class="list sortable" id="ppairs" data-sort="page">
+        <thead><tr><th>Members</th><th class="num" aria-sort="descending">Joint memos</th><th>Regions</th></tr></thead>
         <tbody></tbody>
       </table></div>
       <p><button type="button" id="pmore" class="reset" hidden></button></p>
 
       <h2>Bridge builders</h2>
       <p class="small muted">Members who put out the most memos with someone from the other party.</p>
-      <div class="table-scroll"><table class="list" id="pbridge">
-        <thead><tr><th>Member</th><th>Region</th><th class="num">Memos with the other party</th><th class="num">Partners from the other party</th></tr></thead>
+      <div class="table-scroll"><table class="list sortable" id="pbridge" data-sort="page">
+        <thead><tr><th>Member</th><th>Region</th><th class="num" aria-sort="descending">Memos with the other party</th><th class="num">Partners from the other party</th></tr></thead>
         <tbody></tbody>
       </table></div>
 
       <h2>Most connected</h2>
       <p class="small muted">Members with the most different partners, and how many of those partners represent another region.</p>
-      <div class="table-scroll"><table class="list" id="pconn">
-        <thead><tr><th>Member</th><th>Region</th><th class="num">Joint memos</th><th class="num">Partners</th><th class="num">From other regions</th></tr></thead>
+      <div class="table-scroll"><table class="list sortable" id="pconn" data-sort="page">
+        <thead><tr><th>Member</th><th>Region</th><th class="num">Joint memos</th><th class="num" aria-sort="descending">Partners</th><th class="num">From other regions</th></tr></thead>
         <tbody></tbody>
       </table></div>
     </div>
@@ -119,6 +119,13 @@ const payload = { base, rows, people };
     for (const r of rows) r.x = mixOf(r);
     const PAIRS = 20, LIST = 15;
     let showAll = false;
+    const sorts = {};
+    const last = (s) => { const w = String(s).replace(/,? (Jr|Sr|II|III|IV)\.?$/i, "").trim().split(/\s+/); return w.at(-1) + " " + w.join(" "); };
+    const sortable = (id, keys, list, tie) => {
+      const o = sorts[id]; if (!o) return list;
+      const key = keys[o.col], cmp = (x, y) => (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true }));
+      return [...list].sort((x, y) => o.dir * cmp(key(x), key(y)) || tie(x, y));
+    };
 
     const who = (k) => { const p = people[k]; const n = p.id ? `<a href="${base}/members/${esc(p.id)}/">${esc(p.name)}</a>` : esc(p.name); return `${n} <span class="party-${esc(p.party)}">${esc(p.party)}</span>`; };
     const seat = (k) => { const p = people[k]; return `<span class="small muted">${p.chamber === "senate" ? "Sen." : "Rep."} ${esc(p.district)}</span>`; };
@@ -202,7 +209,9 @@ const payload = { base, rows, people };
       drawDumb("pdumb-s", ss, `Same-party pairs with at least ${MIN} joint memos, within the filters above. Chance is worked out within each chamber. Hover a row for the numbers.`, "Too few joint memos match to compare with chance.");
 
       const pr = [...pairs.values()].sort((x, y) => y.n - x.n || people[x.a].name.localeCompare(people[y.a].name));
-      const shown = showAll ? pr : pr.slice(0, PAIRS);
+      const byName = (x, y) => last(people[x.k].name).localeCompare(last(people[y.k].name));
+      const ordered = sortable("ppairs", [(p) => last(people[p.a].name), (p) => p.n, (p) => `${people[p.a].region} ${people[p.b].region}`], pr, (x, y) => y.n - x.n);
+      const shown = showAll ? ordered : ordered.slice(0, PAIRS);
       document.querySelector("#ppairs tbody").innerHTML = shown.map((p) => {
         const cross = people[p.a].party !== people[p.b].party;
         const ra = people[p.a].region, rb = people[p.b].region;
@@ -212,15 +221,18 @@ const payload = { base, rows, people };
       }).join("") || `<tr><td colspan="3" class="muted">No joint memos match.</td></tr>`;
       const more = document.getElementById("pmore");
       more.hidden = pr.length <= PAIRS;
-      more.textContent = showAll ? `Show the top ${PAIRS}` : `Show all ${pr.length.toLocaleString()} pairs`;
+      more.textContent = showAll ? `Show only ${PAIRS}` : `Show all ${pr.length.toLocaleString()} pairs`;
 
-      const bridge = mine.filter((p) => p.cross > 0).sort((x, y) => y.cross - x.cross || y.xParty.size - x.xParty.size || people[x.k].name.localeCompare(people[y.k].name)).slice(0, LIST);
+      const bridge = sortable("pbridge", [(p) => last(people[p.k].name), (p) => people[p.k].region || "", (p) => p.cross, (p) => p.xParty.size],
+        mine.filter((p) => p.cross > 0).sort((x, y) => y.cross - x.cross || y.xParty.size - x.xParty.size || people[x.k].name.localeCompare(people[y.k].name)), byName).slice(0, LIST);
       document.querySelector("#pbridge tbody").innerHTML = bridge.map((p) => `<tr><td>${who(p.k)} ${seat(p.k)}</td><td class="small">${esc(people[p.k].region)}</td><td class="num">${p.cross}</td><td class="num">${p.xParty.size}</td></tr>`).join("")
         || `<tr><td colspan="4" class="muted">No memos with both parties match.</td></tr>`;
 
-      const conn = mine.sort((x, y) => y.partners.size - x.partners.size || y.n - x.n || people[x.k].name.localeCompare(people[y.k].name)).slice(0, LIST);
+      const awayOf = (p) => [...p.partners].filter((o) => people[o].region && people[o].region !== people[p.k].region).length;
+      const conn = sortable("pconn", [(p) => last(people[p.k].name), (p) => people[p.k].region || "", (p) => p.n, (p) => p.partners.size, awayOf],
+        mine.sort((x, y) => y.partners.size - x.partners.size || y.n - x.n || people[x.k].name.localeCompare(people[y.k].name)), byName).slice(0, LIST);
       document.querySelector("#pconn tbody").innerHTML = conn.map((p) => {
-        const away = [...p.partners].filter((o) => people[o].region && people[o].region !== people[p.k].region).length;
+        const away = awayOf(p);
         return `<tr><td>${who(p.k)} ${seat(p.k)}</td><td class="small">${esc(people[p.k].region)}</td><td class="num">${p.n}</td><td class="num">${p.partners.size}</td><td class="num">${away}</td></tr>`;
       }).join("") || `<tr><td colspan="5" class="muted">No joint memos match.</td></tr>`;
 
@@ -235,6 +247,7 @@ const payload = { base, rows, people };
     for (const k of names) if (el(k) && u.has(k)) { el(k).value = u.get(k); if (el(k).value !== u.get(k)) el(k).value = ""; }
     f.addEventListener("input", () => render(true));
     document.getElementById("preset").addEventListener("click", () => { for (const k of names) if (el(k)) el(k).value = ""; render(true); });
+    for (const id of ["ppairs", "pbridge", "pconn"]) document.getElementById(id).addEventListener("tablesort", (e) => { sorts[id] = e.detail; render(false); });
     document.getElementById("pmore").addEventListener("click", () => { showAll = !showAll; render(false); });
     render(false);
     })();
