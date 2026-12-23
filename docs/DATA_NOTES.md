@@ -43,6 +43,23 @@ Caveats that travel with the data. Read these before drawing conclusions.
 - **Jordan and Keith Harris, 2023-24.** Until 2026-12-22 neither had a 2023 term, so 2,417 of Jordan Harris's votes
   and 178 of Keith Harris's were missing. They were restored from the difference between each roll call's stored
   tally and its stored votes. 38 of those roll calls were compared with palegis's pages and all matched.
+- **Relatives in one seat.** palegis's sponsor lists print a surname only, so a
+  seat that passes between relatives looks like one person. Until 2026-12-22,
+  Brandon Markosek (palegis bio 1825) had the 2015-16 and 2017-18 record of his
+  father, Joseph F. Markosek (bio 86). They are now `markosek` and
+  `markosek_joseph`. Four other pairs were separated the same day:
+  - House 35: Marc Gergely (`gergely_marc`) and his brother Matthew (`gergely`).
+  - House 159: Thaddeus Kirkland (`kirkland_thaddeus`) and his nephew Brian
+    (`kirkland`).
+  - House 133: Daniel McNeill (`mcneill_daniel`) and his wife Jeanne (`mcneill`).
+    Both served in 2017-18. palegis's bill pages link `McNEILL` to Daniel and
+    `J. McNEILL` to Jeanne, so `scripts/sponsor_names.csv` does too. Some bills
+    introduced after Daniel's death still list him as a sponsor.
+  - House 190: Vanessa Lowery Brown (`brown_h190`) and Amen Brown (`brown_amen`),
+    who aren't known to be related.
+
+  The importer matches a name to whoever held the seat in that
+  session, and stops if nothing shows who did.
 
 ## Bills
 
@@ -94,6 +111,10 @@ Caveats that travel with the data. Read these before drawing conclusions.
   (`palegis_names`): every vote points to a `members/` record, which has it.
   Roll calls loaded earlier from PA Housing Votes keep theirs until the
   harvest replaces them.
+- **One correction to palegis.** Its 2018 floor roll calls list Daniel McNeill in
+  House 133, but he died in September 2017 and Jeanne McNeill held the seat from
+  January 2, 2018. Those votes are stored as hers.
+  `harvester/rollcall_overrides.csv` holds corrections like this, with reasons.
 - One SB 121 roll call left a senator's vote blank on palegis. That vote is
   skipped, with a `note` on the roll call.
 - The `motion` text on five floor votes comes from Transit Forward Philly's

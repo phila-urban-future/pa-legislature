@@ -1,0 +1,30 @@
+chamber = "senate"
+circulated_date = "2026-12-22"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-22T21:33:00Z"
+memo_id = "51226"
+prime_sponsor = "hutchinson"
+session_year = "2027"
+text = """
+In the near future, I plan to introduce legislation modernizing Pennsylvania's trapping laws by permitting the use of remote image-transmitting trail cameras to inspect traps in certain circumstances.
+
+Under current law, trappers are required to physically visit and inspect each trap at least once every 36 hours. Advances in technology now allow outdoorsmen to remotely monitor traps through image-transmitting cameras that can provide real-time information regarding the status of a trap.
+
+This legislation maintains the existing 36-hour inspection requirement but allows inspection to be conducted remotely through a qualifying camera system. To ensure responsible use, the camera must be capable of transmitting a current image of the trap, recording the date and time of each image, notifying the user of equipment malfunctions or communication failures, and retaining transmitted images.
+
+Importantly, this does not eliminate the requirement for personal inspection when an animal is captured. If a transmitted image indicates that an animal or bird has been caught, the trapper must physically visit the trap and remove or release the animal within 24 hours of receiving the image. Likewise, if the camera malfunctions or ceases transmitting images, the trapper must physically inspect the trap within 24 hours of the last successful transmission.
+
+This bill provides trappers with a practical and technologically efficient means of monitoring traps while preserving animal welfare standards and maintaining oversight by the Pennsylvania Game Commission through regulatory authority.
+
+Please join me in sponsoring this important legislation. If you have any questions regarding this legislation, please contact Isaac Evans in my office at 717-787-9684 or ievans@pasen.gov."""
+title = "Authorizing the Use of Trail Cameras for Trap Inspections"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51226"
+
+[[sponsors]]
+district = "21"
+member_id = "hutchinson"
+palegis_bio_id = "1629"
+palegis_name = "Scott Hutchinson"
+party = "R"
+role = "prime"
+seq = 0

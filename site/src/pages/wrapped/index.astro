@@ -1,11 +1,13 @@
 ---
+// Held back for the launch, to bring back later (see git history): the cards on the signing-day rush, whose bills
+// became law, who broke with their party most, and the fastest and slowest laws.
 // The whole 2025–26 session, wrapped: every bill as a square, then a set of cards made to be shared, and a way to any
 // member's own version. Rules are in lib/wrapped.ts.
 import Layout from "../../layouts/Layout.astro";
 import Signup from "../../components/Signup.astro";
 import WrappedStage from "../../components/WrappedStage.astro";
 import { fmtDate, getStore, isResolution, sortName } from "../../lib/data";
-import { WRAPPED_LABEL, bills, billLabel, far, floor, isBudget, party, passedBoth, seat, signedOn, subject, title } from "../../lib/wrapped";
+import { WRAPPED_LABEL, bills, billLabel, far, floor, party, passedBoth, seat, signedOn, subject, title } from "../../lib/wrapped";
 import type { Card, Square } from "../../lib/wrapped-client";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const { members } = getStore();
@@ -21,44 +23,22 @@ const subjects = tally(laws, subject), signed = tally(laws, signedOn), busiest =
 const byParty = (p: string) => laws.filter((b) => party(b.prime_sponsor) === p).length;
 const oneIn = Math.round(B.length / laws.length);
 
-// Laws by sponsor. Budget bills come with the job of Appropriations chair, so they're counted apart.
-const budget = laws.filter(isBudget), sponsors = tally(laws.filter((b) => !isBudget(b)), (b) => b.prime_sponsor);
-const cut = sponsors[Math.min(7, sponsors.length - 1)][1];
-const topSponsors = sponsors.filter(([, c]) => c > cut).length >= 3 ? sponsors.filter(([, c]) => c > cut) : sponsors.filter(([, c]) => c >= cut);
-const budgetTop = tally(budget, (b) => b.prime_sponsor)[0];
-
-const days = (b: (typeof laws)[number]) => { const d = (b.actions ?? []).map((a) => a.date).filter(Boolean).sort()[0]!; return Math.round((Date.parse(signedOn(b)!) - Date.parse(d)) / 864e5); };
-const speed = laws.map((b) => ({ b, d: days(b) })).sort((a, b) => a.d - b.d);
 const co = (b: (typeof B)[number]) => (b.sponsors ?? []).filter((s) => s.role === "co").length;
 const popular = [...B].sort((a, b) => co(b) - co(a)).slice(0, 5);
 const almost = B.filter(passedBoth);
 const status = (b: (typeof B)[number]) => ["never left committee", "never got a passing floor vote", `passed the ${b.chamber === "house" ? "House" : "Senate"}, then died`, "became law"][far(b)];
-// The two members of each caucus who broke with it most, among those who voted on at least half its split decisions.
-const breakers = (["house", "senate"] as const).flatMap((c) => ["D", "R"].flatMap((p) => [...F.by].filter(([id, s]) => seat(members.get(id))?.chamber === c && party(id) === p && s.cast >= F.decisions[c] / 2)
-  .map(([id, s]) => ({ id, p, r: s.broke / s.cast })).sort((a, b) => b.r - a.r).slice(0, 2)));
-
 const kicker = `PA Legislature Wrapped · ${WRAPPED_LABEL}`, url = "data.cpuf.org/pa-legislature/wrapped";
 const mk = (file: string, c: Omit<Card, "kicker" | "url" | "file">): Card => ({ kicker, url, file: `pa-wrapped-2025-${file}`, ...c });
-const D = "#8fb8ff", Rd = "#fbb571";
 const cards: Card[] = [
   mk("funnel", { title: `1 in ${oneIn} bills became law`, big: n(laws.length), bigLabel: `laws, from ${n(B.length)} bills`,
     rows: [["Introduced", B.length], ["Left a committee", reported], ["Passed the chamber they started in", passed], ["Became law", laws.length]].map(([label, v]) => ({ label: String(label), value: n(v as number), share: (v as number) / B.length })),
     lines: [`Democrats sponsored ${byParty("D")} of the laws, Republicans ${byParty("R")}.`], note: "House and Senate bills, not resolutions. A bill's ideas can also become law inside another bill." }),
   mk("subjects", { title: "What the new laws are about", rows: subjects.slice(0, 8).map(([label, v]) => ({ label, value: String(v), share: v / subjects[0][1] })), note: `${laws.length} laws, each counted under one main subject assigned by published rules.` }),
-  mk("signing-day", { title: "The deadline works", big: String(busiest[1]), bigLabel: `bills signed on one day, ${fmtDate(busiest[0])}`, rowsTitle: "Busiest signing days",
-    rows: signed.slice(0, 5).map(([d, v]) => ({ label: fmtDate(d), value: String(v), share: v / busiest[1] })), lines: [`That's ${Math.round((100 * busiest[1]) / laws.length)}% of the session's laws in a day.`], note: "By the date the governor approved each bill." }),
+  mk("cosponsors", { title: "Popular isn't the same as passed", rowsTitle: "Most co-sponsored bills", rows: popular.map((b) => ({ label: `${billLabel(b.bill_id)} ${status(b)}: ${title(b).split(/: | - /)[0]}`, value: String(co(b)), share: co(b) / co(popular[0]) })),
+    lines: [`${almost.length} bills passed both chambers and still didn't become law.`], note: "Co-sponsors other than the prime sponsor. Bills that pass both chambers in different forms need another vote." }),
   mk("votes", { title: "They agree more than you'd think", big: `${Math.round((100 * F.unanimous) / F.votes)}%`, bigLabel: "of floor votes had no one on the other side",
     rows: [["Unanimous", F.unanimous, "#ffffff"], ["Some dissent, but not party against party", F.votes - F.unanimous - F.split, "#91cfa7"], ["Most Democrats against most Republicans", F.split, "#ffe587"]].map(([label, v, color]) => ({ label: String(label), value: n(v as number), share: (v as number) / F.votes, color: String(color) })),
     lines: [`${F.ties} House votes ended in an exact tie.`], note: `${n(F.votes)} House and Senate floor roll calls on bills and resolutions, amendments and motions included.` }),
-  mk("sponsors", { title: "Whose bills became law", rows: topSponsors.map(([id, v]) => ({ label: tag(id), value: String(v), share: v / topSponsors[0][1], color: party(id) === "D" ? D : Rd })),
-    lines: [`Not counted: ${budget.length} budget bills, ${budgetTop[1]} of them sponsored by ${nameOf(budgetTop[0])}.`], note: "Laws by prime sponsor. The majority party in each chamber decides which bills get a vote." }),
-  mk("crossovers", { title: "Who broke with their party most", rows: breakers.map(({ id, p, r }) => ({ label: tag(id), value: `${Math.round(100 * r)}%`, share: r, color: p === "D" ? D : Rd })),
-    note: `Share of final-passage votes cast against their own party's majority, when the parties split (${F.decisions.house} House votes, ${F.decisions.senate} Senate). Top two in each caucus.` }),
-  mk("speed", { title: "The fast lane and the slow lane", big: String(speed[0].d), bigLabel: `days from introduction to law for ${billLabel(speed[0].b.bill_id)}`, rowsTitle: "Days from introduction to the governor's signature",
-    rows: [["Fastest", speed[0]], ["Second fastest", speed[1]], ["Median law", speed[speed.length >> 1]], ["Slowest", speed.at(-1)!]].map(([l, s]) => { const v = s as (typeof speed)[number]; return { label: l === "Median law" ? "Median law" : `${l}: ${billLabel(v.b.bill_id)}`, value: String(v.d), share: v.d / speed.at(-1)!.d }; }),
-    lines: [`${billLabel(speed[0].b.bill_id)}: ${title(speed[0].b)}`], note: "From the bill's first recorded action to the governor's approval." }),
-  mk("cosponsors", { title: "Popular isn't the same as passed", rowsTitle: "Most co-sponsored bills", rows: popular.map((b) => ({ label: `${billLabel(b.bill_id)} ${status(b)}: ${title(b).split(/: | - /)[0]}`, value: String(co(b)), share: co(b) / co(popular[0]) })),
-    lines: [`${almost.length} bills passed both chambers and still didn't become law.`], note: "Co-sponsors other than the prime sponsor. Bills that pass both chambers in different forms need another vote." }),
 ];
 
 // Squares run in the order the bills were introduced. Palette: 0 introduced · 1 reported · 2 passed · 3 law. A bill
@@ -113,7 +93,6 @@ const data = { groups: subjects.map(([s]) => s), counts: [B.length, reported, pa
     <p><b>Sponsors.</b> Each bill counts once, for its prime sponsor. That measures whose name was on the bill, not who did the work: leaders often move their priorities through other members&rsquo; bills, and a bill that dies can still become law as part of another one.</p>
     <p><b>Passing.</b> A bill passed its chamber if its last final-passage vote there succeeded. It left committee if any committee in its own chamber sent it to the floor; being handed to a different committee doesn&rsquo;t count.</p>
     <p><b>Party splits.</b> &ldquo;Voted with their party&rdquo; uses final-passage votes with at least 10% of votes on the losing side, where most Democrats and most Republicans voted opposite ways. Identical votes on the same day count once.</p>
-    <p><b>Budget bills.</b> Yearly appropriations, state-related university funding and the capital budget are left out of the ranking of laws by sponsor.</p>
     <p><b>Subjects.</b> Assigned by <a href="https://github.com/phila-urban-future/pa-legislature/tree/main/taxonomy">published rules</a>, not by hand. Some bills fit more than one; each is counted under its main subject.</p>
   </details>
   <script type="application/json" id="w-data" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />

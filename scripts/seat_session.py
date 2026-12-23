@@ -10,8 +10,10 @@ the roster. It only adds. No member is removed or renamed, and no existing term 
 
 Each seat is matched to a member in this order:
   1. palegis bio ID;
-  2. the member who held the same seat in the previous session, if the surname agrees
-     (palegis sometimes gives a re-elected member a new bio ID);
+  2. the member who held the same seat in the previous session, if the surname and first
+     name agree (palegis sometimes gives a re-elected member a new bio ID, but a seat can
+     also pass from parent to child: Joseph and Brandon Markosek, House 25). If only the
+     first name differs, or isn't known, the script stops so a person can check;
   3. exactly one member with the same full name (someone moving between chambers);
 otherwise the seat holder is a new member. A new member_id is the surname, lowercased; if that
 is taken, the surname plus first name. Existing ids are never changed to make room.
@@ -46,6 +48,12 @@ def surname(full: str) -> str:
     return slug(ascii_words(tokens[-1])) if tokens else ""
 
 
+def same_first_name(a: str, b: str) -> bool:
+    """Whether two full names start with the same first name. A name that is only a surname never does."""
+    a, b = ascii_words(a), ascii_words(b)
+    return len(a) > 1 and len(b) > 1 and a[0] == b[0]
+
+
 def slug(words: list[str]) -> str:
     return "_".join(words)
 
@@ -54,6 +62,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("roster", help="harvester/roster.py output for one session")
     ap.add_argument("--out", default=ROOT / "build" / "ndjson")
+    ap.add_argument("--new-person", nargs="*", default=[], metavar="BIO_ID",
+                    help="bio IDs checked by hand to be a different person from the seat's last holder")
     a = ap.parse_args()
 
     members = {}
@@ -77,13 +87,18 @@ def main() -> int:
         by_name.setdefault(" ".join(ascii_words(m["full_name"])), []).append(mid)
 
     how = {"bio id": 0, "same seat": 0, "same name": 0, "new": 0}
-    new_ids, bio_changed = [], []
+    new_ids, bio_changed, unsure = [], [], []
     for s in sorted(seats, key=lambda s: (s["chamber"], int(s["district"]))):
         mid, rule = by_bio.get(s["palegis_bio_id"]), "bio id"
         if not mid:
             held = by_prev_seat.get((s["chamber"], s["district"]))
             if held and surname(members[held]["full_name"]) == surname(s["full_name"]):
-                mid, rule = held, "same seat"
+                if same_first_name(members[held]["full_name"], s["full_name"]):
+                    mid, rule = held, "same seat"
+                elif s["palegis_bio_id"] not in a.new_person:
+                    unsure.append(f"{s['full_name']} (bio {s['palegis_bio_id']}, {s['chamber']} {s['district']}) or "
+                                  f"{members[held]['full_name']} ({held}, bio {members[held].get('palegis_bio_id')})")
+                    continue
         if not mid:
             same = by_name.get(" ".join(ascii_words(s["full_name"])), [])
             if len(same) == 1:
@@ -107,6 +122,11 @@ def main() -> int:
         m["terms"].append({"chamber": s["chamber"], "district": s["district"], "map": MAP,
                            "party": s["party"], "session_year": session})
         how[rule] += 1
+
+    if unsure:
+        sys.exit("same seat and surname, different bio ID and first name. If it is one person, set the member's "
+                 "palegis_bio_id to the new one; if it is a relative, pass --new-person <bio ID>:\n  " +
+                 "\n  ".join(unsure))
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

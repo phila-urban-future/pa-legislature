@@ -9,11 +9,13 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import import_palegis as I  # noqa: E402
 import plan_load as P  # noqa: E402
+import seat_session as SS  # noqa: E402
 
 
 def bill_xml(body, typ, number, title="An Act.", desc="House Bill", sess="0", year="2025"):
@@ -80,6 +82,129 @@ class CommittedIdsWin(unittest.TestCase):
         with Roster() as r, committed_members([("smith", "Smith", "house", "5", "R", "")]) as c:
             m = I.Members(r.path, c)
             self.assertNotEqual(m.resolve("house", "77", "SMITH", "D", "2025"), "smith")
+
+
+class RelativesInOneSeat(unittest.TestCase):
+    """Joseph F. Markosek held House 25 through 2018 and his son Brandon has held it since. palegis prints both as
+    MARKOSEK in sponsor lists, and the import gave Brandon his father's bills (found 2026-12-22)."""
+    BRANDON = ("Brandon Markosek", "Markosek", "house", "25", "D", "1825")
+
+    def committed(self, with_joseph=True):
+        d = tempfile.TemporaryDirectory()
+        people = [("markosek", "Brandon Markosek", "1825", ("2019", "2025"))]
+        if with_joseph:
+            people.append(("markosek_joseph", "Joseph F. Markosek", "86", ("2015", "2017")))
+        for mid, name, bio, years in people:
+            Path(d.name, f"{mid}.toml").write_text(
+                f'member_id = "{mid}"\nfull_name = "{name}"\npalegis_bio_id = "{bio}"\n'
+                f'palegis_names = ["{name}", "MARKOSEK"]\n'
+                + "".join(f'\n[[terms]]\nchamber = "house"\ndistrict = "25"\nparty = "D"\nsession_year = "{y}"\n'
+                          for y in years))
+        return d
+
+    def test_a_bare_surname_goes_to_whoever_held_the_seat_that_session(self):
+        with Roster([self.BRANDON]) as r, self.committed() as c:
+            m = I.Members(r.path, c)
+            got = {y: m.resolve("house", "25", "MARKOSEK", "D", y) for y in ("2015", "2017", "2019", "2025")}
+            self.assertEqual(got, {"2015": "markosek_joseph", "2017": "markosek_joseph",
+                                   "2019": "markosek", "2025": "markosek"})
+            self.assertEqual(m.unproven(), [])
+            recs = dict(m.records())
+            self.assertEqual([t["session_year"] for t in recs["markosek"]["terms"]], ["2019", "2025"])
+            self.assertEqual(recs["markosek_joseph"]["palegis_bio_id"], "86")
+
+    def test_a_session_nobody_is_shown_to_have_served_in_is_reported_not_guessed(self):
+        with Roster([self.BRANDON]) as r, self.committed(with_joseph=False) as c:
+            m = I.Members(r.path, c)
+            m.resolve("house", "25", "MARKOSEK", "D", "2015")
+            self.assertEqual(m.unproven(), [("markosek", "house", "2015", "25", "MARKOSEK")])
+
+    def test_a_departed_members_surname_is_not_proof_in_an_earlier_session(self):
+        with Roster() as r, committed_members([("kirkland", "Kirkland", "house", "159", "R", "1756")]) as c:
+            m = I.Members(r.path, c)
+            m.resolve("house", "159", "KIRKLAND", "D", "2013")
+            self.assertEqual(len(m.unproven()), 1)
+
+    def test_a_seated_roster_settles_the_session(self):
+        with Roster([self.BRANDON]) as r:
+            m = I.Members(r.path)
+            joseph = m.resolve("house", "25", "Joseph F. Markosek", "D", "2015", bio_id="86")
+            self.assertEqual(m.resolve("house", "25", "MARKOSEK", "D", "2015"), joseph)
+            self.assertEqual(m.resolve("house", "25", "MARKOSEK", "D", "2025"), "markosek")
+            self.assertNotEqual(joseph, "markosek")
+            self.assertEqual(m.unproven(), [])
+
+    def test_different_bio_ids_are_different_people(self):
+        with Roster([("Kim Lee", "Lee", "house", "9", "D", "1")]) as r:
+            m = I.Members(r.path)
+            self.assertNotEqual(m.resolve("house", "9", "K. LEE", "D", "2015", bio_id="2"), "lee")
+
+    def test_both_holders_of_a_seat_in_one_session_stop_the_load_unless_told_apart(self):
+        with Roster([("Jeanne McNeill", "McNeill", "house", "133", "D", "1793")]) as r:
+            m = I.Members(r.path)
+            dan = m.resolve("house", "133", "Daniel T. McNeill", "D", "2017", bio_id="1641")
+            jeanne = m.resolve("house", "133", "Jeanne McNeill", "D", "2017", bio_id="1793")
+            self.assertNotEqual(dan, jeanne)
+            self.assertEqual(m.resolve("house", "133", "J. McNEILL", "D", "2017"), jeanne)
+            m.checked = {}
+            with self.assertRaises(SystemExit):
+                m.resolve("house", "133", "McNEILL", "D", "2017")
+            m.checked = I.sponsor_names()
+            self.assertEqual(m.resolve("house", "133", "McNEILL", "D", "2017"), dan)
+            self.assertEqual(m.resolve("house", "133", "J. McNEILL", "D", "2017"), jeanne)
+
+    def test_a_checked_name_does_not_blur_the_other_holder(self):
+        with Roster([("Jeanne McNeill", "McNeill", "house", "133", "D", "1793")]) as r, \
+                tempfile.TemporaryDirectory() as c:
+            for mid, name, bio in (("mcneill", "Jeanne McNeill", "1793"), ("mcneill_daniel", "Daniel T. McNeill", "1641")):
+                Path(c, f"{mid}.toml").write_text(
+                    f'member_id = "{mid}"\nfull_name = "{name}"\npalegis_bio_id = "{bio}"\n'
+                    f'palegis_names = ["{name}", "McNEILL"]\n\n[[terms]]\nchamber = "house"\ndistrict = "133"\n'
+                    'session_year = "2017"\n')
+            m = I.Members(r.path, c)
+            self.assertEqual(m.resolve("house", "133", "McNEILL", "D", "2017"), "mcneill_daniel")
+            self.assertEqual(m.resolve("house", "133", "J. McNEILL", "D", "2017"), "mcneill")
+
+    def test_an_earlier_record_without_a_bio_id_keeps_its_terms(self):
+        with Roster([("Jane Smith", "Smith", "house", "5", "D", "100")]) as r, \
+                committed_members([("smith_h9", "Smith", "house", "9", "D", "")]) as c:
+            m = I.Members(r.path, c)
+            self.assertEqual(m.resolve("house", "9", "Jane Smith", "D", "2025", bio_id="100"), "smith_h9")
+
+    def test_an_id_is_never_given_to_two_people(self):
+        with Roster([("Marla Brown", "Brown", "house", "9", "R", "1")]) as r:
+            m = I.Members(r.path)
+            a = m.resolve("house", "190", "V. BROWN", "D", "2017")
+            b = m.resolve("house", "190", "A. BROWN", "D", "2021")
+            self.assertEqual((a, b), ("brown_h190", "brown_a_h190"))
+
+
+class SeatSession(unittest.TestCase):
+    """scripts/seat_session.py: a new session's seat holder with the last holder's surname."""
+
+    def run_it(self, name, bio, *extra):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "members").mkdir()
+            (root / "members" / "markosek.toml").write_text(
+                'member_id = "markosek"\nfull_name = "Joseph F. Markosek"\npalegis_bio_id = "86"\n'
+                'palegis_names = ["MARKOSEK"]\n\n[[terms]]\nchamber = "house"\ndistrict = "25"\nsession_year = "2025"\n')
+            (root / "r.ndjson").write_text(json.dumps(
+                {"chamber": "house", "district": "25", "full_name": name, "party": "D", "palegis_bio_id": bio,
+                 "session_year": "2027"}))
+            with mock.patch.object(SS, "ROOT", root), \
+                    mock.patch.object(sys, "argv", ["x", str(root / "r.ndjson"), "--out", str(root / "o"), *extra]):
+                SS.main()
+            return {r["member_id"]: r for r in map(json.loads, (root / "o" / "members.ndjson").read_text().splitlines())}
+
+    def test_a_new_bio_id_for_the_same_person_is_the_same_member(self):
+        self.assertEqual(len(self.run_it("Joseph Markosek", "999")), 1)
+
+    def test_a_relative_stops_the_run_until_someone_checks(self):
+        with self.assertRaises(SystemExit):
+            self.run_it("Brandon Markosek", "1825")
+        got = self.run_it("Brandon Markosek", "1825", "--new-person", "1825")
+        self.assertEqual([len(got[m]["terms"]) for m in ("markosek", "markosek_brandon")], [1, 1])
 
 
 class Names(unittest.TestCase):

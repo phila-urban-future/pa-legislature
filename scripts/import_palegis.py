@@ -24,7 +24,8 @@ Inputs:
   --roster      the 2025-26 legislator snapshot in Transit Forward Philly's tfp-data
   --seated      session rosters from harvester/roster.py (build/rosters/<session>.ndjson):
                 every seated member gets a term for that session, with palegis's bio ID,
-                including new members with no sponsorships or votes yet
+                including new members with no sponsorships or votes yet. Needed for any
+                session the committed members sheet has no terms for
   --rollcalls   member-by-member roll calls parsed by PA Housing Votes
   --tfp-votes   Transit Forward Philly's transportation roll calls
   --boundaries  House and Senate district GeoJSON built by PA Housing Votes
@@ -39,6 +40,7 @@ import ast
 import csv
 import json
 import re
+import sys
 import tomllib
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -92,10 +94,19 @@ def bill_key(palegis_type, number, special="0"):
 SUFFIX = {"jr", "sr", "ii", "iii", "iv"}
 # Text palegis puts in a sponsor list when a sponsor withdrew: not a legislator, never a member record.
 PLACEHOLDER = re.compile(r"^(?:prime\s+)?sponsors?\s+withdr(?:awn|ew)$", re.I)
+ROSTER_SESSION = "2025"     # the session the --roster snapshot covers
 # Districts were redrawn for the 2022 elections; sessions from 2023-0 on use that map.
 # A district number means a different place under each map, so (map, chamber,
 # district) is the key that joins a member's term to districts/.
 MAP_2022 = "2022"
+
+
+def sponsor_names(path=Path(__file__).resolve().parent / "sponsor_names.csv"):
+    """{(chamber, session, district, printed name): bio ID} for the sponsor names a seat's two holders in one
+    session would share, each checked against palegis's bill pages."""
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {(r["chamber"], r["session_year"], r["district"], r["printed"]): r["palegis_bio_id"]
+                for r in csv.DictReader(fh)}
 
 
 def spaced(printed):
@@ -116,16 +127,27 @@ class Members:
 
     Rules from docs/ORGANIZATION.md: member_id is the surname, lowercased;
     surnames shared by two people get the first name appended (green_bill,
-    green_derek). A name is matched to the 2025-26 roster by, in order:
-      1. palegis bio ID, when the source gives one;
-      2. chamber and district, if the surname agrees;
-      3. chamber and surname (plus first initial, if printed), if that is unique.
+    green_derek). A name is matched to a person by, in order:
+      1. who held that seat in that session, if the surname agrees and no bio ID
+         disagrees: the committed members sheet's terms, plus the seats this run's
+         bio IDs establish;
+      2. palegis bio ID, when the source gives one;
+      3. the 2025-26 roster, by chamber and district, if the surname agrees;
+      4. the 2025-26 roster, by chamber and surname (plus first initial, if
+         printed), if that is unique.
     Anyone else, such as members who left before the roster snapshot, is kept
     by name and flagged with a note. That includes a sitting member's earlier
     terms under the pre-2023 district map: the district number no longer
     matches, and matching on surname alone merged two different people
     (found 2026-12-01 with the Mackenzies), so those terms stay a separate
     identity until a verified bridge to the roster exists.
+
+    A seat can pass between relatives, so the same surname in the same district is
+    not proof across sessions: Joseph F. Markosek held House 25 until 2018 and his
+    son Brandon has held it since, and rule 3 once gave Brandon his father's
+    2015-16 and 2017-18 record (found 2026-12-22). A match on a bare surname, in a
+    session where nothing shows the person served, is listed by unproven(), and
+    main() stops on it.
     """
 
     def __init__(self, roster_dir, committed_dir=None):
@@ -135,13 +157,16 @@ class Members:
         self.conflicts = []  # two districts for one member in one chamber and session: a wrong merge
         self.people = {}     # member_id -> record
         self.sheet = {}      # member_id -> the whole committed record
+        self.holders = defaultdict(list)  # (chamber, session) -> [holder of a seat then: see add_holder]
+        self.checked = sponsor_names()
+        self.by_surname = {}  # (member_id, chamber, session, district) -> printed name, for surname-only matches
         for f in sorted(Path(roster_dir).glob("*/*.toml")):
             r = tomllib.loads(f.read_text())
             m = re.search(r"/bio/(\d+)/", r.get("palegis_bio_url", ""))
             self.roster.append({"full_name": r["full_name"], "last": slug(r["last_name"]),
                                 "first": slug(r["full_name"])[:1],
                                 "chamber": r["chamber"], "district": r["district"],
-                                "party": r["party"], "bio_id": m and m.group(1)})
+                                "party": r["party"], "bio_id": m and m.group(1), "sessions": {ROSTER_SESSION}})
         by_last = defaultdict(list)
         for p in self.roster:
             by_last[p["last"]].append(p)
@@ -151,10 +176,20 @@ class Members:
         # A surname shared by two roster members is never used bare, so a later
         # arrival with that surname also gets a first name.
         self.taken = {p["member_id"] for p in self.roster} | {p["last"] for p in self.roster}
+        roster_bio = {p["bio_id"]: p for p in self.roster if p["bio_id"]}
+        self.known = {}      # bio ID -> committed record
         for f in sorted(Path(committed_dir).glob("*.toml")) if committed_dir and Path(committed_dir).is_dir() else []:
             c = tomllib.loads(f.read_text())
             self.taken.add(c["member_id"])
             self.sheet[c["member_id"]] = c
+            bio = c.get("palegis_bio_id")
+            if bio:
+                self.known[bio] = c
+            if bio in roster_bio:
+                roster_bio[bio]["member_id"] = c["member_id"]   # a committed id is permanent
+            for t in c.get("terms", []):
+                self.add_holder(t["chamber"], t["session_year"], t.get("district"), c["member_id"], bio,
+                                [c["full_name"], *c.get("palegis_names", [])], c)
             if c.get("note"):
                 first, last = name_parts((c.get("palegis_names") or [c["full_name"]])[0])
                 self.committed.append({"member_id": c["member_id"], "full_name": c["full_name"], "last": last,
@@ -163,13 +198,50 @@ class Members:
                                        "districts": {t["district"] for t in c.get("terms", []) if t.get("district")},
                                        "party": next((t["party"] for t in c.get("terms", []) if t.get("party")), None)})
 
+    def add_holder(self, chamber, session_year, district, member_id, bio_id, names, committed=None):
+        parts = [name_parts(n) for n in names]
+        self.holders[(chamber, session_year)].append(
+            {"member_id": member_id, "district": district, "bio_id": bio_id, "committed": committed,
+             "lasts": {last for _, last in parts}, "firsts": {first for first, _ in parts if first}})
+
+    def person(self, member_id, committed):
+        """The working record for a member_id, made from the committed member the first time it is needed."""
+        for p in self.roster + self.outside:
+            if p["member_id"] == member_id:
+                return p
+        names = committed.get("palegis_names") or [committed["full_name"]]
+        first, last = name_parts(max(names, key=lambda n: len(n.split())))
+        t = committed["terms"][-1]
+        p = {"member_id": member_id, "full_name": committed["full_name"], "last": last, "first": first,
+             "chamber": t["chamber"], "district": t.get("district"), "party": t.get("party"),
+             "bio_id": committed.get("palegis_bio_id"), "note": committed.get("note"), "sessions": set()}
+        self.outside.append(p)
+        return p
+
+    def holder(self, chamber, session_year, district, printed, first, last, bio_id):
+        """The person shown to have held this seat in this session, if the surname agrees, or None."""
+        hit = {}
+        for h in self.holders[(chamber, session_year)]:
+            if last in h["lasts"] and (not first or not h["firsts"] or first in h["firsts"]) \
+                    and (not district or not h["district"] or h["district"] == district) \
+                    and (not bio_id or not h["bio_id"] or h["bio_id"] == bio_id):
+                hit.setdefault(h["member_id"], h)
+        if len(hit) > 1:
+            if district:
+                raise SystemExit(f"{printed} ({chamber} {district}, {session_year}): more than one member with this "
+                                 f"surname held the seat that session: {sorted(hit)}. See which one palegis's "
+                                 "bill page links to, and add the name to scripts/sponsor_names.csv")
+            return None
+        return next((self.person(m, h["committed"]) for m, h in hit.items()), None)
+
     def find(self, pool, chamber, district, first, last, bio_id):
         if bio_id:
             hit = [p for p in pool if p.get("bio_id") == bio_id]
             if hit:
                 return hit[0]
         same = [p for p in pool if p["chamber"] == chamber and p["last"] == last
-                and (not first or not p.get("first") or p["first"] == first)]
+                and (not first or not p.get("first") or p["first"] == first)
+                and (not bio_id or not p.get("bio_id"))]     # two bio IDs are two people
         if district:
             hit = [p for p in same if not p.get("district") or p["district"] == str(district)]
             return hit[0] if len(hit) == 1 else None
@@ -179,9 +251,29 @@ class Members:
         """Return the member_id for a name as palegis printed it."""
         district = str(district or "") or None
         first, last = name_parts(printed)
-        p = (self.find(self.roster, chamber, district, first, last, bio_id)
-             or self.find(self.outside, chamber, district, first, last, bio_id)
-             or self.add_outside(chamber, district, printed, first, last, party, bio_id))
+        bio_id = bio_id or self.checked.get((chamber, session_year, district, printed))
+        # The seat goes first: a sitting member's pre-2023 terms can be a separate record with no bio ID, and that
+        # record keeps them. A holder with a different bio ID is never matched.
+        p = self.holder(chamber, session_year, district, printed, first, last, bio_id)
+        if not p and bio_id:
+            p = next((p for p in self.roster + self.outside if p.get("bio_id") == bio_id), None)
+            if not p and bio_id in self.known:
+                p = self.person(self.known[bio_id]["member_id"], self.known[bio_id])
+        shown = bool(p)      # something other than the name says this person served
+        if not p:
+            p = (self.find(self.roster, chamber, district, first, last, bio_id)
+                 or self.find(self.outside, chamber, district, first, last, bio_id)
+                 or self.committed_person(chamber, district, first, last, party, bio_id))
+            if p and not (first and p.get("first")) and not (bio_id and p.get("bio_id") == bio_id):
+                self.by_surname.setdefault((p["member_id"], chamber, session_year, district), printed)
+        if not p:
+            p = self.add_outside(chamber, district, printed, first, last, party, bio_id)
+            shown = True     # nobody to confuse them with yet
+        if shown:
+            p["sessions"].add(session_year)
+        if bio_id and not any(h["member_id"] == p["member_id"] and h["district"] == district
+                              for h in self.holders[(chamber, session_year)]):
+            self.add_holder(chamber, session_year, district, p["member_id"], bio_id, [printed, p["full_name"]])
         if p in self.outside:
             full = tidy_name(printed)
             if len(full.split()) > len(p["full_name"].split()):
@@ -215,25 +307,38 @@ class Members:
                              f"person: {sorted(c['member_id'] for c in hit)}")
         return hit[0] if hit else None
 
+    def committed_person(self, chamber, district, first, last, party, bio_id):
+        known = self.committed_id(chamber, district, first, last, bio_id)
+        if not known:
+            return None
+        p = {"member_id": known["member_id"], "full_name": known["full_name"], "last": last,
+             "first": first or known["first"], "chamber": chamber, "district": district, "party": party,
+             "bio_id": bio_id or known["bio_id"], "note": known["note"], "sessions": set()}
+        self.outside.append(p)
+        return p
+
     def add_outside(self, chamber, district, printed, first, last, party, bio_id):
         full = tidy_name(printed)
-        known = self.committed_id(chamber, district, first, last, bio_id)
-        if known:
-            p = {"member_id": known["member_id"], "full_name": known["full_name"], "last": last, "first": first,
-                 "chamber": chamber, "district": district, "party": party, "bio_id": bio_id or known["bio_id"],
-                 "note": known["note"]}
-            self.outside.append(p)
-            return p
-        mid = last
-        if mid in self.taken:
-            mid = f"{last}_{slug(full.split()[0])}" if len(full.split()) > 1 and len(full.split()[0]) > 2 \
-                else f"{last}_{chamber[0]}{district or ''}"
+        seat = f"{chamber[0]}{district or ''}"
+        given = [f"{last}_{slug(full.split()[0])}"] if len(full.split()) > 1 and len(full.split()[0]) > 2 else []
+        # Never hand out an id twice: V. Brown and A. Brown both held House 190, and both became brown_h190.
+        mid = next((m for m in [last, *given, f"{last}_{seat}", *([f"{last}_{first}_{seat}"] if first else [])]
+                    if m not in self.taken), None)
+        if not mid:
+            raise SystemExit(f"{printed} ({chamber} {district}): no free member_id")
         self.taken.add(mid)
         p = {"member_id": mid, "full_name": full, "last": last, "first": first, "chamber": chamber,
              "district": district, "party": party, "bio_id": bio_id,
-             "note": "Not in the 2025-26 roster snapshot. full_name is as palegis printed it."}
+             "note": "Not in the 2025-26 roster snapshot. full_name is as palegis printed it.", "sessions": set()}
         self.outside.append(p)
         return p
+
+    def unproven(self):
+        """(member_id, chamber, session, district, printed) for each match made on a bare surname in a session where
+        no bio ID, committed term or roster shows that person served. It may be a relative who held the same seat."""
+        sessions = {p["member_id"]: p["sessions"] for p in self.roster + self.outside}
+        return sorted(((mid, ch, year, d or "", printed) for (mid, ch, year, d), printed in self.by_surname.items()
+                       if year not in sessions[mid]))
 
     def suspects(self):
         """Members whose terms show two districts in one chamber under one district map. A person can move,
@@ -605,6 +710,14 @@ def main():
     skipped = Counter()
     # Canonical order (the file names carry the session), so the same inputs always mint the same ids.
     bills = load_history(sorted(args.history, key=lambda p: Path(p).name), want, members, skipped)
+
+    guesses = members.unproven()
+    if guesses:
+        for mid, chamber, year, district, printed in guesses[:50]:
+            print(f"  {printed} ({chamber} {district}, {year}) -> {mid}", file=sys.stderr)
+        raise SystemExit(f"{len(guesses)} matches rest on a surname alone, in a session where nothing shows the member "
+                         "served; it may be a relative who held the same seat. Pass --seated with those sessions' "
+                         "rosters (harvester/roster.py). Nothing written")
 
     attach_roll_calls(bills, rc_sources)
 

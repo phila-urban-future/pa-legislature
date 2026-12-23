@@ -54,7 +54,7 @@ seq = 2
 chamber = "house"
 date = "2016-06-27"
 kind = "floor"
-note = "No vote recorded for: Marc Gergely, Kristin Hill, Thaddeus Kirkland, Joseph Markosek, Daniel McNeill."
+note = "No vote recorded for: Kristin Hill."
 rc_number = 1575
 tally = "196-0"
 url = "https://www.palegis.us/house/roll-calls/summary?sessYr=2015&sessInd=0&rcNum=1575"
@@ -124,6 +124,7 @@ freeman = "Ayes"
 gabler = "Ayes"
 gainey = "Ayes"
 galloway = "Ayes"
+gergely_marc = "Ayes"
 gibbons = "Ayes"
 gillen = "Ayes"
 gillespie = "Ayes"
@@ -156,6 +157,7 @@ keller_h85 = "Ayes"
 keller_h86 = "Ayes"
 kim_h103 = "Ayes"
 kinsey = "Ayes"
+kirkland_thaddeus = "Ayes"
 klunk = "Ayes"
 knowles = "Ayes"
 kortz = "Ayes"
@@ -169,6 +171,7 @@ maher = "Ayes"
 mahoney = "Ayes"
 major_h111 = "Ayes"
 maloney = "Ayes"
+markosek_joseph = "Ayes"
 marshall = "Ayes"
 marsico = "Ayes"
 masser = "Ayes"
@@ -176,6 +179,7 @@ matzie = "Ayes"
 mccarter = "Ayes"
 mcclinton = "Ayes"
 mcginnis = "Excused"
+mcneill_daniel = "Excused"
 mentzer = "Ayes"
 metcalfe = "Ayes"
 metzgar = "Excused"
@@ -343,7 +347,7 @@ role = "co"
 seq = 13
 
 [[sponsors]]
-member_id = "kirkland"
+member_id = "kirkland_thaddeus"
 palegis_name = "KIRKLAND"
 role = "co"
 seq = 14
@@ -607,7 +611,7 @@ role = "co"
 seq = 57
 
 [[sponsors]]
-member_id = "markosek"
+member_id = "markosek_joseph"
 palegis_name = "MARKOSEK"
 role = "co"
 seq = 58
@@ -619,7 +623,7 @@ role = "co"
 seq = 59
 
 [[sponsors]]
-member_id = "gergely"
+member_id = "gergely_marc"
 palegis_name = "GERGELY"
 role = "co"
 seq = 60
