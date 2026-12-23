@@ -94,8 +94,8 @@ const payload = { base, session, rows, people, areaNames, capNames, capMajors: c
       <h2>Who is circulating the most</h2>
       <p class="small muted">Ranked by memos circulated as the lead member, within the filters above. &ldquo;Both parties&rdquo; counts memos with Democrats and Republicans on them. Select a name for their page, or the count to read the memos.</p>
       <div class="table-scroll">
-        <table class="list" id="sboard">
-          <thead><tr><th>#</th><th>Member</th><th>Region</th><th class="num">Memos</th><th class="num">Both parties</th><th class="num">Avg. signers</th><th class="num">Introduced</th></tr></thead>
+        <table class="list sortable" id="sboard" data-sort="page">
+          <thead><tr><th>#</th><th>Member</th><th>Region</th><th class="num" aria-sort="descending">Memos</th><th class="num">Both parties</th><th class="num">Avg. signers</th><th class="num">Introduced</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -145,6 +145,13 @@ const payload = { base, session, rows, people, areaNames, capNames, capMajors: c
     const fmt = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
     const MIX = ["D", "both", "R"];
     let showAll = false;
+    const sorts = {};
+    const last = (s) => { const w = String(s).replace(/,? (Jr|Sr|II|III|IV)\.?$/i, "").trim().split(/\s+/); return w.at(-1) + " " + w.join(" "); };
+    const sortable = (id, keys, list, tie) => {
+      const o = sorts[id]; if (!o) return list;
+      const key = keys[o.col], cmp = (x, y) => (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true }));
+      return [...list].sort((x, y) => o.dir * cmp(key(x), key(y)) || tie(x, y));
+    };
 
     // Every filter but `skip`, so a chart of issues can still show the other issues while one is picked.
     const pass = (r, skip) => {
@@ -204,16 +211,17 @@ const payload = { base, session, rows, people, areaNames, capNames, capMajors: c
         c.n++; c.both += r.x === "both" ? 1 : 0; c.signers += r.s; c.intro += r.i; by.set(r.k, c);
       }
       const board = [...by.values()].sort((a, b) => b.n - a.n || people[a.k].name.localeCompare(people[b.k].name));
-      const shown = showAll ? board : board.slice(0, 15);
       let rank = 0, prev = -1;
-      document.querySelector("#sboard tbody").innerHTML = shown.map((c, i) => {
-        if (c.n !== prev) { rank = i + 1; prev = c.n; }
+      board.forEach((c, i) => { if (c.n !== prev) { rank = i + 1; prev = c.n; } c.rank = rank; });
+      const ordered = sortable("sboard", [(c) => c.rank, (c) => last(people[c.k].name), (c) => people[c.k].region || "", (c) => c.n, (c) => c.both, (c) => c.signers / c.n, (c) => c.intro], board, (x, y) => x.rank - y.rank);
+      const shown = showAll ? ordered : ordered.slice(0, 15);
+      document.querySelector("#sboard tbody").innerHTML = shown.map((c) => {
         const p = people[c.k];
         const q = new URLSearchParams({ by: p.name });
         for (const k of ["topic", "cap", "region", "chamber", "party"]) if (val(k)) q.set(k, val(k));
         const who = p.id ? `<a href="${base}/members/${esc(p.id)}/">${esc(p.name)}</a>` : esc(p.name);
         const seat = `${p.chamber === "senate" ? "Sen." : "Rep."} ${esc(p.district)}`;
-        return `<tr><td class="muted">${rank}</td>
+        return `<tr><td class="muted">${c.rank}</td>
           <td>${who} <span class="party-${esc(p.party)}">${esc(p.party)}</span> <span class="small muted">${seat}</span></td>
           <td class="small">${esc(p.region || "")}</td>
           <td class="num"><a href="${base}/memos/?${q}">${c.n}</a></td>
@@ -223,7 +231,7 @@ const payload = { base, session, rows, people, areaNames, capNames, capMajors: c
       }).join("") || `<tr><td colspan="7" class="muted">No memos match.</td></tr>`;
       const more = document.getElementById("smore");
       more.hidden = board.length <= 15;
-      more.textContent = showAll ? "Show the top 15" : `Show all ${board.length} members`;
+      more.textContent = showAll ? "Show only 15" : `Show all ${board.length} members`;
 
       // Issue and housing charts ignore the issue filter, and highlight the pick.
       const noTopic = rows.filter((r) => pass(r, "topic"));
@@ -275,6 +283,7 @@ const payload = { base, session, rows, people, areaNames, capNames, capMajors: c
     for (const k of names) if (el(k) && u.has(k)) { el(k).value = u.get(k); if (el(k).value !== u.get(k)) el(k).value = ""; }
     f.addEventListener("input", () => render(true));
     document.getElementById("sreset").addEventListener("click", () => { for (const k of names) if (el(k)) el(k).value = ""; render(true); });
+    document.getElementById("sboard").addEventListener("tablesort", (e) => { sorts.sboard = e.detail; render(false); });
     document.getElementById("smore").addEventListener("click", () => { showAll = !showAll; render(false); });
     document.querySelector(".mdash").addEventListener("click", (e) => {
       const b = e.target.closest("[data-filter]"); if (!b || !el(b.dataset.filter)) return;

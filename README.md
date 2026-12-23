@@ -45,7 +45,7 @@ names and conventions. The data comes from
 | [`district_shapes/`](district_shapes) `<map>/<chamber>.geojson` | district boundaries, one file per chamber | 2 |
 | [`committees/`](committees) `<chamber>/<code>.toml` | House or Senate committee, with its name and palegis page in each session, 2023-24 and 2025-26 | 56 |
 | [`memos/`](memos) `<session_year>/<memo_id>.toml` | co-sponsorship memo, with its text, when it circulated, its sponsors and the bill it became | 554 |
-| [`leadership/`](leadership) `<session_year>/<chamber>/<post_id>.toml` | caucus leadership post for a session, with its holder, status and source | 34 |
+| [`leadership/`](leadership) `<session_year>/<chamber>/<post_id>.toml` | caucus leadership post or committee chair for a session, with its holder, status and source | 183 |
 | [`charts/`](charts) `bills_by_year.csv` | chart-ready counts of bills by year, session, chamber, kind and outcome, rebuilt daily by [`scripts/publish_charts.py`](scripts/publish_charts.py). [`catalog.json`](charts/catalog.json) describes each table. The [CPUF chart maker](https://phila-urban-future.github.io/brand/chart.html) reads them | 112 rows |
 | [`taxonomy/bill_areas.csv`](taxonomy) | one row per bill: its subject area, built by published rules (see [`taxonomy/README.md`](taxonomy/README.md)) | 31,506 |
 
@@ -118,6 +118,8 @@ Three more scripts feed the newer sheets:
   `leadership` from Transit Forward Philly's compilation of announced
   caucus posts. palegis's officer pages don't change for a new session
   until the January organizing votes.
+- [`scripts/leadership_2025.py`](scripts/leadership_2025.py) writes the 2025-26
+  leaders and committee chairs from the caucuses' announcements, each cited.
 
 [`scripts/load.py`](scripts/load.py) loads the records with the
 [gitsheets](https://github.com/JarvusInnovations/gitsheets) Python binding

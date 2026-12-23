@@ -3,12 +3,17 @@
 Run from the repository root: python -m unittest discover -s tests
 The fixtures are palegis pages saved gzipped, as the harvester caches them.
 """
+import argparse
 import collections
+import contextlib
 import gzip
+import io
+import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "harvester"))
@@ -133,6 +138,63 @@ class EdgeCaseTest(unittest.TestCase):
         self.assertEqual(moved("2017-06-30", "1641"), ["1641"])
         self.assertEqual(moved("2018-02-05", "1641", "1793"), ["1641", "1793"])
         self.assertEqual(R.overrides("2025"), {})
+
+
+class ParseTest(unittest.TestCase):
+    """parse() on two 2019 pages: a committee vote on HB 195, which gives no districts, and a floor vote, which does."""
+
+    KELLERS = {"keller_h85": ("F. Keller", "85"), "keller_h86": ("M. K. Keller", "86")}   # no bio IDs: not yet learned
+
+    def parse(self, edit=lambda base, html: html):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for sub in ("members", "bills/2019", "scripts", "build/cache/rollcalls/2019"):
+                (root / sub).mkdir(parents=True)
+            for mid, (name, district) in self.KELLERS.items():
+                (root / "members" / f"{mid}.toml").write_text(
+                    f'member_id = "{mid}"\nfull_name = "{name}"\npalegis_names = ["{name.upper()}"]\n'
+                    + f'[[terms]]\nchamber = "house"\ndistrict = "{district}"\nparty = "R"\nsession_year = "2019"\n')
+            for bid in ("hb195", "hr1"):
+                (root / f"bills/2019/{bid}.toml").write_text(f'bill_id = "{bid}"\nsession_year = "2019"\n')
+            for f in (FIX / "2019").glob("*.html.gz"):
+                with gzip.open(f, "rt", encoding="utf-8") as fh:
+                    html = edit(f.name, fh.read())
+                with gzip.open(root / "build/cache/rollcalls/2019" / f.name, "wt", encoding="utf-8") as fh:
+                    fh.write(html)
+            err = io.StringIO()
+            with mock.patch.object(R, "ROOT", d), mock.patch.object(R, "save_master", lambda rows: 0), \
+                    contextlib.redirect_stderr(err):
+                R.parse(argparse.Namespace(session="2019", out=str(root / "out"), strict=False))
+            bills = [json.loads(x) for x in (root / "out/bills.ndjson").read_text().splitlines()]
+            return bills[0].get("roll_calls", []), err.getvalue()
+
+    def test_a_floor_page_tells_two_namesakes_apart_for_the_committee_pages(self):
+        (rc,), _ = self.parse()
+        self.assertEqual(rc["kind"], "committee")
+        self.assertEqual(rc["votes"], {"keller_h85": "Ayes"})
+        self.assertNotIn("Keller", rc["note"])
+
+    def test_an_unmatched_voter_is_not_reported_as_a_blank_vote(self):
+        (rc,), err = self.parse()
+        self.assertEqual(rc["tally"], "37-0")
+        self.assertNotIn("No vote recorded", rc["note"])
+        self.assertIn("not matched to a member record", rc["note"])
+        self.assertEqual(rc["note"].count("(palegis bio "), 36)
+        self.assertIn("::warning::unmatched: house", err)
+
+    def test_a_vote_palegis_left_blank_is_reported_as_blank(self):
+        def blank(name, html):
+            if "cmte" not in name:
+                return html
+            at = html.index("bio/1214")
+            return html[:at] + html[at:].replace("Yea", "", 2)     # the badge and its printed form
+        # Fred Keller's was the one matched vote on the page, so with it blank there is nothing to store.
+        self.assertEqual(self.parse(edit=blank)[0], [])
+        self.assertEqual(R.note_of(["Fred Keller"], []), "No vote recorded for: Fred Keller.")
+        self.assertEqual(R.note_of(["A B"], ["C D (palegis bio 9)"]),
+                         "No vote recorded for: A B. Vote left out, voter not matched to a member record: "
+                         "C D (palegis bio 9).")
+        self.assertIsNone(R.note_of([], []))
 
 
 if __name__ == "__main__":

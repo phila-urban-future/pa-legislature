@@ -26,8 +26,6 @@ export function farOf(b: Bill): Far {
 }
 /** Passed both chambers in some form without becoming law. */
 export const passedBoth = (b: Bill) => b.outcome !== "passed" && stageOf(b).passed.length === 2;
-/** Budget bills: yearly appropriations, funding for state-related universities, and the capital budget. */
-export const isBudget = (b: Bill) => /^An Act (?:making (?:an )?appropriations?\b|to provide appropriations\b|providing for (?:funding for|the capital budget))/i.test(b.title);
 export const isCeremonial = (b: Bill) => isResolution(b) && areaOf(b)?.area_id === "ceremonial";
 export const bills = () => getStore().bills.filter((b) => b.session_year === WRAPPED);
 export const title = (b: Bill) => plainTitle(b).replace(/&#\d+;|\u200b/g, "").trim();

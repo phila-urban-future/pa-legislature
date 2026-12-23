@@ -1,16 +1,8 @@
 // Per-member lawmaking statistics, computed once for every session and chamber.
 //
-// The lawmaking score follows the approach of the Center for Effective Lawmaking's
-// State Legislative Effectiveness Scores (thelawmakers.org), simplified to what this
-// record holds:
-//   - bills only (no resolutions), credited to the prime sponsor;
-//   - two weights, not three: ceremonial bills 1, all others 5 (the subject areas mark
-//     ceremonial bills; there is no "substantive and significant" tier here);
-//   - four stages, not five: introduced, reported from committee, passed its chamber,
-//     became law (the record doesn't separate action in committee from reporting out).
-// For each stage, a member's weighted count is divided by the chamber's total; the
-// average of those shares, times the number of members seated in the chamber, is the
-// score. The chamber average is 1.0 by construction.
+// Counts only: how many bills a member introduced as prime sponsor and how many reached each step. Bills, not
+// resolutions. There is deliberately no score or rank. One was published briefly in December 2026 and taken down
+// because its method hadn't been checked; git history has it.
 
 import { type Bill, type Chamber, type Member, areaOf, getStore, isResolution } from "./data";
 import { stageOf } from "./stage";
@@ -24,15 +16,13 @@ export interface SessionStats {
   bills: Bill[];          // prime-sponsored bills (not resolutions)
   resolutions: number;    // prime-sponsored resolutions
   reached: number[];      // bills reaching each stage
-  score: number | null;   // lawmaking score, chamber average 1.0
-  rank: number | null;    // 1 = highest in the chamber
-  of: number;             // members ranked in the chamber
-  partyRank: number | null;
-  partyOf: number;
+  counted: boolean;       // whether the record has bills for this session and chamber
   median: number[];       // chamber's median member, bills reaching each stage
 }
 
-const weight = (b: Bill) => (areaOf(b)?.area_id === "ceremonial" ? 1 : 5);
+/** Budget bills: yearly appropriations and supplements to them, funding for state-related universities, and the capital budget. */
+export const isBudget = (b: Bill) => /^An Act (?:making (?:an )?appropriations?\b|to provide (?:appropriations|from the General Fund)\b|providing for (?:funding for|the capital budget))/i.test(b.title)
+  || /^A Supplement to the act of\b.*(?:General.{1,8}Appropriation Act|An act to provide (?:appropriations )?from the General Fund|University|grant of Public Lands).*/is.test(b.title) && /\bappropriation/i.test(b.title);
 function reachedStages(b: Bill): boolean[] {
   const s = stageOf(b);
   const law = b.outcome === "passed", passed = law || s.passed.includes(b.chamber);
@@ -72,25 +62,14 @@ export function lawmaking(): Map<string, SessionStats> {
     const [session, chamber] = key.split("/") as [string, Chamber];
     const rows = people.map(({ m, party }) => {
       const own = primeBills.get(`${m.member_id}/${session}/${chamber}`) ?? [];
-      const reached = [0, 0, 0, 0], weighted = [0, 0, 0, 0];
-      for (const b of own) reachedStages(b).forEach((ok, i) => { if (ok) { reached[i]++; weighted[i] += weight(b); } });
-      return { m, party, own, reached, weighted, res: primeRes.get(`${m.member_id}/${session}/${chamber}`) ?? 0 };
+      const reached = [0, 0, 0, 0];
+      for (const b of own) reachedStages(b).forEach((ok, i) => { if (ok) reached[i]++; });
+      return { m, party, own, reached, res: primeRes.get(`${m.member_id}/${session}/${chamber}`) ?? 0 };
     });
-    const totals = [0, 1, 2, 3].map((i) => rows.reduce((s, r) => s + r.weighted[i], 0));
-    const used = totals.map((t, i) => (t > 0 ? i : -1)).filter((i) => i >= 0);
-    const scored = sessionsWithBills.has(session) && used.length > 0;
-    const scores = rows.map((r) => (scored ? (used.reduce((s, i) => s + r.weighted[i] / totals[i], 0) / used.length) * rows.length : null));
-    const order = rows.map((r, i) => ({ i, s: scores[i] ?? -1, party: r.party })).sort((a, b) => b.s - a.s);
+    const counted = sessionsWithBills.has(session) && rows.some((r) => r.own.length > 0);
     const med = [0, 1, 2, 3].map((i) => median(rows.map((r) => r.reached[i])));
-    rows.forEach((r, i) => {
-      const samePartyOrder = order.filter((o) => o.party === r.party);
-      cache!.set(`${r.m.member_id}/${session}/${chamber}`, {
-        session, chamber, party: r.party, bills: r.own, resolutions: r.res, reached: r.reached,
-        score: scores[i] === null ? null : Math.round(scores[i]! * 100) / 100,
-        rank: scored ? order.findIndex((o) => o.i === i) + 1 : null, of: rows.length,
-        partyRank: scored ? samePartyOrder.findIndex((o) => o.i === i) + 1 : null, partyOf: samePartyOrder.length,
-        median: med,
-      });
+    for (const r of rows) cache.set(`${r.m.member_id}/${session}/${chamber}`, {
+      session, chamber, party: r.party, bills: r.own, resolutions: r.res, reached: r.reached, counted, median: med,
     });
   }
   return cache;

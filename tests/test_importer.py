@@ -325,6 +325,30 @@ class MemberIdentity(unittest.TestCase):
             then = m.resolve("house", "134", "MACKENZIE", "R", "2019")
             self.assertNotEqual(now, then)
 
+    def test_importing_one_session_keeps_a_members_other_committed_terms(self):
+        """Jordan Harris's record lost its 2023 term; an import that covers only 2025 must not drop it again."""
+        with Roster([("Jordan Harris", "Harris", "house", "186", "D", "1633"),
+                     ("Keith Harris", "Harris", "house", "195", "D", "2020")]) as r, \
+                committed_members([("harris_jordan", "Jordan Harris", "house", "186", "D", "1633")]) as c:
+            f = Path(c, "harris_jordan.toml")
+            f.write_text(f.read_text().replace('"2025"', '"2023"').replace('note = "outside the roster"\n', ""))
+            m = I.Members(r.path, c)
+            m.resolve("house", "186", "J. HARRIS", "D", "2025")
+            rec = dict(m.records())["harris_jordan"]
+            self.assertEqual([t["session_year"] for t in rec["terms"]], ["2023", "2025"])
+            self.assertEqual(rec["palegis_names"], ["J. HARRIS", "Jordan Harris"])
+
+    def test_a_glued_initial_gives_the_right_harris_a_2023_term(self):
+        with Roster([("Jordan Harris", "Harris", "house", "186", "D", "1633"),
+                     ("Keith Harris", "Harris", "house", "195", "D", "2020")]) as r:
+            m = I.Members(r.path)
+            m.resolve("house", "186", "J.HARRIS", "D", "2023")
+            m.resolve("house", "195", "K.HARRIS", "D", "2023")
+            for mid, district in (("harris_jordan", "186"), ("harris_keith", "195")):
+                self.assertEqual(dict(m.records())[mid]["terms"],
+                                 [{"chamber": "house", "district": district, "map": "2022", "party": "D",
+                                   "session_year": "2023"}])
+
     def test_two_districts_under_one_map_are_reported(self):
         with Roster() as r:
             m = I.Members(r.path)
