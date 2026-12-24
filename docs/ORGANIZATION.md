@@ -183,7 +183,7 @@ need to be polite:
 | `type` | `type` | `House Bill`, `Senate Bill`, `House Resolution` or `Senate Resolution`. |
 | `title` | `title` | palegis's short title. |
 | `status` | `status` | The last action's text, without its date. |
-| `outcome` | `outcome` | `passed`, `died` and `pending` mean the same as in Philly. `vetoed` is PA-only. Philly also has `in-or-held-committee`, which PA doesn't use yet. |
+| `outcome` | `outcome` | `passed`, `died` and `pending` mean the same as in Philly. `vetoed`, `passed-both-chambers` and `approved-by-voters` are PA-only; the last two are for proposed constitutional amendments. Philly also has `in-or-held-committee`, which PA doesn't use yet. |
 | `act_number` | none | When the bill became law. |
 | `prime_sponsor`, `sponsors[]` | `prime_sponsor`, `sponsors[]` | `{member_id, palegis_name, role: prime\|co, seq}`. `seq` 0 is the prime sponsor. |
 | `printers_numbers[]` | none | `{seq, pn, pdf_url}`. PA bills are re-printed as they're amended. |

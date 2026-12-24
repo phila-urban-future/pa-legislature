@@ -18,7 +18,9 @@ kind and outcome, with the number of bills.
            special session is "2023-24 special".
   chamber  chamber of origin: house or senate.
   kind     bill or resolution.
-  outcome  where the bill stands: passed, vetoed, died or pending. This is the
+  outcome  where the bill stands: passed, vetoed, died or pending, or for a
+           proposed constitutional amendment that both chambers passed,
+           passed-both-chambers or approved-by-voters. This is the
            final outcome, counted in the year the bill was introduced, not the
            year it passed.
   bills    how many.

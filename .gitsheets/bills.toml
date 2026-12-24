@@ -51,8 +51,8 @@ description = "The last action's text, without its date."
 type = 'string'
 
 [gitsheet.schema.properties.outcome]
-description = 'passed (signed, became an Act, or a resolution adopted), vetoed, died (session ended without passing), or pending (session still open). Same vocabulary as phl-council-data, plus vetoed.'
-enum = ['passed', 'vetoed', 'died', 'pending']
+description = 'passed (signed, became an Act, or a resolution adopted), vetoed, passed-both-chambers (a proposed constitutional amendment both chambers passed), approved-by-voters (one whose approval palegis lists), died (session ended without passing), or pending (session still open). Same vocabulary as phl-council-data, plus vetoed and the two for amendments.'
+enum = ['passed', 'vetoed', 'passed-both-chambers', 'approved-by-voters', 'died', 'pending']
 
 [gitsheet.schema.properties.act_number]
 description = 'Act number, when the bill became law.'
