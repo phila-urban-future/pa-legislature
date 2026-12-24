@@ -69,6 +69,12 @@ Caveats that travel with the data. Read these before drawing conclusions.
   - `passed` means the bill was approved by the Governor or became an Act,
     or a resolution was adopted.
   - `vetoed` means a veto appears in the actions.
+  - `passed-both-chambers` means a proposed constitutional amendment that both
+    chambers passed. These are numbered as bills but never go to the Governor.
+    palegis files them as a "Pamphlet Laws Resolution".
+  - `approved-by-voters` means the same, and palegis lists the approval by the
+    electorate. It doesn't always, so some `passed-both-chambers` amendments
+    may also have won at the ballot.
   - `died` means a 2023–24 bill that didn't pass.
   - `pending` means anything else in 2025–26. Every 2025–26 bill that
     hasn't passed by 2026-11-30 dies with the session.
