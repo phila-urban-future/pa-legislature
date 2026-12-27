@@ -16,7 +16,11 @@ The default subject on every bill is still `area_id` in [`../bill_areas.csv`](..
 | `issues.csv` | CPUF's issues: housing and transportation subjects named the way people who work on them talk |
 | `bill_issues.csv`, `memo_issues.csv` | Which issues and flags each bill or memo has. Only records with at least one are listed |
 | `issue_rules.py`, `build_issues.py` | The issue rules, and the script that applies them: `python taxonomy/cap/build_issues.py` (standard library only) |
-| `build_cap.py` | Builds the three label files. `pip install -r taxonomy/cap/requirements.txt`, then `python taxonomy/cap/build_cap.py` |
+| `build_cap.py` | Builds the three label files. `pip install -r taxonomy/cap/requirements.txt`, then `python taxonomy/cap/build_cap.py`. With `--new-only` it labels just the records that have no row yet |
+
+## Keeping up with new records
+
+[`.github/workflows/labels.yml`](../../.github/workflows/labels.yml) runs after each memos or bills run on `main` (and once a day). It labels records that have no row yet with `build_cap.py --new-only`, reapplies the issue rules and rebuilds the site. Existing labels stay as they are, except that a memo takes its bill's label once it is introduced, and no row is added to `accuracy.csv`, because the model is the same one. New records the model is unsure of keep the model's guess (`score` below 0) until someone has Claude code them.
 
 ## Where each label comes from
 

@@ -35,6 +35,9 @@ Committee numbers are palegis's codes, in `committees/`.
 - `tally` and `vote_url` are on the event the vote decided. They can arrive an hour or more after the event, as roll
   calls load separately. Other votes, such as amendments, are their own `vote` events.
 
+- A new memo or bill can reach `all.json` a little before it gets its `topics`. To follow an issue, read `events.json`,
+  where an event appears once it has one, or remember only the `id`s you sent.
+
 ## Not covered
 
 When a co-sponsor joined (the record has no date).

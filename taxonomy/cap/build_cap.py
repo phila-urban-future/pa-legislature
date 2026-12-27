@@ -18,6 +18,11 @@ bills) and adds the result to accuracy.csv, so passes can be compared.
 
     pip install -r taxonomy/cap/requirements.txt
     python taxonomy/cap/build_cap.py [--temple path/to/bills.csv] [--note "what changed"]
+    python taxonomy/cap/build_cap.py --new-only
+
+--new-only labels just the bills and memos that have no row yet and leaves every other row as it is. It is what
+.github/workflows/labels.yml runs after new records load. The model is the same one, trained on the same file, so it
+is not a new pass: it skips the test and adds nothing to accuracy.csv. With nothing new it stops before training.
 
 Temple's file (45 MB) is downloaded and checked against a fingerprint if --temple is not given; it is not
 stored in this repository. Outputs, in this folder, CC BY-NC-SA 4.0 like Temple's codes:
@@ -142,13 +147,98 @@ def write(name, header, rows):
         w.writerows(rows)
 
 
+BILL_HEADER = ["session_year", "bill_id", "major", "subtopic", "basis", "score"]
+MEMO_HEADER = ["session_year", "memo_id", "major", "subtopic", "basis", "score"]
+
+
+def bill_order(r):
+    return r[0], r[1][:2], int(re.sub(r"\D", "", r[1]) or 0)
+
+
+def memo_order(r):
+    return r[0], int(r[1])
+
+
+def label_bill(b, g, temple, claude, codes):
+    """(major, subtopic, basis, score) for a bill, given the model's guess g."""
+    t = temple.get(b.get("palegis_id", ""))
+    if t:
+        return t["majortopic"], t["subtopic"] if codes.get(t["subtopic"]) == t["majortopic"] else "", "temple", ""
+    key = ("bill", b["session_year"], b["bill_id"])
+    if float(g[2]) < 0 and key in claude:
+        return *claude[key], "claude:title", g[2]
+    return g[0], g[1], "model:title", g[2]
+
+
+def from_bill(m, by_bill):
+    """A memo introduced as a bill takes the bill's label; None if it has not been, or the bill has no label."""
+    bill = by_bill.get((m["session_year"], m.get("introduced_as", "")))
+    return (bill[0], bill[1], f"bill:{m['introduced_as']}", bill[3]) if bill else None
+
+
+def label_memo(m, g, claude):
+    key = ("memo", m["session_year"], m["memo_id"])
+    if float(g[2]) < 0 and key in claude:
+        return *claude[key], "claude:memo", g[2]
+    return g[0], g[1], "model:memo", g[2]
+
+
+def committed(name):
+    """{(session_year, id): (major, subtopic, basis, score)} from a label file."""
+    with open(os.path.join(HERE, name), newline="", encoding="utf-8") as f:
+        return {(r[0], r[1]): tuple(r[2:]) for r in list(csv.reader(f))[1:]}
+
+
+def paths(sheet):
+    """{(session_year, id): file} for every record in the store."""
+    return {tuple(f[:-5].split(os.sep)[-2:]): f for f in glob.glob(os.path.join(ROOT, sheet, "*", "*.toml"))}
+
+
+def read(path):
+    with open(path, "rb") as fh:
+        return tomllib.load(fh)
+
+
+def add_new(codes, temple_path, make_labeler=None):
+    """Label the records with no row, drop rows whose record is gone, and give a memo its bill's label once it has
+    been introduced. Every other row stays as it is. Returns (new bills, new memos)."""
+    bill_rows, memo_rows = committed("bill_topics.csv"), committed("memo_topics.csv")
+    bill_files, memo_files = paths("bills"), paths("memos")
+    bills = [read(bill_files[k]) for k in sorted(bill_files.keys() - bill_rows.keys())]
+    memos = {k: read(f) for k, f in sorted(memo_files.items())}
+    unlabeled = [m for k, m in memos.items() if k not in memo_rows]
+    label, temple, claude = None, {}, claude_labels(codes)
+    if bills or unlabeled:
+        rows = temple_rows(temple_path)
+        temple = {r["bill_id"]: r for r in rows}
+        label = (make_labeler or Labeler)(rows, codes)
+    bill_rows = {k: v for k, v in bill_rows.items() if k in bill_files}
+    if bills:
+        for b, g in zip(bills, label([b["title"] for b in bills])):
+            bill_rows[(b["session_year"], b["bill_id"])] = label_bill(b, g, temple, claude, codes)
+    memo_rows = {k: v for k, v in memo_rows.items() if k in memo_files}
+    if unlabeled:
+        for m, g in zip(unlabeled, label([memo_text(m) for m in unlabeled])):
+            memo_rows[(m["session_year"], m["memo_id"])] = label_memo(m, g, claude)
+    for k, m in memos.items():
+        memo_rows[k] = from_bill(m, bill_rows) or memo_rows[k]
+    write("bill_topics.csv", BILL_HEADER, sorted(([*k, *v] for k, v in bill_rows.items()), key=bill_order))
+    write("memo_topics.csv", MEMO_HEADER, sorted(([*k, *v] for k, v in memo_rows.items()), key=memo_order))
+    return len(bills), len(unlabeled)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--temple", help="Temple's coded bills CSV; downloaded if not given")
     ap.add_argument("--note", default="", help="what changed in this pass, for accuracy.csv")
+    ap.add_argument("--new-only", action="store_true", help="label only records that have no row yet")
     a = ap.parse_args()
 
     codes = {r["code"]: r["major"] for r in csv.DictReader(open(os.path.join(HERE, "topics.csv"), encoding="utf-8"))}
+    if a.new_only:
+        new_bills, new_memos = add_new(codes, a.temple)
+        print(f"labeled {new_bills} new bills and {new_memos} new memos", file=sys.stderr)
+        return
     rows = temple_rows(a.temple)
     acc = evaluate(rows, codes, a.note)
     label = Labeler(rows, codes)
@@ -159,33 +249,16 @@ def main():
     guesses = label([b["title"] for b in bills])
     bill_out, by_bill = [], {}
     for b, g in zip(bills, guesses):
-        t = temple.get(b.get("palegis_id", ""))
-        if t:
-            sub = t["subtopic"] if codes.get(t["subtopic"]) == t["majortopic"] else ""
-            row = (t["majortopic"], sub, "temple", "")
-        elif float(g[2]) < 0 and ("bill", b["session_year"], b["bill_id"]) in claude:
-            row = (*claude[("bill", b["session_year"], b["bill_id"])], "claude:title", g[2])
-        else:
-            row = (g[0], g[1], "model:title", g[2])
+        row = label_bill(b, g, temple, claude, codes)
         by_bill[(b["session_year"], b["bill_id"])] = row
         bill_out.append([b["session_year"], b["bill_id"], *row])
-    bill_out.sort(key=lambda r: (r[0], r[1][:2], int(re.sub(r"\D", "", r[1]) or 0)))
-    write("bill_topics.csv", ["session_year", "bill_id", "major", "subtopic", "basis", "score"], bill_out)
+    write("bill_topics.csv", BILL_HEADER, sorted(bill_out, key=bill_order))
 
     memos = load("memos")
     guesses = label([memo_text(m) for m in memos])
-    memo_out = []
-    for m, g in zip(memos, guesses):
-        bill = by_bill.get((m["session_year"], m.get("introduced_as", "")))
-        if bill:
-            memo_out.append([m["session_year"], m["memo_id"], bill[0], bill[1], f"bill:{m['introduced_as']}", bill[3]])
-        elif float(g[2]) < 0 and ("memo", m["session_year"], m["memo_id"]) in claude:
-            memo_out.append([m["session_year"], m["memo_id"], *claude[("memo", m["session_year"], m["memo_id"])],
-                             "claude:memo", g[2]])
-        else:
-            memo_out.append([m["session_year"], m["memo_id"], g[0], g[1], "model:memo", g[2]])
-    memo_out.sort(key=lambda r: (r[0], int(r[1])))
-    write("memo_topics.csv", ["session_year", "memo_id", "major", "subtopic", "basis", "score"], memo_out)
+    memo_out = [[m["session_year"], m["memo_id"], *(from_bill(m, by_bill) or label_memo(m, g, claude))]
+                for m, g in zip(memos, guesses)]
+    write("memo_topics.csv", MEMO_HEADER, sorted(memo_out, key=memo_order))
 
     path = os.path.join(HERE, "accuracy.csv")
     old = list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []

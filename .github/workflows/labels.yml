@@ -1,0 +1,102 @@
+# Tag new bills and memos with topics and CPUF issues, so the issue pages and alert feeds pick them up.
+#
+# Runs after each memos or bills run, and once a day in case one of those never reported. Labels only records that
+# have no label yet (build_cap.py --new-only), reapplies the issue rules, pushes to main only when something changed,
+# and rebuilds the site. With nothing new it stops in a minute or two, before training the model.
+#
+# It is separate from the memos and bills jobs so that a problem here, such as Temple's file being unreachable,
+# never holds up the records themselves.
+#
+# On a pull request that touches the labels, it does the whole job and pushes nothing.
+name: labels
+
+on:
+  workflow_run:
+    workflows: [memos, bills]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "27 13 * * 1-6"   # 8:27am Eastern (EST), Monday to Saturday
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "taxonomy/cap/**"
+      - .github/workflows/labels.yml
+
+permissions:
+  contents: write
+  actions: write   # to start the site build after a commit
+
+concurrency:
+  group: labels-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  labels:
+    # memos and bills also run as checks on pull requests, which load nothing.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # After a memos or bills run, github.sha can be older than what that run just pushed.
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: taxonomy/cap/requirements.txt
+
+      - run: pip install --quiet -r taxonomy/cap/requirements.txt
+
+      - name: Restore Temple's coded bills
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pa-legislature-data
+          key: temple-cap-${{ hashFiles('taxonomy/cap/build_cap.py') }}
+          restore-keys: temple-cap-
+
+      - name: Dry run (pull requests)
+        if: github.event_name == 'pull_request'
+        run: |
+          python taxonomy/cap/build_cap.py --new-only
+          python taxonomy/cap/build_issues.py
+          python -m unittest tests.test_cap tests.test_cap_new_only
+          git diff --stat
+
+      - name: Label and push
+        id: push
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "cpuf-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # If main moves before the push, start again from it: the labels must match the records that are there.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            python taxonomy/cap/build_cap.py --new-only
+            python taxonomy/cap/build_issues.py
+            if git diff --quiet -- taxonomy/cap; then
+              echo "no label changes"
+              exit 0
+            fi
+            python -m unittest tests.test_cap
+            git add taxonomy/cap
+            git commit --quiet -m "taxonomy: label new bills and memos $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push --quiet origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "could not push the labels after 3 tries" >&2
+          exit 1
+
+      # A push made with GITHUB_TOKEN doesn't start other workflows, so ask for the site build directly.
+      - name: Rebuild the site
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main
