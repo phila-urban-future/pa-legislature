@@ -25,6 +25,8 @@ Read `taxonomy/README.md` and `taxonomy/cap/README.md` first; they say how each 
 
 ## When new bills or memos load
 
+`.github/workflows/labels.yml` does this for topics and issues on its own, with `build_cap.py --new-only`. Do it by hand after a rule change, a new pass or a large back load:
+
 1. `python taxonomy/build_areas.py`
 2. `python taxonomy/cap/build_cap.py` (downloads Temple's file once, about 100 MB, and checks its hash)
 3. `python taxonomy/cap/build_issues.py` (after step 2: issues read the CAP labels)
