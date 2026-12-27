@@ -2,7 +2,7 @@
 
 > Every Pennsylvania House and Senate bill and resolution since the 2015-16 session, plus co-sponsorship memos, committee meetings, members, districts and roll calls. Published by the Center for Philadelphia's Urban Future (CPUF). Collected from palegis.us, the official source.
 
-A memo is not a bill: it is a legislator asking colleagues to co-sponsor something not yet introduced. A count of co-sponsors is not a vote. Issue tags (`topics`) are matched by computer, so some are missed or wrong.
+A memo is not a bill: it is a legislator asking colleagues to co-sponsor something not yet introduced. A count of co-sponsors is not a vote. Issue tags (`topics`) are matched by computer, so some are missed or wrong. Some tags are newer subjects outside housing and transportation, such as `data_centers`, `ai` and `cannabis`.
 
 ## Feeds
 
@@ -11,7 +11,7 @@ Static files covering about the last 90 days, rebuilt when the record changes. T
 - [Housing and transportation events](https://data.cpuf.org/pa-legislature/alerts/events.json): bills and memos on a CPUF issue
 - [All events](https://data.cpuf.org/pa-legislature/alerts/all.json): every bill, memo and upcoming committee meeting; filter by bill, memo, legislator, district or committee
 - [Votes](https://data.cpuf.org/pa-legislature/alerts/votes.json): how each member voted on each roll call
-- [RSS, one per issue](https://data.cpuf.org/pa-legislature/alerts/housing.xml): replace `housing` with `transportation` or an issue id: zoning_supply, affordable_housing, landlord_tenant, homelessness, vacant_blight, property_tax, transit, street_safety, roads_highways
+- RSS: [all housing issues](https://data.cpuf.org/pa-legislature/alerts/housing.xml), [all transportation issues](https://data.cpuf.org/pa-legislature/alerts/transportation.xml), or one issue, as in [zoning_supply.xml](https://data.cpuf.org/pa-legislature/alerts/zoning_supply.xml). Issue ids: zoning_supply, affordable_housing, landlord_tenant, homelessness, vacant_blight, property_tax, transit, street_safety, roads_highways
 - [How to read the feeds](https://github.com/phila-urban-future/pa-legislature/blob/main/docs/ALERT_FEEDS.md): fields, ids and rules
 
 ## Records
