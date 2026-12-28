@@ -135,15 +135,15 @@ every record validates and is in canonical form.
 ## License
 
 - **Data** (`bills/`, `members/`, `districts/`, `district_shapes/`,
-  `committees/`, `memos/`, `leadership/`, `taxonomy/bill_areas.csv`) is
+  `committees/`, `memos/`, `leadership/`, `taxonomy/` except `taxonomy/cap/`) is
   licensed under [Creative Commons Attribution 4.0](LICENSE-DATA) (CC BY
   4.0). Credit *"Center for Philadelphia's Urban Future, Pennsylvania
   General Assembly legislative record"* and link to this repository.
-- **Temple topics** (the data files in `taxonomy/cap/`) are the exception: they are built from Temple
+- **Temple topics** (the data files in `taxonomy/cap/`) are the exception, and the site and its feeds don't use them: they are built from Temple
   University's Comparative Agendas Project codes and are licensed
   [CC BY-NC-SA 4.0](taxonomy/cap/LICENSE.md) like those codes. Credit both sources as
   [taxonomy/cap/README.md](taxonomy/cap/README.md) shows.
-- **Code** (`scripts/`, `harvester/`, `taxonomy/*.py`, `taxonomy/cap/*.py`, `site/`, `.gitsheets/`) is licensed under the
+- **Code** (`scripts/`, `harvester/`, `taxonomy/*.py`, `taxonomy/issues/*.py`, `taxonomy/cap/*.py`, `site/`, `.gitsheets/`) is licensed under the
   [Apache License 2.0](LICENSE).
 
 The license covers what this project adds: the compilation, cleaning,

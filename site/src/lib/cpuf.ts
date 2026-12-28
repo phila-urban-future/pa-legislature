@@ -1,14 +1,13 @@
-// CPUF issues: housing and transportation subjects, named the way people who work on them talk, from taxonomy/cap
-// (built by taxonomy/cap/build_issues.py). A bill or memo can have several issues, plus flags for subjects newer than
-// Temple's codes and for bills that only name a road or bridge. They use Temple's codes, so they are CC BY-NC-SA 4.0
-// like the Temple topics: show the credit line (CapCredit.astro) wherever they appear.
+// Issues: housing and transportation subjects, named the way people who work on them talk, from taxonomy/issues (built
+// by taxonomy/issues/build_issues.py from CPUF's own rules). A bill or memo can have several issues, plus flags for newer
+// subjects and for bills that only name a road or bridge.
 import path from "node:path";
 import { DATA_DIR, getStore, memos, readCsv } from "./data";
 
 export interface CpufIssue { id: string; group: "housing" | "transportation"; name: string; about: string }
 export interface CpufTags { issues: string[]; flags: string[] }
 
-/** Flags: what a bill is about where Temple's codes have no place for it, and road and bridge namings. */
+/** Flags: newer subjects outside the issues, and road and bridge namings. */
 export const CPUF_FLAGS: Record<string, string> = {
   short_term_rentals: "Short-term rentals",
   data_centers: "Data centers",
@@ -20,7 +19,7 @@ export const CPUF_FLAGS: Record<string, string> = {
 };
 export const CPUF_GROUPS = { housing: "Housing", transportation: "Transportation" } as const;
 
-const dir = path.join(DATA_DIR, "taxonomy", "cap");
+const dir = path.join(DATA_DIR, "taxonomy", "issues");
 let cache: { issues: CpufIssue[]; bill: Map<string, CpufTags>; memo: Map<string, CpufTags> } | null = null;
 function load() {
   if (cache) return cache;

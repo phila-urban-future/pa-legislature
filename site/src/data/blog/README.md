@@ -19,6 +19,6 @@ a PNG with a name not listed there isn't shown. When you draw a new kind of char
 
 Each chart page also draws a **live version** of its chart from the site's own data (`components/LiveChart.astro`),
 rebuilt every time the site updates. The posted PNG stays as it was. The live chart uses only labels the site
-has: the subject areas, PA Housing Votes' housing and urbanism kinds, Temple's energy subtopics, and keyword
-searches for AI and data centers. Memo titles stand in for the short names written by hand. A new kind of chart
+has: the subject areas, PA Housing Votes' housing and urbanism kinds, and keyword
+searches for energy, AI and data centers. Memo titles stand in for the short names written by hand. A new kind of chart
 needs a `chart` entry in `blogcards.ts` too.

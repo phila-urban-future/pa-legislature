@@ -1,6 +1,6 @@
-// An RSS feed for one CPUF issue, a newer subject, or a whole group (housing, transportation): new bills and memos,
+// An RSS feed for one issue, a newer subject, or a whole group (housing, transportation): new bills and memos,
 // and bills that move. Feed readers, Slack's /feed and RSS-to-email services can all follow it.
-// CC BY-NC-SA 4.0, as the issues use Temple's codes.
+// CC BY 4.0.
 import type { APIRoute } from "astro";
 import { CPUF_GROUPS, cpufIssues, cpufName } from "../../lib/cpuf";
 import { feedTags, issueEvents } from "../../lib/alerts";

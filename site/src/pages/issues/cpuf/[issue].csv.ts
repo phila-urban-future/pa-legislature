@@ -1,4 +1,4 @@
-// Every bill with one CPUF issue, all sessions, as a CSV file. CC BY-NC-SA 4.0, as the issues use Temple's codes.
+// Every bill with one issue, all sessions, as a CSV file. CC BY 4.0.
 import type { APIRoute } from "astro";
 import { billLabel, getStore, lastAction, termFor } from "../../../lib/data";
 import { stageOf } from "../../../lib/stage";

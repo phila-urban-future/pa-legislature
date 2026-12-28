@@ -1,40 +1,38 @@
-r"""The rules for CPUF issues (taxonomy/cap/issues.csv). Read by build_issues.py.
+r"""The rules for issues (taxonomy/issues/issues.csv). Read by build_issues.py.
 
-A bill or memo gets an issue when a pattern below matches its text, or when its Temple (CAP) subtopic is one listed for
-that issue. A subtopic counts when Temple coded the bill, or when the model's guess is confident (score 0 or more).
-Patterns match whole words at both ends ("rent" fires on neither "current" nor "rented"): write `\w*` where a word
+A bill or memo gets an issue when a pattern below matches its text, and for no other reason. Patterns match whole words at both ends ("rent" fires on neither "current" nor "rented"): write `\w*` where a word
 may go on ("evict\w*").
 
 An issue can have NOT patterns. A text that matches one does not get that issue from words; for example an oil and gas
-"lease" is not a renter's lease. NOT patterns do not block a subtopic.
+"lease" is not a renter's lease.
 
 The order of ISSUES is the order issues are listed in on a row.
 """
 
 ISSUES = {
     "zoning_supply": {
-        "subtopics": ["1402"],
         "words": [
             r"zoning", r"rezon\w*", r"accessory dwelling units?", r"land use", r"subdivision and land development", r"Municipalities Planning Code",
             r"housing supply", r"housing production", r"missing middle", r"parking (?:minimum|mandate|requirement)s?",
             r"by[- ]right", r"housing (?:development|construction)", r"residential development", r"transit-oriented",
             r"lot sizes?", r"density", r"single[- ]stair\w*", r"starter homes?",
+            r"specific plans?", r"housing accelerators?", r"housing approvals?", r"enough homes",
         ],
         "not": [],
     },
     "affordable_housing": {
-        "subtopics": ["1404", "1406"],
         "words": [
             r"affordable housing", r"low[- ]income housing", r"housing affordability", r"Housing Finance Agency",
             r"housing trust fund", r"housing (?:tax )?credits?", r"workforce housing", r"(?:first[- ]time )?home ?buyers?",
             r"down ?payment", r"home repairs?", r"whole[- ]home", r"housing assistance", r"housing authorit(?:y|ies)",
             r"public housing", r"inclusionary", r"housing (?:program|fund)s?", r"PHARE",
             r"Realty Transfer Tax Fund", r"accessible housing", r"senior housing", r"housing for (?:veterans|seniors)",
+            r"housing recovery", r"affordable communities",
+            r"process of porting",  # moving with a housing voucher
         ],
         "not": [],
     },
     "landlord_tenant": {
-        "subtopics": [],
         "words": [
             r"landlords?", r"tenan(?:t|ts|cy|cies)", r"evict\w*", r"security deposits?", r"residential leases?",
             r"rental (?:unit|housing|propert|dwelling|assistance|registr|inspection)\w*", r"rent (?:control|stabiliz|increase)\w*",
@@ -45,13 +43,11 @@ ISSUES = {
                 r"tenancy by the entiret\w*"],
     },
     "homelessness": {
-        "subtopics": ["1409"],
         "words": [r"homeless\w*", r"supportive housing", r"emergency shelters?", r"housing first", r"unhoused",
                   r"encampments?"],
         "not": [],
     },
     "vacant_blight": {
-        "subtopics": [],
         "words": [
             r"blight\w*", r"vacant (?:propert|land|lot|building|structure|home|house)\w*",
             r"abandoned (?:propert|building|home|structure)\w*", r"land banks?", r"conservatorships?",
@@ -61,7 +57,6 @@ ISSUES = {
         "not": [],
     },
     "property_tax": {
-        "subtopics": [],
         "words": [
             r"property tax", r"real estate tax", r"real property tax", r"homestead", r"farmstead", r"rent rebate",
             r"tax rebates?", r"(?:re)?assessments? (?:of|for) (?:real )?propert\w*", r"property (?:re)?assessments?",
@@ -72,7 +67,6 @@ ISSUES = {
         "not": [],
     },
     "transit": {
-        "subtopics": ["1001"],
         "words": [
             r"mass transit", r"public transit", r"public transportation", r"transit", r"SEPTA",
             r"Southeastern Pennsylvania Transportation Authority", r"Port Authority", r"Pittsburgh Regional Transit",
@@ -82,7 +76,6 @@ ISSUES = {
         "not": [r"goods in transit", r"in transit to"],
     },
     "street_safety": {
-        "subtopics": ["1008"],
         "words": [
             r"pedestrians?", r"bicycl\w*", r"bikes?", r"e-bikes?", r"cyclists?", r"crosswalks?", r"sidewalks?",
             r"speed (?:camera|enforcement)s?", r"automated speed", r"red light camera", r"traffic[- ]control signals?",
@@ -94,7 +87,6 @@ ISSUES = {
         "not": [r"drug-free school zones?"],
     },
     "roads_highways": {
-        "subtopics": [],
         "words": [
             r"highways?", r"roads?", r"roadways?", r"bridges?", r"turnpike", r"Interstate (?:Route|Highway|[0-9]+)", r"I-[0-9]+", r"tolls?",
             r"liquid fuels", r"motor fuels? tax", r"gas tax", r"electric vehicles?", r"charging stations?",
@@ -107,8 +99,8 @@ ISSUES = {
 # Chapter and act names that say where a change goes, not what it is about. Removed before the patterns run.
 STRIP = [r"rules of the road(?: in general)?", r"State Highway Law", r"Interstate Compacts?"]
 
-# Issues a reader looks for that are new since Temple stopped coding in 2016. A flag is not an issue: it says what the
-# bill is about, for search, and does not change its issues.
+# Newer subjects a reader looks for. A flag is not an issue: it says what the bill is about, for search, and does not
+# change its issues.
 NEW_ISSUES = {
     "short_term_rentals": [r"short[- ]term rentals?", r"Airbnb", r"vacation rentals?"],
     "data_centers": [r"data cent(?:er|re)s?"],

@@ -10,12 +10,11 @@
 // times the typical count. A pair is DURABLE when at least 3 sessions count, or both do for a pair that has served
 // together only twice.
 //
-// One Temple (CAP) topic: far fewer bills, so single sessions are too thin to judge. The pair is judged over all
-// sessions together: at least TOPIC_MIN joint bills on the topic, at least RATIO times the typical count summed over
-// sessions, and joint bills in at least 3 different sessions (2, if only 2 sessions had both working on the topic).
-// Here a session COUNTS when they shared at least one bill on the topic.
-import { getStore, isResolution, termFor, type Bill, type Chamber } from "./data";
-import { capBill } from "./cap";
+// One subject area: far fewer bills, so single sessions are too thin to judge. The pair is judged over all
+// sessions together: at least TOPIC_MIN joint bills in the area, at least RATIO times the typical count summed over
+// sessions, and joint bills in at least 3 different sessions (2, if only 2 sessions had both working on it).
+// Here a session COUNTS when they shared at least one bill in the area.
+import { areaOf, areas, getStore, isResolution, termFor, type Bill, type Chamber } from "./data";
 
 export const MIN_JOINT = 5;
 export const RATIO = 2;
@@ -119,30 +118,6 @@ export function durablePairs() {
   return cache;
 }
 
-const topicCache = new Map<string, ReturnType<typeof finish>>();
-/** Durable pairs on one Temple (CAP) topic, by its major code. */
-export function topicPairs(major: string) {
-  if (topicCache.has(major)) return topicCache.get(major)!;
-  const counts = (x: PairSession) => x.o > 0;
-  const out = finish(tally((b) => capBill(b.session_year, b.bill_id)?.major === major), (p) => {
-    const up = p.sessions.filter(counts).length;
-    return p.o >= TOPIC_MIN && p.o >= RATIO * p.e && (up >= 3 || (up === 2 && p.sessions.length === 2));
-  }, counts);
-  topicCache.set(major, out);
-  return out;
-}
-
-/** The number of bills (not resolutions) on each Temple topic, over all sessions. */
-export function topicBillCounts() {
-  const n = new Map<string, number>();
-  for (const b of getStore().bills) {
-    if (isResolution(b)) continue;
-    const m = capBill(b.session_year, b.bill_id)?.major;
-    if (m) n.set(m, (n.get(m) ?? 0) + 1);
-  }
-  return n;
-}
-
 /** Pairs as compact rows for a page or a JSON file, and the members they name. */
 export function pairRows(pairs: DurablePair[], digits = 1) {
   const { members } = getStore();
@@ -163,20 +138,23 @@ export function pairRows(pairs: DurablePair[], digits = 1) {
   return { rows, people };
 }
 
+/** The subject areas partners can be compared on: every policy area bills are sorted into. */
+export const pairAreas = () => areas().areas.filter((a) => !["city_property", "ceremonial", "other"].includes(a.id));
+
 /** Every pair with at least one session that could count, so the Partners page can re-judge any range of years
- *  in the browser. `major` limits to one Temple topic. */
-export function candidatePairs(major?: string) {
-  const counts = (x: PairSession) => major ? x.o >= 2 && x.o >= RATIO * x.e : x.o >= MIN_JOINT && x.o >= RATIO * x.e;
-  const keep = major ? (b: Bill) => capBill(b.session_year, b.bill_id)?.major === major : () => true;
+ *  in the browser. `area` limits to one subject area. */
+export function candidatePairs(area?: string) {
+  const counts = (x: PairSession) => area ? x.o >= 2 && x.o >= RATIO * x.e : x.o >= MIN_JOINT && x.o >= RATIO * x.e;
+  const keep = area ? (b: Bill) => areaOf(b)?.area_id === area : () => true;
   const anyShared = (x: PairSession) => x.o > 0;
-  // Topic strips mark every session with a shared bill; all-bills strips mark sessions that count.
-  // On a topic a pair can also qualify on single bills spread over several sessions.
-  const spread = (p: Tally) => !!major && p.o >= TOPIC_MIN && p.sessions.filter(anyShared).length >= 2;
-  return finish(tally(keep), (p) => p.sessions.some(counts) || spread(p), major ? anyShared : counts);
+  // Area strips mark every session with a shared bill; all-bills strips mark sessions that count.
+  // In one area a pair can also qualify on single bills spread over several sessions.
+  const spread = (p: Tally) => !!area && p.o >= TOPIC_MIN && p.sessions.filter(anyShared).length >= 2;
+  return finish(tally(keep), (p) => p.sessions.some(counts) || spread(p), area ? anyShared : counts);
 }
 
 /** Every pair with at least one bill together, for the "most bills together" view: raw counts, no bar to clear. */
-export function sharingPairs(major?: string) {
-  const keep = major ? (b: Bill) => capBill(b.session_year, b.bill_id)?.major === major : () => true;
+export function sharingPairs(area?: string) {
+  const keep = area ? (b: Bill) => areaOf(b)?.area_id === area : () => true;
   return finish(tally(keep), (p) => p.o > 0, (x) => x.o > 0);
 }

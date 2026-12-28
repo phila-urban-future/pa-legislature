@@ -1,5 +1,5 @@
 // The wide alert feed: every bill and memo, whatever it is about, with the ids a person could follow. alerts.ts keeps
-// the narrower feed (bills and memos on a CPUF issue). An event in both has the same id.
+// the narrower feed (bills and memos on an issue). An event in both has the same id.
 // Published as /alerts/all.json. Everything here is read from the records; only `topics` is matched by computer.
 import {
   type Action, type Bill, type Chamber, type RollCall,
@@ -20,7 +20,7 @@ export interface FollowEvent {
   path: string;
   /** The official record, on palegis.us. */
   source_url: string;
-  /** CPUF issue and flag ids; empty for most bills. */
+  /** Issue and flag ids; empty for most bills. */
   topics: string[];
   /** The lead sponsor's district. */
   places: string[];

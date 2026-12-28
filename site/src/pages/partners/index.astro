@@ -1,18 +1,15 @@
 ---
 // Who works with whom: durable bill partners (any range of sessions) and joint memo authors, on one page.
 import Layout from "../../layouts/Layout.astro";
-import CapCredit from "../../components/CapCredit.astro";
 import { memos, getStore, sessionLabel } from "../../lib/data";
-import { capMemo, capName, capTopics } from "../../lib/cap";
-import { candidatePairs, pairRows } from "../../lib/cosponsors";
+import { memoTopics } from "../../lib/topics";
+import { candidatePairs, pairAreas, pairRows } from "../../lib/cosponsors";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const { pairs, sessions } = candidatePairs();
 const { rows, people } = pairRows(pairs, 3);
-const SHORT: Record<string, string> = { "1": "Taxes and the economy", "5": "Labor", "12": "Crime and courts", "14": "Housing", "15": "Banking and commerce",
-  "17": "Science and tech", "19": "International affairs", "20": "State government", "21": "Public lands and water", "24": "Local government" };
-const topics = [...capTopics().values()].filter((t) => t.code === t.major)
-  .map((t) => ({ code: t.code, name: SHORT[t.code] ?? capName(t.code) })).sort((a, b) => a.name.localeCompare(b.name));
+const topics = pairAreas().map((a) => ({ code: a.id, name: a.name })).sort((a, b) => a.name.localeCompare(b.name));
+const memoArea = await memoTopics();
 
 const all = memos(), memoSession = all[0]?.session_year;
 const { members } = getStore();
@@ -21,7 +18,7 @@ const memoRows = all.filter((m) => m.session_year === memoSession).flatMap((m) =
   const keys = [...new Set(m.sponsors.map((s) => s.member_id ?? s.palegis_name ?? "?"))];
   if (keys.length < 2) return [];
   for (const s of m.sponsors) memoPeople[s.member_id ?? s.palegis_name ?? "?"] ??= { name: (s.member_id && members.get(s.member_id)?.full_name) || s.palegis_name || "?", party: s.party ?? "", id: s.member_id ?? "" };
-  return [{ c: m.chamber, t: capMemo(m.memo_id)?.major ?? "", k: keys }];
+  return [{ c: m.chamber, t: memoArea.get(m.memo_id)?.area ?? "", k: keys }];
 });
 const years = [...sessions, ...(memoSession ? [memoSession] : [])];
 // Everyone who served in the sessions covered, for the legislator picker.
@@ -51,7 +48,7 @@ const payload = { base, roster, rows, people, sessions, years, labels: years.map
     <h2>Who builds partnerships on which issue</h2>
     <p class="small muted" id="gnote">Loading…</p>
     <div class="bgrid-wrap"><table class="bgrid" id="grid"></table></div>
-    <CapCredit />
+    <p class="small muted">Each bill counts under its one main subject, <a href={`${base}/data/#methodology`}>assigned by rules</a>, so some are wrong.</p>
     </div>
     <h2 id="plist">Bill partners</h2>
     <p class="small muted" id="sum" aria-live="polite"></p>
@@ -153,7 +150,7 @@ const payload = { base, roster, rows, people, sessions, years, labels: years.map
         for (const t of D.topics) for (const p of pick(T[t.code], v, sel, t.code)) for (const id of [p.r.a, p.r.b]) { (cells[id] ??= {})[t.code] = (cells[id][t.code] ?? 0) + 1; col[t.code] = (col[t.code] ?? 0) + 1; }
         const rank = (id) => v.topic ? cells[id][v.topic] ?? 0 : Object.values(cells[id]).reduce((a, n) => a + n, 0);
         const ms = Object.keys(cells).filter((id) => rank(id) > 0).sort((a, b) => rank(b) - rank(a)).slice(0, 15);
-        const pins = [...new Set([v.topic, "14", "10"].filter(Boolean))];
+        const pins = [...new Set([v.topic, "housing_land", "transport"].filter(Boolean))];
         const cols = [...pins, ...Object.keys(col).filter((t) => !pins.includes(t)).sort((a, b) => col[b] - col[a])].filter((t) => col[t]).slice(0, 9);
         const max = Object.fromEntries(cols.map((t) => [t, Math.max(1, ...ms.map((id) => cells[id][t] ?? 0))]));
         const who = (id) => { for (const t of cols) if (T[t].people[id]) return T[t].people[id]; return { name: id, party: {} }; };
@@ -229,7 +226,8 @@ const payload = { base, roster, rows, people, sessions, years, labels: years.map
     });
     $("more").addEventListener("click", () => { all = !all; draw(); });
     $("grid").addEventListener("click", (e) => { const b = e.target.closest("button[data-m]"); if (!b) return; f.topic.value = b.dataset.t; f.who.value = ""; focus = b.dataset.m; draw(); $("plist").scrollIntoView({ behavior: "smooth" }); });
-    const start = new URLSearchParams(location.search).get("topic");
+    const asked = new URLSearchParams(location.search).get("topic");
+    const start = { 14: "housing_land", 10: "transport" }[asked] ?? asked; // links from before December 2026 used number codes
     if (start && D.topics.some((t) => t.code === start)) f.topic.value = start;
     load();
   })();

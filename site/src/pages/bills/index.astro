@@ -8,7 +8,7 @@ const current = sessions[0];
 ---
 <Layout title="Bills">
   <h1>Bills and resolutions</h1>
-  <p class="muted">{bills.length.toLocaleString()} in the record. Filter, then open any bill for its sponsors, roll calls and full history. Filter by <a href={`${base}/issues/#cpuf`}>CPUF issue</a> to follow housing and transportation. See also <a href={`${base}/bills/partners/`}>durable partners</a>: who keeps co-sponsoring bills together, across the aisle.</p>
+  <p class="muted">{bills.length.toLocaleString()} in the record. Filter, then open any bill for its sponsors, roll calls and full history. Filter by <a href={`${base}/issues/#cpuf`}>issue</a> to follow housing and transportation. See also <a href={`${base}/bills/partners/`}>durable partners</a>: who keeps co-sponsoring bills together, across the aisle.</p>
   <form class="filters" id="filters" onsubmit="return false">
     <input type="search" name="q" placeholder="Search number, title or sponsor" aria-label="Search" />
     <select name="session" aria-label="Session">
@@ -28,8 +28,8 @@ const current = sessions[0];
       <option value="">Any subject</option>
       {areas().areas.filter((a) => a.id !== "city_property").map((a) => <option value={a.id}>{a.name}</option>)}
     </select>
-    <select name="cpuf" aria-label="CPUF issue">
-      <option value="">Any CPUF issue</option>
+    <select name="cpuf" aria-label="Issue">
+      <option value="">Any issue</option>
       {Object.entries(CPUF_GROUPS).map(([g, label]) => <optgroup label={label}>{cpufIssues().filter((i) => i.group === g).map((i) => <option value={i.id}>{i.name}</option>)}</optgroup>)}
       <optgroup label="Newer subjects">{Object.entries(CPUF_FLAGS).filter(([k]) => k !== "naming").map(([k, v]) => <option value={k}>{v}</option>)}</optgroup>
     </select>

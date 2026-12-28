@@ -6,6 +6,7 @@ One subject area per bill, from the same list of areas as Philadelphia's ([`phl-
 |---|---|
 | `bill_areas.csv` | One row per bill, keyed on `session_year` and `bill_id` (bill numbers recur across sessions): `area_id`, a runner-up `area2_id` when the evidence supports one, a `score` and the `basis` that voted |
 | `shared_areas.csv` | The areas and what belongs in each. Copied from phl-council-data; edit it there |
+| `issues/` | Housing and transportation issues, several per bill or memo, from CPUF's own rules. See its [README](issues/README.md) |
 | `rules.py` | The four rule tables, written to be read |
 | `build_areas.py` | Builds `bill_areas.csv` from the records. Rerun it when the rules change, or to pick up newly loaded bills |
 
@@ -40,7 +41,7 @@ The rules are not validated by hand yet. `score` is the winning area's vote tota
 
 ## Licenses, and what never goes in this folder's CC BY files
 
-`bill_areas.csv` and everything else here outside `cap/` is built by the rules in `rules.py` and is CC BY 4.0. **Nothing in it is trained on, copied from or tuned against labeled data from another project.** The Comparative Agendas Project's Pennsylvania codes (Temple University) are published under CC BY-NC-SA 4.0. Files derived from them are in their own folder, [`cap/`](cap/), under that license and with a notice. The default `area_id` stays CC BY, so nobody has to touch the non-commercial material.
+`bill_areas.csv` and everything else here outside `cap/` is built by rules written here (`rules.py`, `issues/issue_rules.py`) and is CC BY 4.0. **Nothing in it is trained on, copied from or tuned against labeled data from another project.** The Comparative Agendas Project's Pennsylvania codes (Temple University) are published under CC BY-NC-SA 4.0. Files derived from them are in their own folder, [`cap/`](cap/), under that license and with a notice. The site and its feeds use nothing from it, so nobody has to touch the non-commercial material.
 
 ## License
 

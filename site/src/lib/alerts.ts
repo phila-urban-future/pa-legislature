@@ -1,4 +1,4 @@
-// Alert events: what happened on a CPUF issue, newest first. Bills introduced, out of committee, passed a chamber
+// Alert events: what happened on an issue, newest first. Bills introduced, out of committee, passed a chamber
 // or signed, and co-sponsorship memos circulated, read from each bill's action history, so the events change
 // whenever the site is rebuilt with new records. Published as /alerts/events.json (a format shared with CPUF's other
 // sites, so one reader can follow an issue across them) and as one RSS feed per issue, /alerts/<issue>.xml.
@@ -20,7 +20,7 @@ export interface IssueEvent {
   path: string;
   /** The official record, on palegis.us. */
   source_url: string;
-  /** CPUF issue and flag ids. */
+  /** Issue and flag ids. */
   topics: string[];
   /** Districts, e.g. "pa-house-54" for the prime sponsor's seat. */
   places: string[];
@@ -63,7 +63,7 @@ export function billEvents(b: Bill, topics: string[]): IssueEvent[] {
 }
 
 let cache: IssueEvent[] | null = null;
-/** Every event on any CPUF issue or flag, newest first. */
+/** Every event on any issue or flag, newest first. */
 export function allIssueEvents(): IssueEvent[] {
   if (cache) return cache;
   const out: IssueEvent[] = [];

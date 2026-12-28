@@ -5,7 +5,7 @@ last 90 days and are rebuilt with the site.
 
 | File | Covers | Format |
 |---|---|---|
-| `/alerts/events.json` and `/alerts/<issue>.xml` | Bills and memos on a CPUF issue or flag | `cpuf-alerts/1` |
+| `/alerts/events.json` and `/alerts/<issue>.xml` | Bills and memos on an issue or flag | `cpuf-alerts/1` |
 | `/alerts/all.json` | Every bill, memo and upcoming committee meeting | `cpuf-alerts/2` |
 | `/alerts/votes.json` | How each member voted on every roll call | `cpuf-votes/1` |
 

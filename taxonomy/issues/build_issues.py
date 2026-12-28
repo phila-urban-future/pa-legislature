@@ -1,12 +1,11 @@
-"""CPUF issues for Pennsylvania bills and co-sponsorship memos: bill_issues.csv and memo_issues.csv.
+"""Issues for Pennsylvania bills and co-sponsorship memos: bill_issues.csv and memo_issues.csv.
 
-    python taxonomy/cap/build_issues.py
+    python taxonomy/issues/build_issues.py
 
-Reads the records, the Temple (CAP) labels in this folder and the rules in issue_rules.py. Needs only the standard
-library. Run build_cap.py first when bills or memos have been added, so every record has a CAP label.
+Reads the records and the rules in issue_rules.py, and nothing else. Needs only the standard library.
 
 A row is written only for a record with at least one issue or flag. A record can have more than one issue. A resolution
-that only recognizes someone gets no row.
+that only recognizes someone gets no row. built.csv says how many records were read, session by session.
 """
 import csv
 import glob
@@ -29,42 +28,28 @@ def rx(patterns):
 
 WORDS = {k: rx(v["words"]) for k, v in R.ISSUES.items()}
 NOT = {k: rx(v["not"]) for k, v in R.ISSUES.items()}
-SUBTOPICS = {k: set(v["subtopics"]) for k, v in R.ISSUES.items()}
 NEW = {k: rx(v) for k, v in R.NEW_ISSUES.items()}
 NAMING = re.compile(R.NAMING, re.I)
 CEREMONIAL = re.compile(R.CEREMONIAL, re.I)
 STRIP = rx(R.STRIP)
 
 
-def cap_labels(name, key):
-    """{(session_year, id): subtopic} for labels that are Temple's own or a confident guess."""
-    out = {}
-    with open(os.path.join(HERE, name), encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["subtopic"] and (r["basis"] == "temple" or r["basis"].startswith("bill:") or float(r["score"] or 0) >= 0):
-                out[(r["session_year"], r[key])] = r["subtopic"]
-    return out
-
-
-def tag(text, subtopic):
-    """(issues, flags, basis) for one record."""
+def tag(text):
+    """(issues, flags) for one record."""
     if CEREMONIAL.search(text):
-        return [], [], []
+        return [], []
     text = STRIP.sub(" ", text)
     naming = bool(NAMING.search(text))
     flags = [k for k, r in NEW.items() if r.search(text)]
     if naming:
         flags.append("naming")
-    issues, basis = [], []
+    issues = []
     for k in R.ISSUES:
         if naming and k in R.NAMING_BLOCKS:
             continue
-        by_words = bool(WORDS[k].search(text)) and not (NOT[k] and NOT[k].search(text))
-        by_cap = subtopic in SUBTOPICS[k]
-        if by_words or by_cap:
+        if WORDS[k].search(text) and not (NOT[k] and NOT[k].search(text)):
             issues.append(k)
-            basis.append(f"{k}:" + "+".join(b for b, on in (("words", by_words), ("cap", by_cap)) if on))
-    return issues, flags, basis
+    return issues, flags
 
 
 def memo_text(m):
@@ -77,24 +62,29 @@ def records(sheet):
             yield tomllib.load(fh)
 
 
-def build(sheet, key, text_of, labels, out_name):
-    rows = []
+def build(sheet, key, text_of, out_name):
+    rows, read = [], {}
     for r in records(sheet):
         k = (r["session_year"], r[key])
-        issues, flags, basis = tag(text_of(r), labels.get(k, ""))
+        read[k[0]] = read.get(k[0], 0) + 1
+        issues, flags = tag(text_of(r))
         if issues or flags:
-            rows.append([k[0], k[1], ";".join(issues), ";".join(flags), ";".join(basis)])
+            rows.append([k[0], k[1], ";".join(issues), ";".join(flags)])
     rows.sort(key=lambda x: (x[0], x[1]))
     with open(os.path.join(HERE, out_name), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["session_year", key, "issues", "flags", "basis"])
+        w.writerow(["session_year", key, "issues", "flags"])
         w.writerows(rows)
-    return rows
+    return rows, [[sheet, s, n] for s, n in sorted(read.items())]
 
 
 def main():
-    bills = build("bills", "bill_id", lambda b: b["title"], cap_labels("bill_topics.csv", "bill_id"), "bill_issues.csv")
-    memos = build("memos", "memo_id", memo_text, cap_labels("memo_topics.csv", "memo_id"), "memo_issues.csv")
+    bills, bills_read = build("bills", "bill_id", lambda b: b["title"], "bill_issues.csv")
+    memos, memos_read = build("memos", "memo_id", memo_text, "memo_issues.csv")
+    with open(os.path.join(HERE, "built.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["sheet", "session_year", "records"])
+        w.writerows(bills_read + memos_read)
     for name, rows in (("bills", bills), ("memos", memos)):
         counts = {}
         for r in rows:
