@@ -3,6 +3,7 @@
 // about. Anyone can read it; CC BY-NC-SA 4.0, as the issues use Temple's codes.
 import type { APIRoute } from "astro";
 import { allIssueEvents } from "../../lib/alerts";
+import { freshness } from "../../lib/freshness";
 
 const DAYS = 90;
 export const GET: APIRoute = ({ site }) => {
@@ -13,6 +14,6 @@ export const GET: APIRoute = ({ site }) => {
   const newest = all[0]?.date ?? "1970-01-01";
   const cutoff = new Date(Date.parse(newest + "T00:00:00Z") - DAYS * 864e5).toISOString().slice(0, 10);
   const events = all.filter((e) => e.date >= cutoff).map(({ path, about, ...e }) => ({ ...e, summary: about, url: `${root}${path}` }));
-  return new Response(JSON.stringify({ format: "cpuf-alerts/1", site: "pa", license: "CC BY-NC-SA 4.0", newest, events }),
+  return new Response(JSON.stringify({ format: "cpuf-alerts/1", site: "pa", license: "CC BY-NC-SA 4.0", ...freshness(), newest, events }),
     { headers: { "content-type": "application/json" } });
 };

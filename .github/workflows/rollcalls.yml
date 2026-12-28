@@ -185,3 +185,11 @@ jobs:
           else
             echo "$SESSION done; no sessions left"
           fi
+
+      # Last, so what was fetched is already saved, loaded and pushed. A run cut short must not count as a check of
+      # palegis: the alert feeds publish the last successful run's time (scripts/source_checks.py).
+      - name: Fail a scheduled run that palegis cut short
+        if: github.event_name == 'schedule' && steps.fetch.outputs.stopped == 'blocked'
+        run: |
+          echo "::error::palegis stopped answering before every roll call was read; the next run tries again"
+          exit 1
