@@ -18,6 +18,8 @@ export interface IssueEvent {
   about: string;
   /** Site path below the base, e.g. "/bills/2025/hb2023/". */
   path: string;
+  /** The official record, on palegis.us. */
+  source_url: string;
   /** CPUF issue and flag ids. */
   topics: string[];
   /** Districts, e.g. "pa-house-54" for the prime sponsor's seat. */
@@ -42,7 +44,7 @@ export function billEvents(b: Bill, topics: string[]): IssueEvent[] {
   const path = `/bills/${b.session_year}/${b.bill_id}/`;
   const key = `${b.session_year}/${b.bill_id}`;
   const ev = (kind: EventKind, date: string | undefined, title: string, suffix = ""): IssueEvent[] =>
-    date ? [{ id: `pa/${key}/${kind}${suffix}`, date, kind, title, about: b.title, path, topics, places, people, weight: WEIGHT[kind] }] : [];
+    date ? [{ id: `pa/${key}/${kind}${suffix}`, date, kind, title, about: b.title, path, source_url: b.url, topics, places, people, weight: WEIGHT[kind] }] : [];
   const acts = [...(b.actions ?? [])].filter((a) => a.date).sort((x, y) => x.date!.localeCompare(y.date!) || x.seq - y.seq);
   const out: IssueEvent[] = [];
   out.push(...ev("introduced", acts[0]?.date, `${label} introduced in the ${cap(b.chamber)}`));
@@ -76,7 +78,7 @@ export function allIssueEvents(): IssueEvent[] {
     if (!tags.length || !m.circulated_date) continue;
     const lead = m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
     out.push({ id: `pa/memo/${m.session_year}/${m.memo_id}`, date: m.circulated_date.slice(0, 10), kind: "memo", title: `New memo: ${m.title}`,
-      about: m.title, path: `/memos/${m.session_year}/${m.memo_id}/`, topics: tags,
+      about: m.title, path: `/memos/${m.session_year}/${m.memo_id}/`, source_url: m.url, topics: tags,
       places: lead?.district ? [`pa-${m.chamber}-${lead.district}`] : [], people: lead?.member_id ? [lead.member_id] : [], weight: WEIGHT.memo });
   }
   const order: Record<EventKind, number> = { signed: 0, passed_chamber: 1, out_of_committee: 2, introduced: 3, memo: 4 };

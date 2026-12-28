@@ -24,6 +24,24 @@ The first two are separate because readers of the first expect every event to ha
 
 Committee numbers are palegis's codes, in `committees/`.
 
+## Is the feed current?
+
+Each JSON feed starts with these. They tell a quiet week from a broken update.
+
+| Field | Meaning |
+|---|---|
+| `last_successful_harvest_at` | Every source below was read without an error at or after this time |
+| `stale_after` | Five days after that. Once it has passed, say updates may have stopped, not that nothing happened |
+| `sources` | The same time for each source: `bills`, `memos`, `meetings` and `roll_calls` |
+| `generated_at` | When the site was built |
+| `newest` | The date of the newest activity (not on `votes.json`). It can be old during a recess |
+
+Compare `stale_after` with the clock. If a field is `null` or missing, the last check is unknown: say so. The times
+are the start of the last scheduled run that succeeded, as of the last site build, so they can run a day or so behind.
+
+`source_url` on an event is the official record on palegis.us; `url` is CPUF's page. On `votes.json` the official page
+is `vote_url`.
+
 ## Rules for readers
 
 - Remember the `id`s already sent, and mark everything as sent on the first run. This record has no `baseline` field.

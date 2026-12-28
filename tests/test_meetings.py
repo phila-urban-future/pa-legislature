@@ -58,6 +58,21 @@ class Archive(unittest.TestCase):
             M.parse_archive('<div class="row border-bottom py-3 meetingRow" data-date="2026-01-01">', "house")
 
 
+class Blocked(unittest.TestCase):
+    """A block or outage page sent as a normal answer must stop the run, not read as "no meetings"."""
+    PAGE = "<html><title>Access Denied</title><body>Checking your browser</body></html>"
+
+    def test_archive(self):
+        with self.assertRaises(ValueError):
+            M.parse_archive(self.PAGE, "house")
+        self.assertEqual(M.parse_archive("<p>No results found</p>", "house"), [])
+
+    def test_schedule(self):
+        with self.assertRaises(ValueError):
+            M.parse_schedule(self.PAGE, "house", {})
+        self.assertEqual(M.parse_schedule("<rss><channel/></rss>", "house", {}), ([], []))
+
+
 class Notices(unittest.TestCase):
     def test_bills_named(self):
         for said, bills in [

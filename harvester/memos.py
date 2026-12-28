@@ -149,6 +149,9 @@ def fetch(args):
         if total and int(total.group(1)) != len(ids):
             sys.exit(f"{chamber}: index lists {len(ids)} memo links but says "
                      f"{total.group(1)} results; the page format may have changed")
+        if not ids and "Memo Search Results" not in page:
+            # An empty search says so only in its title. A block or outage page must not pass for one.
+            sys.exit(f"{chamber}: palegis did not send the memo search page; it starts {page[:80]!r}")
         for memo_id in ids:
             path = os.path.join(d, "memo", f"{memo_id}.html")
             m = meta.get(memo_id)
