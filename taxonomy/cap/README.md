@@ -2,9 +2,9 @@
 
 **This folder is licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), not CC BY like the rest of the repository.** It is built from Temple University's Pennsylvania topic codes, which are published under that license. See [`LICENSE.md`](LICENSE.md).
 
-The [Comparative Agendas Project](https://comparativeagendas.net/) (CAP) codes are used by political scientists to compare what governments work on, across countries, states and decades. Under Joseph P. McLaughlin, Temple University's [Pennsylvania Policy Database Project](https://liberalarts.temple.edu/node/65811) coded every Pennsylvania bill and resolution from 1979 through 2016: 21 topics (Energy, Health, Transportation…) and about 220 subtopics (Electricity and Hydroelectricity, Natural Gas and Oil…). This folder carries those codes forward, to newer bills and to co-sponsorship memos, so the site's subjects line up with that research.
+The [Comparative Agendas Project](https://comparativeagendas.net/) (CAP) codes are used by political scientists to compare what governments work on, across countries, states and decades. Under Joseph P. McLaughlin, Temple University's [Pennsylvania Policy Database Project](https://liberalarts.temple.edu/node/65811) coded every Pennsylvania bill and resolution from 1979 through 2016: 21 topics (Energy, Health, Transportation…) and about 220 subtopics (Electricity and Hydroelectricity, Natural Gas and Oil…). This folder carries those codes forward, to newer bills and to co-sponsorship memos, so these bills can be compared with that research.
 
-The default subject on every bill is still `area_id` in [`../bill_areas.csv`](../bill_areas.csv). It is CC BY, rule-based and owes nothing to this folder, so people who cannot use non-commercial material can leave this folder out.
+The default subject on every bill is still `area_id` in [`../bill_areas.csv`](../bill_areas.csv). It is CC BY, rule-based and owes nothing to this folder, and so are the housing and transportation issues in [`../issues/`](../issues/README.md), so people who cannot use non-commercial material can leave this folder out.
 
 | File | What it is |
 |---|---|
@@ -13,14 +13,11 @@ The default subject on every bill is still `area_id` in [`../bill_areas.csv`](..
 | `memo_topics.csv` | One row per co-sponsorship memo, the same columns |
 | `claude_labels.csv` | Claude's codes for the bills and memos the model is unsure of, with Claude's confidence (high, medium, low). The build uses one only where the model's score is below 0 |
 | `accuracy.csv` | One row per build: how often the model agrees with Temple on bills it has not seen |
-| `issues.csv` | CPUF's issues: housing and transportation subjects named the way people who work on them talk |
-| `bill_issues.csv`, `memo_issues.csv` | Which issues and flags each bill or memo has. Only records with at least one are listed |
-| `issue_rules.py`, `build_issues.py` | The issue rules, and the script that applies them: `python taxonomy/cap/build_issues.py` (standard library only) |
 | `build_cap.py` | Builds the three label files. `pip install -r taxonomy/cap/requirements.txt`, then `python taxonomy/cap/build_cap.py`. With `--new-only` it labels just the records that have no row yet |
 
 ## Keeping up with new records
 
-[`.github/workflows/labels.yml`](../../.github/workflows/labels.yml) runs after each memos or bills run on `main` (and once a day). It labels records that have no row yet with `build_cap.py --new-only`, reapplies the issue rules and rebuilds the site. Existing labels stay as they are, except that a memo takes its bill's label once it is introduced, and no row is added to `accuracy.csv`, because the model is the same one. New records the model is unsure of keep the model's guess (`score` below 0) until someone has Claude code them.
+Nothing on the site or in its feeds uses this folder, and no scheduled job updates it: it is kept for research. To label the records loaded since the last run, run `python taxonomy/cap/build_cap.py --new-only`. Existing labels stay as they are, except that a memo takes its bill's label once it is introduced, and no row is added to `accuracy.csv`, because the model is the same one. New records the model is unsure of keep the model's guess (`score` below 0) until someone has Claude code them.
 
 ## Where each label comes from
 
@@ -47,7 +44,7 @@ Every build first trains the model on 1979–2014 alone and tests it on the 2015
 
 About 7% of Temple's 2015-16 subtopic codes are not in its published codebook, so they can't be matched. That accounts for much of the subtopic gap.
 
-**Memos are harder.** They are persuasive letters, not bill descriptions, and Temple never coded any. There is no answer key, so the memo numbers above don't apply. About a quarter of memo labels score below 0, and the site marks those as low confidence. Against lists CPUF picked by hand for its blog charts, the model put 28 of 30 energy-supply memos and 12 of 17 utility-bill memos under Energy.
+**Memos are harder.** They are persuasive letters, not bill descriptions, and Temple never coded any. There is no answer key, so the memo numbers above don't apply. About a quarter of memo labels score below 0. Against lists CPUF picked by hand for its blog charts, the model put 28 of 30 energy-supply memos and 12 of 17 utility-bill memos under Energy.
 
 **The codes have gaps.** The codebook predates data centers and artificial intelligence, so it has no place for them. Property tax relief is split by Temple's own rules: local tax policy (2404), state taxes (107), and senior rebates under elderly assistance (1303).
 
@@ -69,19 +66,9 @@ The labels are rebuilt in passes as better evidence comes in:
 | Topic, bills the model is unsure of (11%) | 52% | 63% | 63% |
 | Subtopic, all bills | 81% | 52% | 81% |
 
-The model knows Temple's house style, learned from 102,000 of its codes; Claude does not, and loses on the bills the model is sure of. On the bills the model is unsure of, Claude is right more often, by 11 points (150 bills, so give or take about 6). Claude's own confidence means something: 81% right where it said "high" on those bills. A first run that told Claude to code awareness-day resolutions as observances scored 60%: Temple codes them by their cause ("Cancer Prevention Month" is Health). So a pass that has Claude code only the unsure bills and memos passes the rule above, and it is now in the labels (`claude_labels.csv`): Claude changed the topic of 2,121 of the 3,820 unsure bills and 213 of the 430 unsure memos. CPUF issues use only confident subtopics, so they did not change.
+The model knows Temple's house style, learned from 102,000 of its codes; Claude does not, and loses on the bills the model is sure of. On the bills the model is unsure of, Claude is right more often, by 11 points (150 bills, so give or take about 6). Claude's own confidence means something: 81% right where it said "high" on those bills. A first run that told Claude to code awareness-day resolutions as observances scored 60%: Temple codes them by their cause ("Cancer Prevention Month" is Health). So a pass that has Claude code only the unsure bills and memos passes the rule above, and it is now in the labels (`claude_labels.csv`): Claude changed the topic of 2,121 of the 3,820 unsure bills and 213 of the 430 unsure memos.
 
 **Tried and not kept.** Adding the committee a bill was referred to, and whether it is a bill or a resolution, to the title model. On the 2015-16 bills (five-fold cross-validation) it agreed with Temple on 89.6% of topics against 89.4% for titles alone, and on 54.4% against 52.9% of the bills the title model is unsure of. Too small a gain for the extra moving part.
-
-## CPUF issues
-
-Temple's topics are built to compare governments across decades, so they don't split housing and transportation the way people working on them do: renters' rights, zoning and property tax relief sit in different places or in none. `issues.csv` lists nine CPUF issues, six on housing and three on transportation, with the Philadelphia Council site's subjects in mind. A bill or memo can have several.
-
-An issue comes from **words** (patterns in `issue_rules.py`, matched against a bill's title, or a memo's title and its first 60 words) or from **Temple's subtopic** where one lines up (zoning 1402, low-income and rural housing 1404 and 1406, homelessness 1409, mass transit 1001, alternative transportation 1008). A subtopic counts when it is Temple's own code or a confident guess (score 0 or more). `basis` says which, issue by issue: `zoning_supply:words+cap`.
-
-**Flags** mark subjects that are new since Temple stopped coding in 2016 (`short_term_rentals`, `data_centers`, `ai`, `broadband`, `cannabis`, `covid`) and bills that only name a road, bridge or building after someone (`naming`, 531 bills). A naming bill does not count toward Roads & highways. A resolution that only recognizes a person, day or group gets no row.
-
-The rules have been checked against samples of each issue, not by hand against a full list. The tests check that the files are exactly what the rules give, so a rule change must be rebuilt in the same commit.
 
 ## Credit
 

@@ -4,7 +4,6 @@ import { getStore, sessionLabel } from "../../lib/data";
 import { areasForSession } from "../../lib/issues";
 import { CPUF_GROUPS, cpufBills, cpufIssues } from "../../lib/cpuf";
 import { stageOf } from "../../lib/stage";
-import CapCredit from "../../components/CapCredit.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const session = getStore().sessions[0];
 const rows = areasForSession(session);
@@ -33,8 +32,7 @@ const rest = rows.filter((r) => r.area.id === "ceremonial" || r.area.id === "oth
       </div>
     </>)}
     <p class="small">Follow by RSS: <a href={`${base}/alerts/housing.xml`}>housing</a> · <a href={`${base}/alerts/transportation.xml`}>transportation</a>, or one issue from its page.</p>
-    <p class="small muted">Matched from bill titles and Temple topics; some are missed or wrong. <a href={`${base}/data/#methodology`}>How</a>.</p>
-    <CapCredit>CPUF issues use these codes, so they carry the same license; </CapCredit>
+    <p class="small muted">Matched from bill titles; some are missed or wrong. <a href={`${base}/data/#methodology`}>How</a>.</p>
   </section>
 
   <h2 class="group" style="margin-top:32px">Every subject</h2>

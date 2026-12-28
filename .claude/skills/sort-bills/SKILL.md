@@ -1,6 +1,6 @@
 ---
 name: sort-bills
-description: Sort Pennsylvania bills and co-sponsorship memos into subjects. Use when relabeling after new bills or memos load, adding or changing a CPUF issue or flag, checking why a bill landed where it did, or testing a new labeling pass (Temple/CAP topics, subject areas, CPUF issues).
+description: Sort Pennsylvania bills and co-sponsorship memos into subjects. Use when relabeling after new bills or memos load, adding or changing an issue or flag, checking why a bill landed where it did, or testing a new labeling pass (Temple/CAP topics, subject areas, issues).
 ---
 
 # Sorting bills and memos into subjects
@@ -11,31 +11,34 @@ This repository has three subject layers. Know which one you are touching before
 |---|---|---|---|
 | Subject areas (13, shared with the Philadelphia Council site) | `taxonomy/bill_areas.csv`, `taxonomy/rules.py` | `python taxonomy/build_areas.py` | CC BY |
 | Temple (CAP) topics and subtopics | `taxonomy/cap/bill_topics.csv`, `memo_topics.csv`, `accuracy.csv` | `python taxonomy/cap/build_cap.py` (needs scikit-learn) | CC BY-NC-SA |
-| CPUF issues and flags | `taxonomy/cap/issues.csv`, `issue_rules.py`, `bill_issues.csv`, `memo_issues.csv` | `python taxonomy/cap/build_issues.py` | CC BY-NC-SA |
+| Issues and flags | `taxonomy/issues/`: `issues.csv`, `issue_rules.py`, `bill_issues.csv`, `memo_issues.csv` | `python taxonomy/issues/build_issues.py` | CC BY |
 
-Read `taxonomy/README.md` and `taxonomy/cap/README.md` first; they say how each layer works and how far to trust it.
+The site and its feeds show subject areas and issues only. Temple's topics are kept for research and appear nowhere on it.
+
+Read `taxonomy/README.md`, `taxonomy/issues/README.md` and `taxonomy/cap/README.md` first; they say how each layer works and how far to trust it.
 
 ## House rules
 
 - **Never write to `bills/` or `memos/`.** The records stay raw; labels live in separate files keyed on (`session_year`, id).
-- **Anything built from Temple's codes stays in `taxonomy/cap/`**, under its license. Nothing in `taxonomy/` outside `cap/` may be trained on, copied from or tuned against Temple's codes.
+- **Anything built from Temple's codes stays in `taxonomy/cap/`**, under its license. Nothing in `taxonomy/` outside `cap/` may be trained on, copied from or tuned against Temple's codes, and nothing on the site or in its feeds may show or use them.
 - **A new pass is kept only if it does better on the held-out test** (Temple's 2015-16 codes, model trained on 1979-2014). Record every pass in `accuracy.csv` with a note, and say in the README what was tried and not kept.
 - **Change a rule, rebuild in the same commit.** The tests compare the committed files with what the rules give now.
 - Commits, issues and docs carry no partner names, product plans or personal notes.
 
 ## When new bills or memos load
 
-`.github/workflows/labels.yml` does this for topics and issues on its own, with `build_cap.py --new-only`. Do it by hand after a rule change, a new pass or a large back load:
+`.github/workflows/labels.yml` does this for issues on its own. Do it by hand after a rule change, a new pass or a large back load:
 
 1. `python taxonomy/build_areas.py`
-2. `python taxonomy/cap/build_cap.py` (downloads Temple's file once, about 100 MB, and checks its hash)
-3. `python taxonomy/cap/build_issues.py` (after step 2: issues read the CAP labels)
-4. `python -m unittest discover -s tests`
-5. Compare issue counts before and after. A jump in one issue usually means a new act or chapter name is tripping a pattern: sample it (below).
+2. `python taxonomy/issues/build_issues.py`
+3. `python -m unittest discover -s tests`
+4. Compare issue counts before and after. A jump in one issue usually means a new act or chapter name is tripping a pattern: sample it (below).
+
+Temple's topics are updated only when someone wants them for research: `python taxonomy/cap/build_cap.py --new-only` (downloads Temple's file once, about 100 MB, and checks its hash).
 
 ## Adding or changing an issue or flag
 
-1. Write the pattern in `taxonomy/cap/issue_rules.py`; add a new issue to `issues.csv` too (id, group, name, what belongs).
+1. Write the pattern in `taxonomy/issues/issue_rules.py`; add a new issue to `issues.csv` too (id, group, name, what belongs).
 2. Rebuild, then **read a random sample of 10-12 matches with the words around the match**, for bills and for memos. Never judge a pattern by counts alone.
 3. Tighten and repeat until the sample is clean. Then sample the issues next to it, since a change can push bills between them.
 
@@ -47,12 +50,11 @@ Read `taxonomy/README.md` and `taxonomy/cap/README.md` first; they say how each 
 - **Ceremonial resolutions get no issue** ("Transit Workers Awareness Day"). Resolutions **memorializing** Congress are not ceremonial: in Pennsylvania they ask Congress to act.
 - **Naming bills** (a bridge or road named for someone) are flagged `naming` and kept out of Roads & highways. There are hundreds.
 - **Memos:** read the title and the first 60 words only. Later paragraphs are background and wander (a driver's license memo mentions roads).
-- **Temple subtopics help only where they line up.** Highway subtopic 1002 also holds licensing, DUI and registration bills, so Roads & highways uses words only. Elderly and veterans housing (1407, 1408) mostly codes nursing and veterans' homes.
 - **Hiking trails are parks**, not street safety: use "rail-trail" and "multi-use trail".
 
 ## New subjects
 
-Temple's codebook stops in 2016 and has no place for data centers, AI, short-term rentals and the like. When a new subject keeps showing up, **don't guess an issue for it**: add a flag in `NEW_ISSUES`, tell the user what you found with a few example bills, and let them decide whether it becomes an issue.
+When a new subject keeps showing up, **don't guess an issue for it**: add a flag in `NEW_ISSUES`, tell the user what you found with a few example bills, and let them decide whether it becomes an issue.
 
 ## Using Claude to code bills
 
@@ -67,4 +69,4 @@ Tested on 300 of Temple's 2015-16 bills (see `taxonomy/cap/README.md`): Claude c
 
 ## How good can this get?
 
-Research on this coding scheme finds trained human coders disagree on roughly one bill in ten, more often on housing (an unpublished draft; do not cite it in anything public). The title model's 89% topic agreement with Temple is near that ceiling. Gains now come from better evidence (bill text, memo-to-bill links) and from CPUF issues that fit how people actually work on the subject, not from more tuning.
+Research on this coding scheme finds trained human coders disagree on roughly one bill in ten, more often on housing (an unpublished draft; do not cite it in anything public). The title model's 89% topic agreement with Temple is near that ceiling. Gains now come from better evidence (bill text, memo-to-bill links) and from issues that fit how people actually work on the subject, not from more tuning.

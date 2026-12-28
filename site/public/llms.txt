@@ -8,7 +8,7 @@ A memo is not a bill: it is a legislator asking colleagues to co-sponsor somethi
 
 Static files covering about the last 90 days, rebuilt when the record changes and at least every weekday. They support ETag and If-None-Match. Each JSON feed says when its sources were last read without an error (`last_successful_harvest_at`). Once `stale_after` has passed, say updates may have stopped, not that nothing happened. Each event's `source_url` is the official record on palegis.us.
 
-- [Housing and transportation events](https://data.cpuf.org/pa-legislature/alerts/events.json): bills and memos on a CPUF issue
+- [Housing and transportation events](https://data.cpuf.org/pa-legislature/alerts/events.json): bills and memos on a housing or transportation issue
 - [All events](https://data.cpuf.org/pa-legislature/alerts/all.json): every bill, memo and upcoming committee meeting; filter by bill, memo, legislator, district or committee
 - [Votes](https://data.cpuf.org/pa-legislature/alerts/votes.json): how each member voted on each roll call
 - RSS: [all housing issues](https://data.cpuf.org/pa-legislature/alerts/housing.xml), [all transportation issues](https://data.cpuf.org/pa-legislature/alerts/transportation.xml), or one issue, as in [zoning_supply.xml](https://data.cpuf.org/pa-legislature/alerts/zoning_supply.xml). Issue ids: zoning_supply, affordable_housing, landlord_tenant, homelessness, vacant_blight, property_tax, transit, street_safety, roads_highways
@@ -26,5 +26,6 @@ Static files covering about the last 90 days, rebuilt when the record changes an
 
 ## License and credit
 
-- Records: CC BY 4.0. Credit "Center for Philadelphia's Urban Future, Pennsylvania General Assembly legislative record" and link to the page.
-- Issue tags and Temple topics, and the feeds that carry them: CC BY-NC-SA 4.0 (non-commercial), because they are built from Temple University's Comparative Agendas Project codes. [Credit both](https://github.com/phila-urban-future/pa-legislature/blob/main/taxonomy/cap/README.md#credit).
+CC BY 4.0, including the feeds and their issue tags, so commercial use is fine with credit. Credit "Center for Philadelphia's Urban Future, Pennsylvania General Assembly legislative record" and link to the page.
+
+The one exception is the repository folder `taxonomy/cap/`, which none of the pages or feeds use: it is built from Temple University's Comparative Agendas Project codes and is CC BY-NC-SA 4.0 (non-commercial). See its [README](https://github.com/phila-urban-future/pa-legislature/blob/main/taxonomy/cap/README.md).
