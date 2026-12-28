@@ -144,8 +144,11 @@ ROW = re.compile(r'(?=<div class="row [^"]*meetingRow")')
 
 
 def parse_archive(page: str, chamber: str) -> list[dict]:
-    """Every meeting in a page of archive results."""
+    """Every meeting in a page of archive results. A page with none has to say so: a block or outage page doesn't."""
     out = []
+    if not ROW.search(page) and "no results found" not in page.lower():
+        raise ValueError(f"{chamber} archive: no meetings, and the page doesn't say there are none; "
+                         "palegis may be blocking this, or the page format may have changed")
     for row in ROW.split(page)[1:]:
         mid = re.search(r"MeetingId=(\d+)", row)
         date = re.search(r'data-date="(\d{4}-\d{2}-\d{2})"', row)
@@ -176,7 +179,10 @@ def parse_archive(page: str, chamber: str) -> list[dict]:
 def parse_schedule(xml: str, chamber: str, names: dict) -> tuple[list[dict], list[str]]:
     """(meetings, bodies that are not committees). The feed also lists state commissions and centers."""
     out, others = [], []
-    for item in ET.fromstring(xml.encode("utf-8")).iter("item"):
+    root = ET.fromstring(xml.encode("utf-8"))
+    if root.tag != "rss":
+        raise ValueError(f"{chamber} schedule: palegis sent <{root.tag}>, not a feed")
+    for item in root.iter("item"):
         field = lambda k: text(item.findtext(PARSS + k) or "")
         body, date, location = field("Committee"), iso(field("MeetingDate")), field("Location")
         committees = find_committees(body, chamber, names)
