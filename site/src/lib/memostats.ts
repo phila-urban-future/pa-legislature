@@ -4,7 +4,7 @@
 import type { Memo } from "./data";
 import { fmtDate, getStore } from "./data";
 import { regionGroup } from "./regions";
-import { memoTopics } from "./topics";
+import { memoLabels } from "./topics";
 
 export const COLORS: Record<string, string> = { D: "#1d4ed8", both: "#7a5c99", R: "#b91c1c", house: "#6a1a49", senate: "#c9a66b" };
 export const MIX_LEGEND = { D: "Democrats only", both: "Both parties", R: "Republicans only" };
@@ -14,7 +14,7 @@ const mixOf = (m: Memo) => { const s = new Set(m.sponsors.map((x) => x.party)); 
 const tally = (ms: Memo[]) => (["D", "both", "R"] as const).map((k) => ({ key: k, n: ms.filter((m) => mixOf(m) === k).length }));
 
 export async function memoStats(memos: Memo[], base: string) {
-  const topics = await memoTopics();
+  const topics = await memoLabels();
   const { members } = getStore();
   const total = memos.length;
   const nBoth = memos.filter((m) => mixOf(m) === "both").length;

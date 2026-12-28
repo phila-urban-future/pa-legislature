@@ -9,6 +9,10 @@ export function basisText(basis: string): string {
     : b === "act" ? "the act it amends"
     : b === "words" ? "words in its title"
     : b === "committee" ? "its committee"
+    : b === "bill" ? "the bill it became"
+    : b === "prior" ? "the earlier bill it brings back"
+    : b === "law" ? "a law it names"
+    : b === "text" ? "its opening words"
     : b === "honor" ? "it only honors or recognizes"
     : b === "constitution" ? "the constitutional article it amends"
     : b;

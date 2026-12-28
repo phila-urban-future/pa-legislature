@@ -194,6 +194,7 @@ export function holderOf(chamber: Chamber, district: string, session_year: strin
 // ---------------------------------------------------------------- subject areas
 // taxonomy/bill_areas.csv: one computed subject area per bill (rules in taxonomy/rules.py).
 // Not editorial: the area comes from the statute amended, the act named, title words and the committee.
+// taxonomy/memo_areas.csv: the same for co-sponsorship memos (rules in taxonomy/build_memo_areas.py).
 export interface Area { id: string; name: string }
 export interface BillArea { area_id: string; area2_id?: string; score: number; basis: string }
 
@@ -214,17 +215,23 @@ export function readCsv(file: string): Record<string, string>[] {
   return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
 }
 
-let areaCache: { areas: Area[]; byBill: Map<string, BillArea> } | null = null;
+let areaCache: { areas: Area[]; byBill: Map<string, BillArea>; byMemo: Map<string, BillArea> } | null = null;
 export function areas() {
   if (areaCache) return areaCache;
   const tax = path.join(DATA_DIR, "taxonomy");
   const list = readCsv(path.join(tax, "shared_areas.csv")).map((r) => ({ id: r.area_id, name: r.area }));
-  const byBill = new Map(readCsv(path.join(tax, "bill_areas.csv")).map((r) => [`${r.session_year}/${r.bill_id}`,
+  const read = (file: string, key: string) => new Map(readCsv(path.join(tax, file)).map((r) => [`${r.session_year}/${r[key]}`,
     { area_id: r.area_id, area2_id: r.area2_id || undefined, score: Number(r.score), basis: r.basis }]));
-  areaCache = { areas: list, byBill };
+  areaCache = { areas: list, byBill: read("bill_areas.csv", "bill_id"), byMemo: read("memo_areas.csv", "memo_id") };
   return areaCache;
 }
 export const areaOf = (b: Bill) => areas().byBill.get(billKey(b));
+export const areaOfMemo = (m: { session_year: string; memo_id: string }) => areas().byMemo.get(`${m.session_year}/${m.memo_id}`);
+/** The subjects something can be followed under: its area and the runner-up. Honors and unclassified items have none. */
+export const subjectIds = (a: BillArea | undefined): string[] =>
+  !a || !isSubject(a.area_id) ? [] : [a.area_id, a.area2_id].filter((x): x is string => !!x && isSubject(x));
+/** City property is never used for the state; honors and unclassified items are not subjects to follow. */
+export const isSubject = (id: string) => !["city_property", "ceremonial", "other"].includes(id);
 export const areaName = (id?: string) => areas().areas.find((a) => a.id === id)?.name ?? id ?? "";
 
 /** The main county of a seat's district, for sessions on a map in the record. */

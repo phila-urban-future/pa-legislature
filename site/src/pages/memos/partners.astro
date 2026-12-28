@@ -7,14 +7,14 @@ import Layout from "../../layouts/Layout.astro";
 import MemoNav from "../../components/MemoNav.astro";
 import { getStore, memos, sessionLabel } from "../../lib/data";
 import { regionGroup } from "../../lib/regions";
-import { HOUSING, URBANISM, memoTopics } from "../../lib/topics";
+import { HOUSING, URBANISM, memoLabels } from "../../lib/topics";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const all = memos();
 const session = all[0]?.session_year;
 const list = all.filter((m) => m.session_year === session);
 const { members } = getStore();
-const topics = await memoTopics();
+const topics = await memoLabels();
 
 const people: Record<string, { name: string; party: string; chamber: string; district: string; id: string; region: string }> = {};
 const keyOf = (s: { member_id?: string; palegis_name?: string }) => s.member_id ?? s.palegis_name ?? "?";

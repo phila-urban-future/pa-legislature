@@ -6,6 +6,7 @@ last 90 days and are rebuilt with the site.
 | File | Covers | Format |
 |---|---|---|
 | `/alerts/events.json` and `/alerts/<issue>.xml` | Bills and memos on an issue or flag | `cpuf-alerts/1` |
+| `/alerts/<subject>.xml` | Bills and memos in a broad subject, such as `health_human` or `education` | RSS |
 | `/alerts/all.json` | Every bill, memo and upcoming committee meeting | `cpuf-alerts/2` |
 | `/alerts/votes.json` | How each member voted on every roll call | `cpuf-votes/1` |
 
@@ -20,9 +21,19 @@ The first two are separate because readers of the first expect every event to ha
 | A legislator | `people` (lead sponsor), `cosponsors` | `burns` |
 | A district | `places` (the lead sponsor's) | `pa-house-72` |
 | A committee | `committees` (where it happened) | `pa-house-committee-38` |
+| A broad subject | `areas`: the main one first, then a second if there is one | `health_human` |
 | An issue | `topics` (matched by computer, sometimes wrong) | `transit` |
 
 Committee numbers are palegis's codes, in `committees/`.
+
+## Broad subjects
+
+There are 11: `housing_land`, `business_econ`, `tax_budget`, `transport`, `env_energy`, `safety_justice`, `health_human`,
+`education`, `labor`, `govt_ethics` and `parks_arts`. Names are in `taxonomy/shared_areas.csv`, and City Council's record uses
+the same ids. Nearly every bill and memo has one. Honors and unclassified items have none, and neither do meetings.
+
+A subject's RSS feed has the last two weeks of events, however many that is, and at least 100. `events.json` leaves
+subjects out, since its readers expect a housing or transportation issue on every event.
 
 ## Is the feed current?
 
@@ -56,7 +67,7 @@ is `vote_url`.
 - `tally` and `vote_url` are on the event the vote decided. They can arrive an hour or more after the event, as roll
   calls load separately. Other votes, such as amendments, are their own `vote` events.
 
-- A new memo or bill can reach `all.json` a little before it gets its `topics`. To follow an issue, read `events.json`,
+- A new memo or bill can reach `all.json` a little before it gets its `topics` and `areas`. To follow an issue, read `events.json`,
   where an event appears once it has one, or remember only the `id`s you sent.
 
 ## Not covered

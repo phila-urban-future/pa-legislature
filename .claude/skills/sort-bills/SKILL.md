@@ -29,7 +29,7 @@ Read `taxonomy/README.md`, `taxonomy/issues/README.md` and `taxonomy/cap/README.
 
 `.github/workflows/labels.yml` does this for issues on its own. Do it by hand after a rule change, a new pass or a large back load:
 
-1. `python taxonomy/build_areas.py`
+1. `python taxonomy/build_areas.py`, then `python taxonomy/build_memo_areas.py`
 2. `python taxonomy/issues/build_issues.py`
 3. `python -m unittest discover -s tests`
 4. Compare issue counts before and after. A jump in one issue usually means a new act or chapter name is tripping a pattern: sample it (below).

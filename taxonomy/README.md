@@ -5,10 +5,12 @@ One subject area per bill, from the same list of areas as Philadelphia's ([`phl-
 | File | What it is |
 |---|---|
 | `bill_areas.csv` | One row per bill, keyed on `session_year` and `bill_id` (bill numbers recur across sessions): `area_id`, a runner-up `area2_id` when the evidence supports one, a `score` and the `basis` that voted |
+| `memo_areas.csv` | The same for co-sponsorship memos, keyed on `session_year` and `memo_id` |
 | `shared_areas.csv` | The areas and what belongs in each. Copied from phl-council-data; edit it there |
 | `issues/` | Housing and transportation issues, several per bill or memo, from CPUF's own rules. See its [README](issues/README.md) |
 | `rules.py` | The four rule tables, written to be read |
 | `build_areas.py` | Builds `bill_areas.csv` from the records. Rerun it when the rules change, or to pick up newly loaded bills |
+| `build_memo_areas.py` | Builds `memo_areas.csv`. Run it after `build_areas.py` |
 
 ## Coverage, and what the tests promise
 
@@ -31,9 +33,22 @@ Four signals each vote. Nothing is trained on anything.
 
 A resolution that only honors, recognizes or designates is **Ceremonial**, the same rule as in Philadelphia. The highest total wins, and a tie goes to the area listed first in `shared_areas.csv`. `City property & contracts` is not used for state bills: it is the city's own property, and procurement rules belong to Government.
 
+## How a memo gets an area
+
+A memo is a letter, not an act: it has no committee and seldom prints a statute the way a bill does. `build_memo_areas.py` uses, strongest first:
+
+1. **The bill it became**, once it is introduced. Nothing else votes.
+2. **The earlier bill it says it brings back** ("Former HB 2080", "I plan to reintroduce Senate Bill 438"): five votes for that bill's area, or two if that area was itself a guess. A bill mentioned any other way does not count.
+3. **A law it names** in its title or first 80 words ("the Vehicle Code"): three votes.
+4. **Words in its title**: two votes for each of the first two areas. **Words in its first 80 words**: one vote for each area, and one more for the area with the most of them.
+
+A memo where no area gets two votes is `other`: a stray word or two is not a subject. A memo that only recognizes a person, day or group is Ceremonial. Memos use a few more words than bills do (`MEMO_WORD_RULES`); they do not change any bill's area. [`labels.yml`](../.github/workflows/labels.yml) rebuilds the file as memos and bills arrive.
+
+We read 100 memos drawn at random on December 28, 2026, and another 60 after the last changes. About nine in ten had a main area that fit. That was one reader, who also wrote the rules and had already used other memos to improve them, so treat it as a rough check. Misses were mostly memos with little to go on.
+
 ## How much to trust it
 
-The rules are not validated by hand yet. `score` is the winning area's vote total, so **a score of 3 or more rests on a statute title, an act or a recognized honor, and a score under 3 is a guess from words or a committee**: treat those as a starting point. Bills with no signal are `other`. Tell us where it is wrong by opening an issue with a few example bills.
+The bill rules are not validated by hand yet. `score` is the winning area's vote total, so **a score of 3 or more rests on a statute title, an act or a recognized honor, and a score under 3 is a guess from words or a committee**: treat those as a starting point. Bills with no signal are `other`. Tell us where it is wrong by opening an issue with a few example bills.
 
 ## Regional groups
 

@@ -131,3 +131,70 @@ ACTORS = re.compile(
     r"committee on rules|legislative data processing committee|\bauditor general\b|independent fiscal office", re.I)
 # a constitutional amendment is about how government works, whatever it amends: one vote for govt_ethics
 CONSTITUTION = re.compile(r"amendments? to the constitution", re.I)
+
+# ---- 7. co-sponsorship memos (build_memo_areas.py). A memo is a letter, not an act: it has no committee and seldom
+# prints a statute the way a bill does. What it does have is the bill it brings back, a plain title and an opening.
+#
+# PRIOR_BILL: the votes for the area of the earlier bill a memo says it brings back. More than any words, unless that
+# bill's own area was a guess (a score under 3).
+PRIOR_BILL, PRIOR_BILL_WEAK = 5, 2
+# Laws by the names memos use. A named law gets three votes, like a statute title on a bill.
+MEMO_LAW_RULES = [
+    (r"Vehicle Code|Title 75\b|State Highway Law", "transport"),
+    (r"Crimes Code|Title 18\b|Title 42\b|Title 61\b|Judicial Code|Sentencing Code|Dog Law|Controlled Substance", "safety_justice"),
+    (r"Public School Code|Charter School Law", "education"),
+    (r"Tax Reform Code|Taxpayer Relief Act|Local Tax Enabling Act", "tax_budget"),
+    (r"Municipalities Planning Code|Landlord and Tenant Act|Uniform Construction Code|Pennsylvania Construction Code|"
+     r"Uniform Planned Community Act|Uniform Condominium Act|Title 68\b|Eminent Domain Code", "housing_land"),
+    (r"Election Code|Right[- ]to[- ]Know Law|Sunshine Act|Lobbying Disclosure|Public Official and Employee Ethics|"
+     r"(?:First|Second|Third|County) Class (?:Township|City|County) Code|Borough Code|County Code|Procurement Code", "govt_ethics"),
+    (r"Human Services Code|Public Welfare Code|Health Care Facilities Act|Medical Practice Act|Child Protective Services Law|"
+     r"Older Adults Protective Services Act|Human Relations Act|Title 23\b", "health_human"),
+    (r"Prevailing Wage Act|Minimum Wage Act|Workers.? Compensation Act|Unemployment Compensation Law|Child Labor Act|"
+     r"Public Employe+ Relations Act", "labor"),
+    (r"Liquor Code|Unfair Trade Practices|Small Games of Chance|Race Horse|Title 4\b", "business_econ"),
+    (r"Public Utility Code|Title 66\b|Game (?:and Wildlife )?Code|Title 34\b|Fish and Boat Code|Title 30\b|Oil and Gas Act|"
+     r"Clean Streams Law|Safe Drinking Water Act|Solid Waste Management Act|Alternative Energy Portfolio Standards", "env_energy"),
+]
+# Words memos use that bill titles seldom do. They add to TITLE_RULES for memos only, so no bill's area changes.
+MEMO_WORD_RULES = [
+    (r"\bHOAs?\b|homeowners?.? association|affordable homes?\b|codes? enforcement|tangled titles?|common interest ownership|mechanics.? lien|residential buildings?|manufactured home|mobile home|real estate transfer|home ?buyer|homeless|specific plans?\b|"
+     r"land use|\bblight|\brenters?\b|land banks?\b|first[- ]time home", "housing_land"),
+    (r"\bPennDOT\b|\bSEPTA\b|\bpublic transportation|license plates?|\bpedestrian|\bscooters?|\bturnpike|\bemissions? (?:inspection|test)|"
+     r"\bschool bus|\btruck|speed limit|\bMotorcycl|\bhelmet|distracted driving|driver.?s licen|\bREAL ID\b", "transport"),
+    (r"unclaimed property|rebates?\b|\bbudget", "tax_budget"),
+    (r"\bpre-?k\b|kindergarten|curriculum|classroom|literacy|\bspecial education|\btutor|\bPASSHE\b|\bPHEAA\b|tuition", "education"),
+    (r"\bimmigrant|\binsulin|cost-sharing|co-?pay(?:s|ment)?\b|abortion|reproductive|\bpatients?\b|\bdoctors?\b|physician|\bnurses?\b|childcare|child care|child abuse|child support|child fatality|"
+     r"foster|adoption|\bautis|dementia|alzheimer|\bcancer|vaccin|immuniz|naloxone|overdose|addiction|recovery house|\bdialysis|"
+     r"\bSNAP\b|\bTANF\b|medicare|older adult|senior citizen|\belder|\bblindness|\bdeaf|hospice|blood|maternal|midwi|doula|surrogacy|"
+     r"trans (?:kids|youth|people)|transgender|gender|LGBTQ|discriminat|\bfood (?:insecurity|allerg|safety)|baby food|audiolog|"
+     r"psychiatr|psycholog|suicide|dental|dentist|\bEMTs?\b|\bADA\b|surviv(?:or|ing) benefits", "health_human"),
+    (r"law enforcement|\bprosecut|search warrant|\bparole|probation|incarcerat|inmate|correctional|death penalty|\btheft\b|\barson|\bassault|\babuser\b|"
+     r"animal (?:abuse|cruelty|kidnapping|fighting)|humane officers?|pigeon shoot|offenses?\b|offenders?\b|felony|misdemeanor|penalt(?:y|ies) for|"
+     r"\bfirefighter|\bfire and EMS|\bEMS\b|\b911\b|national guard|military|\bstalking|domestic violence|sexual|torture|\bjur(?:y|ies|ors?)\b|"
+     r"\bjudges?\b|statute of limitations|detention|\bICE\b|human remains|\bbail\b|expunge|clean slate|pornograph|extreme risk", "safety_justice"),
+    (r"data cent(?:er|re)|native species|invasive|hunting|trapp(?:er|ing)|trap inspections|\bdeer\b|forest|\bnuclear|\bcoal\b|oil and gas|fracking|hydrogen|"
+     r"\bPFAS\b|microplastic|paraquat|pesticide|broadband|\bbattery|renewable|wildlife|stormwater|\bPUC\b|carbon (?:capture|dioxide)", "env_energy"),
+    (r"equal pay|rest breaks|pay range|overtime|paid (?:family|sick|leave)|family (?:and medical )?leave|\bunions?\b|apprentice|workforce|\bPSERS\b|\bSERS\b|"
+     r"job postings?|\bjobs?\b|non-?compete", "labor"),
+    (r"\bfantasy sports|\bscams?\b|\bticket(?:ing|s)?\b|surveillance pricing|digital goods|wineries|brewer|distiller|restaurant|kitchen|robocall|spam|"
+     r"social media|data privacy|artificial intelligence|\bAI\b|chatbot|deepfake|cosmetolog|\bsalons?\b|booth rental|\bsmall businesses|tobacco|vap(?:e|ing)\b|"
+     r"skill games?|streaming|warranty|right to repair|price gouging|antitrust|open markets|funeral", "business_econ"),
+    (r"general assembly|\bjournalis|\blegislators?\b|regulatory review|\bREINS\b|state flag|\bvot(?:e|ing)\b|\bcampaign|\bstate holiday|term limits|"
+     r"\bcandidates?\b|\bcongress\b.{0,40}\bamendment|name change|state agenc", "govt_ethics"),
+    (r"playground|\btrails\b|state (?:dog|bird|fossil|insect|symbol)|\bsemiquincentennial|America250", "parks_arts"),
+]
+# Taken out before words are matched: a chair in a salon, a rental car and a prison cell are not housing.
+MEMO_NOT_HOUSING = re.compile(r"\brental (?=cars?\b|vehicles?\b)|(?<=booth )rentals?\b|\bhousing (?=of (?:juveniles|inmates|prisoners))", re.I)
+# A memo for a resolution that only recognizes. "Designating" a road or an agency is not matched: only a day, week or month.
+MEMO_HONOR = re.compile(
+    r"^(?:a |an )?(?:(?:concurrent |joint |house |senate )?resolution[ :\-–]*)?(?:to )?(?:recogni[zs](?:e|ing)|honor(?:ing)?|congratulat(?:e|ing)|"
+    r"commend(?:ing)?|celebrat(?:e|ing)|commemorat(?:e|ing)|observing|paying tribute)\b"
+    r"|\b(?:awareness|appreciation|recognition|remembrance|heritage|pride|history|memorial) (?:day|week|month)\b"
+    r"|\bdesignat(?:e|ing)\b.{0,60}\b(?:day|week|month)\b"
+    r"|\b(?:day|week|month)[”\"]? (?:in pennsylvania|resolution)\b"
+    r"|\b(?:day|week|month)\b.{0,45}\b20\d\d$"
+    r"|\b(?:day|week|month)[”\"]?$"
+    r"|\bbirthday\b|\bcondolence resolution\b", re.I)
+# These open like an honor and are not one: a policy finding, a law, or a holiday that is only a date.
+MEMO_NOT_HONOR = re.compile(r"\bcris[ie]s\b|\bemergency\b(?! medical)|\bepidemic\b|\b(?:act|law|package)$|(?:election|labor|per|same|leap) day\b|state holiday", re.I)

@@ -2,6 +2,7 @@
 // plus CPUF's rule-based subject areas. CPUF's own records stay raw: the labels are fetched at build time
 // from PHV's public feed, which its daily triage run rewrites. If the feed can't be read the memos page
 // builds without a topic filter, and the build says so.
+import { areaName, areaOfMemo, memos } from "./data";
 export interface MemoTopic { housing: string; urb: string; area: string; areaName: string }
 
 export const HOUSING: Record<string, string> = {
@@ -33,4 +34,18 @@ export function memoTopics(): Promise<Map<string, MemoTopic>> {
     return new Map();
   })();
   return cache;
+}
+
+/**
+ * The same labels with CPUF's own subject on every memo (taxonomy/memo_areas.csv), as on the memo's page and in the
+ * subject feeds. Use this one. memoTopics alone is for the dated blog charts and durable partners, whose text was written
+ * against the feed's subjects.
+ */
+export async function memoLabels(): Promise<Map<string, MemoTopic>> {
+  const out = new Map(await memoTopics());
+  for (const m of memos()) {
+    const area = areaOfMemo(m)?.area_id;
+    if (area) out.set(m.memo_id, { housing: "", urb: "", ...out.get(m.memo_id), area, areaName: areaName(area) });
+  }
+  return out;
 }
