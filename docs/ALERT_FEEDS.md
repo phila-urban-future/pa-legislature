@@ -39,6 +39,9 @@ Each JSON feed starts with these. They tell a quiet week from a broken update.
 Compare `stale_after` with the clock. If a field is `null` or missing, the last check is unknown: say so. The times
 are the start of the last scheduled run that succeeded, as of the last site build, so they can run a day or so behind.
 
+CPUF finds out too: the City Council repository's `feed-alarm` job reads these feeds four times a day and opens an issue once
+`stale_after` has passed, or if a feed can't be read (`scripts/feed_alarm.py`).
+
 `source_url` on an event is the official record on palegis.us; `url` is CPUF's page. On `votes.json` the official page
 is `vote_url`.
 
