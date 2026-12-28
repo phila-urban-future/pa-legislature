@@ -1,0 +1,33 @@
+chamber = "house"
+circulated_date = "2026-12-28"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-28T21:02:00Z"
+memo_id = "51290"
+prime_sponsor = "haddock"
+session_year = "2027"
+text = """
+Approximately 17.5% of the municipal waste generated throughout Pennsylvania is construction or demolition waste. Upon the clean-up of this waste from construction and demolition sites, these materials are often brought to waste transfer facilities to ensure the materials are properly sorted and to lessen the amount of trash that ends up in landfills. However, while these facilities provide numerous benefits, the sorting of these potentially hazardous materials—including lead paint, oil, and drywall—can serve as a source of pollution and cause noise and odors near homes. Further, these facilities by nature of their operation can bring hundreds of commercial trucks and trucks with attached trailers to nearby streets, thereby causing traffic issues.
+
+Our friends and families should not be saddled with the burdens associated with living near a waste transfer facility. That is why I am introducing legislation to prohibit waste transfer facilities from being established within three miles of a municipality with a population of at least 1,000 residents per square mile.
+
+This measure will ensure that waste transfer facilities are not overlooked as sources of both noise and pollution while ensuring that Pennsylvania neighborhoods continue to serve as safe and charming places to live. Our state already limits the locations of these facilities relative to schools and property lines, and I ask that you join me in supporting this legislation to provide further protections to make our state’s residents more comfortable in their own homes."""
+title = "Limiting Waste Transfer Facility Locations"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51290"
+
+[[sponsors]]
+district = "118"
+member_id = "haddock"
+palegis_bio_id = "1966"
+palegis_name = "Jim Haddock"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "17"
+member_id = "bonner"
+palegis_bio_id = "1877"
+palegis_name = "Timothy Bonner"
+party = "R"
+role = "prime"
+seq = 1

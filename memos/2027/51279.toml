@@ -1,0 +1,35 @@
+chamber = "house"
+circulated_date = "2026-12-28"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-28T18:56:00Z"
+memo_id = "51279"
+prime_sponsor = "donahue"
+session_year = "2027"
+text = """
+General Contractor Responsibility strengthens worker protections and holds general contractors accountable for ensuring workers throughout Pennsylvania's construction industry are paid for their labor. Modeled after laws in Maryland and New Jersey, this legislation would hold general contractors responsible for ensuring workers on a job site, including those employed by subcontractors, receive the wages they have earned. It also provides workers with an additional avenue to recover unpaid wages when subcontractors fail to meet their obligations. This legislation was a final recommendation of the Pennsylvania Department of Labor's Joint Task Force on Misclassification of Employees.
+
+While most contractors operate responsibly, wage theft and worker misclassification continue to leave some construction workers without meaningful recourse. When subcontractors fail to pay their employees, workers are often left without options, particularly when those businesses lack sufficient assets or declare bankruptcy.
+
+This legislation would close that accountability gap by allowing workers to seek unpaid wages from the general contractor while preserving the contractor's ability to recover those costs from the responsible subcontractor. Ultimately, this bill protects workers, promotes fair competition, strengthens responsible business practices, and ensures taxpayer-funded projects are carried out by contractors who comply with labor standards.
+
+I encourage my colleagues to join Representative Delloso and I in supporting this important legislation and advancing stronger wage protections, greater accountability, and fairness for Pennsylvania's hardworking construction workforce."""
+title = "General Contractor Responsibility"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51279"
+
+[[sponsors]]
+district = "113"
+member_id = "donahue"
+palegis_bio_id = "1963"
+palegis_name = "Kyle Donahue"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "162"
+member_id = "delloso"
+palegis_bio_id = "1853"
+palegis_name = "David Delloso"
+party = "D"
+role = "prime"
+seq = 1

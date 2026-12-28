@@ -1,0 +1,36 @@
+chamber = "house"
+circulated_date = "2026-12-28"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-28T20:58:00Z"
+last_updated_utc = "2026-12-28T20:59:00Z"
+memo_id = "51288"
+prime_sponsor = "haddock"
+session_year = "2027"
+text = """
+While artificial intelligence (AI) has high potential for various economic sectors, it must develop in a way that puts people first. Pennsylvania, like many other states, has actively worked to pass legislation that creates reasonable guardrails for AI. However, provisions proposed in federal legislation, and most recently, an executive order from President Trump, have sought to limit the sovereignty of states to regulate AI. The executive order signed early in December 2025 outlined the White House’s intention to litigate against state AI laws and withhold state broadband funds for states that do not comply by their demands.
+
+Attempts to create a federal AI moratorium undermine the principles of federalism, and Pennsylvania must maintain its right to legislate on matters related to AI. This resolution affirms this right, while also urging Congress and the White House against efforts to create a federal moratorium on state AI legislation. This resolution passed the House last session with bipartisan support, and we should reaffirm its contents for the new Congress.
+
+States must be able to legislate freely on AI to uphold standards for responsible use. Across the country, state legislatures have rejected a federal AI moratorium on a bipartisan basis. This resolution keeps Pennsylvania as a leader in effective AI governance.
+
+Please join me in affirming Pennsylvania’s right to create responsible guardrails for AI."""
+title = "Opposing a Federal AI Moratorium"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51288"
+
+[[sponsors]]
+district = "118"
+member_id = "haddock"
+palegis_bio_id = "1966"
+palegis_name = "Jim Haddock"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "146"
+member_id = "ciresi"
+palegis_bio_id = "1847"
+palegis_name = "Joe Ciresi"
+party = "D"
+role = "prime"
+seq = 1

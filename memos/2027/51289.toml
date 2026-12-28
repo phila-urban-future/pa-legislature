@@ -1,0 +1,31 @@
+chamber = "house"
+circulated_date = "2026-12-28"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-28T21:00:00Z"
+memo_id = "51289"
+prime_sponsor = "haddock"
+session_year = "2027"
+text = """
+Local fire and emergency services continue to struggle with a lack of sustainable funding, often resulting in staffing shortages and increased response times. To help rectify this situation, the state legislature increased the limit that certain boroughs can levy for the dedicated fire tax from 3 mills to 10 mills and the emergency services tax from one-half mill to 5 mills. However, this only applied to boroughs that are located within counties that are contiguous to Philadelphia.
+
+As the financial challenges facing our fire and emergency services are widespread across the Commonwealth, we are introducing legislation to increase the maximum amount for special purpose fire and emergency services taxes for all boroughs. Please join us in supporting this critical measure that will enable all boroughs to better support their fire and emergency services."""
+title = "Allowing All Boroughs to Increase Funding for Fire and Emergency Services"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51289"
+
+[[sponsors]]
+district = "118"
+member_id = "haddock"
+palegis_bio_id = "1966"
+palegis_name = "Jim Haddock"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "96"
+member_id = "rivera"
+palegis_bio_id = "2030"
+palegis_name = "Nikki Rivera"
+party = "D"
+role = "prime"
+seq = 1
