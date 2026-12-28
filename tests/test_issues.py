@@ -70,7 +70,7 @@ class Rules(unittest.TestCase):
             ("Expanding the Use and Scope of Specific Plans.", ["zoning_supply"]),
             ("An Act providing for equitable housing recovery.", ["affordable_housing"]),
             ("An Act amending the Manufactured Home Community Rights Act, further providing for damages.", ["landlord_tenant"]),
-            ("An Act providing for metropolitan and rural planning organizations.", []),
+            ("An Act providing for metropolitan and rural planning organizations.", ["transit", "roads_highways"]),
             ("A Resolution recognizing Transit Workers Awareness Day.", []),
         ):
             self.assertEqual(B.tag(text)[0], want, text)

@@ -9,6 +9,9 @@ An issue can have NOT patterns. A text that matches one does not get that issue 
 The order of ISSUES is the order issues are listed in on a row.
 """
 
+# Regional planning bodies decide on both transit and road projects, so these phrases give a text both issues.
+REGIONAL_PLANNING = [r"(?:metropolitan|rural) planning organizations?", r"transportation planning"]
+
 ISSUES = {
     "zoning_supply": {
         "words": [
@@ -72,6 +75,7 @@ ISSUES = {
             r"Southeastern Pennsylvania Transportation Authority", r"Port Authority", r"Pittsburgh Regional Transit",
             r"passenger rail", r"intercity rail", r"Amtrak", r"commuter rail", r"(?:transit|city|public|intercity) bus(?:es)?", r"bus (?:service|route|lane|stop)s?",
             r"paratransit", r"shared[- ]ride",
+            *REGIONAL_PLANNING,
         ],
         "not": [r"goods in transit", r"in transit to"],
     },
@@ -91,6 +95,7 @@ ISSUES = {
             r"highways?", r"roads?", r"roadways?", r"bridges?", r"turnpike", r"Interstate (?:Route|Highway|[0-9]+)", r"I-[0-9]+", r"tolls?",
             r"liquid fuels", r"motor fuels? tax", r"gas tax", r"electric vehicles?", r"charging stations?",
             r"congestion pricing", r"road user charge", r"infrastructure bank", r"potholes?",
+            *REGIONAL_PLANNING,
         ],
         "not": [r"on the road to"],
     },
