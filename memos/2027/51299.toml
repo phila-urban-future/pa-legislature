@@ -1,0 +1,43 @@
+chamber = "house"
+circulated_date = "2026-12-29"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-29T15:41:00Z"
+memo_id = "51299"
+prime_sponsor = "solomon"
+session_year = "2027"
+text = """
+Excessive vehicle noise from modified exhaust systems, dirt bikes, and ATVs can disrupt daily life, making it difficult for residents to relax in their homes, enjoy outdoor spaces, or get a good night’s sleep.
+
+To address this issue, we are introducing the Stop Loud and Excessive Exhaust Pollution (SLEEP) Act. Our legislation will:
+
+Prohibit the sale, installation, and operation of certain modified exhaust systems and mufflers that increase vehicle noise.
+
+Prohibit the use of noncompliant exhaust systems regardless of where they were installed.
+
+Require vehicles equipped with illegal exhaust systems to fail safety inspections.
+
+Require PennDOT to revoke, suspend, or refuse to renew an inspection station’s certificate of appointment following three or more violations of exhaust system inspection requirements.
+
+Establish fines of up to $1,000 for violations.
+
+By strengthening enforcement of vehicle noise requirements, this legislation seeks to restore peace and quiet in our communities. Please join us in co-sponsoring this proposal to reduce noise pollution and improve the quality of life for residents across Pennsylvania."""
+title = "Stop Loud and Excessive Exhaust Pollution (SLEEP) Act"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51299"
+
+[[sponsors]]
+district = "202"
+member_id = "solomon"
+palegis_bio_id = "1761"
+palegis_name = "Jared Solomon"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "173"
+member_id = "gallagher"
+palegis_bio_id = "1978"
+palegis_name = "Pat Gallagher"
+party = "D"
+role = "prime"
+seq = 1

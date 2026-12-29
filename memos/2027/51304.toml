@@ -1,0 +1,33 @@
+chamber = "house"
+circulated_date = "2026-12-29"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-29T17:30:00Z"
+memo_id = "51304"
+prime_sponsor = "shusterman"
+session_year = "2027"
+text = """
+In Pennsylvania, parents may file a petition to change a custody order if the parent asserts that the current custody order is not in the best interest of the child. Current law does not specify that significant changes in circumstances need to be proven in order to request a custody order modification. Without a compelling argument to modify an existing custody order, a modification could be made that is not in the best interest of the child.
+
+For this reason, we will be introducing legislation that would require an individual requesting a child custody modification to demonstrate a material change in circumstances since the enactment of the original custody order. Courts would still be able to modify an existing order without a change in circumstances if the court determines that the best interest of the child requires a change. This legislation will assist in ensuring that the best interests of a child are prioritized in determining a child custody modification.
+
+Please join us in co-sponsoring this important legislation to ensure children are protected throughout the child custody modification process."""
+title = "Protecting Children When Custody Orders are Modified"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51304"
+
+[[sponsors]]
+district = "157"
+member_id = "shusterman"
+palegis_bio_id = "1851"
+palegis_name = "Melissa Shusterman"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "61"
+member_id = "hanbidge"
+palegis_bio_id = "1834"
+palegis_name = "Liz Hanbidge"
+party = "D"
+role = "prime"
+seq = 1
