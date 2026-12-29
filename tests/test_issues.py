@@ -71,6 +71,9 @@ class Rules(unittest.TestCase):
             ("An Act providing for equitable housing recovery.", ["affordable_housing"]),
             ("An Act amending the Manufactured Home Community Rights Act, further providing for damages.", ["landlord_tenant"]),
             ("An Act providing for metropolitan and rural planning organizations.", ["transit", "roads_highways"]),
+            ("Permit Information Following a Sheriff\u2019s Sale", ["vacant_blight"]),
+            ("Much municipal waste is construction or demolition waste, from construction and demolition sites.", []),
+            ("A fund for the demolition of blighted property.", ["vacant_blight"]),
             ("A Resolution recognizing Transit Workers Awareness Day.", []),
         ):
             self.assertEqual(B.tag(text)[0], want, text)
