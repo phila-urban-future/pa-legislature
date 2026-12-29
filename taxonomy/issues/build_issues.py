@@ -36,6 +36,7 @@ STRIP = rx(R.STRIP)
 
 def tag(text):
     """(issues, flags) for one record."""
+    text = text.replace("\u2019", "'")  # memos use a curly apostrophe; the patterns are written with a straight one
     if CEREMONIAL.search(text):
         return [], []
     text = STRIP.sub(" ", text)

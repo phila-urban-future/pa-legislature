@@ -101,8 +101,10 @@ ISSUES = {
     },
 }
 
-# Chapter and act names that say where a change goes, not what it is about. Removed before the patterns run.
-STRIP = [r"rules of the road(?: in general)?", r"State Highway Law", r"Interstate Compacts?"]
+# Removed before the patterns run: chapter and act names that say where a change goes, not what it is about, and
+# demolition as a kind of trash rather than as a thing done to blighted buildings.
+STRIP = [r"rules of the road(?: in general)?", r"State Highway Law", r"Interstate Compacts?",
+         r"(?:construction (?:and|or|and/or) )?demolition (?:waste|debris|materials?|sites?)"]
 
 # Newer subjects a reader looks for. A flag is not an issue: it says what the bill is about, for search, and does not
 # change its issues.
