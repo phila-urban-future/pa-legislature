@@ -1,8 +1,9 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import DistrictMap from "../../../components/DistrictMap.astro";
-import { type Memo, billLabel, cap, fmtDate, getStore, mapForSession, memos, sessionLabel } from "../../../lib/data";
+import { type Memo, areaName, areaOfMemo, billLabel, cap, fmtDate, getStore, mapForSession, memos, sessionLabel } from "../../../lib/data";
 import { cpufMemo, cpufName } from "../../../lib/cpuf";
+import { basisText } from "../../../lib/issues";
 import { COSPONSOR_FILL, PARTY_STROKE, PRIME_FILL, type MapSpec } from "../../../lib/maps";
 
 export function getStaticPaths() {
@@ -27,6 +28,7 @@ for (const s of sponsors) {
 }
 const bill = m.introduced_as ? billsByKey.get(`${m.session_year}/${m.introduced_as}`) : undefined;
 const cpuf = cpufMemo(m.session_year, m.memo_id);
+const area = areaOfMemo(m);
 const paragraphs = m.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
 <Layout title={m.title} description={`Co-sponsorship memo, ${cap(m.chamber)}, ${fmtDate(m.circulated_date)}`}>
@@ -36,6 +38,8 @@ const paragraphs = m.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   {m.introduced_as
     ? <p class="note small">Introduced as {bill ? <a href={`${base}/bills/${m.session_year}/${m.introduced_as}/`}>{billLabel(m.introduced_as)}</a> : billLabel(m.introduced_as)}.</p>
     : <p class="small muted">Not introduced as a bill yet.</p>}
+  {area && <p class="small">Subject: <a href={`${base}/issues/${area.area_id}/`}>{areaName(area.area_id)}</a>{area.area2_id && <> · also <a href={`${base}/issues/${area.area2_id}/`}>{areaName(area.area2_id)}</a></>}
+    <span class="muted"> · computed from {basisText(area.basis) || "no usable signal"}{area.score < 3 && area.area_id !== "other" ? "; a low-confidence guess" : ""}</span></p>}
   {(cpuf.issues.length > 0 || cpuf.flags.length > 0) && <p class="small">{cpuf.issues.length > 0 ? "Issues" : "Also about"}: {cpuf.issues.map((i, n) => <>{n > 0 && " · "}<a href={`${base}/issues/cpuf/${i}/`}>{cpufName(i)}</a></>)}{cpuf.flags.length > 0 && <span class={cpuf.issues.length > 0 ? "muted" : ""}>{cpuf.issues.length > 0 ? " · also: " : ""}{cpuf.flags.map(cpufName).join(", ")}</span>} <span class="muted">(matched from the memo&rsquo;s title and opening; <a href={`${base}/data/#methodology`}>how</a>)</span></p>}
 
   <h2>Sponsors</h2>

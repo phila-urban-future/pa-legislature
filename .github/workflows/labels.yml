@@ -1,10 +1,11 @@
-# Tag new bills and memos with issues, so the issue pages and alert feeds pick them up.
+# Tag new bills and memos with issues, and memos with a subject area, so the issue pages and alert feeds pick them up.
+# (Bills get their subject areas in bills.yml.)
 #
 # Runs after each memos or bills run, and once a day in case one of those never reported. Applies the rules in
-# taxonomy/issues/ to every record, pushes to main only when something changed, and rebuilds the site. It needs nothing
+# taxonomy/ to every record, pushes to main only when something changed, and rebuilds the site. It needs nothing
 # from outside this repository.
 #
-# On a pull request that touches the issues, it does the whole job and pushes nothing.
+# On a pull request that touches the rules, it does the whole job and pushes nothing.
 name: labels
 
 on:
@@ -18,7 +19,10 @@ on:
   pull_request:
     paths:
       - "taxonomy/issues/**"
+      - taxonomy/rules.py
+      - taxonomy/build_memo_areas.py
       - tests/test_issues.py
+      - tests/test_memo_areas.py
       - .github/workflows/labels.yml
 
 permissions:
@@ -49,7 +53,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           python taxonomy/issues/build_issues.py
-          python -m unittest tests.test_issues
+          python taxonomy/build_memo_areas.py
+          python -m unittest tests.test_issues tests.test_memo_areas
           git diff --stat
 
       - name: Label and push
@@ -63,12 +68,13 @@ jobs:
             git fetch --quiet origin main
             git reset --quiet --hard origin/main
             python taxonomy/issues/build_issues.py
-            if git diff --quiet -- taxonomy/issues; then
+            python taxonomy/build_memo_areas.py
+            if git diff --quiet -- taxonomy/issues taxonomy/memo_areas.csv; then
               echo "no label changes"
               exit 0
             fi
-            python -m unittest tests.test_issues
-            git add taxonomy/issues
+            python -m unittest tests.test_issues tests.test_memo_areas
+            git add taxonomy/issues taxonomy/memo_areas.csv
             git commit --quiet -m "taxonomy: label new bills and memos $(date -u +%Y-%m-%dT%H:%MZ)"
             if git push --quiet origin HEAD:main; then
               echo "pushed=true" >> "$GITHUB_OUTPUT"

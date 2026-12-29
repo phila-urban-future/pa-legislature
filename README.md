@@ -48,6 +48,7 @@ names and conventions. The data comes from
 | [`meetings/`](meetings) `<session_year>/<date>-<chamber>-<committee codes>.toml` | House or Senate committee meeting or public hearing, 2025 on: when, where, what for, the bills named, and whether it was called off | 1,292 |
 | [`leadership/`](leadership) `<session_year>/<chamber>/<post_id>.toml` | caucus leadership post or committee chair for a session, with its holder, status and source | 183 |
 | [`charts/`](charts) `bills_by_year.csv` | chart-ready counts of bills by year, session, chamber, kind and outcome, rebuilt daily by [`scripts/publish_charts.py`](scripts/publish_charts.py). [`catalog.json`](charts/catalog.json) describes each table. The [CPUF chart maker](https://phila-urban-future.github.io/brand/chart.html) reads them | 112 rows |
+| [`taxonomy/memo_areas.csv`](taxonomy) | one row per memo: its subject area, from the same list | 1,830 |
 | [`taxonomy/bill_areas.csv`](taxonomy) | one row per bill: its subject area, built by published rules (see [`taxonomy/README.md`](taxonomy/README.md)) | 31,506 |
 
 The records are a [gitsheets](https://github.com/JarvusInnovations/gitsheets)

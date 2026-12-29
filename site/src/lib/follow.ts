@@ -3,7 +3,7 @@
 // Published as /alerts/all.json. Everything here is read from the records; only `topics` is matched by computer.
 import {
   type Action, type Bill, type Chamber, type RollCall,
-  type CommitteeMeeting, MEETING_KIND, billLabel, cap, committeeMeetings, committeeName, fmtDate, getStore, meetingCommittees, memos, rollCallId,
+  type CommitteeMeeting, MEETING_KIND, billLabel, cap, committeeMeetings, committeeName, fmtDate, getStore, meetingCommittees, memos, rollCallId, areaOf, areaOfMemo, subjectIds,
 } from "./data";
 import { type EventKind, WEIGHT, billEvents } from "./alerts";
 import { cpufBill, cpufMemo } from "./cpuf";
@@ -22,6 +22,8 @@ export interface FollowEvent {
   source_url: string;
   /** Issue and flag ids; empty for most bills. */
   topics: string[];
+  /** Broad subjects, the main one first: ids from taxonomy/shared_areas.csv. Empty on a meeting, an honor or an unclassified item. */
+  areas: string[];
   /** The lead sponsor's district. */
   places: string[];
   /** The lead sponsor. */
@@ -69,7 +71,7 @@ function followBill(b: Bill, since: string): FollowEvent[] {
   const label = billLabel(b.bill_id);
   const memo = b.cosponsorship_memo_url?.match(/memoID=(\d+)/)?.[1];
   const shared = {
-    about: b.title, path: `/bills/${b.session_year}/${b.bill_id}/`, source_url: b.url, topics: [...t.issues, ...t.flags],
+    about: b.title, path: `/bills/${b.session_year}/${b.bill_id}/`, source_url: b.url, topics: [...t.issues, ...t.flags], areas: subjectIds(areaOf(b)),
     places: own[0]?.places ?? [], people: b.prime_sponsor ? [b.prime_sponsor] : [],
     cosponsors: (b.sponsors ?? []).filter((s) => s.role === "co").map((s) => s.member_id),
     bill: key, memos: memo ? [memoKey(b.session_year, memo)] : [],
@@ -143,7 +145,7 @@ function followMeeting(m: CommitteeMeeting): FollowEvent[] {
   if (!m.first_seen_utc) return [];
   const what = `${meetingCommittees(m)} ${MEETING_KIND[m.kind]} on ${fmtDate(m.date)}`;
   const key = `pa/meeting/${m.session_year}/${m.meeting_key}`;
-  const shared = { date: m.date, about: m.description ?? "", path: `/meetings/#${m.meeting_key}`, source_url: m.url, topics: [], places: [], people: [], cosponsors: [],
+  const shared = { date: m.date, about: m.description ?? "", path: `/meetings/#${m.meeting_key}`, source_url: m.url, topics: [], areas: [], places: [], people: [], cosponsors: [],
     memos: [], bills: (m.bills ?? []).map((b) => `pa/${m.session_year}/${b}`), committees: m.committees.map((c) => committeeId(c.chamber, c.code)) };
   const out: FollowEvent[] = [{ ...shared, id: key, seen: m.first_seen_utc, kind: "meeting_scheduled", title: `${what}${m.time ? `, ${m.time}` : ""}`, weight: 3 }];
   if (m.changed_utc) {
@@ -206,7 +208,7 @@ export function followEvents(days: number): { newest: string; events: FollowEven
     const lead = m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
     const key = memoKey(m.session_year, m.memo_id);
     out.push({ id: key, date, kind: "memo", title: `New memo: ${m.title}`, about: m.title, path: `/memos/${m.session_year}/${m.memo_id}/`, source_url: m.url,
-      topics: [...t.issues, ...t.flags], places: lead?.district ? [`pa-${m.chamber}-${lead.district}`] : [],
+      topics: [...t.issues, ...t.flags], areas: subjectIds(areaOfMemo(m)), places: lead?.district ? [`pa-${m.chamber}-${lead.district}`] : [],
       people: lead?.member_id ? [lead.member_id] : [],
       cosponsors: m.sponsors.filter((s) => s !== lead && s.member_id).map((s) => s.member_id!), memos: [key], committees: [], weight: WEIGHT.memo });
   }

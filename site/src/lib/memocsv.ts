@@ -4,7 +4,7 @@
 // to spaces so that every memo is exactly one line, and memo_id comes first, bare, for the pages to match on.
 import { getStore, memos } from "./data";
 import { regionGroup } from "./regions";
-import { HOUSING, URBANISM, memoTopics } from "./topics";
+import { HOUSING, URBANISM, memoLabels } from "./topics";
 
 const MIX_LABEL: Record<string, string> = { D: "Democrats only", both: "Both parties", R: "Republicans only" };
 
@@ -22,7 +22,7 @@ export const MEMO_CSV_FIELDS = [
 
 export async function memoCsv(session: string, siteRoot: string): Promise<string> {
   const { members } = getStore();
-  const topics = await memoTopics();
+  const topics = await memoLabels();
   const name = (s: { member_id?: string; palegis_name?: string }) => (s.member_id && members.get(s.member_id)?.full_name) || s.palegis_name || s.member_id || "";
   const lines = memos().filter((m) => m.session_year === session).map((m) => {
     const lead = m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
