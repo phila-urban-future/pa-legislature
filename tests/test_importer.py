@@ -408,14 +408,25 @@ class ImporterOrder(unittest.TestCase):
 class Outcome(unittest.TestCase):
     """What becomes of a bill, from its action verbs."""
 
-    def outcome(self, *verbs, session="2021", typ="B"):
-        return I.outcome(session, [{"action": v} for v in verbs], typ)
+    def outcome(self, *verbs, session="2021", typ="B", today="2026-06-01"):
+        return I.outcome(session, [{"action": v} for v in verbs], typ, today)
 
     def test_amendments_do_not_die_when_both_chambers_pass_them(self):
         filed = ("Signed in", "Filed in the Office of the Secretary of the Commonwealth", "Pamphlet Laws Resolution No. 2")
         self.assertEqual(self.outcome(*filed), "passed-both-chambers")
         self.assertEqual(self.outcome(*filed, session="2025"), "passed-both-chambers")
         self.assertEqual(self.outcome(*filed, "Approved by the Electorate", "Vote by Electorate"), "approved-by-voters")
+
+    def test_bills_end_with_their_session(self):
+        self.assertEqual(self.outcome("Referred to", session="2025", today="2026-11-30"), "pending")
+        self.assertEqual(self.outcome("Referred to", session="2025", today="2026-12-01"), "died")
+        self.assertEqual(self.outcome("Referred to", typ="R", session="2025", today="2026-12-01"), "died")
+        self.assertEqual(self.outcome("Referred to", session="2027", today="2026-12-29"), "pending")
+
+    def test_the_governor_has_thirty_days_after_the_session(self):
+        sent = ("Signed in", "Presented to the Governor")
+        self.assertEqual(self.outcome(*sent, session="2025", today="2026-12-30"), "pending")
+        self.assertEqual(self.outcome(*sent, session="2025", today="2026-12-31"), "died")
 
     def test_other_outcomes_are_unchanged(self):
         self.assertEqual(self.outcome("Referred to"), "died")

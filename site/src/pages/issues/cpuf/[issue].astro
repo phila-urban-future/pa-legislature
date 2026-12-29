@@ -79,7 +79,7 @@ const feed = `${base}/alerts/${issue.id}.xml`;
       ))}
     </tbody>
   </table>
-  <p class="small muted">Bills only; resolutions are left out. The darker part of each bar passed at least one chamber. The current session is still under way.</p>
+  <p class="small muted">Bills only; resolutions are left out. The darker part of each bar passed at least one chamber.{now.some((x) => x.b.outcome === "pending") && " The current session is still under way."}</p>
 
   {furthest.length > 0 && <>
     <h2>Furthest along this session</h2>

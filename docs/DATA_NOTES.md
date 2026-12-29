@@ -75,9 +75,11 @@ Caveats that travel with the data. Read these before drawing conclusions.
   - `approved-by-voters` means the same, and palegis lists the approval by the
     electorate. It doesn't always, so some `passed-both-chambers` amendments
     may also have won at the ballot.
-  - `died` means a 2023–24 bill that didn't pass.
-  - `pending` means anything else in 2025–26. Every 2025–26 bill that
-    hasn't passed by 2026-11-30 dies with the session.
+  - `died` means the session ended, on November 30 of its second year, before
+    the bill passed. The site shows these as "Didn't pass", "Didn't become law"
+    or similar. The code stays `died` so files that use it keep working.
+  - `pending` means anything else while its session is open. A bill already
+    presented to the Governor stays `pending` for 30 more days.
 - Actions by the Governor ("Approved by the Governor", "Act No.") have
   `chamber = "governor"`. palegis marks them `E`.
 

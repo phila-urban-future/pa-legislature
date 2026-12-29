@@ -45,7 +45,7 @@ import tomllib
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 CHAMBER = {"H": "house", "S": "senate"}
@@ -373,7 +373,8 @@ class Members:
 
 # --------------------------------------------------------------------------- bills
 
-def outcome(session, actions, type_code):
+def outcome(session, actions, type_code, today=None):
+    """What became of a bill. `today` is an ISO date, for tests."""
     verbs = [a["action"] for a in actions]
     if any(v.startswith("Approved by the Governor") or v.startswith("Act No") for v in verbs):
         return "passed"
@@ -387,7 +388,10 @@ def outcome(session, actions, type_code):
         return "approved-by-voters"
     if type_code == "B" and any(v.startswith("Pamphlet Laws Resolution") for v in verbs):
         return "passed-both-chambers"
-    return "died" if session < "2025" else "pending"
+    # A session ends on November 30 of its second year. The governor then has 30 days to act on what was presented.
+    today, second = today or date.today().isoformat(), int(session) + 1
+    presented = type_code == "B" and any(v.startswith("Presented to the Governor") for v in verbs)
+    return "died" if today > (f"{second}-12-30" if presented else f"{second}-11-30") else "pending"
 
 
 def bill_record(b, members):
