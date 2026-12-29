@@ -50,7 +50,7 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
   <p class="small muted"><a href={`${base}/blog/`}>Blog</a> · {weekday(post.date)}, {post.date.slice(0, 4)}</p>
   <h1>{title}</h1>
   {post.note && <p class="lede">{post.note}</p>}
-  <p>{S.nHouse.toLocaleString()} House and {S.nSenate.toLocaleString()} Senate co-sponsorship memos circulated on {weekday(post.date)}, from {S.nCirculating} members. {S.nBoth > 0 ? <>{S.nBoth} had both Democrats and Republicans on the same memo. </> : <>None had both parties on the same memo. </>}{back > 0 && <>At least {back} {back === 1 ? "brings" : "bring"} back an earlier bill. </>}{housingN > 0 && <>{housingN} touch housing. </>}A memo is the earliest public sign of a bill.</p>
+  <p>{S.nHouse.toLocaleString()} House and {S.nSenate.toLocaleString()} Senate co-sponsorship memos circulated on {weekday(post.date)}, from {S.nCirculating} members. {S.nBoth > 0 ? <>{S.nBoth} had both Democrats and Republicans on the same memo. </> : <>None had both parties on the same memo. </>}{back > 0 && <>{`At least ${back} ${back === 1 ? "brings" : "bring"} back an earlier bill. `}</>}{housingN > 0 && <>{housingN} touch housing. </>}A memo is the earliest public sign of a bill.</p>
 
   <div class="mstats__nums">
     <div class="stat"><div class="stat__n">{day.length.toLocaleString()}</div><div class="stat__l">new memos today: {S.nHouse.toLocaleString()} House, {S.nSenate.toLocaleString()} Senate</div></div>
