@@ -25,7 +25,7 @@ export interface RollCall {
 export interface Bill {
   bill_id: string; session_year: string; special_session?: number; palegis_id: string;
   chamber: Chamber; type: string; title: string; status?: string;
-  outcome: "passed" | "vetoed" | "died" | "pending"; act_number?: number; url: string;
+  outcome: "passed" | "vetoed" | "passed-both-chambers" | "approved-by-voters" | "died" | "pending"; act_number?: number; url: string;
   cosponsorship_memo_url?: string; cosponsorship_memo_title?: string;
   prime_sponsor?: string; sponsors?: Sponsor[];
   /** Eastern date the scheduled refresh first saw the bill; absent on bills loaded before it. */

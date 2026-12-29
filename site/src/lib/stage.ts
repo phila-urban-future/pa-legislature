@@ -74,12 +74,9 @@ export function stageOf(b: Bill): Stage {
   }
   if (b.outcome === "vetoed") return { label: "Vetoed", step: 4, tone: "dead", ...facts };
 
-  // An amendment filed as a pamphlet law resolution finished its work for the session, so it didn't die. The voters' answer is
-  // there only when palegis lists it. Step 4, not 5: it isn't an act, and "became law" counts leave it out.
-  if (isAmendment(b) && actions.some((a) => /^Pamphlet Laws Resolution/i.test(a.full_action))) {
-    const approved = actions.some((a) => /^Approved by the Electorate/i.test(a.full_action));
-    return { label: approved ? "Approved by voters" : "Passed both chambers", step: 4, tone: approved ? "law" : "active", approved, ...facts };
-  }
+  // Constitutional amendments. Step 4, not 5: an amendment isn't an act, and "became law" counts leave it out.
+  if (b.outcome === "approved-by-voters") return { label: "Approved by voters", step: 4, tone: "law", approved: true, ...facts };
+  if (b.outcome === "passed-both-chambers") return { label: "Passed both chambers", step: 4, tone: "active", ...facts };
 
   let label: string;
   let step: number;
@@ -98,7 +95,9 @@ export function stageOf(b: Bill): Stage {
   else if (reported) { label = `On the ${W} floor`; step = 2; tone = "warm"; }
   else { label = actions.length ? `Introduced in ${cap(b.chamber)}` : "Introduced"; step = 0; tone = "stalled"; }
 
-  if (b.outcome === "died") return { label: `Died · ${label.charAt(0).toLowerCase()}${label.slice(1)}`, step, tone: "dead", committee, ...facts };
+  // The session ended first. "Didn't pass · passed House" would contradict itself, so a bill that got through a chamber says something else.
+  const ended = !passed.length ? "Didn't pass" : resolution ? "Not adopted" : isAmendment(b) ? "Didn't reach voters" : "Didn't become law";
+  if (b.outcome === "died") return { label: `${ended} · ${label.charAt(0).toLowerCase()}${label.slice(1)}`, step, tone: "dead", committee, ...facts };
   return { label, step, tone, committee, ...facts };
 }
 

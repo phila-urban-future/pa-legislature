@@ -381,6 +381,12 @@ def outcome(session, actions, type_code):
         return "passed"
     if any("Vetoed" in v for v in verbs):
         return "vetoed"
+    # A proposed constitutional amendment never goes to the governor. It is filed as a pamphlet law resolution once
+    # both chambers pass it, and palegis sometimes lists the voters' approval after that.
+    if type_code == "B" and any(v.startswith("Approved by the Electorate") for v in verbs):
+        return "approved-by-voters"
+    if type_code == "B" and any(v.startswith("Pamphlet Laws Resolution") for v in verbs):
+        return "passed-both-chambers"
     return "died" if session < "2025" else "pending"
 
 

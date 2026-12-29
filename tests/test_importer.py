@@ -405,6 +405,26 @@ class ImporterOrder(unittest.TestCase):
                         "member ids come from the first name seen: full names first")
 
 
+class Outcome(unittest.TestCase):
+    """What becomes of a bill, from its action verbs."""
+
+    def outcome(self, *verbs, session="2021", typ="B"):
+        return I.outcome(session, [{"action": v} for v in verbs], typ)
+
+    def test_amendments_do_not_die_when_both_chambers_pass_them(self):
+        filed = ("Signed in", "Filed in the Office of the Secretary of the Commonwealth", "Pamphlet Laws Resolution No. 2")
+        self.assertEqual(self.outcome(*filed), "passed-both-chambers")
+        self.assertEqual(self.outcome(*filed, session="2025"), "passed-both-chambers")
+        self.assertEqual(self.outcome(*filed, "Approved by the Electorate", "Vote by Electorate"), "approved-by-voters")
+
+    def test_other_outcomes_are_unchanged(self):
+        self.assertEqual(self.outcome("Referred to"), "died")
+        self.assertEqual(self.outcome("Referred to", session="2025"), "pending")
+        self.assertEqual(self.outcome("Approved by the Governor", "Act No. 5"), "passed")
+        self.assertEqual(self.outcome("Vetoed by the Governor"), "vetoed")
+        self.assertEqual(self.outcome("Adopted", typ="R"), "passed")
+
+
 if __name__ == "__main__":
     unittest.main()
 

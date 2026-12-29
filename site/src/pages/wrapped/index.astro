@@ -26,7 +26,7 @@ const oneIn = Math.round(B.length / laws.length);
 const co = (b: (typeof B)[number]) => (b.sponsors ?? []).filter((s) => s.role === "co").length;
 const popular = [...B].sort((a, b) => co(b) - co(a)).slice(0, 5);
 const almost = B.filter(passedBoth);
-const status = (b: (typeof B)[number]) => ["never left committee", "never got a passing floor vote", `passed the ${b.chamber === "house" ? "House" : "Senate"}, then died`, "became law"][far(b)];
+const status = (b: (typeof B)[number]) => ["never left committee", "never got a passing floor vote", `passed the ${b.chamber === "house" ? "House" : "Senate"} but didn't become law`, "became law"][far(b)];
 const kicker = `PA Legislature Wrapped · ${WRAPPED_LABEL}`, url = "data.cpuf.org/pa-legislature/wrapped";
 const mk = (file: string, c: Omit<Card, "kicker" | "url" | "file">): Card => ({ kicker, url, file: `pa-wrapped-2025-${file}`, ...c });
 const cards: Card[] = [
@@ -92,7 +92,7 @@ const data = { groups: subjects.map(([s]) => s), counts: [B.length, reported, pa
   <Signup source="PA Wrapped" />
   <details class="small how">
     <summary>How this is counted</summary>
-    <p>Everything comes from the General Assembly&rsquo;s own records at palegis.us, as of the end of the session on November 30, 2026. Unpassed bills died then.</p>
+    <p>Everything comes from the General Assembly&rsquo;s own records at palegis.us, as of the end of the session on November 30, 2026. Bills that hadn&rsquo;t passed by then would have to be introduced again.</p>
     <p><b>Sponsors.</b> Each bill counts once, for its prime sponsor. That measures whose name was on the bill, not who did the work: leaders often move their priorities through other members&rsquo; bills, and a bill that dies can still become law as part of another one.</p>
     <p><b>Passing.</b> A bill passed its chamber if its last final-passage vote there succeeded. It left committee if any committee in its own chamber sent it to the floor; being handed to a different committee doesn&rsquo;t count.</p>
     <p><b>Party splits.</b> &ldquo;Voted with their party&rdquo; uses final-passage votes with at least 10% of votes on the losing side, where most Democrats and most Republicans voted opposite ways. Identical votes on the same day count once.</p>
