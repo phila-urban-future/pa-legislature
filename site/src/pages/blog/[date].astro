@@ -5,7 +5,7 @@ import Signup from "../../components/Signup.astro";
 import { posts, weekday } from "../../lib/blog";
 import { fmtDate, memos as allMemos, sessionLabel } from "../../lib/data";
 import { COLORS, MIX_LEGEND, memoStats } from "../../lib/memostats";
-import { memoTopics } from "../../lib/topics";
+import { memoLabels } from "../../lib/topics";
 import { cap } from "../../lib/data";
 import { cardsFor } from "../../lib/blogcards";
 
@@ -26,7 +26,7 @@ const S = await memoStats(day, base);
 const through = allMemos().filter((m) => m.session_year === day[0].session_year && m.circulated_date <= post.date);
 const T = await memoStats(through, base);
 const peak = Math.max(1, ...T.perDay.map((x) => x.house + x.senate));
-const topics = await memoTopics();
+const topics = await memoLabels();
 const lead = (m: (typeof day)[number]) => m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
 
 // notable memos, grouped by issue; the biggest groups first
@@ -40,6 +40,8 @@ const grouped = [...groups.values()].sort((a, b) => b.ms.length - a.ms.length).s
 const topArea = S.areaRows[0]?.label;
 const title = `${day.length.toLocaleString()} new memos${topArea ? `, led by ${topArea.toLowerCase()}` : ""}`;
 const housingN = day.filter((m) => topics.get(m.memo_id)?.housing).length;
+// memos that say they bring back a bill, in the title ("Former HB 626") or in the text ("I will be reintroducing")
+const back = day.filter((m) => /\((?:prior|former)\s+(?:hb|sb)\s*\d+/i.test(m.title) || /\b(?:re-?introduc(?:e|ing)|previously introduced)\b/i.test(m.text ?? "")).length;
 const topPeople = S.topCirc.slice(0, 5);
 const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/${c.slug}.png`, href: `${base}/blog/${post.date}/${c.slug}/`, label: c.label }));
 ---
@@ -48,7 +50,7 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
   <p class="small muted"><a href={`${base}/blog/`}>Blog</a> · {weekday(post.date)}, {post.date.slice(0, 4)}</p>
   <h1>{title}</h1>
   {post.note && <p class="lede">{post.note}</p>}
-  <p>{S.nHouse.toLocaleString()} House and {S.nSenate.toLocaleString()} Senate co-sponsorship memos circulated on {weekday(post.date)}, from {S.nCirculating} members. {S.nBoth > 0 ? <>{S.nBoth} had both Democrats and Republicans on the same memo. </> : <>None had both parties on the same memo. </>}{S.revived > 0 && <>{S.revived} revive a bill from last session. </>}{housingN > 0 && <>{housingN} touch housing. </>}A memo is the earliest public sign of a bill.</p>
+  <p>{S.nHouse.toLocaleString()} House and {S.nSenate.toLocaleString()} Senate co-sponsorship memos circulated on {weekday(post.date)}, from {S.nCirculating} members. {S.nBoth > 0 ? <>{S.nBoth} had both Democrats and Republicans on the same memo. </> : <>None had both parties on the same memo. </>}{back > 0 && <>{`At least ${back} ${back === 1 ? "brings" : "bring"} back an earlier bill. `}</>}{housingN > 0 && <>{housingN} touch housing. </>}A memo is the earliest public sign of a bill.</p>
 
   <div class="mstats__nums">
     <div class="stat"><div class="stat__n">{day.length.toLocaleString()}</div><div class="stat__l">new memos today: {S.nHouse.toLocaleString()} House, {S.nSenate.toLocaleString()} Senate</div></div>
