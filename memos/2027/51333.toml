@@ -1,0 +1,38 @@
+chamber = "house"
+circulated_date = "2026-12-30"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-30T17:16:00Z"
+last_updated_utc = "2026-12-30T17:17:00Z"
+memo_id = "51333"
+prime_sponsor = "briggs"
+session_year = "2027"
+text = """
+Did you know that radon gas inhalation is the second-leading cause of lung cancer death in the United States?
+
+Radon is a radioactive, colorless, odorless gas that comes from decaying radium in the soil that enters buildings through cracks in the foundations. Pennsylvania’s geology puts residents at a higher risk of radon exposure. In fact, all 67 counties have shown radon tests above the EPA action level of 4.0 pCi/L.
+
+The accumulation can occur in any building but can be particularly concerning in confined spaces of large, public buildings such as schools. Most schools in Pennsylvania do not perform testing despite estimates that 40% of school buildings have unhealthy levels of radon.
+
+To protect the health and safety of our children, educators, and staff we will be introducing a bill to require radon testing in our schools.
+
+Please join us in co-sponsoring this important legislation."""
+title = "Radon Testing in Schools"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51333"
+
+[[sponsors]]
+district = "149"
+member_id = "briggs"
+palegis_bio_id = "1159"
+palegis_name = "Tim Briggs"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "46"
+member_id = "ortitay"
+palegis_bio_id = "1701"
+palegis_name = "Jason Ortitay"
+party = "R"
+role = "prime"
+seq = 1
