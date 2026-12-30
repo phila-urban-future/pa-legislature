@@ -1,0 +1,61 @@
+chamber = "house"
+circulated_date = "2026-12-29"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-29T20:46:00Z"
+last_updated_utc = "2026-12-29T20:57:00Z"
+memo_id = "51318"
+prime_sponsor = "nelson_eric"
+session_year = "2027"
+text = """
+Please join us as co-sponsors of legislation to improve the oversight of home and community-based services and to prevent the misuse of Medical Assistance funds.
+
+These programs provide invaluable services to seniors and individuals with disabilities by allowing them to remain safely in their homes — where they want to be. Recent news coverage has raised serious allegations regarding the delivery of home and community-based services in Pennsylvania.
+
+As policymakers, we must continually identify gaps in the system which enable bad actors to exploit the intent for personal gain. Strengthening accountability, improving communication and creative guardrails will help preserve the integrity and sustainability of the Medical Assistance program, ensuring that services are provided to those who truly need them, while protecting taxpayer dollars from misuse."""
+title = "Strengthening Pennsylvania’s Medical Assistance Home Care Program"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51318"
+
+[[sponsors]]
+district = "57"
+member_id = "nelson_eric"
+palegis_bio_id = "1738"
+palegis_name = "Eric Nelson"
+party = "R"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "169"
+member_id = "klunk"
+palegis_bio_id = "1694"
+palegis_name = "Kate Klunk"
+party = "R"
+role = "prime"
+seq = 1
+
+[[sponsors]]
+district = "87"
+member_id = "kutz"
+palegis_bio_id = "1955"
+palegis_name = "Thomas Kutz"
+party = "R"
+role = "prime"
+seq = 2
+
+[[sponsors]]
+district = "199"
+member_id = "gleim"
+palegis_bio_id = "1864"
+palegis_name = "Barbara Gleim"
+party = "R"
+role = "prime"
+seq = 3
+
+[[sponsors]]
+district = "55"
+member_id = "cooper"
+palegis_bio_id = "1951"
+palegis_name = "Jill Cooper"
+party = "R"
+role = "prime"
+seq = 4

@@ -1,0 +1,38 @@
+chamber = "senate"
+circulated_date = "2026-12-29"
+circulated_to = "All Senate Members"
+circulated_utc = "2026-12-29T20:31:00Z"
+last_updated_utc = "2026-12-29T20:33:00Z"
+memo_id = "51317"
+prime_sponsor = "boscola"
+session_year = "2027"
+text = """
+In the near future, we will reintroduce legislation to increase annual funding for Pennsylvania’s Special Court Judges through the Administrative Office of Pennsylvania Courts (AOPC).
+
+Established in 1998, the statutory annual registration fee of $200 per judge has remained unchanged for nearly three decades. During that time, inflation and the rising costs associated with professional development and judicial responsibilities have significantly diminished the adequacy of this funding. Our legislation would address this longstanding issue by increasing the annual fee from $200 to $400 per judge.
+
+This modest increase would help support essential expenditures, including travel, professional conferences, continuing education, ethics training, technology workshops, and judicial safety training. Providing adequate resources for these activities is particularly important as our courts face evolving responsibilities and challenges in recruiting and retaining judges.
+
+Magisterial District Judges and Municipal Court Judges play an integral role in the administration of justice throughout Pennsylvania, often serving as the public’s first point of contact with our judicial system. Ensuring these judges have access to the resources necessary to perform their duties safely, efficiently, and effectively is a worthwhile investment in the Commonwealth’s judicial system.
+
+Please join us in co-sponsoring this legislation."""
+title = "Annual Funding for Special Court Judges"
+url = "https://www.palegis.us/senate/co-sponsorship/memo?memoID=51317"
+
+[[sponsors]]
+district = "18"
+member_id = "boscola"
+palegis_bio_id = "179"
+palegis_name = "Lisa Boscola"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "49"
+member_id = "laughlin"
+palegis_bio_id = "1766"
+palegis_name = "Daniel Laughlin"
+party = "R"
+role = "prime"
+seq = 1
