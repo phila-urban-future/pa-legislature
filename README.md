@@ -40,6 +40,7 @@ names and conventions. The data comes from
 | Folder | One file per | Count |
 |---|---|---:|
 | [`bills/`](bills) `<session_year>/<bill_id>.toml` | bill or resolution, with its sponsors, printer's numbers, actions, amendments and roll calls | 31,506 |
+| [`bill_texts/`](bill_texts) `<session_year>/<bill_id>-pn<pn>.toml` | full text of one print (printer's number) of a House or Senate bill, 2025-26 only | 5,063 |
 | [`members/`](members) `<member_id>.toml` | legislator, with their seats | 530 |
 | [`districts/`](districts) `<map>/<district_id>.toml` | House or Senate district under the 2022 map, with population, counties, municipalities and Census facts | 253 |
 | [`district_shapes/`](district_shapes) `<map>/<chamber>.geojson` | district boundaries, one file per chamber | 2 |
@@ -109,6 +110,10 @@ up to date from the same export, run by
 [`.github/workflows/bills.yml`](.github/workflows/bills.yml). It keeps each
 bill's roll calls and `first_seen`, and stops if a bill would lose actions.
 
+[`harvester/bill_texts.py`](harvester/bill_texts.py) downloads each print's PDF
+from palegis, one at a time, and reads its text into the `bill_texts` records.
+It is run by hand; no workflow runs it.
+
 Three more scripts feed the newer sheets:
 
 - [`harvester/memos.py`](harvester/memos.py) fetches each chamber's
@@ -136,7 +141,7 @@ every record validates and is in canonical form.
 ## License
 
 - **Data** (`bills/`, `members/`, `districts/`, `district_shapes/`,
-  `committees/`, `memos/`, `leadership/`, `taxonomy/` except `taxonomy/cap/`) is
+  `committees/`, `memos/`, `leadership/`, `bill_texts/`, `taxonomy/` except `taxonomy/cap/`) is
   licensed under [Creative Commons Attribution 4.0](LICENSE-DATA) (CC BY
   4.0). Credit *"Center for Philadelphia's Urban Future, Pennsylvania
   General Assembly legislative record"* and link to this repository.

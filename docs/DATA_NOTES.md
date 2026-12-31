@@ -83,6 +83,22 @@ Caveats that travel with the data. Read these before drawing conclusions.
 - Actions by the Governor ("Approved by the Governor", "Act No.") have
   `chamber = "governor"`. palegis marks them `E`.
 
+## Bill text
+
+- **Coverage.** House and Senate bills of 2025-26, one record per print: 5,063 of the 5,069 printer's numbers
+  in the bills' action histories (4,202 introduced prints and 861 amended). Resolutions and other sessions are
+  not loaded.
+- **Missing.** palegis returned no PDF for six prints: HB 200 PN 0561 and PN 2916, HB 2124 PN 2744,
+  HB 2359 PN 3629, HB 2649 PN 3752 and HB 2880 PN 4096.
+- **Source.** Each record's `url` is the PDF it was read from. The text runs from the enacting clause on, with
+  line numbers and page footers removed.
+- **Marks.** `{+added+}` and `[-deleted-]` are read from lines drawn on the page, so they are a best-effort
+  reading, not the Legislative Reference Bureau's own markup. They have not been checked print by print.
+  - Introduced prints show deletions in plain `[square brackets]`, left as printed and not counted in
+    `n_deletions`. A whole new section is often not underlined.
+  - Amended prints also set new text in capitals and flag changed lines with `<--`. Both are left as printed.
+- **Not the official text.** Quote from the PDF, not from these records.
+
 ## Roll calls
 
 - **Where they come from.** Floor roll calls are numbered from 1 in each
