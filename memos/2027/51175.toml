@@ -2,6 +2,7 @@ chamber = "house"
 circulated_date = "2026-12-21"
 circulated_to = "All House Members"
 circulated_utc = "2026-12-21T20:11:00Z"
+last_updated_utc = "2026-12-30T22:03:00Z"
 memo_id = "51175"
 prime_sponsor = "cuevas"
 session_year = "2027"
@@ -59,3 +60,12 @@ palegis_name = "Elizabeth Moro"
 party = "D"
 role = "prime"
 seq = 3
+
+[[sponsors]]
+district = "13"
+member_id = "alvarino"
+palegis_bio_id = "2087"
+palegis_name = "Madelyn Alvarino"
+party = "D"
+role = "prime"
+seq = 4

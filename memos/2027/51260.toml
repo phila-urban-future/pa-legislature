@@ -2,6 +2,7 @@ chamber = "house"
 circulated_date = "2026-12-26"
 circulated_to = "All House Members"
 circulated_utc = "2026-12-26T18:38:00Z"
+last_updated_utc = "2026-12-30T22:02:00Z"
 memo_id = "51260"
 prime_sponsor = "cuevas"
 session_year = "2027"
@@ -83,3 +84,12 @@ palegis_name = "Andre Carroll"
 party = "D"
 role = "prime"
 seq = 5
+
+[[sponsors]]
+district = "13"
+member_id = "alvarino"
+palegis_bio_id = "2087"
+palegis_name = "Madelyn Alvarino"
+party = "D"
+role = "prime"
+seq = 6
