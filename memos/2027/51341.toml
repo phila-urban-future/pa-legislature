@@ -1,0 +1,41 @@
+chamber = "house"
+circulated_date = "2026-12-31"
+circulated_to = "All House Members"
+circulated_utc = "2026-12-31T21:21:00Z"
+memo_id = "51341"
+prime_sponsor = "shusterman"
+session_year = "2027"
+text = """
+AI is a product and when it causes harm that was not intended by humans, a company or person must be accountable for it. Ensuring product liability for the harms caused by AI models and systems is basic common sense.
+
+AI products are increasingly being integrated into our every day lives as well as business functions. AI systems and agents are moving beyond code and taking action, with increasing autonomy. In court, AI companies are arguing that their systems are services, not products, and that they should be excluded from existing product liability laws. Some are making free-speech claims – for AI. The citizens, municipalities, businesses and schools of our Commonwealth deserve an avenue for accountability when AI products cause harm.
+
+Our legislation will strengthen Pennsylvania’s existing product liability and consumer protection laws by:
+
+Clarifying that AI is a product
+
+Codifying that AI is not a person
+
+Ensuring that a company / person is accountable for the actions of AI systems and agents
+
+Please join us in co-sponsoring this legislation to protect Pennsylvanians from potential dangers of fronter AI models."""
+title = "AI Product Liability Act"
+url = "https://www.palegis.us/house/co-sponsorship/memo?memoID=51341"
+
+[[sponsors]]
+district = "157"
+member_id = "shusterman"
+palegis_bio_id = "1851"
+palegis_name = "Melissa Shusterman"
+party = "D"
+role = "prime"
+seq = 0
+
+[[sponsors]]
+district = "181"
+member_id = "kenyatta"
+palegis_bio_id = "1860"
+palegis_name = "Malcolm Kenyatta"
+party = "D"
+role = "prime"
+seq = 1
