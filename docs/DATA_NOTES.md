@@ -118,7 +118,7 @@ Caveats that travel with the data. Read these before drawing conclusions.
   a tally higher than the votes stored means a vote is missing here.
 - **A vote missing from a roll call** is explained in its `note`. "No vote recorded for" means palegis left it blank.
   "Vote left out, voter not matched to a member record" means the harvester couldn't tell who it was: a gap here, to
-  be fixed in `members/`. Until 2026-12-23 both had the first wording.
+  be fixed in `members/`. `scripts/reconcile.py` lists these, and a new one opens the `reconcile` issue. Until 2026-12-23 both had the first wording.
 - **Votes restored on 2026-12-23.** The harvester had dropped these votes and noted that none was recorded:
   - Kristin Phillips-Hill, House 93, 2015-16 and 2017-18 (`phillips_hill_h93`): all her House votes. palegis's House
     pages call her Kristin Hill, under a different bio ID (1690) from her Senate one (1801).
