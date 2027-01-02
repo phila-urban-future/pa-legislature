@@ -5,7 +5,9 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "harvester"))
 import reconcile  # noqa: E402
+import rollcalls  # noqa: E402
 
 
 def action(tally, date="2026-02-03", chamber="house", text="Third consideration and final passage"):
@@ -59,6 +61,30 @@ class Tally(unittest.TestCase):
         with tempfile.TemporaryDirectory() as empty:
             p = subprocess.run([sys.executable, reconcile.__file__, "--bills", empty], capture_output=True)
         self.assertEqual(p.returncode, 2)
+
+
+class DroppedVoters(unittest.TestCase):
+    def test_reads_the_note_the_harvester_writes(self):
+        note = rollcalls.note_of(["Al Roe"], ["J. P. Miranda, Jr. (palegis bio 9)", "Kristin Hill (palegis bio 1690)"])
+        self.assertEqual(reconcile.dropped_voters(note), [("J. P. Miranda, Jr.", "9"), ("Kristin Hill", "1690")])
+
+    def test_a_vote_palegis_left_blank_is_not_a_dropped_one(self):
+        self.assertEqual(reconcile.dropped_voters(rollcalls.note_of(["Al Roe"], [])), [])
+        self.assertEqual(reconcile.dropped_voters(""), [])
+
+    def test_one_row_per_voter_however_many_roll_calls(self):
+        note = rollcalls.note_of([], ["Jordan Harris (palegis bio 1633)"])
+        with tempfile.TemporaryDirectory() as d:
+            os.mkdir(os.path.join(d, "2023"))
+            for bill in ("hb1", "hb2"):
+                with open(os.path.join(d, "2023", bill + ".toml"), "w") as fh:
+                    fh.write('[[roll_calls]]\nchamber = "house"\ndate = "2023-05-01"\ntally = "1-0"\n'
+                             f'kind = "floor"\nnote = "{note}"\n')
+            results, _, counts = reconcile.check_bills(d)
+        rows, found = results["voter"]
+        self.assertEqual((rows, [k for k, _ in found]), (2, ["2023|house|Jordan Harris"]))
+        self.assertEqual(counts[found[0]], 2)
+        self.assertEqual(len(reconcile.compare(results, set())[1]["new"]), 1)
 
 
 if __name__ == "__main__":
