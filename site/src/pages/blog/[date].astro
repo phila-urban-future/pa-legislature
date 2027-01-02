@@ -1,10 +1,11 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import BarChart from "../../components/BarChart.astro";
+import ChartCard from "../../components/ChartCard.astro";
+import CardBars from "../../components/CardBars.astro";
 import Signup from "../../components/Signup.astro";
 import { posts, weekday } from "../../lib/blog";
 import { fmtDate, memos as allMemos, sessionLabel } from "../../lib/data";
-import { COLORS, MIX_LEGEND, memoStats } from "../../lib/memostats";
+import { memoStats } from "../../lib/memostats";
 import { memoLabels } from "../../lib/topics";
 import { cap } from "../../lib/data";
 import { cardsFor } from "../../lib/blogcards";
@@ -43,6 +44,13 @@ const housingN = day.filter((m) => topics.get(m.memo_id)?.housing).length;
 // memos that say they bring back a bill, in the title ("Former HB 626") or in the text ("I will be reintroducing")
 const back = day.filter((m) => /\((?:prior|former)\s+(?:hb|sb)\s*\d+/i.test(m.title) || /\b(?:re-?introduc(?:e|ing)|previously introduced)\b/i.test(m.text ?? "")).length;
 const topPeople = S.topCirc.slice(0, 5);
+// Share-card colours, as in the CPUF chart maker.
+const CARD_COLORS = { house: "#6A1A49", senate: "#528F6C" };
+const chamberParts = (c: { house: number; senate: number }) => [{ name: "House", n: c.house, color: CARD_COLORS.house }, { name: "Senate", n: c.senate, color: CARD_COLORS.senate }];
+const plural = (n: number, one: string) => `${n.toLocaleString()} ${n === 1 ? one : `${one}s`}`;
+// A headline names the top row only when it is alone at the top.
+const tiedTop = (ns: number[]) => ns.length > 1 && ns[0] === ns[1];
+const dayName = new Date(`${post.date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
 const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/${c.slug}.png`, href: `${base}/blog/${post.date}/${c.slug}/`, label: c.label }));
 ---
 <Layout title={`${weekday(post.date)}: ${title}`} description={`${day.length} co-sponsorship memos circulated in the Pennsylvania General Assembly on ${weekday(post.date)}: by issue, region and who is circulating them.`}>
@@ -71,35 +79,44 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
     </div>
   </>}
 
-  {S.areaRows.length > 0 && <>
-    <h2>By issue</h2>
-    <p class="small muted">Subject areas are assigned by rules and are sometimes wrong. Bars show who is on the memo.</p>
-    <BarChart id="chart-issue" rows={S.areaRows} colors={COLORS} legend={MIX_LEGEND} />
-  </>}
-
-  {S.regionRows.length > 0 && <>
-    <h2>Where they&rsquo;re coming from</h2>
-    <p class="small muted">By the region of the member who circulated the memo.</p>
-    <BarChart id="chart-region" rows={S.regionRows} colors={COLORS} legend={MIX_LEGEND} />
-  </>}
-
-  <h2>Who is circulating the most today</h2>
-  <BarChart id="chart-circ" rows={topPeople.map((c) => ({ label: c.name, segs: [{ key: c.party, n: c.n }] }))} colors={COLORS} />
-
-  <h2>The session so far</h2>
-  <div class="pace" role="img" aria-label="Memos circulated per day">
-    {T.perDay.map((x) => (
-      <div class={`pace__col${x.d === post.date ? " pace__col--today" : ""}`} title={`${fmtDate(x.d)}: ${x.house} House, ${x.senate} Senate`}>
-        <div class="pace__n small">{x.house + x.senate}</div>
-        <div class="pace__stack" style={`height:${((x.house + x.senate) / peak) * 120}px`}>
-          <span style={`height:${(x.senate / (x.house + x.senate || 1)) * 100}%;background:${COLORS.senate}`}></span>
-          <span style={`height:${(x.house / (x.house + x.senate || 1)) * 100}%;background:${COLORS.house}`}></span>
+  <h2>Charts from the day</h2>
+  <p class="small muted">Drawn from the memo record at every update. Hover for numbers, select a bar for the memos behind it, or download any chart as a PNG. Free to share with credit to CPUF.</p>
+  <div class="ccgrid">
+  {S.areaRows.length > 0 && (
+    <ChartCard file={`cpuf-memos-${post.date}-by-issue`} head={tiedTop(S.areaRows.map((r) => r.chambers.house + r.chambers.senate)) ? `${dayName}’s ${plural(day.length, "memo")}, by subject` : `${S.areaRows[0].label} led ${dayName}’s ${plural(day.length, "memo")}`}
+      sub={`Co-sponsorship memos circulated ${weekday(post.date)}, ${post.date.slice(0, 4)}, by subject.`} note="Subjects come from CPUF’s rules applied to each memo’s title and text, so some are wrong.">
+      <CardBars rows={S.areaRows.map((r) => ({ label: r.label, href: r.href, parts: chamberParts(r.chambers) }))} />
+    </ChartCard>
+  )}
+  {S.regionRows.length > 0 && (
+    <ChartCard file={`cpuf-memos-${post.date}-by-region`} head={`Where ${dayName}’s memos came from`}
+      sub={`Co-sponsorship memos circulated ${weekday(post.date)}, by the region of the member who circulated each one.`} note="Regions are CPUF’s groupings of legislative districts.">
+      <CardBars rows={S.regionRows.map((r) => ({ label: r.label, parts: chamberParts(r.chambers) }))} />
+    </ChartCard>
+  )}
+  {topPeople.length > 0 && (
+    <ChartCard file={`cpuf-memos-${post.date}-by-member`} head={tiedTop(topPeople.map((c) => c.n)) ? `Who circulated the most memos on ${dayName}` : `${topPeople[0].name} circulated ${topPeople[0].n} of ${dayName}’s memos`}
+      sub={`The members who circulated the most co-sponsorship memos on ${weekday(post.date)}.`}>
+      <CardBars legend={false} rows={topPeople.map((c) => ({ label: /^[DR]$/.test(c.party) ? `${c.name} (${c.party})` : c.name, parts: [{ name: "memos", n: c.n, color: CARD_COLORS.house }] }))} />
+    </ChartCard>
+  )}
+  <ChartCard file={`cpuf-memos-${post.date}-session`} head={`${plural(T.total, "memo")} so far in the ${sessionLabel(day[0].session_year)} session`}
+    sub={`Co-sponsorship memos circulated each day through ${weekday(post.date)}.`}>
+    <p class="cc-legend"><span><i style={`background:${CARD_COLORS.house}`}></i>House</span><span><i style={`background:${CARD_COLORS.senate}`}></i>Senate</span></p>
+    <div class="cc-pace" role="img" aria-label="Memos circulated per day">
+      {T.perDay.map((x, k) => (
+        <div class={`cc-pace__col${x.d === post.date ? " cc-pace__col--on" : ""}`} title={`${fmtDate(x.d)}: ${x.house} House, ${x.senate} Senate`}>
+          <div class="cc-pace__n">{x.house + x.senate || ""}</div>
+          <div class="cc-pace__stack" style={`height:${((x.house + x.senate) / peak) * 300}px`}>
+            <span style={`height:${(x.senate / (x.house + x.senate || 1)) * 100}%;background:${CARD_COLORS.senate}`}></span>
+            <span style={`height:${(x.house / (x.house + x.senate || 1)) * 100}%;background:${CARD_COLORS.house}`}></span>
+          </div>
+          <div class="cc-pace__d">{k % 7 === 0 || x.d === post.date ? fmtDate(x.d).replace(/, \d{4}/, "") : "\u00a0"}</div>
         </div>
-        <div class="pace__d small muted">{fmtDate(x.d).replace(/, \d{4}/, "")}</div>
-      </div>
-    ))}
+      ))}
+    </div>
+  </ChartCard>
   </div>
-  <p class="bars__legend small"><span class="lg"><i style={`background:${COLORS.house}`}></i>House</span> <span class="lg"><i style={`background:${COLORS.senate}`}></i>Senate</span></p>
 
   {grouped.length > 0 && <>
     <h2>The memos</h2>
@@ -127,18 +144,12 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
   .draft-banner { background: #fff4d6; border: 1px solid #e6c766; padding: 8px 12px; border-radius: 6px; }
   .mstats__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 45%), 1fr)); gap: 10px; margin: 14px 0 4px; }
   h2 { margin-top: 28px; }
-  .pace { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; padding: 4px 0 2px; }
-  .pace__col { flex: 1 0 34px; text-align: center; opacity: .55; }
-  .pace__col--today { opacity: 1; }
-  .pace__stack { display: flex; flex-direction: column; width: 100%; min-height: 1px; }
-  .pace__stack span { display: block; width: 100%; }
-  .pace__n { line-height: 1.6; }
-  .lg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
-  .bars__legend { display: flex; gap: 16px; color: var(--muted); }
   .grp ul { margin: 4px 0 6px; padding-left: 18px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0; }
   .card { margin: 0; }
   .card img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; display: block; }
   .card figcaption { margin-top: 4px; }
+  .ccgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr)); gap: 0 24px; align-items: start; }
+  .ccgrid .cc { max-width: none; }
   .blog-nav { display: flex; justify-content: space-between; margin: 24px 0; }
 </style>

@@ -1,0 +1,114 @@
+---
+// A chart in CPUF's share-card style: the mulberry band with a yellow kicker and a Bricolage Grotesque headline, the
+// chart, then the source note and the logo. It matches the cards the CPUF chart maker draws
+// (phila-urban-future.github.io/brand/chart.html), but the chart inside stays live: hover for numbers, select to
+// drill in. "Download PNG" saves the card as it looks, laid out 720 pixels wide and saved at three times that
+// (2160 wide, at least 2160×2700, the 4:5 shape of the hand-made cards).
+interface Props { kicker?: string; head: string; sub?: string; note?: string; file: string }
+const { kicker = "CPUF · Pennsylvania General Assembly record", head, sub, note, file } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<link rel="stylesheet" href={`${base}/fonts/cards.css`} />
+<figure class="cc" data-file={file} data-fonts={`${base}/fonts/`}>
+  <div class="cc__frame">
+    <div class="cc__band">
+      <div class="cc__kicker">{kicker}</div>
+      <div class="cc__head">{head}</div>
+    </div>
+    <div class="cc__body">
+      {sub && <p class="cc__sub">{sub}</p>}
+      <slot />
+    </div>
+    <div class="cc__foot">
+      <p class="cc__note">{note ? `${note} Source: palegis.us.` : "Source: palegis.us."}</p>
+      <img class="cc__logo" src={`${base}/cpuf-horizontal-color.svg`} alt="Center for Philadelphia's Urban Future" width="150" height="48" />
+    </div>
+  </div>
+  <figcaption class="cc__tools"><button type="button" class="cc__dl">Download PNG</button><span class="cc__msg small muted" aria-live="polite"></span></figcaption>
+</figure>
+
+<script>
+  import { toPng } from "html-to-image";
+  const WIDTH = 720, RATIO = 3;
+  // The card fonts as data URLs, handed to the exporter so the PNG carries them whatever the browser allows it to read.
+  let fontCSS: Promise<string> | null = null;
+  const dataUrl = async (url: string) => {
+    const blob = await (await fetch(url)).blob();
+    return new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = no; r.readAsDataURL(blob); });
+  };
+  const fonts = (dir: string) => (fontCSS ??= Promise.all([dataUrl(`${dir}BricolageGrotesque.woff2`), dataUrl(`${dir}Inter.woff2`)]).then(([b, i]) =>
+    `@font-face{font-family:"Bricolage Grotesque";font-weight:700 800;src:url(${b}) format("woff2")}@font-face{font-family:"Inter";font-weight:400 700;src:url(${i}) format("woff2")}`));
+  async function save(fig: HTMLElement) {
+    const frame = fig.querySelector<HTMLElement>(".cc__frame")!;
+    const holder = document.createElement("div");
+    holder.style.cssText = `position:fixed;left:-100000px;top:0;width:${WIDTH}px`;
+    const clone = frame.cloneNode(true) as HTMLElement;
+    clone.classList.add("cc__frame--export");
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
+    try {
+      await document.fonts.ready;
+      const height = Math.max(clone.offsetHeight, Math.round(WIDTH * 1.25));
+      clone.style.minHeight = `${height}px`;
+      const url = await toPng(clone, { width: WIDTH, height, pixelRatio: RATIO, backgroundColor: "#ffffff", fontEmbedCSS: await fonts(fig.dataset.fonts || "/fonts/") });
+      const a = document.createElement("a");
+      a.href = url; a.download = `${fig.dataset.file || "cpuf-chart"}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+    } finally { holder.remove(); }
+  }
+  document.addEventListener("click", async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".cc__dl");
+    if (!btn) return;
+    const fig = btn.closest<HTMLElement>(".cc")!, msg = fig.querySelector<HTMLElement>(".cc__msg")!;
+    btn.disabled = true; msg.textContent = "Making the image…";
+    try { await save(fig); msg.textContent = ""; }
+    catch { msg.textContent = "Couldn’t make the image. Try again."; }
+    btn.disabled = false;
+  });
+</script>
+
+<style is:global>
+  .cc { margin: 14px 0 22px; max-width: 760px; }
+  .cc__frame { --cc-ink: #17101A; --cc-muted: #5B4A54; --cc-line: #E6DBE2; --cc-wash: #F8F3F6; --cc-mulberry: #6A1A49; --cc-green: #528F6C;
+    display: flex; flex-direction: column; background: #fff; color: var(--cc-ink); border: 1px solid var(--cc-line); font-family: "Inter", system-ui, sans-serif; font-size: 15px; line-height: 1.4; }
+  .cc__band { background: var(--cc-mulberry); color: #fff; padding: 18px 24px 20px; }
+  .cc__kicker { color: #FFE587; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .cc__head { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: clamp(24px, 4.4vw, 34px); line-height: 1.08; margin-top: 6px; text-wrap: balance; }
+  .cc__body { padding: 16px 24px 6px; flex: 1; }
+  .cc__sub { margin: 0 0 12px; color: var(--cc-ink); }
+  .cc__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 10px 24px 18px; }
+  .cc__note { margin: 0; font-size: 12px; color: var(--cc-muted); max-width: 60%; }
+  .cc__logo { width: 150px; height: auto; display: block; }
+  .cc__frame a { color: inherit; }
+  .cc__frame h2, .cc__frame h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 700; }
+  .cc__tools { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+  .cc__dl { font: inherit; font-size: 0.88rem; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--card, #fff); color: var(--accent); cursor: pointer; }
+  .cc__dl:hover:not(:disabled) { background: var(--accent); color: #fff; }
+  .cc__dl:disabled { opacity: 0.6; cursor: default; }
+  /* The saved image: fixed type sizes, no hover states. */
+  .cc__frame--export { border: 0; }
+  .cc__frame--export .cc__head { font-size: 34px; }
+
+  /* Bars in the card's style: label, a thick bar on a light track, the number in bold. */
+  .cc-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 13px; color: var(--cc-ink); }
+  .cc-legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; }
+  .cc-bars { display: grid; }
+  .cc-bar { display: grid; grid-template-columns: minmax(110px, 36%) 1fr 48px; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--cc-line); color: inherit; text-decoration: none; }
+  .cc-bar__label { text-align: right; line-height: 1.2; }
+  a.cc-bar:hover .cc-bar__label, a.cc-bar:focus-visible .cc-bar__label { color: var(--cc-mulberry); text-decoration: underline; }
+  .cc-bar__track { display: flex; height: 24px; background: var(--cc-wash); }
+  .cc-bar__track span { display: block; height: 100%; }
+  .cc-bar__n { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .cc-pace { display: flex; align-items: flex-end; gap: 3px; padding-top: 4px; }
+  .cc-pace__col { flex: 1 1 0; min-width: 0; text-align: center; }
+  .cc-pace__stack { display: flex; flex-direction: column; width: 100%; min-height: 1px; }
+  .cc-pace__stack span { display: block; width: 100%; }
+  .cc-pace__n { font-size: 11px; line-height: 1.5; color: var(--cc-muted); }
+  .cc-pace__col--on .cc-pace__n { color: var(--cc-ink); font-weight: 700; }
+  .cc-pace__d { font-size: 11px; color: var(--cc-muted); white-space: nowrap; overflow: visible; margin: 0 -20px; }
+  @media (max-width: 560px) {
+    .cc__band, .cc__body, .cc__foot { padding-left: 16px; padding-right: 16px; }
+    .cc-bar { grid-template-columns: minmax(90px, 38%) 1fr 38px; gap: 8px; font-size: 14px; }
+    .cc__frame--export .cc-bar { grid-template-columns: minmax(110px, 36%) 1fr 48px; gap: 12px; font-size: 15px; }
+  }
+</style>
