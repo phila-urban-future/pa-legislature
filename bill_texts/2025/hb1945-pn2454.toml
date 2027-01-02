@@ -1,0 +1,22 @@
+bill_id = "hb1945"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2454"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 13.7(b) of the act of April 14, 1972
+(P.L.233, No.64), known as The Controlled Substance, Drug,
+Device and Cosmetic Act, is amended to read:
+Section 13.7. Drug Overdose Response Immunity.--* * *
+(b) {+(1)+} The prohibition on charging or prosecuting a person
+as described in subsection (a) bars charging or prosecuting a
+person for probation and parole violations and for violations of
+section 13(a)(5), (16), (19), (31), (32), (33) and (37).
+{+(2) A person as described in subsection (a) may not be
+charged or prosecuted for an offense under 18 Pa.C.S. § 2705
+(relating to recklessly endangering another person).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1945/PN2454"

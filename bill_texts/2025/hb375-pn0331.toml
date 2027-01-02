@@ -1,0 +1,46 @@
+bill_id = "hb375"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0331"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of July 31, 1968 (P.L.805, No.247), known
+as the Pennsylvania Municipalities Planning Code, is amended by
+adding a section to read:
+{+Section 508.2. Signage on Subdivision or Land Development.--
+( a) No later than seven days after
+the
+first official
+submission of a subdivision or land development application, and
+as a criterion of approval, the subdivider or developer shall
+post signage of a minimum of nine square feet in surface area.
+(b) The developer shall ensure that:
+(1) The signage is conspicuously posted visibly along
+the external road frontage on each subdivision or land
+development.
+(2) The signage includes a description of
+the
+posted
+project and the entity where the subdivision or land
+development application was filed.
+(3) The signage type is of a sufficient size and font to
+read from a minimum viewing distance of 50 feet. A summary
+title of the proposed development must have a minimum of
+four-inch lettering.
+(4) The signage is installed outside of the limits of
+public right-of-way and in accordance with all applicable
+Federal and State requirements.
+(5) The signage remains posted until after approval,
+disapproval or withdrawal of the subdivision or land
+development application.
+(c) This section shall not apply to the following:
+(1) The improvement of one lot or two contiguous lots
+for a purpose involving no more than two single-family
+detached dwellings.
+(2) The subdivision of a single residential lot into no
+more than two resulting lots for the purpose of no more than
+two single-family detached dwellings.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0375/PN0331"

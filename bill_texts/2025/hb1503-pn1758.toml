@@ -1,0 +1,25 @@
+bill_id = "hb1503"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1758"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 201(d)(17) of the act of March 4, 1971
+(P.L.6, No.2), known as the Tax Reform Code of 1971, is amended
+to read:
+Section 201. Definitions.--The following words, terms and
+phrases when used in this Article II shall have the meaning
+ascribed to them in this section, except where the context
+clearly indicates a different meaning:
+* * *
+(d) "Processing." The performance of the following
+activities when engaged in as a business enterprise:
+* * *
+(17) The producing of {+Internet access, as defined in section
+1105(5) of the Internet Tax Freedom Act (47 U.S.C. § 151 note)
+as of December 23, 2003, or+} mobile telecommunications services.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1503/PN1758"

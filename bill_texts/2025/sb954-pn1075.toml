@@ -1,0 +1,29 @@
+bill_id = "sb954"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1075"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1513 of Title 74 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 1513. Operating program.
+* * *
+{+(f.1) Additional minimum system performance criteria.--
+(1) The department shall establish additional minimum
+system performance criteria for the Southeastern Pennsylvania
+Transportation Authority to improve fare evasion, public-
+private transportation partnerships and bus routes. The
+department shall promulgate regulations, including temporary
+regulations, to establish the minimum system performance
+criteria based upon comparison of the award recipient to the
+authority's past performance and to the authority's peers
+that an award recipient must satisfy.
+(2) Failure of the authority to satisfy the minimum
+system performance criteria established under paragraph (1)
+shall result in application of the procedure in subsection
+(g).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0954/PN1075"

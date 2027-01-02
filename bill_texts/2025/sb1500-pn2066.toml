@@ -1,0 +1,28 @@
+bill_id = "sb1500"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2066"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5323(g)(1) of Title 23 of the
+Pennsylvania Consolidated Statutes is amended by adding a
+subparagraph to read:
+§ 5323. Award of custody.
+* * *
+(g) Contempt for noncompliance with any custody order.--
+(1) A party who willfully fails to comply with any
+custody order may, as prescribed by general rule, be adjudged
+in contempt. Contempt shall be punishable by any one or more
+of the following:
+* * *
+{+(vi)
+A temporary modification of the physical
+custody schedule so that the child receives compensatory
+parenting time to make up for lost time which the child
+would otherwise have spent with the party who brought the
+contempt action.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1500/PN2066"

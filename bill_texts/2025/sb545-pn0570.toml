@@ -1,0 +1,45 @@
+bill_id = "sb545"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0570"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5(a) of the act of January 17, 1968
+(P.L.11, No.5), known as The Minimum Wage Act of 1968, is
+amended by adding a paragraph to read:
+Section 5. Exemptions.--(a) Employment in the following
+classifications shall be exempt from both the minimum wage and
+overtime provisions of this act:
+* * *
+{+(13) Employes who have entered into a contract to play
+baseball at the minor league level and who are compensated
+pursuant to the terms of a collective bargaining agreement that
+expressly provides for the wages and working conditions of
+employes.+}
+* * *
+Section 2. Section 8 of the act is amended to read:
+Section 8. Duty of Employer.--Every employer of employes
+shall keep a true and accurate record of the hours worked by
+each employe and the wages paid to each, and shall furnish to
+the secretary or his or her duly authorized representative, upon
+demand, a sworn statement of the same. Such records shall be
+open to inspection by any duly authorized representative of the
+secretary at any reasonable time and shall be preserved for a
+period of three years. Every employer subject to this act shall
+keep a summary of this act and any regulations issued thereunder
+applicable to him or her, posted in a conspicuous place where
+employes normally pass and can read it. Employers shall, upon
+request, be furnished copies of such summaries without charge.
+Employers shall permit any duly authorized representative of the
+secretary to interrogate any employe in the place of employment
+and during work hours with respect to the wages paid to and the
+hours worked by such employe or other employes. {+This section
+shall not apply to an employe who has entered into a contract to
+play baseball at the minor league level and who is compensated
+pursuant to the terms of a collective bargaining agreement that
+expressly provides for the wages and working conditions of the
+employe.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0545/PN0570"

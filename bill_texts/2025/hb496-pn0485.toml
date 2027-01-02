@@ -1,0 +1,23 @@
+bill_id = "hb496"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0485"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 61 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 5912. Voter registration.
+(a) Completion of form.--Prior to release or discharge, an
+inmate shall complete:
+(1) a voter registration application; or
+(2) a form developed by the department, in consultation
+with the Department of State, stating that the inmate
+declines to complete a voter registration application at that
+time.
+(b) Rules and regulations.--The department may prescribe,
+adopt, promulgate and enforce rules and regulations to
+administer the provisions of this section.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0496/PN0485"

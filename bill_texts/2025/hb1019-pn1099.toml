@@ -1,0 +1,27 @@
+bill_id = "hb1019"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1099"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of December 10, 1974 (P.L.852, No.287),
+referred to as the Underground Utility Line Protection Law, is
+amended by adding a section to read:
+{+Section 6.2. (a) Any construction, reconstruction,
+alteration, repair, improvement or maintenance of gathering
+lines that requires use of steel products shall only use steel
+products produced in the United States.
+(b) This section shall apply to construction of gathering
+lines performed on or after the effective date of this section.
+(c) As used in this section, the following words and phrases
+shall have the meanings given to them in this subsection unless
+the context clearly indicates otherwise:
+"Gathering line" means a pipeline used to transport natural
+gas from a production facility to a transmission line.
+"Steel products" shall have the same meaning as defined in
+section 6 of the act of March 3, 1978 (P.L.6, No.3), known as
+the Steel Products Procurement Act.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1019/PN1099"

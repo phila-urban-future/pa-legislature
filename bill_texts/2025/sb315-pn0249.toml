@@ -1,0 +1,24 @@
+bill_id = "sb315"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0249"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1855 of the act of March 10, 1949
+(P.L.30, No.14), known as the Public School Code of 1949, is
+amended by adding a subsection to read:
+Section 1855. Career and Technical Education Equipment
+Grants.--* * *
+{+(f.1) The Department of Education shall use data for the
+calculations under this section based on the most recent years
+for which data is available, as determined by the Department of
+Education, and shall fix the data as of the first day of June
+preceding the school year in which the allocation occurs. If,
+after the data based on the first day of June is found by the
+Department of Education to be incorrect, the Department of
+Education shall revise the calculations accordingly.+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0315/PN0249"

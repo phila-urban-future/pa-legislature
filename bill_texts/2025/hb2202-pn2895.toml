@@ -1,0 +1,32 @@
+bill_id = "hb2202"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2895"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "household income" in section
+1303 of the act of June 27, 2006 (1st Sp.Sess., P.L.1873, No.1),
+known as the Taxpayer Relief Act, is amended to read:
+Section 1303. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Household income." All income received by a claimant and
+the claimant's spouse while residing in the homestead during the
+calendar year for which a rebate is claimed[.] {+from which the
+claimant can deduct money spent on utilities during the calendar
+year for which a rebate is claimed.+}
+* * *
+Section 2. Section 1306(a) of the act is amended by adding a
+paragraph to read:
+Section 1306. Proof of claim.
+(a) Contents.--Each claim shall include:
+* * *
+{+(5) Copies of household utility expenses, including
+water, sewer, electric and natural gas bills as applicable.+}
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2202/PN2895"

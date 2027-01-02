@@ -1,0 +1,23 @@
+bill_id = "sb314"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0248"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1505(a) of Title 25 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 1505. Death of registrant.
+(a) Department of Health.--A commission shall cancel the
+registration of a registered elector reported dead by the
+Department of Health. The Department of Health shall, within
+[60] {+seven+} days of receiving notice of the death of an
+individual 18 years of age or older, send the name and address
+of residence of that individual to a commission in a manner and
+on a form prescribed by the department. The commission shall
+promptly update information contained in its registration
+records.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0314/PN0248"

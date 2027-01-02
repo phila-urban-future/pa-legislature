@@ -1,0 +1,70 @@
+bill_id = "hb433"
+n_additions = 6
+n_deletions = 0
+pages = 3
+pn = "0406"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 632(b) and (d) of the act of May 17, 1921
+(P.L.682, No.284), known as The Insurance Company Law of 1921,
+are amended to read:
+Section 632. Coverage for Mammographic Examinations and
+Breast Imaging.--* * *
+(b) A group or individual health or sickness or accident
+insurance policy providing hospital or medical/surgical coverage
+and a group or individual subscriber contract or certificate
+issued by any entity subject to {+Article XXIV,+} 40 Pa.C.S. Ch. 61
+or 63, this act, the ["Health Maintenance Organization Act,"
+the "Fraternal Benefit Society Code"] {+"Health Maintenance
+Organization Act"+} or an employe welfare benefit plan as defined
+in section 3 of the Employee Retirement Income Security Act of
+1974 providing hospital or medical/surgical coverage shall also
+provide coverage for breast imaging. The minimum coverage
+required shall include all costs associated with [one]
+{+diagnostic breast examinations that are used to evaluate a seen
+or suspected abnormality from a screening examination for breast
+cancer or used to evaluate an abnormality detected by another
+means of examination. The minimum coverage shall also include
+all costs associated with+} supplemental breast [screening every
+year] {+screenings+} because the [woman] {+person+} is believed to be at
+an increased risk of breast cancer due to:
+(1) personal history of atypical breast histologies;
+(2) personal history or family history of breast cancer;
+(3) genetic predisposition for breast cancer;
+(4) prior therapeutic thoracic radiation therapy;
+(5) heterogeneously dense breast tissue based on breast
+composition categories with any one of the following risk
+factors:
+(i) lifetime risk of breast cancer of greater than 20%,
+according to risk assessment tools based on family history;
+(ii) personal history of BRCA1 or BRCA2 gene mutations;
+(iii) first-degree relative with a BRCA1 or BRCA2 gene
+mutation but not having had genetic testing herself;
+(iv) prior therapeutic thoracic radiation therapy between 10
+and 30 years of age; or
+(v) personal history of Li-Fraumeni syndrome, Cowden
+syndrome or Bannayan-Riley-Ruvalcaba syndrome or a first-degree
+relative with one of these syndromes; or
+(6) extremely dense breast tissue based on breast
+composition categories.
+Nothing in this subsection shall be construed as to preclude
+utilization review as provided under Article XXI of this act or
+to prevent the application of deductible, copayment or
+coinsurance provisions contained in the policy or plan for
+breast imaging in excess of the minimum coverage required.
+* * *
+(d) As used in this section:
+{+"Diagnostic breast examination" means a medically necessary
+and clinically appropriate examination of the breast using
+diagnostic mammography, breast magnetic resonance imaging or
+breast ultrasound when there is an abnormality seen or
+suspected.+}
+"Supplemental breast screening" means a medically necessary
+and clinically appropriate examination of the breast using
+either standard or abbreviated magnetic resonance imaging or, if
+such imaging is not possible, ultrasound if recommended by the
+treating physician to screen for breast cancer when there is no
+abnormality seen or suspected in the breast.
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0433/PN0406"

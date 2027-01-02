@@ -1,0 +1,57 @@
+bill_id = "hb2083"
+n_additions = 3
+n_deletions = 0
+pages = 3
+pn = "2672"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 17507(k) of Title 16 of the Pennsylvania
+Consolidated Statutes is amended by adding a definition and the
+section is amended by adding subsections to read:
+§ 17507. Hotel room rental tax in third through eighth class
+counties.
+* * *
+{+(c.1) Information accompanying return.--A county may
+require, by ordinance, an operator, hotel or booking agent to
+remit any of the following information related to each hotel
+rental transaction on an information return on a monthly basis:
+(1) The name of the operator or hotel on behalf of which
+rents were collected.
+(2) The accommodation fee.
+(3) The discount room rate.
+(4) The amount of taxes collected on behalf of each
+hotel or operator.
+(c.2) Records.--Any records received by the county under
+subsection (c.1) shall be for the purpose of administering and
+auditing the collection of taxes under this section only, and
+shall be exempt from public access under the act of February 14,
+2008 (P.L.6, No.3), known as the Right-to-Know Law.
+(c.3) Penalty.--In addition to any penalty under subsection
+(j), a county may impose a penalty not to exceed $250 per
+violation, per day, for failing to comply with this section.
+Penalties collected under this subsection shall be deposited
+into the special fund under subsection (c) to be used for the
+purposes provided for in this section.+}
+* * *
+(k) Definitions.--The following words and phrases when used
+in this section shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+* * *
+{+"Booking agent." A person or entity that facilitates or
+collects payment for hotel accommodations on behalf of or for an
+operator. The term shall not include a person who merely
+publishes advertisements for accommodations.+}
+* * *
+Section 2. Title 16 is amended by adding a section to read:
+{+§ 17510. Uniform hotel tax report and forms.
+The Department of Community and Economic Development shall
+develop, in consultation with the Department of Revenue and
+representatives from the County Commissioners Association of
+Pennsylvania, the Pennsylvania State Association of County
+Auditors, the Pennsylvania State Association of County
+Controllers and the County Treasurers' Association, uniform
+forms which may be adopted by a county, in whole or in part, for
+the remittance of tax and information accompanying a return.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2083/PN2672"

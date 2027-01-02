@@ -1,0 +1,30 @@
+bill_id = "hb197"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0144"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 301(a) of the act of February 14, 2008
+(P.L.6, No.3), known as the Right-to-Know Law, is amended and
+the section is amended by adding a subsection to read:
+Section 301. Commonwealth agencies.
+(a) [Requirement] {+Public records requirement.--A+}
+Commonwealth agency shall provide public records in accordance
+with this act.
+{+(a.1) Live telephone service requirement.--When receiving a
+telephone call on a publicly accessible telephone line, a
+Commonwealth agency:
+(1) Shall allow the individual placing the telephone
+call to speak with an employee of the Commonwealth agency who
+is able to answer questions about, provide information on and
+provide assistance with services and duties of the
+Commonwealth agency.
+(2) May not use a computer system or other automated
+answering system that impedes the individual placing the
+telephone call from speaking with an employee of the
+Commonwealth agency.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0197/PN0144"

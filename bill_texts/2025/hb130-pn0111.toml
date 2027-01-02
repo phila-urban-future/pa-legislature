@@ -1,0 +1,36 @@
+bill_id = "hb130"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "0111"
+print_style = "introduced"
+session_year = "2025"
+text = """
+as follows:
+Section 1. The following amendment to the Constitution of
+Pennsylvania is proposed in accordance with Article XI:
+That section 14 of Article III be amended to read:
+§ 14. Public school system {+funding.+}
+The General Assembly shall provide for the maintenance and
+support of a thorough and efficient system of public education
+{+funding+} to serve the needs of [the Commonwealth.] {+students in
+this Commonwealth. Education spending by the Commonwealth shall
+be allocated to individual students to attend the schools that
+fit the students' needs.+}
+Section 2. The following procedure applies to the proposed
+constitutional amendment in this joint resolution:
+(1) Upon the first passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania.
+(2) Upon the second passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania. The Secretary of the Commonwealth shall
+submit the amendment to the qualified electors of this
+Commonwealth at the first general election which meets the
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0130/PN0111"

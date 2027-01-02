@@ -1,0 +1,23 @@
+bill_id = "hb817"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0847"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 333(j) of the act of June 27, 2006 (1st
+Sp.Sess., P.L.1873, No.1), known as the Taxpayer Relief Act, is
+amended by adding a paragraph to read:
+Section 333. Public referendum requirements for increasing
+certain taxes.
+* * *
+(j) Department approval.--
+* * *
+{+(3.1) The department may not approve a school district's
+request under this subsection if the school district was
+granted an exception under subsection (f) for the preceding
+two fiscal years.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0817/PN0847"

@@ -1,0 +1,71 @@
+bill_id = "sb1485"
+n_additions = 5
+n_deletions = 0
+pages = 3
+pn = "1977"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9312(2)(ii), (iii) and (iv) of Title 3 of
+the Pennsylvania Consolidated Statutes are amended and the
+paragraph is amended by adding a subparagraph to read:
+§ 9312. Additional powers of commission.
+The commission shall regulate horse racing at which pari-
+mutuel wagering is conducted and approve the number of racing
+days allocated to each licensed racing entity. In addition to
+any other powers of the commission:
+* * *
+(2) The following shall apply:
+* * *
+(ii) The applicant must submit a full set of
+fingerprints to the Pennsylvania State Police [or the
+Pennsylvania State Police's authorized agent] for the
+purpose of a {+State criminal history+} record check. The
+Pennsylvania State Police [or the Pennsylvania State
+Police's authorized agent must then] {+shall+} submit the
+fingerprints to the Federal Bureau of Investigation for
+the purpose of verifying the identity of the applicant
+and obtaining a current record of any criminal arrests
+and convictions.
+(iii) The commission shall consider information
+obtained under this paragraph for the purpose of
+screening applicants for fitness for licensure in
+accordance with the provisions of this chapter. {+The
+information obtained under this paragraph shall not be
+limited by 18 Pa.C.S. § 9121(b) (relating to general
+regulations).+}
+(iv) National criminal history record information
+received by the commission shall be handled and
+maintained in accordance with Federal [Bureau of
+Investigation policy] {+law.+}
+* * *
+{+(viii) For the purposes of this paragraph, the term
+"applicant" shall mean an individual applying for a
+license relating to:
+(A) the care or training of horses;
+(B) racing;
+(C) pari-mutuel wagering systems;
+(D) security; or
+(E) the management of licensed racing entities,
+including officers and directors in accordance with
+sections 9318 (relating to licenses for horse race
+meetings) and 9323 (relating to occupational licenses
+for individuals), including:
+(I) horse owners;
+(II) horse trainers;
+(III) drivers;
+(IV) jockeys;
+(V) exercise riders;
+(VI) grooms;
+(VII) stable employees;
+(VIII) judges;
+(IX) stewards;
+(X) commission and racetrack veterinarians;
+(XI) racing secretaries;
+(XII) farriers and blacksmiths;
+(XIII) official starters;
+(XIV) clerk of scales; and
+(XV) patrol judges.+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1485/PN1977"

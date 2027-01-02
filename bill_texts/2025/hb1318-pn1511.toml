@@ -1,0 +1,18 @@
+bill_id = "hb1318"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1511"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 702(b) of Title 8 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 702. County and regional associations of boroughs.
+* * *
+(b) Appropriation.--A borough may annually appropriate [no
+more than $100] {+funds+} for the support of the county or regional
+association of boroughs.
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1318/PN1511"

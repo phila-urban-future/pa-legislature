@@ -1,0 +1,38 @@
+bill_id = "sb952"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1073"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 74 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1787. Supplemental performance reporting.
+(a) Review.--In addition to any audits or financial
+statements required by the Federal or State Government or a
+county in this Commonwealth, the authority shall be subject to
+the following performance reporting requirements:
+(1) At least once annually, the Legislative Budget and
+Finance Committee shall review the procedures and audits of
+the authority and produce a report on its findings.
+(2) The report under subsection (b) shall be made
+available to the public on the publicly accessible Internet
+website of the Legislative Budget and Finance Committee.
+(b) Transmission.--The Legislative Budget and Finance
+Committee, in collaboration with the authority, shall present a
+report to the Transportation Committee of the Senate and the
+Transportation Committee of the House of Representatives no
+later than February 1 of every other year. The report shall
+include the following:
+(1) The progress of the authority on achieving fiscal
+solvency or profitability.
+(2) The usage of any funds appropriated by the
+Commonwealth to the authority.
+(3) Any other information the Legislative Budget and
+Finance Committee deems necessary.
+(c) Construction.--This section shall not be construed to
+prohibit more frequent reviews of the authority's use of funds
+appropriated.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0952/PN1073"

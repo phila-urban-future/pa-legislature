@@ -1,0 +1,59 @@
+bill_id = "sb1476"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "1957"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4961 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 4961. Authority to issue permits.
+* * *
+{+(a.1) Carrying special permits in paper or electronic
+form.--
+(1) The driver shall possess the special permit and any
+other documentation as prescribed in the department's
+regulations in the permitted vehicle and shall present the
+documents for inspection by a police officer or qualified
+department employee. The driver may choose whether to present
+the documents in paper or electronic form.
+(2) If a driver chooses to present, on an interactive
+mobile device, an electronic copy of the special permit and
+other documentation upon demand by a police officer, the
+following apply:
+(i) The police officer may review only the special
+permit on the interactive mobile device.
+(ii) The police officer shall promptly return the
+interactive mobile device to the driver once the police
+officer has had an opportunity to verify the special
+permit.
+(iii) Unless retention by the police officer of the
+interactive mobile device is authorized by other law, the
+police officer shall promptly return the interactive
+mobile device to the driver upon request by the driver.
+(iv) The presentation by the driver of the
+electronic copy of the special permit under this
+subsection is not consent for the police officer to
+search or access any other data or application on the
+interactive mobile device.
+(3) If a driver chooses to present the special permit on
+an interactive mobile device, the police officer or qualified
+department employee viewing the device in good faith for a
+purpose under this title or Federal or State statute or
+regulation shall be immune from any civil or criminal
+liability that arises from the driver's choice, including:
+(i) the inadvertent viewing of materials on the
+device other than the special permit;
+(ii) the inadvertent deletion of information from
+the device;
+(iii) the inadvertent interception of a
+communication while in possession of the device; or
+(iv) any inadvertent breakage that may occur to the
+device.+}
+* * *
+Section 2. The regulations of 67 Pa. Code § 179.10 (relating
+to general conditions) are abrogated to the extent of any
+inconsistency with this act.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1476/PN1957"

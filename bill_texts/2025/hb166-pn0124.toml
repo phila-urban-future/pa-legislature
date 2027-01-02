@@ -1,0 +1,28 @@
+bill_id = "hb166"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0124"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9711(c)(1)(iv) of Title 42 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 9711. Sentencing procedure for murder of the first degree.
+* * *
+(c) Instructions to jury.--
+(1) Before the jury retires to consider the sentencing
+verdict, the court shall instruct the jury on the following
+matters:
+* * *
+(iv) The verdict must be a sentence of death if the
+jury unanimously finds at least one aggravating
+circumstance specified in subsection (d) and no
+mitigating circumstance or if the jury unanimously finds
+one or more aggravating circumstances which outweigh any
+mitigating circumstances {+beyond a reasonable doubt.+} The
+verdict must be a sentence of life imprisonment in all
+other cases.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0166/PN0124"

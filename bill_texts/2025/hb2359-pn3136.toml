@@ -1,0 +1,31 @@
+bill_id = "hb2359"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3136"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of February 14, 2008 (P.L.6, No.3), known
+as the Right-to-Know Law, is amended by adding a section to
+read:
+{+Section 508. Nondisclosure agreements.
+(a) Prohibition.--
+(1) An agency may not enter into an agreement with a
+person concerning the construction, development or location
+of a data center, which requires confidentiality,
+nondisclosure or otherwise restricts the agency from
+disclosing information to members of the public.
+(2) An agreement or contract, or a provision of an
+agreement or contract, entered into after the effective date
+of this section in violation of paragraph (1) is deemed
+contrary to public policy and is void and unenforceable.
+(b) Definition.--As used in this section, the term "data
+center" shall mean a facility, campus of facilities or array of
+interconnected facilities that is used by a business entity or
+other enterprise to operate, manage or maintain a computer,
+group of computers or other organized assembly of hardware and
+software for the primary purpose of processing, storing,
+retrieving or transmitting data.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2359/PN3136"

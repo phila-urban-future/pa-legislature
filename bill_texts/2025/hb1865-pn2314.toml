@@ -1,0 +1,22 @@
+bill_id = "hb1865"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2314"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 902(a) of the act of March 4, 1971
+(P.L.6, No.2), known as the Tax Reform Code of 1971, is amended
+to read:
+Section 902. (a) Imposition of Tax.--Every insurance
+company, as herein defined, transacting business in the
+Commonwealth of Pennsylvania, shall pay to the department, a tax
+at the rate of [two] {+eight+} per cent of the gross premiums
+received from business done within this Commonwealth during each
+calendar year.
+* * *
+Section 2. The amendment of section 902(a) of the act shall
+apply to calendar years beginning after December 31, 2025.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1865/PN2314"

@@ -1,0 +1,64 @@
+bill_id = "hb2753"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "3845"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of March 4, 1971 (P.L.6, No.2), known as
+the Tax Reform Code of 1971, is amended by adding an article to
+read:
+{+ARTICLE XVII-M
+YOUTH ACTIVITY PARTICIPATION TAX CREDIT
+Section 1701-M. Scope of article.
+This article relates to tax credits for youth activity
+participation.
+Section 1702-M. Definitions.
+The following words and phrases when used in this article
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Qualified child." An individual who:
+(1) Is under 18 years of age.
+(2) Is a resident of this Commonwealth.
+(3) Participates in a qualified youth activity.
+"Qualified youth activity." As follows:
+(1) A voluntary team or individual-based activity,
+youth-organization-sponsored activity or youth camp that
+includes preparation for and involvement in public
+performances, contests, athletic competitions,
+demonstrations, displays, club activities and recreational,
+nonprofessional competitive or scholastic sports programs.
+(2) The term includes practices, lessons and training.
+"Qualified youth activity participation expense." As
+follows:
+(1) A cost incurred by a parent, guardian or grandparent
+with primary custody of a qualified child that is necessary
+for the qualified child's participation in a qualified youth
+activity.
+(2) The term includes costs related to necessary
+equipment, uniforms, travel, training and lessons,
+registration and participation fees and any other expense
+required for participation.
+Section 1703-M. Youth activity participation tax credit.
+(a) Authorization.--Except as provided in subsection (b), a
+resident taxpayer with at least one qualified child in the
+household may claim a credit against tax under Article III equal
+to the amount of qualified youth activity participation expenses
+incurred by the resident taxpayer during a taxable year.
+(b) Amount.--The amount of tax credit under this section may
+not be more than $2,000 per qualified child.
+(c) Limitations.--
+(1) A tax credit under this section may not be:
+(i) refunded to a taxpayer; or
+(ii) carried forward or backward to other taxable
+years.
+(2) No more than one tax credit may be filed for each
+qualified child in the household of a resident taxpayer.
+(d) Forms.--The department shall establish forms as may be
+necessary for the administration of this section.
+Section 1704-M. Applicability.
+This article shall apply to taxable years beginning after
+December 31, 2026.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2753/PN3845"

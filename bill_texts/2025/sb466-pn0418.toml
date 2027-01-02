@@ -1,0 +1,32 @@
+bill_id = "sb466"
+n_additions = 4
+n_deletions = 0
+pages = 2
+pn = "0418"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 7383.1(b) of Title 35 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 7383.1. Curriculum, training and education certification
+management system.
+* * *
+(b) Training.--
+{+(1)+} Training shall be lecture-based, hands on or online.
+{+(2)+} Training may be conducted at the Pennsylvania State
+Fire Academy, a county training center, a community college
+or other approved educational training agency.
+{+(3)+} The training records shall be incorporated into the
+training and education certification management system
+approved by the commissioner.
+{+(4)
+An individual who successfully completes fire
+suppression training as a condition of employment may provide
+a letter or certificate stating the number of hours of
+training completed, which is signed by the individual who
+conducted the training, to the Office of the State Fire
+Commissioner to count towards the required number of hours of
+instruction needed to obtain a Firefighter I certification.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0466/PN0418"

@@ -1,0 +1,21 @@
+bill_id = "hb2182"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2836"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 13.8(a)(1) of the act of April 14, 1972
+(P.L.233, No.64), known as The Controlled Substance, Drug,
+Device and Cosmetic Act, is amended to read:
+Section 13.8. Drug Overdose Medication.--(a) The
+department, in carrying out its duties under 28 Pa. Code Ch.
+1023 (relating to personnel), shall have the following duties:
+(1) Amend the prehospital practitioner scope of practice of
+emergency medical services providers to include the
+administration of an opioid {+antagonist, including naloxone and
+nalmefene.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2182/PN2836"

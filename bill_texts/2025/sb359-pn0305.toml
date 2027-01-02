@@ -1,0 +1,23 @@
+bill_id = "sb359"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0305"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 513 of the act of June 1, 1945 (P.L.1242,
+No.428), known as the State Highway Law, is amended to read:
+Section 513. Improvement, Reconstruction and Maintenance.--
+{+(a)+} The department shall, at the expense of the Commonwealth
+improve or reconstruct and maintain all State highways within
+boroughs and incorporated towns, to such width and of such type
+as shall be determined by the secretary.
+{+(b) The department shall, at the expense of the
+Commonwealth, construct and maintain all surface and subsurface
+drainage facilities connected with State highways within
+boroughs and incorporated towns with populations equal to or
+less than two thousand five hundred based on the most recent
+Federal decennial census.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0359/PN0305"

@@ -1,0 +1,22 @@
+bill_id = "hb322"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0278"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 308.1 of Title 66 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 308.1. Consumer protection and information.
+* * *
+{+(c) Public comments.--Any notice of a proposed rate change
+or system acquisition required to be sent to utility customers
+by the public utility or applicant shall include instructions on
+how to submit comments on the proposed rate change or system
+acquisition to the commission by mail and electronically. The
+commission shall, at a minimum, accept comments by mail and
+electronically, either through email or submission through a
+publicly accessible Internet website.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0322/PN0278"

@@ -1,0 +1,56 @@
+bill_id = "hb2799"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "3923"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3353(e) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 3353. Prohibitions in specified places.
+* * *
+(e) Penalty.--[Any person violating any provision of this
+section is guilty of a summary offense and shall, upon
+conviction, be sentenced to pay a fine of not more than $50.]
+{+(1) Except as provided in paragraph (2), any person
+violating any provision of this section is guilty of a
+summary offense and shall, upon conviction, be sentenced to
+pay a fine of not more than $50.
+(2) A person violating subsection (a)(1)(ii), (iii) or
+(iv) is guilty of a summary offense and shall, upon
+conviction, be sentenced to pay:
+(i) For a first offense, a fine of not less than
+$100 nor more than $300.
+(ii) For a second offense, a fine of not less than
+$150 nor more than $350.
+(iii) For a third or subsequent offense, a fine of
+not less than $200 nor more than $500.+}
+Section 2. Section 3354(f) of Title 75 is amended and the
+section is amended by adding a subsection to read:
+§ 3354. Additional parking regulations.
+* * *
+(f) Penalty.--A person violating subsection (a), (b) or (d)
+(1) is guilty of a summary offense and shall, upon conviction,
+be sentenced to pay a fine of not more than $15. A person
+violating subsection (d)(2) or (3) or (e) is guilty of a summary
+offense and shall, upon conviction, be sentenced to pay a fine
+of not less than $50 nor more than $200. If a person is
+convicted under subsection (d)(2) or (3) in the absence of a
+sign stating the penalty amount, the fine imposed may not exceed
+$50. [A person violating subsection (d.1) is guilty of a summary
+offense and shall, upon conviction, be sentenced to pay a fine
+of not less than $100 nor more than $300.]
+{+(f.1) Penalty for obstructing movement.--A person violating
+subsection (d.1) is guilty of a summary offense and shall, upon
+conviction, be sentenced to pay:
+(1) For a first offense, a fine of not less than $100
+nor more than $300.
+(2) For a second offense, a fine of not less than $150
+nor more than $350.
+(3) For a third or subsequent offense, a fine of not
+less than $200 nor more than $500.+}
+* * *
+Section 3. This act shall take effect July 1, 2027, or
+immediately, whichever is later."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2799/PN3923"

@@ -1,0 +1,415 @@
+bill_id = "hb2825"
+n_additions = 1
+n_deletions = 0
+pages = 15
+pn = "3994"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 44 of the Pennsylvania Consolidated
+Statutes is amended by adding a chapter to read:
+{+CHAPTER 75
+AUTOMATED LICENSE PLATE READER SYSTEMS
+Sec.
+7501. Scope of chapter.
+7502. Definitions.
+7503. ALPR contracts.
+7504. Data.
+7505. Compliance audits.
+7506. Vendor maintenance access.
+7507. Law enforcement use of ALPR system and ALPR data.
+7508. Data security.
+7509. Public record and access.
+7510. Enforcement and penalties.
+§ 7501. Scope of chapter.
+This chapter relates to automated license plate reader
+systems.
+§ 7502. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"ALPR contract." A contract made in accordance with section
+7503 (relating to ALPR contracts).
+"ALPR data." Information that is captured, generated,
+produced or derived through the operation of an ALPR system,
+including:
+(1) An image of a license plate or motor vehicle.
+(2) The characters appearing on a license plate.
+(3) The date, time or geographic location at which an
+image was captured, including global positioning system
+coordinates.
+(4) The make, model, color or other identifying
+characteristics of a motor vehicle.
+"ALPR system." As follows:
+(1) A system of one or more ALPRs.
+(2) The term includes equipment used to collect, access,
+store, process or analyze ALPR data.
+(3) The term does not include the following:
+(i) Camera systems authorized under 75 Pa.C.S. §
+3116 (relating to automated red light enforcement systems
+in first class cities).
+(ii) Camera systems authorized under 75 Pa.C.S. §
+3117 (relating to automated red light enforcement systems
+in certain municipalities).
+(iii) Camera systems on school buses authorized
+under 75 Pa.C.S. § 3345.1 (relating to automated
+enforcement of failure to stop for school bus with
+flashing red lights).
+(iv) Camera systems authorized under 75 Pa.C.S. §
+3369 (relating to automated speed enforcement systems in
+active work zones).
+(v) Camera systems authorized under 75 Pa.C.S. §
+3370 (relating to automated speed enforcement system on
+designated highways).
+(vi) Camera systems equipped with facial
+recognition, gait recognition, biometric identification,
+cellular device tracking or substantially similar
+technologies.
+"Audit trail." A record of each query, response or other
+action involving an ALPR system or ALPR data, including:
+(1) The date and time of the action.
+(2) The license plate number or other data used to query
+the ALPR system.
+(3) A detailed description of the purpose for the access
+or query.
+(4) The associated incident or case number, if
+applicable.
+(5) The identity or username of the individual who
+performed the action.
+"Authorized user." An individual expressly authorized by a
+law enforcement agency to access ALPR data or an audit trail.
+"Automated license plate reader" or "ALPR." A high-speed
+camera used in combination with computer algorithms to convert
+images of license plates or vehicles into computer-readable
+data.
+"Foreign adversary." Either of the following:
+(1) A foreign government or foreign nongovernment person
+that is designated as a foreign adversary under 15 CFR 791.4
+(relating to determination of foreign adversaries).
+(2) A covered nation under 10 U.S.C. § 4872(f)(2)
+(relating to acquisition of sensitive materials from non-
+allied foreign nations: prohibition).
+"Law enforcement agency." Any of the following:
+(1) A police department of a city, borough, incorporated
+town or township.
+(2) A regional police department.
+(3) The Pennsylvania State Police.
+(4) Campus police, as defined in section 302 of the act
+of November 29, 2004 (P.L.1383, No.180), known as the Uniform
+Crime Reporting Act.
+"Motor vehicle." As defined in 75 Pa.C.S. § 102 (relating to
+definitions).
+"Retention period." The period, not exceeding six months
+after the date on which ALPR data is collected, during which a
+vendor may possess ALPR data.
+The term does not include a period
+during which ALPR data is preserved in accordance with section
+7504(d)(2) (relating to data).
+"Vendor." A person that, under an ALPR contract with a law
+enforcement agency:
+(1) manufactures, installs, operates or maintains an
+ALPR;
+(2) collects, stores, processes or analyzes ALPR data;
+(3) provides software, data-hosting or data-management
+services relating to an ALPR; or
+(4) provides access to an ALPR or ALPR data.
+§ 7503. ALPR contracts.
+An ALPR contract between a law enforcement agency and a
+vendor for the purchase, lease, operation, maintenance or
+support of an ALPR system must comply with this chapter and must
+include the following provisions:
+(1) The vendor shall comply with this chapter.
+(2) ALPR data and audit trail data are the exclusive
+property of the law enforcement agency.
+(3) The vendor shall provide written notice to the law
+enforcement agency at least 60 days before any merger,
+acquisition, transfer of ownership or other transaction that
+would result in a foreign adversary obtaining a direct or
+indirect ownership or controlling interest in the vendor.
+(4) The law enforcement agency may terminate the
+contract without penalty if the vendor becomes owned or
+controlled by a foreign adversary.
+(5) The vendor shall purge ALPR data collected or
+generated in this Commonwealth upon expiration of the
+retention period.
+(6) The vendor shall cooperate with an audit conducted
+under section 7505 (relating to compliance audits) and shall
+provide the law enforcement agency and the Pennsylvania State
+Police with the records, systems and other information
+reasonably necessary to complete the audit.
+§ 7504. Data.
+(a) Unauthorized access and disclosure.--Except as expressly
+authorized in writing by a law enforcement agency in an ALPR
+contract with a vendor, the vendor may not:
+(1) Disclose, transfer, disseminate or otherwise provide
+ALPR data to a third party.
+(2) Permit a third party to access, search or query ALPR
+data.
+(3) Establish, activate or modify an account, access
+permission, data-sharing arrangement or other system setting
+that enables a third party to access, search, query or
+receive ALPR data.
+(4) Copy or transfer ALPR data to a database, network or
+information-sharing system that is not approved by the law
+enforcement agency.
+(5) Retain ALPR data beyond the retention period.
+(b) Prohibited uses.--A vendor may not:
+(1) Sell, license or otherwise provide ALPR data in
+exchange for monetary or other valuable consideration.
+(2) Equip ALPR systems with facial recognition, gait
+recognition, biometric identification, cellular device
+tracking or substantially similar technologies.
+(3) Disclose, transfer, disseminate or otherwise provide
+ALPR data to a foreign adversary.
+(4) Use ALPR data for a commercial purpose or for a
+purpose unrelated to the performance of the ALPR contract
+with the law enforcement agency.
+(5) Use ALPR data, directly or indirectly, to train,
+develop, test, validate or improve artificial intelligence,
+machine learning, behavioral prediction systems, consumer
+profiling systems, commercial analytics, marketing products
+or any other technology unrelated to the performance of the
+ALPR contract with the law enforcement agency.
+(c) Custody and control of data.--A vendor:
+(1) Shall act solely as the custodian of ALPR data and
+audit trail data.
+(2) May not acquire an ownership interest in or
+independent right to access, use, control, disclose or
+provide a third party with access to ALPR data or audit trail
+data.
+(d) Retention and purging by law enforcement agencies.--
+(1) Except as provided under paragraph (2), a law
+enforcement agency shall permanently and securely purge ALPR
+data not later than six months after the date on which the
+data is collected.
+(2) A law enforcement agency may retain ALPR data beyond
+the period specified under paragraph (1) if the data has been
+identified and preserved as evidence:
+(i) in a criminal investigation or prosecution;
+(ii) in a pending or reasonably anticipated civil
+action; or
+(iii) as otherwise provided by law.
+(3) A vendor possessing ALPR data on behalf of a law
+enforcement agency shall permanently and securely purge the
+data in accordance with this subsection and the applicable
+ALPR contract.
+§ 7505. Compliance audits.
+(a) Authorization.--A law enforcement agency that operates,
+maintains, accesses or uses an ALPR system or ALPR data shall
+annually conduct, or engage an independent entity to conduct, an
+audit to verify the law enforcement agency's compliance with
+this chapter.
+(b) Scope.--An audit under subsection (a) shall include a
+review of:
+(1) access to, queries of, use of and disclosure of ALPR
+data;
+(2) audit trail records;
+(3) compliance with the retention and purging
+requirements of this chapter;
+(4) data-security practices and access controls;
+(5) information-sharing agreements; and
+(6) compliance with applicable ALPR contracts.
+(c) Submission to Pennsylvania State Police.--A law
+enforcement agency shall submit the results of an audit
+conducted under subsection (a), including any findings of
+noncompliance and corrective actions taken or proposed, to the
+Pennsylvania State Police within 30 days after completion of the
+audit.
+(d) Audit by Pennsylvania State Police.--The Pennsylvania
+State Police may conduct an audit of a law enforcement agency,
+or a vendor performing services under an ALPR contract with the
+law enforcement agency, to determine compliance with this
+chapter.
+(e) Records.--A law enforcement agency or vendor subject to
+an audit under this section shall provide the records and access
+reasonably necessary to complete the audit, including access to
+audit trails, data-sharing settings, retention and deletion
+records, security certifications and ALPR contracts.
+(f) Corrective action.--If an audit identifies noncompliance
+with this chapter, the law enforcement agency shall promptly
+remedy the noncompliance and submit documentation demonstrating
+the corrective action taken to the Pennsylvania State Police.
+§ 7506. Vendor maintenance access.
+(a) Express authorization required.--A vendor may access an
+ALPR system or ALPR data for maintenance, repair, software
+updates or technical support only upon the express authorization
+of the law enforcement agency that entered into the ALPR
+contract with the vendor.
+(b) Limitation on access.--
+(1) Access by a vendor, as described in subsection (a),
+shall be limited to the period reasonably necessary to
+complete the authorized work and shall terminate immediately
+upon completion of the work.
+(2) A vendor may not have permanent, unrestricted or
+continuous remote access to an ALPR system or ALPR data.
+(c) Audit trail.--Access by a vendor to ALPR data shall be
+recorded in an audit trail.
+§ 7507. Law enforcement use of ALPR system and ALPR data.
+(a) Permitted uses.--A law enforcement agency may access,
+search, query, use or share an ALPR system or ALPR data only for
+an official law enforcement or public safety purpose, including:
+(1) Detecting, investigating or preventing criminal
+activity.
+(2) Locating or recovering a stolen vehicle or stolen
+license plate.
+(3) Locating or apprehending an individual who:
+(i) is subject to an outstanding arrest warrant;
+(ii) is lawfully sought by a law enforcement agency
+in connection with a criminal investigation; or
+(iii) escaped from custody.
+(4) Conducting an active investigation involving a
+missing, abducted or endangered person, including determining
+whether to issue a public alert under the Pennsylvania Amber
+Alert System or Missing Endangered Person Advisory System
+regarding the person.
+(5) Locating a vehicle reasonably believed to be
+associated with a missing, abducted or endangered person.
+(6) Responding to an imminent threat of death, serious
+bodily injury or substantial danger to the public.
+(b) Warrant required.--Except as provided under subsection
+(c), a law enforcement agency shall obtain a search warrant
+before:
+(1) conducting a comprehensive or sustained review of
+ALPR data to monitor the ongoing movements of an individual
+or motor vehicle; or
+(2) reconstructing or analyzing a pattern of an
+individual's or motor vehicle's past movements, across
+multiple calendar days and locations.
+(c) Authorized review of stored ALPR data.--
+(1) A law enforcement agency or authorized user may
+review stored ALPR data without first obtaining a search
+warrant if the review is conducted for a purpose authorized
+under subsection (a) and is reasonably related to any of the
+following:
+(i) Responding to or verifying a contemporaneous
+ALPR alert.
+(ii) Locating or investigating a motor vehicle
+reasonably believed to be:
+(A) stolen;
+(B) wanted in connection with a criminal
+offense;
+(C) involved in, used in preparation for or used
+in flight from a reported criminal offense;
+(D) associated with a missing, abducted or
+endangered person;
+(E) identified through the Department of
+Transportation, the National Crime Information Center
+or another law enforcement database as having an
+expired, suspended, revoked, canceled or otherwise
+invalid registration; or
+(F) associated with an imminent threat to public
+safety.
+(iii) Determining the recent location, direction of
+travel, route of flight or immediate whereabouts of a
+motor vehicle described under subparagraph (ii).
+(2) A review under this subsection may include multiple
+detections and does not require a search warrant solely
+because the ALPR data was captured or stored before the
+review was initiated.
+(d) Prohibited uses.--A law enforcement agency or authorized
+user may not access, search, query, review, use or share an ALPR
+system or ALPR data for a personal, political or commercial
+purpose.
+(e) Documentation.--Before or contemporaneously with
+conducting a query or review of stored ALPR data, an authorized
+user shall record the following information in the ALPR system
+or another secure electronic system in accordance with
+regulations promulgated by the Pennsylvania State Police under
+section 7508(c) (relating to data security):
+(1) The identity of the authorized user.
+(2) The date and time of the query or review.
+(3) The law enforcement or public safety purpose for the
+query or review.
+(4) The associated case number, incident number, offense
+tracking number, complaint number or citation number, if
+applicable.
+(5) Whether the query or review was conducted pursuant
+to a search warrant under subsection (b).
+(6) Any other information necessary to create a complete
+and accurate audit trail.
+(f) Information sharing.--A law enforcement agency may share
+ALPR data with another law enforcement agency, including a
+Federal law enforcement agency, if:
+(1) The recipient agency requests or receives the data
+for a purpose authorized under subsection (a).
+(2) The sharing complies with the warrant requirements
+of subsections (b) and (c), if applicable.
+(3) The audit trail identifies:
+(i) The recipient agency.
+(ii) The date and time of the disclosure or grant of
+access.
+(iii) The ALPR data disclosed or made accessible.
+(iv) The purpose for which the ALPR data was
+requested or provided.
+(g) Public notice.--
+(1) At least 30 days before deploying an ALPR system, a
+law enforcement agency shall publish notice of the intended
+deployment in a newspaper of general circulation in the
+jurisdiction served by the law enforcement agency.
+(2) Nothing in this chapter shall require the disclosure
+of a specific camera location, deployment strategy,
+investigative technique or other information that would
+reasonably be expected to compromise law enforcement
+operations or public safety.
+(h) Good faith immunity.--An authorized user who, in good
+faith and within the scope of the authorized user's official
+duties, accesses, searches, queries, reviews, uses or shares an
+ALPR system or ALPR data in the reasonable belief that the
+conduct is authorized under this section may not be subject to
+civil liability or administrative discipline.
+§ 7508. Data security.
+(a) Data storage and encryption.--ALPR data shall be:
+(1) Hosted, processed and stored only on physical
+hardware and server infrastructure located within the
+geographical boundaries of the United States.
+(2) If hosted, processed or stored in a cloud-computing
+environment, maintained in an environment that complies with
+the Criminal Justice Information Services Security Policy of
+the Federal Bureau of Investigation.
+(3) Maintained in a system that complies with applicable
+requirements of the Commonwealth Law Enforcement Assistance
+Network.
+(4) Encrypted at rest and in transit.
+(b) Vendor security safeguards.--A vendor shall establish,
+implement and maintain reasonable administrative, technical and
+physical safeguards to protect ALPR data against unauthorized
+access, acquisition, use, modification, disclosure, destruction
+and loss.
+(c) Commonwealth safeguards.--The Pennsylvania State Police
+shall promulgate rules and regulations governing ALPR data
+collected or maintained by or on behalf of a law enforcement
+agency. The rules and regulations shall prescribe the manner and
+method by which an authorized user shall query ALPR data under
+section 7507(c) (relating to law enforcement use of ALPR system
+and ALPR data).
+(d) Security incidents.--A vendor shall immediately notify
+the law enforcement agency under the ALPR contract after
+discovering any of the following:
+(1) Unauthorized access to or acquisition, disclosure,
+alteration, loss or destruction of ALPR data.
+(2) A material compromise of a system or security
+safeguard protecting ALPR data.
+(e) Retention.--Audit trail records required under this
+chapter shall be retained for at least five years.
+§ 7509. Public record and access.
+ALPR data and audit trail records do not constitute a public
+record and are exempt from access under the act of February 14,
+2008 (P.L.6, No.3), known as the Right-to-Know Law.
+§ 7510. Enforcement and penalties.
+(a) Enforcement.--The Attorney General may bring an action
+in the name of the Commonwealth against a vendor or authorized
+user that willfully violates this chapter.
+(b) Relief.--In an action under this section, a court may:
+(1) Temporarily or permanently enjoin a violation of
+this chapter.
+(2) Require the return, deletion or secure destruction
+of ALPR data.
+(3) Assess a civil penalty not exceeding $25,000 for
+each violation.
+(4) Award the Commonwealth reasonable investigation and
+litigation costs.+}
+Section 2. This act shall apply to contracts between a law
+enforcement agency and a vendor that are entered into on or
+after the effective date of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2825/PN3994"

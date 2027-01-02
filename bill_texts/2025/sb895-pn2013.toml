@@ -1,0 +1,82 @@
+bill_id = "sb895"
+n_additions = 2
+n_deletions = 4
+pages = 3
+pn = "2013"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 1311(b) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended [-and the section is amended by
+adding a subsection-] to read:
+§ 1311. Registration card to be signed and exhibited on demand.
+* * *
+(b) Carrying and exhibiting card.--Every registration card
+shall, at all times while the vehicle is being operated upon a
+highway, be in the possession of the person driving or in
+control of the vehicle or carried in the vehicle and shall be
+exhibited upon demand of any police officer. [-Proof of
+registration may be satisfied under this chapter by production
+of a registration card in paper or electronic form.
+* * *-]
+<--
+<--
+[-(d) Immunity.--If a registrant chooses to provide proof of
+financial responsibility to be viewed in an electronic format on
+an electronic device under section 1786 (relating to required
+financial responsibility), a police officer administering this
+subchapter in good faith shall be immune from any civil or
+criminal liability which arises from the insured's choice,
+including the inadvertent viewing of materials on the device
+other than the proof of financial responsibility, inadvertent
+deletion of information from the device, inadvertent
+interception of a communication while in possession of the
+device and breakage which occurs to the device.-]
+{+THE DRIVER MAY
+CHOOSE WHETHER TO PRESENT THE REGISTRATION CARD IN PAPER OR
+ELECTRONIC FORM, AS FOLLOWS:
+(1) IF A DRIVER CHOOSES TO PRESENT, ON AN INTERACTIVE
+MOBILE DEVICE, AN ELECTRONIC COPY OF THE REGISTRATION CARD
+UPON DEMAND BY A POLICE OFFICER, THE FOLLOWING APPLY:
+(I) THE POLICE OFFICER MAY REVIEW ONLY THE
+REGISTRATION CARD ON THE INTERACTIVE MOBILE DEVICE.
+(II) THE POLICE OFFICER SHALL PROMPTLY RETURN THE
+INTERACTIVE MOBILE DEVICE TO THE DRIVER ONCE THE POLICE
+OFFICER HAS HAD AN OPPORTUNITY TO VERIFY THE REGISTRATION
+CARD.
+(III) UNLESS RETENTION BY THE POLICE OFFICER OF THE
+INTERACTIVE MOBILE DEVICE IS AUTHORIZED BY OTHER LAW, THE
+POLICE OFFICER SHALL PROMPTLY RETURN THE INTERACTIVE
+MOBILE DEVICE TO THE DRIVER UPON REQUEST BY THE DRIVER.
+(IV) THE PRESENTATION BY THE DRIVER OF THE
+ELECTRONIC COPY OF THE REGISTRATION CARD UNDER THIS
+SUBSECTION IS NOT CONSENT FOR THE POLICE OFFICER TO
+SEARCH OR ACCESS ANY OTHER DATA OR APPLICATION ON THE+}
+<--
+{+INTERACTIVE MOBILE DEVICE.
+(2) IF A DRIVER CHOOSES TO PRESENT THE REGISTRATION CARD
+ON AN INTERACTIVE MOBILE DEVICE, THE POLICE OFFICER OR
+QUALIFIED DEPARTMENT EMPLOYEE VIEWING THE DEVICE IN GOOD
+FAITH FOR A PURPOSE UNDER THIS TITLE OR FEDERAL OR STATE
+STATUTE OR REGULATION SHALL BE IMMUNE FROM ANY CIVIL OR
+CRIMINAL LIABILITY THAT ARISES FROM THE DRIVER'S CHOICE,
+INCLUDING:
+(I) THE INADVERTENT VIEWING OF MATERIALS ON THE
+DEVICE OTHER THAN THE REGISTRATION CARD;
+(II) THE INADVERTENT DELETION OF INFORMATION FROM
+THE DEVICE;
+(III) THE INADVERTENT INTERCEPTION OF A
+COMMUNICATION WHILE IN POSSESSION OF THE DEVICE; OR
+(IV) ANY INADVERTENT BREAKAGE THAT MAY OCCUR TO THE
+DEVICE.+}
+* * *
+[-Section 2. This act shall take effect as follows:
+(1) The amendment of 75 Pa.C.S. § 1311(b) shall take
+effect in 12 months.
+(2) This section shall take effect immediately.
+(3) The remainder of this act shall take effect in 60
+days.-]
+SECTION 2. THIS ACT SHALL TAKE EFFECT IN 12 MONTHS.
+<--
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0895/PN2013"

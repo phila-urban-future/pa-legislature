@@ -1,0 +1,23 @@
+bill_id = "hb1275"
+n_additions = 0
+n_deletions = 0
+pages = 2
+pn = "1428"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Short title.
+This act shall be known and may be cited as the Official
+Pennsylvania March Designation.
+Section 2. Designation of the official march of the
+Commonwealth.
+The Pennsylvania March is selected, designated and adopted as
+the official march of the Commonwealth of Pennsylvania.
+Section 3. Publication in the Pennsylvania Bulletin.
+The composition of the Pennsylvania March shall be published
+by the Legislative Reference Bureau in the next available issue
+of the Pennsylvania Bulletin within 30 days of the effective
+date of this section.
+Section 4. Effective date.
+This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1275/PN1428"

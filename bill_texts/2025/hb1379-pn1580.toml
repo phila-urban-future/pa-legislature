@@ -1,0 +1,37 @@
+bill_id = "hb1379"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1580"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 302(a) and (d) of the act of June 28,
+1995 (P.L.89, No.18), known as the Conservation and Natural
+Resources Act, are amended by adding paragraphs to read:
+Section 302. Forests.
+(a) Acquisition, establishment and disposition.--The
+department has the following powers and duties with respect to
+the acquisition, establishment and disposition of State forest
+lands and certain other Commonwealth-owned resources:
+* * *
+{+(14) To reimburse activities approved and submitted
+under subsection (d)(13) and (14).+}
+* * *
+(d) Chief Forest Fire Warden.--The Chief Forest Fire Warden,
+subject to the approval of the secretary, shall have the
+following powers and duties to:
+* * *
+{+(13) Approve activities to be carried out by local
+forest fire wardens, including:
+(i) Controlled or prescribed burns.
+(ii) Public relations events.
+(iii) Fire investigations.
+(iv) Training required by the department for local
+fire wardens.
+(14) Establish a form and manner for local forest fire
+wardens to request reimbursement from the department for
+activities approved under paragraph (13).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1379/PN1580"

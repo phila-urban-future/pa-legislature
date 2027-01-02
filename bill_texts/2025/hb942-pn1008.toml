@@ -1,0 +1,26 @@
+bill_id = "hb942"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1008"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 303(b) of Title 34 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 303. Game Commission officers and employees.
+* * *
+(b) Status.--[Except]
+{+(1) Except as provided in paragraph (2) and except+} for
+the director, all personnel shall be employed in accordance
+with the classification and compensation plans of the
+Commonwealth and regulations of the commission.
+{+(2) Each full-time officer whose duty it is to enforce
+this title shall be classified in the same manner as members
+of the Pennsylvania State Police for purposes of
+compensation.+}
+* * *
+Section 2. This act shall apply to compensation earned on or
+after the effective date of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0942/PN1008"

@@ -1,0 +1,81 @@
+bill_id = "hb867"
+n_additions = 2
+n_deletions = 0
+pages = 4
+pn = "0903"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "tax credit" in section 1701-
+A.1 of the act of March 4, 1971 (P.L.6, No.2), known as the Tax
+Reform Code of 1971, is amended by adding a paragraph to read:
+Section 1701-A.1. Definitions.
+The following words and phrases when used in this article
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Tax credit." A tax credit authorized under any of the
+following:
+* * *
+{+(14.2) Article XVIII-I.+}
+* * *
+Section 2. The act is amended by adding an article to read:
+{+ARTICLE XVIII-I
+STILLBIRTH TAX CREDIT
+Section 1801-I. Definitions.
+The following words and phrases when used in this article
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Department." The Department of Revenue of the Commonwealth.
+"Qualified tax liability." The liability for taxes imposed
+under Article III.
+"Stillbirth." The expulsion or extraction from a mother of a
+product of conception after 16 weeks gestation, which shows no
+evidence of life after expulsion or extraction.
+"Tax credit." The stillbirth tax credit provided under this
+article.
+"Taxpayer." An individual subject to payment of taxes under
+Article III.
+Section 1802-I. Application.
+(a) Submission.--A taxpayer eligible under section 1803.1(a)
+may submit an application for a tax credit under this article in
+a manner prescribed by the department. The application shall
+contain the following information:
+(1) The name and Social Security number of the taxpayer.
+(2) A copy of the certificate of fetal death or
+certificate of birth resulting in stillbirth.
+(3) Any other information deemed appropriate by the
+department.
+(b) Procedure.--The application shall be attached to the
+applicant's annual tax return required to be filed under Article
+III.
+Section 1803-I. Tax credit.
+(a) Eligibility.--A taxpayer is eligible for a tax credit
+against the qualified tax liability of the taxpayer under
+subsection (b) if the taxpayer experiences a stillbirth.
+(b) Maximum credit.--A taxpayer who qualifies under
+subsection (a) may claim a tax credit of $2,000 for each
+stillbirth for which a certificate of fetal death or certificate
+of birth resulting in stillbirth has been issued by the
+Department of Health.
+(c) Limitation.--The tax credit under this section may only
+be claimed:
+(1) In the taxable year in which the stillbirth
+occurred.
+(2) If the child would have been a "dependent" of the
+taxpayer as defined under 26 U.S.C. § 152 (relating to
+dependent defined).
+Section 1804-I. Credit refund.
+If the amount of the tax credit that an individual is allowed
+under this article exceeds the individual's State tax liability,
+the department shall refund the excess to the individual.
+Section 1805-I. Guidelines.
+The department shall issue guidelines, including forms,
+necessary to administer this article. The department may require
+additional proof of the claim for a tax credit.
+Section 1806-I. Penalty.
+A taxpayer who claims a tax credit under this article but
+does not meet the eligibility requirements under section 1803-I
+shall repay the full amount of the tax credit to the department.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0867/PN0903"

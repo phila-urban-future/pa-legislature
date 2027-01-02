@@ -1,0 +1,41 @@
+bill_id = "hb1452"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1700"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Sections 712(c)(5) and 714(e)(1) of Title 51 of
+the Pennsylvania Consolidated Statutes are amended to read:
+§ 712. Veterans registry.
+* * *
+(c) Duties of department.--The department shall provide
+access to a paper and an online registry form which contain a
+statement indicating the purpose for the registry. The forms
+shall be developed to obtain the following information relating
+to the veteran:
+* * *
+(5) Benefit and program information requests for various
+benefits and programs for which veterans may be {+eligible,
+including information pertaining to support resources for
+military sexual trauma.+}
+* * *
+§ 714. PA VETConnect Program.
+* * *
+(e) Duties of department.--The department shall develop and
+administer the program, which shall contain a mission statement
+that shall be clearly communicated to network advocates,
+partners and participants under subsection (b). The department
+shall:
+(1) Coordinate with Federal agencies, State agencies,
+county directors of veterans' affairs, veterans' service
+organizations, accredited postsecondary educational and
+technical institutions, the health care provider community,
+businesses and nonprofit organizations, identified by the
+department, that provide programs, initiatives, reintegration
+{+outreach, support resources for military sexual trauma+} and
+related services to veterans and the families of veterans.
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1452/PN1700"

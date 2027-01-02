@@ -1,0 +1,42 @@
+bill_id = "hb294"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0238"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 18 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 5557.1.
+Whistleblower protection.
+An employee of a business, nonprofit entity or government
+entity subject to this subchapter shall be deemed to be an
+employee under the act of December 12, 1986 (P.L.1559, No.169),
+known as the Whistleblower Law, with regard to a good faith
+report of a potential violation of this subchapter. A business,
+nonprofit entity or government entity subject to this
+subchapter
+shall be deemed to be an employer under the Whistleblower Law
+with regard to a good faith report of a potential violation of
+thi
+s
+subchapter.+}
+Section 2. Section 5561(b)(6) introductory paragraph of
+Title 18 is amended to read:
+§ 5561. Nonapplicability of subchapter.
+* * *
+(b) Exemptions.--The provisions of this subchapter shall not
+apply to the following:
+* * *
+(6) Conduct {+performed on
+animals actively involved in a
+bona fide
+scientific or medical research+}
+that is lawful under
+the laws of the United States or this Commonwealth relating
+to activities undertaken by a research facility that is one
+of the following:
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0294/PN0238"

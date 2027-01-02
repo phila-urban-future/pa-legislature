@@ -1,0 +1,40 @@
+bill_id = "hb525"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0518"
+print_style = "introduced"
+session_year = "2025"
+text = """
+as follows:
+Section 1. The following amendment to the Constitution of
+Pennsylvania is proposed in accordance with Article XI:
+That Article IX be amended by adding a section to read:
+{+§ 15. Removal of elected officers of municipalities.
+(a) Each county shall provide by ordinance for the removal
+of elected officers of a municipality of the county.
+(b) Elected officers of a municipality shall be removed only
+for cause.
+(c) For purposes of this section, the term "cause" shall
+include absenteeism from meetings and dereliction of duty.
+(d) The authorization provided by this section shall not
+preclude the use of other provisions contained in this
+Constitution for the disqualification, impeachment or removal of
+municipal officers.+}
+Section 2. The following procedure applies to the proposed
+constitutional amendment in this joint resolution:
+(1) Upon the first passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania.
+(2) Upon the second passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania. The Secretary of the Commonwealth shall
+submit the amendment to the qualified electors of this
+Commonwealth at the first general or municipal election which
+meets the requirements of section 1 of Article XI of the
+Constitution of Pennsylvania."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0525/PN0518"

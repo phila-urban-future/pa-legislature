@@ -1,0 +1,32 @@
+bill_id = "hb2144"
+n_additions = 0
+n_deletions = 0
+pages = 2
+pn = "2772"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "average wholesale price" in
+section 9002 of Title 75 of the Pennsylvania Consolidated
+Statutes is amended to read:
+§ 9002. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Average wholesale price." The average wholesale price of
+all taxable liquid fuels and fuels, excluding the Federal excise
+tax and all liquid fuels taxes, shall be as follows:
+(1) After December 31, 2013, and before January 1, 2015,
+the average wholesale price shall be $1.87 per gallon.
+(2) After December 31, 2014, and before January 1, 2017,
+the average wholesale price shall be $2.49 per gallon.
+(3) After December 31, 2016, the average wholesale price
+shall be [as determined by the Department of Revenue for the
+12-month period ending on the September 30 immediately prior
+to January 1 of the year for which the rate is to be set. In
+no case shall the average wholesale price be less than] $2.99
+per gallon.
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2144/PN2772"

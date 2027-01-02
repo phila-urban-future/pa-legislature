@@ -1,0 +1,32 @@
+bill_id = "hb526"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0519"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of July 8, 2007 (P.L.90, No.28), known as
+the Freedom to Breastfeed Act, is amended by adding sections to
+read:
+{+Section 2.1. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Breastfeeding." The process of feeding human milk to a
+child, either directly from the breast or by expressing milk
+from the breast and bottle-feeding the milk to the child.
+Section 5. Private right of action.
+An individual whose freedom to breastfeed as provided in this
+act has been denied, interfered with or otherwise restricted or
+who has experienced retaliation for exercising the freedom to
+breastfeed under this act may bring an action in a court of
+competent jurisdiction within two years of the violation to:
+(1) enjoin future denials, interference and restriction;
+(2) recover statutory damages of $1,000 per violation;
+(3) recover reasonable attorney fees and litigation
+expenses; or
+(4) recover any other equitable relief as the court may
+determine appropriate to remedy the violation.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0526/PN0519"

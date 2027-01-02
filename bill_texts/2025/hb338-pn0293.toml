@@ -1,0 +1,23 @@
+bill_id = "hb338"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "0293"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1327.2 heading and (c) of the act of
+March 10, 1949 (P.L.30, No.14), known as the Public School Code
+of 1949, are amended to read:
+Section 1327.2. Attendance Policy {+and Reporting+} at Charter,
+Regional Charter and Cyber Charter Schools.--* * *
+(c) {+(1)+} Charter, regional charter and cyber charter schools
+shall report unexcused absences directly to the department
+annually through the Pennsylvania Information Management System
+(PIMS).
+{+(2) On a form developed by the department and beginning in
+the 2024-2025 school year, a cyber charter school shall report,
+on a weekly basis, the attendance of each student for the
+preceding week to the school district of residence.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0338/PN0293"

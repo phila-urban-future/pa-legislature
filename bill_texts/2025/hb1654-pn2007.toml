@@ -1,0 +1,19 @@
+bill_id = "hb1654"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "2007"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1142.1 of the act of March 10, 1949
+(P.L.30, No.14), known as the Public School Code of 1949, is
+amended by adding a subsection to read:
+Section 1142.1. Minimum Salaries for Teachers.--* * *
+{+(a.1) For the school term 2026-2027 and each school term
+thereafter, a school district shall establish the same starting
+salary for teachers holding the same grade span State
+instructional certification in the same class and step.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1654/PN2007"

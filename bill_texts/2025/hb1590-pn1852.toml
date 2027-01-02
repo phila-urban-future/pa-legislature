@@ -1,0 +1,21 @@
+bill_id = "hb1590"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1852"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 13, 1967 (P.L.31, No.21), known
+as the Human Services Code, is amended by adding a section to
+read:
+{+Section 443.16. Abrogation of Regulatory Requirements for
+Payment for Clinic Services within Physical Confines of Clinic
+Facilities.--The following provisions of 55 Pa. Code (relating
+to human services) are abrogated to the extent they limit
+medical assistance payments only for clinic services provided
+within the physical confines of a clinic facility:
+(1) Section 1153.14(6) (relating to noncovered services).
+(2) Section 1223.14(11) (relating to noncovered services).+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1590/PN1852"

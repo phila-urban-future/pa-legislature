@@ -1,0 +1,48 @@
+bill_id = "hb2120"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "2736"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "residential mortgage" in
+section 101 of the act of January 30, 1974 (P.L.13, No.6),
+referred to as the Loan Interest and Protection Law, is amended
+and the section is amended by adding a definition to read:
+Section 101. Definitions.--As used in this act:
+* * *
+"Residential mortgage" means an obligation to pay a sum of
+money in an original bona fide principal amount of the base
+figure or less, evidenced by a security document and secured by
+a lien upon real property located within this Commonwealth
+containing two or fewer residential units or on which two or
+fewer residential units are to be constructed and shall include
+such an obligation on a residential condominium unit. {+The term
+includes a shared appreciation agreement.+}
+* * *
+{+"Shared appreciation agreement" means as follows:
+(a) A writing evidencing a transaction or any option,
+future, or any other derivative between a person and an
+individual under which the individual receives money or another
+item of value in exchange for either of the following:
+(1)
+An interest, contingent interest or future interest in a
+dwelling or residential real property located within this
+Commonwealth that is secured by a lien upon the dwelling or
+residential real property located within this Commonwealth.
+(2) Another future obligation, secured by a lien upon a
+dwelling or residential real property located within this
+Commonwealth, to make a payment calculated in whole or in part
+by reference to the value, equity or proceeds of the dwelling or
+residential real property located within this Commonwealth upon
+the occurrence of any of the following events:
+(i) The transfer of ownership.
+(ii) A repayment maturity date.
+(iii) The death of the individual.
+(iv) Another event contemplated by the writing.
+(b) The term shall not include a home secured loan
+guaranteed, insured or otherwise offered by a government agency
+or government-sponsored enterprise.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2120/PN2736"

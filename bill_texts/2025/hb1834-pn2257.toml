@@ -1,0 +1,155 @@
+bill_id = "hb1834"
+n_additions = 0
+n_deletions = 0
+pages = 6
+pn = "2257"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Short title.
+This act shall be known and may be cited as the Data Center
+Act.
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Commercial data center." A facility, campus of facilities
+or array of interconnected facilities in this Commonwealth that
+meets all of the following criteria:
+(1) Is used by a business entity or other enterprise to
+operate, manage or maintain a computer, group of computers or
+other organized assembly of hardware and software for the
+primary purpose of processing, storing, retrieving or
+transmitting data.
+(2) Has a peak demand of 25 megawatts or greater.
+"Commission." The Pennsylvania Public Utility Commission.
+"Fund." The Data Center LIHEAP Enhancement Fund established
+under section 5(a).
+"Low-Income Home Energy Assistance Program" or "LIHEAP." A
+federally funded program that provides financial assistance in
+the form of cash and crisis grants to low-income households for
+home energy bills and is administered by the Department of Human
+Services.
+"Public utility." As defined in 66 Pa.C.S. § 102 (relating
+to definitions).
+"Ratepayer." A retail customer of a public utility that
+purchases electric service for consumption.
+"Renewable energy." Solar, wind energy, biomass or
+hydroelectric power.
+Section 3. Duties of commission.
+(a) Temporary regulations.--
+(1) In order to facilitate the prompt implementation of
+this act, the commission shall promulgate temporary
+regulations no later than 90 days after the effective date of
+this subsection.
+(2) Temporary regulations under this subsection shall
+expire not later than two years after publication.
+(3) The commission may promulgate temporary regulations
+that are not subject to:
+(i) Section 612 of the act of April 9, 1929
+(P.L.177, No.175), known as The Administrative Code of
+1929.
+(ii) Sections 201, 202, 203, 204 and 205 of the act
+of July 31, 1968 (P.L.769, No.240), referred to as the
+Commonwealth Documents Law.
+(iii) Sections 204(b) and 301(10) of the act of
+October 15, 1980 (P.L.950, No.164), known as the
+Commonwealth Attorneys Act.
+(iv) The act of June 25, 1982 (P.L.633, No.181),
+known as the Regulatory Review Act.
+(4) The commission's authority to promulgate temporary
+regulations under this subsection shall expire two years
+after the effective date of this subsection. After the
+expiration of this authority, the commission shall promulgate
+final regulations in accordance with State law and subsection
+(b).
+(b) Regulation requirements.--Regulations promulgated under
+subsection (a) shall include, at a minimum, provisions relating
+to all of the following:
+(1) Deposits or financial security required from
+commercial data centers.
+(2) Calculations of contributions in aid of construction
+for transmission and distribution infrastructure.
+(3) Minimum contract terms between commercial data
+centers and public utilities.
+(4) Load ramping schedules to ensure infrastructure
+adequacy.
+(5) Exit or early termination fees.
+(6) Measures to prevent circumvention of the commercial
+data center threshold through multiple facilities,
+interconnection points or metering points.
+(7) Utility tracking of all costs to serve commercial
+data centers and verification that revenues collected exceed
+costs incurred.
+(8) Curtailment of some or all of a commercial data
+center's load during emergency conditions.
+(9) An end-of-contract process providing sufficient
+notice of a commercial data center's renewal or closure.
+Section 4. Recovery of costs.
+A public utility may not recover from ratepayers, whether
+through base rates, riders, surcharges or any other ratemaking
+mechanism, costs that:
+(1) are directly attributable to the provision of
+electric service to a commercial data center; and
+(2) would not have been incurred but for the electricity
+demand of the commercial data center.
+Section 5. Contributions to Low-Income Home Energy Assistance
+Program.
+(a) Fund.--The Data Center LIHEAP Enhancement Fund is
+established as a restricted fund in the State Treasury. The
+Department of Human Services, in collaboration with the State
+Treasurer, shall administer the fund. The Department of Human
+Services shall use the money appropriated from the fund under
+subsection (d) to implement a supplemental program to enhance
+the Low-Income Home Energy Assistance Program. The supplemental
+program shall include a summer cooling component.
+(b) Sources.--The fund shall consist of all of the
+following:
+(1) Payments made under subsection (c).
+(2) Interest accrued on the money in the fund.
+(3) Money from any other source authorized by Federal or
+State law.
+(c) Annual payments.--No later than June 30 of each year,
+each commercial data center shall make a payment to the fund in
+accordance with the following schedule based on peak demand:
+(1) At least 25 megawatts but less than 75 megawatts:
+$250,000.
+(2) At least 75 megawatts but less than 100 megawatts:
+$400,000.
+(3) 100 megawatts or more: $500,000.
+(d) Appropriation.--Money in the fund is appropriated on a
+continuing basis to the Department of Human Services for the
+purposes of this section.
+(e) Regulations.--The Department of Human Services, in
+collaboration with the State Treasurer, shall promulgate
+regulations necessary to implement this section.
+Section 6. Renewable energy requirements.
+A public utility that enters into a contract for electric
+service with a commercial data center on or after the effective
+date of this section shall ensure that not less than 25% of the
+electricity supplied under the contract is generated from
+renewable energy sources.
+Section 7. Filing and enforcement.
+(a) Filing requirement.--
+(1) A public utility shall file with the commission a
+copy of each contract executed with a commercial data center
+on or after the effective date of this section.
+(2) The public utility shall include with the filing
+sufficient documentation to permit the commission to conduct
+the review under paragraph (3).
+(3) The commission shall review each contract under
+paragraph (1) to determine all of the following:
+(i) The impact on the grid system of the PJM
+Interconnection, L.L.C., regional transmission
+organization or its successor.
+(ii) The effect on the reliability of that grid
+system.
+(iii) The impact on ratepayers.
+(iv) Compliance with the requirements under sections
+4 and 6.
+(b) Enforcement.--A violation of this act shall be subject
+to enforcement by the commission under 66 Pa.C.S. Ch. 33
+(relating to violations and penalties).
+Section 8. Effective date.
+This act shall take effect in 90 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1834/PN2257"

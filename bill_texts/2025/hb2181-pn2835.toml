@@ -1,0 +1,21 @@
+bill_id = "hb2181"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2835"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 13.8(h) of the act of April 14, 1972
+(P.L.233, No.64), known as The Controlled Substance, Drug,
+Device and Cosmetic Act, is amended to read:
+Section 13.8. Drug Overdose Medication.--* * *
+(h) As used in this section, the term "opioid antagonist"
+means a drug or device approved by the Federal Food, Drug, and
+Cosmetic Act (52 Stat. 1040, 21 U.S.C. § 301 et seq.) for
+emergency reversal of known or suspected opioid overdose,
+including naloxone {+hydrochloride, nalmefene hydrochloride+} or
+other similarly acting drugs approved by the United States Food
+and Drug Administration for the treatment of an opioid overdose.
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2181/PN2835"

@@ -1,0 +1,26 @@
+bill_id = "hb331"
+n_additions = 0
+n_deletions = 0
+pages = 2
+pn = "0286"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3733.1(a) introductory paragraph and (b)
+of Title 42 of the Pennsylvania Consolidated Statutes are
+amended to read:
+§ 3733.1. Surcharge.
+(a) Imposition of surcharge.--In addition to each fee
+imposed under section 3733(a.1) (relating to deposits into
+account), [except as set forth in subsection (b),] the following
+apply:
+* * *
+[(b) Exceptions.--Subsection (a) does not apply to a
+conviction or guilty plea based on the filing of a traffic
+citation charging an offense under 75 Pa.C.S. (relating to
+vehicles) which is classified as summary under a State statute
+or local ordinance as provided in the Pennsylvania Rules of
+Criminal Procedure.]
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0331/PN0286"

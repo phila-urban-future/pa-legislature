@@ -1,0 +1,19 @@
+bill_id = "sb391"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0337"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2102 of Title 34 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 2102. Regulations.
+* * *
+{+(b.1)
+Regular antlered deer hunting season.--The regular
+antlered deer hunting season shall open on the first Monday
+following Thanksgiving.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0391/PN0337"

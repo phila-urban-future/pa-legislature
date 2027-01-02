@@ -1,0 +1,147 @@
+bill_id = "hb1261"
+n_additions = 3
+n_deletions = 1
+pages = 5
+pn = "1484"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Title 35 of the Pennsylvania Consolidated
+Statutes is amended by adding [-a section-] SECTIONS to read:
+{+§ 7390. Protection against PFAS chemicals.
+(a)
+Firefighting foam management.--
+(1) Except as provided under this subsection, beginning
+July 1, 2026, a manufacturer may not manufacture or knowingly
+sell, offer for sale, distribute for sale or distribute for
+use in this Commonwealth class B firefighting foam containing
+an intentionally added PFAS chemical.
+(2) Except as provided under this subsection, beginning
+January 1, 2027, a person, including a firefighting entity,+}
+<--
+<--
+{+may not use class B firefighting foam containing an
+intentionally added PFAS chemical in this Commonwealth.
+(3) This subsection shall not apply to the manufacture,
+sale, distribution or use of class B firefighting foam for
+which the inclusion of a PFAS chemical is required by Federal
+law, including 14 CFR 139.317 (relating to aircraft rescue
+and firefighting: equipment and agents). If a Federal
+requirement to include a PFAS chemical in class B
+firefighting foam is revoked after July 1, 2025, this
+subsection shall not apply for one year after the requirement
+is revoked. The commissioner shall transmit notice of the
+date of revocation to the Legislative Reference Bureau for
+publication in the next available issue of the Pennsylvania
+Bulletin.
+(4) This subsection shall not apply to any part of an
+exempt facility.
+(b) Duties of commissioner.--The commissioner shall have the
+following duties:
+(1) Assist a
+firefighting entity with evaluating and
+determining how to transition to the use of class B
+firefighting foam that does not contain an intentionally
+added PFAS chemical.
+(2) I
+n consultation with the Department of Environmental
+Protection, develop a plan for the responsible
+transportation, storage and destruction of any unexpended
+stock of class B firefighting foam containing an
+intentionally added PFAS chemical upon request by a
+firefighting entity. The commissioner shall ensure that the
+firefighting entity incurs no cost or liability for the
+transportation, storage or destruction of the class B
+firefighting foam containing an intentionally added PFAS
+chemical.
+(c) Use of grant awards.--
+Notwithstanding section 7813
+(relating to award of grants), a firefighting entity may use
+grant awards under the Fire Company Grant Program to purchase or
+acquire class B firefighting foam that does not contain an
+intentionally added PFAS chemical.
+(d)
+Enforcement.--The Office of Attorney General shall
+enforce the provisions of this section.
+(e)
+Penalties.--
+(1)
+A person who violates this section shall be subject
+to a civil penalty not to exceed $5,000 for a first offense.
+(2)
+A person who violates this section for a second or
+subsequent offense shall be subject to a civil penalty not to
+exceed $10,000.
+(3) Money
+collected under this subsection shall be
+deposited into the Online Training Educator and Training
+Reimbursement Account.
+(f) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Class B firefighting foam." A foam designed for
+extinguishing flammable-liquid fires.
+"Exempt facility." An airport, chemical plant, oil refinery
+or flammable liquid or natural gas terminal, storage facility or
+distribution facility.
+"Firefighting entity." An entity that engages in fire
+prevention or control activities in this Commonwealth. The term
+includes a municipal fire department or volunteer fire company.
+"Manufacturer." A person that manufactures, imports or
+distributes firefighting foam.
+§ 7391. FIREFIGHTING PROTECTIVE EQUIPMENT.
+(A) WARNING LABELS.--A MANUFACTURER OF PERSONAL PROTECTIVE
+EQUIPMENT USED IN FIRE PREVENTION, FIREFIGHTING OR FIRE CONTROL
+ACTIVITIES SHALL AFFIX A WARNING LABEL TO SUCH PRODUCT SOLD FOR
+USE IN THIS COMMONWEALTH THAT INDICATES IF THE PRODUCT CONTAINS
+A PFAS CHEMICAL. THE FOLLOWING SHALL APPLY:
+(1) A MANUFACTURER OF PERSONAL PROTECTIVE EQUIPMENT USED
+IN FIRE PREVENTION, FIREFIGHTING OR FIRE CONTROL ACTIVITIES
+SHALL PROVIDE A WRITTEN NOTICE TO THE PURCHASER AT THE TIME
+OF THE SALE THAT INCLUDES:
+(I) A STATEMENT
+OF WHETHER
+THE PERSONAL PROTECTIVE
+EQUIPMENT CONTAINS PFAS CHEMICALS.
+(II) THE REASON THAT THE PERSONAL PROTECTIVE
+EQUIPMENT CONTAINS PFAS CHEMICALS
+, IF APPLICABLE.
+(2) A MANUFACTURER OR INDIVIDUAL IS NOT PRECLUDED FROM
+PROVIDING FURTHER GUIDANCE ON THE LIMITATIONS OR RESTRICTIONS
+ON PFAS CHEMICALS IN PERSONAL PROTECTIVE EQUIPMENT IN
+ADDITION TO THE WRITTEN NOTICE REQUIRED UNDER PARAGRAPH (1).
+(3)
+THE MANUFACTURER AND PURCHASER OF THE PERSONAL
+PROTECTIVE EQUIPMENT CONTAINING
+A PFAS CHEMICAL
+SHALL RETAIN
+THE WRITTEN NOTICE
+REQUIRED UNDER PARAGRAPH (1)
+FOR AT LEAST
+THREE YEARS FROM THE DATE OF PURCHASE.
+(B) ENFORCEMENT.--THE OFFICE OF THE STATE FIRE COMMISSIONER
+SHALL ENFORCE THE PROVISIONS OF THIS SECTION.
+(C) VIOLATIONS.--
+(1) A MANUFACTURER OR PERSON SHALL BE SUBJECT TO A CIVIL
+PENALTY NOT TO EXCEED $5,000 FOR A FIRST VIOLATION AND
+$10,000 FOR EACH SUBSEQUENT VIOLATION.
+(2) MONEY COLLECTED UNDER PARAGRAPH (1) SHALL BE+}
+<--
+{+TRANSFERRED TO THE DEPARTMENT FOR THE FIRE COMPANY GRANT
+PROGRAM AND THE EMERGENCY MEDICAL SERVICES GRANT PROGRAM.
+(D) DEFINITIONS.--AS USED IN THIS SECTION, THE FOLLOWING
+WORDS AND PHRASES SHALL HAVE THE MEANINGS GIVEN TO THEM IN THIS
+SUBSECTION UNLESS THE CONTEXT CLEARLY INDICATES OTHERWISE:
+"FIREFIGHTING ENTITY." AN ENTITY THAT ENGAGES IN FIRE
+PREVENTION, FIREFIGHTING OR FIRE CONTROL ACTIVITIES IN THIS
+COMMONWEALTH. THE TERM SHALL INCLUDE MUNICIPAL FIRE DEPARTMENTS
+AND VOLUNTEER FIRE COMPANIES.
+"MANUFACTURER." A PERSON THAT MANUFACTURES, IMPORTS OR
+DISTRIBUTES DOMESTICALLY PERSONAL PROTECTIVE EQUIPMENT FOR A
+FIREFIGHTING ENTITY.
+"PERSONAL PROTECTIVE EQUIPMENT." ITEMS DESIGNED, INTENDED OR
+MARKETED TO BE WORN BY FIREFIGHTING ENTITY PERSONNEL IN THE
+PERFORMANCE OF FIRE AND RESCUE ACTIVITIES, INCLUDING JACKETS,
+PANTS, SHOES, GLOVES, HELMETS AND RESPIRATORY EQUIPMENT.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1261/PN1484"

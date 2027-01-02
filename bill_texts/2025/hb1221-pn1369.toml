@@ -1,0 +1,39 @@
+bill_id = "hb1221"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1369"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 15 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 8107. Duties of nonprofit corporations in public-private
+partnerships with the Commonwealth.
+A nonprofit corporation that enters into a public-private
+partnership with the Commonwealth by executive order shall have
+the following duties:
+(1) Comply with the disclosure requirements under the
+act of February 14, 2008 (P.L.6, No.3), known as the
+Right-
+to-Know
+Law.
+(2) Submit an
+annual comprehensive financial report
+to
+the Office of the Governor
+and the General Assembly in
+accordance with the
+generally accepted accounting
+principles
+adopted by the Governmental Accounting Standards
+Board on the effective date of this paragraph
+.
+(3) Disclose on its publicly accessible Internet website
+each purchase made to or on behalf of the Governor and any
+other elected or appointed State official within 10 business
+days of each purchase.
+(4) Comply with the Sarbanes-Oxley Act (Public Law 107-
+204, 116 Stat. 745).+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1221/PN1369"

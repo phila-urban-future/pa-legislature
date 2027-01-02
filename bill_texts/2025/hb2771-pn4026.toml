@@ -1,0 +1,543 @@
+bill_id = "hb2771"
+n_additions = 21
+n_deletions = 11
+pages = 17
+pn = "4026"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Part VI of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a chapter to read:
+{+CHAPTER 70
+AUTOMATED LICENSE PLATE READER SYSTEMS
+Sec.
+7001. Definitions.
+7002. Restrictions on the use of automated license plate reader
+systems.
+7003. Applicability of Right-to-Know.
+7004. Destruction of captured data and preservation requests.
+7005. Automated license plate reader system policy.
+7006. Sharing of captured data.
+7007.
+VENDOR MAINTENANCE ACCESS.+}
+[-7007-]
+{+7008
+. Admissibility of evidence.+}
+[-7008-]
+{+7009. Penalties.+}
+[-7009-]
+{+7010. Construction.
+§ 7001. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Automated license plate reader system."
+A system, software
+or computer algorithm, whether used independently or in
+combination with one or more mobile or fixed high-speed cameras
+that is used to convert images of registration plates into
+computer-readable data.
+"Captured data." The global positioning system coordinates,
+dates and times, photographs, registration plate numbers and any
+other data captured by, derived or inferred from any automated
+license plate reader system, including, but not limited to,
+make, model, color and other vehicle-related characteristics.
+"FOREIGN ADVERSARY."
+EITHER OF THE FOLLOWING:
+(1)
+A FOREIGN GOVERNMENT OR FOREIGN NONGOVERNMENT PERSON
+THAT IS DESIGNATED AS A FOREIGN ADVERSARY UNDER 15 CFR 791.4
+(RELATING TO DETERMINATION OF FOREIGN ADVERSARIES).
+(2)
+A COVERED NATION UNDER 10 U.S.C. § 4872(F)(2)
+(RELATING TO ACQUISITION OF SENSITIVE MATERIALS FROM NON-
+ALLIED FOREIGN NATIONS: PROHIBITION).
+"Government entity." Any Commonwealth office, agency, board,
+bureau, department, commission, political subdivision,
+municipality, local authority and any officer, agent or other
+personnel thereof.
+" Hot list.
+" A database of compiled license plate and other+}
+<--
+<--
+<--
+<--
+<--
+{+vehicle identifying information, which is maintained in a manner
+that ensures the database is and remains accurate, relevant,
+timely and complete and reflects a government entity
+' s
+determination that a vehicle or an individual associated with a
+vehicle is relevant and material to an ongoing missing persons,
+felony or homicide investigation or other matter of enforcement
+by a government entity or private entity authorized under this
+chapter.
+"Private entity." A person that is not the Federal
+Government, the Commonwealth or a municipal authority, under
+contract with a government entity to carry out a government
+function, and any officer, agent or other personnel thereof.
+"Secured area." An area, enclosed by clear boundaries, to
+which access is limited and entry is only obtainable through
+specific access-control points.
+§ 7002. Restrictions on the use of automated license plate
+reader systems.
+(a) Prohibition.--Except as provided under subsection (b),
+it is unlawful for any government entity or private entity to
+operate or use an automated license plate reader system or
+captured data.
+(b) Authorized uses.--An automated license plate reader
+system and captured data may be operated or used by a government
+entity or private entity exclusively for:
+(1) The comparison of captured data with a hot list to
+determine if a vehicle scanned by an automated license plate
+reader system is relevant and material to an investigation of
+a vehicle that is:
+(i) registered to an individual for whom there is an
+outstanding arrest warrant for a homicide or an offense
+which is recognized as a felony under the laws of this
+Commonwealth;
+(ii) associated with a missing person;
+(iii) stolen; or
+(iv) related to or involved in a homicide
+investigation or the investigation of an offense
+recognized as a felony under the laws of this
+Commonwealth.
+(2) The identification of vehicles that are:
+(i) unregistered or uninsured; or
+(ii) in violation of the inspection requirement
+under section 4703 (relating to operation of vehicle
+without official certificate of inspection).
+(3) Parking enforcement.
+(4) Controlling access to secured areas.
+(5) Training under subsection (e).
+(c) Unlawful acts.--
+(1) For the authorized uses under subsection (b)(2)(i)
+and (ii)
+, it shall be unlawful to intentionally target
+enforcement towards a population based on race, ethnicity or
+income level in a manner that exceeds that group
+' s proportion
+of the overall population within the enforcing government
+entity
+' s jurisdiction.
+(2) It shall be unlawful for a government entity or
+private entity to operate or utilize an automated license
+plate reader system when the operation is not fully compliant
+with this chapter.
+(3) IT SHALL BE UNLAWFUL FOR A GOVERNMENT ENTITY OR
+PRIVATE ENTITY TO OPERATE OR UTILIZE AN AUTOMATED LICENSE
+PLATE READER SYSTEM FOR PERSONAL, POLITICAL OR COMMERCIAL+}
+<--
+{+PURPOSES.
+(d) Manual queries.--Any government entity or private entity
+that manually searches, queries, accesses or otherwise uses an
+automated license plate reader system or captured data shall
+create a contemporaneous record of the reason for the queries in
+terms of the uses authorized under subsection (b), with
+information identifying the user and the relevant case,
+investigation or other enforcement matter in connection with
+which the query is made.
+(e) Training required.--
+(1) Prior to using an automated license plate reader
+system for a purpose identified in subsection (b)(1) or (2),
+an individual shall complete a training course approved by
+the Pennsylvania State Police and the Municipal Police
+Officers' Education and Training Commission.
+(2) Prior to using an automated license plate reader
+system for a purpose identified in subsection (b)(3) or (4),
+an individual shall complete a training course to be publicly
+accessible under the policy outlined in section 7005
+(relating to automated license plate reader system policy).
+(3) Individuals who use an automated license plate
+reader system in the discharge of their official duties for a
+purpose identified in subsection (b) on the effective date of
+this section and have not previously completed a similar
+training course shall have six months from the effective date
+of this section, or six months from the date the Pennsylvania
+State Police certifies that a training course is available to
+such individuals, whichever is later, to complete the
+required training course.
+(4) A LAW ENFORCEMENT AGENCY SHALL OBTAIN A SEARCH+}
+<--
+{+WARRANT
+SUPPORTED BY PROBABLE CAUSE BEFORE ACCESSING CAPTURED
+DATA TO CONDUCT A COMPREHENSIVE OR SUSTAINED REVIEW TO
+MONITOR THE
+ONGOING MOVEMENTS OF AN INDIVIDUAL OR MOTOR
+VEHICLE, OR TO RECONSTRUCT OR ANALYZE A PATTERN OF THE
+INDIVIDUAL'S OR MOTOR VEHICLE'S PAST MOVEMENTS, OVER MULTIPLE
+DAYS.
+(f) Use and ownership of data.--A government entity shall be
+the exclusive owner of all captured data collected through an
+automated license plate reader system that is owned or operated
+by the government entity or by a private entity acting on behalf
+of the government entity. Captured data may not be the property
+of or be licensed to the manufacturer or vendor of the automated
+license plate reader system and may not be used for any purpose
+other than prescribed in this chapter.
+(g) Further restrictions.--
+(1) An automated license plate reader system may not be
+utilized in such a manner as to take a frontal view recorded
+image of a motor vehicle unless incidental to an image of the
+rear of another vehicle.
+(2) An automated license plate reader system may not be
+utilized to identify, nor be configured or equipped to
+identify, the driver, the passengers or the interior contents
+of the motor vehicle, or any other individual, and may not be
+used for the purpose of facial recognition or in conjunction
+with facial recognition software, programs or computer
+algorithms.
+(3) The use by a government entity or private entity of
+any system, software, technology or computer algorithm, used
+independently or in combination with one or more mobile or
+fixed high-speed cameras, whether remotely user-controlled or
+otherwise, regardless of whether images are converted into
+computer-readable data, to record video images, conduct
+generalized surveillance, collect data, compile intelligence,
+track movements, identify or monitor individuals, or for any
+purpose other than those explicitly authorized in subsection
+(b) is strictly prohibited.
+(H) VENDOR PROHIBITIONS.--
+(1) A MANUFACTURER, VENDOR, DEVELOPER, CONTRACTOR,
+SUBCONTRACTOR OR ANY PRIVATE ENTITY INVOLVED IN THE CREATION,
+SALE, LEASE, LICENSING, MAINTENANCE, HOSTING, STORAGE,
+SERVICING OR OPERATION OF AN AUTOMATED LICENSE PLATE READER
+SYSTEM MAY NOT DISCLOSE, TRANSFER, DISSEMINATE OR OTHERWISE
+PROVIDE AUTOMATED LICENSE PLATE READER DATA TO A FOREIGN
+ADVERSARY.
+(2) A MANUFACTURER, VENDOR, DEVELOPER, CONTRACTOR,
+SUBCONTRACTOR OR ANY PRIVATE ENTITY INVOLVED IN THE CREATION,
+SALE, LEASE, LICENSING, MAINTENANCE, HOSTING, STORAGE,
+SERVICING OR OPERATION OF AN AUTOMATED LICENSE PLATE READER
+SYSTEM THAT HAS A CONTRACT WITH A GOVERNMENT ENTITY SHALL
+PROVIDE WRITTEN NOTICE TO THE GOVERNMENT ENTITY AT LEAST 60
+DAYS BEFORE ANY MERGER, ACQUISITION, TRANSFER OF OWNERSHIP OR
+OTHER TRANSACTION THAT WOULD RESULT IN A FOREIGN ADVERSARY
+OBTAINING A DIRECT OR INDIRECT OWNERSHIP OR CONTROLLING
+INTEREST IN THE VENDOR.
+(3)
+THE GOVERNMENT ENTITY
+UNDER PARAGRAPH (2) MAY
+TERMINATE THE CONTRACT WITHOUT PENALTY IF THE VENDOR BECOMES
+OWNED OR CONTROLLED BY A FOREIGN ADVERSARY.+}
+[-(h)-]
+{+(I)
+Exceptions.--This chapter shall not apply to:
+(1) An automated red light enforcement system as defined
+in section 102 (relating to definitions) and used under+}
+<--
+<--
+<--
+{+sections 3116 (relating to automated red light enforcement
+systems in first class cities) and 3117 (relating to
+automated red light enforcement systems in certain
+municipalities).
+(2) A side stop signal arm enforcement system as defined
+and used under section 3345.1 (relating to automated
+enforcement of failure to stop for school bus with flashing
+red lights).
+(3) An automated speed enforcement system as defined in
+section 102 and used under sections 3369 (relating to
+automated speed enforcement systems in active work zones),
+3370 (relating to automated speed enforcement system on
+designated highways) and 3371 (relating to pilot program for
+automated speed enforcement systems in designated school
+zones).
+(4) A system used in electronic toll collection.
+§ 7003. Applicability of Right-to-Know.
+(a) General rule.--Except as provided in subsection (b),
+captured data collected or retained through the use of an
+automated license plate reader system shall not be accessible
+under the act of February 14, 2008 (P.L.6, No.3), known as the
+Right-to-Know Law.
+(b) Public record.--Notwithstanding subsection (a), an
+automated license plate reader system
+' s audit, use and access
+logs, including records of the reason for the query in terms of
+the uses authorized under this chapter, together with
+information identifying the user and the relevant case,
+investigation or other enforcement matter, in connection with
+which the query was made, shall be subject to access under the
+Right-to-Know Law. In responding to a valid request for access
+under Chapter 7 of the Right-to-Know Law for information
+accessible under this subsection, personally identifiable
+information of any individual associated with captured data,
+individual license plate information or other vehicle-specific
+identifying information, such as vehicle photographs and
+information regarding a vehicle
+' s make, model, or color, shall
+be deemed inaccessible and shall be redacted from the responsive
+documents and data pursuant to section 706 of the Right-to-Know
+Law.
+§ 7004. Destruction of captured data and preservation requests.
+(a) Destruction of captured data.--Captured data collected
+by or on behalf of a government entity as authorized under
+section 7002(b) (relating to restrictions on the use of
+automated license plate reader systems) shall not be used,
+shared or accessed for any other purpose and shall be deleted 72
+hours after the data is captured except that the data may be
+retained:
+(1) for as long as the captured data is needed as
+evidence in connection with an investigation of or
+prosecution for a homicide or a felony offense;
+(2) for as long as the captured data is needed as
+evidence in connection with an investigation into and
+recovery of a missing person or stolen vehicle under section
+7002(b)(1)(ii) and (iii);
+(3) for as long as the captured data is needed to
+support the assessment and collection of a parking fee under
+section 7002(b)(3);
+(4) for as long as the relevant captured data and its
+audit, use and access logs is needed to support the
+investigation of or prosecution for an offense under section+}
+[-7008(a)-]
+{+7009(A)
+or (b);
+(5) for the enforcement of vehicle code provisions
+relating to registration, insurance and inspection
+requirements under section 7002(b)(2);
+(6) pursuant to a preservation request made under
+subsection (b)(1);
+(7) pursuant to a disclosure order sought under
+subsection (b)(2); or
+(8) pursuant to a valid, court issued, probable cause
+warrant for a criminal offense recognized under the laws of
+this Commonwealth or other valid court order.
+(b) Preservation request.--
+(1) Upon the written request of a government entity or a
+defendant in a criminal case, a government entity or private
+entity that operates or uses an automated license plate
+reader system shall take all necessary steps to preserve
+specified captured data in its possession pending the
+issuance of a court order sought under paragraph (2) if the
+requesting government entity or defendant requests retention
+and specifies in a written, sworn statement that:
+(i) the particular camera or cameras for which
+captured data is requested to be preserved or the
+particular license plate for which captured data is
+requested to be preserved;
+(ii) the date or time frames for which captured data
+is requested to be preserved; and
+(iii) a court order for the retention and disclosure
+of captured data will be sought under paragraph (2), in a
+court of competent jurisdiction within seven days of the
+transmission of the preservation request.+}
+<--
+{+(2) A government entity or defendant in a criminal case
+may apply for a court order for the extended retention and
+disclosure of captured data, which shall be issued by any
+court of competent jurisdiction if the government entity or
+defendant in a criminal case offers specific and articulable
+facts showing there is probable cause to believe the captured
+data is relevant and material to an ongoing missing persons,
+felony or homicide investigation, prosecution or defense or
+other matter of enforcement by a government or private entity
+authorized under this chapter.
+(3) Captured data retained by a government entity or
+private entity for more than 72 hours after the data is
+captured under a preservation request under paragraph (1)
+shall be immediately destroyed if:
+(i) an application for a court order under paragraph
+(2) is not made within seven days of the preservation
+request; or
+(ii) the application for the court order under
+paragraph (2) is denied.
+(4) Notice of a data deletion-triggering event under
+paragraph (3) shall be provided within 24 hours of its
+occurrence by the government entity or defendant in a
+criminal case who made the preservation request to the
+recipient of that request. Upon receipt of notice under this
+subsection, the preserved captured data shall be deleted.
+(c) Accessing privately captured data.--A government entity
+may purchase, obtain, receive or use privately captured data
+only pursuant to a valid, court issued, probable cause warrant
+for a criminal offense recognized under the laws of this
+Commonwealth.
+(d) Deletion of preserved or privately obtained captured
+data.--Except as provided in subsection (b)(4), captured data
+preserved under subsection (a) or obtained under subsection (c)
+shall be deleted within 72 hours of the completion of the
+investigation, prosecution or case. For purposes of this
+subsection, a prosecution or case is deemed to be completed if
+the time period for appeals has elapsed or if all appellate
+options have been exhausted.
+(E) DELETION.--THE DELETION OF CAPTURED DATA SHALL INCLUDE A
+COMPLETE AND PERMANENT DELETION OF ALL CAPTURED DATA INCLUDING
+CAPTURED DATA STORED WITHIN:
+(1) PRIMARY STORAGE;
+(2) AN ONLINE CLOUD;
+(3) BACKUP FILES;
+(4) CACHES;
+(5) ARCHIVE FILES;
+(6) DISASTER RECOVERY FILES;
+(7) TEST ENVIRONMENTS; AND
+(8) TEMPORARY ENVIRONMENTS.+}
+[-(e)-]
+{+(F)
+Notification.--A government entity or private entity
+which obtained or used captured data shall annually certify
+notice with the Pennsylvania State Police that the records have
+been destroyed in accordance with this section no later than
+December 15 of each year.
+§ 7005. Automated license plate reader system policy.
+The Pennsylvania State Police shall develop a policy related
+to the use of an automated license plate reader system which
+includes the basic protocol, guidelines or written policies
+governing the implementation, use, maintenance and storage of
+automated license plate reader systems and captured data which a
+<--
+<--
+government entity or private entity must adopt prior to using
+automated license plate reader systems or captured data. The
+basic protocol, guidelines or written policies must include, at
+a minimum, the following:
+(1) An audit process to ensure that information obtained
+through the use of an automated license plate reader system
+is used only as authorized in section 7002(b) (relating to
+restrictions on the use of automated license plate reader
+systems), including audits of requests made by government
+entities or private entities.
+(2) Procedures and safeguards to ensure that persons
+with access to the automated license plate reader system and
+captured data are adequately screened and trained.
+(3) A copy of the training course used under section
+7002(e)(2), if applicable.
+(4) Human verification of the accuracy of captured data.
+(5) Minimum requirements for the secure storage of
+captured data including end-to-end encryption.
+(6) A REQUIREMENT THAT THE CAPTURED DATA BE STORED ONLY
+ON PHYSICAL HARDWARE AND SERVER INFRASTRUCTURE LOCATED WITHIN
+THE GEOGRAPHICAL BOUNDARIES OF THE UNITED STATES.
+§ 7006. Sharing of captured data.
+(a) Prohibition.--Any government entity or private entity
+that uses automated license plate reader systems under section
+7002(b) (relating to restrictions on the use of automated
+license plate reader systems) may not:
+(1) share or otherwise provide access to the automated
+license plate reader system or captured data unless the
+requesting party:
+(i) is a government entity or private entity+}
+<--
+{+requesting the captured data for an authorized use under
+section 7002(b) and agrees not to further share the
+captured data unless otherwise required by law; or
+(ii) has a judicially issued, probable cause warrant
+for a criminal offense recognized under the laws of this
+Commonwealth in which the requested captured data is
+reasonably described; or
+(2) provide any other person with direct access to the
+automated license plate reader system or captured data.
+(b) Record creation.--A contemporaneous record of any
+request made, and any captured data shared, pursuant to
+subsection (a)(1)(i) shall be created together with the reasons
+for sharing in terms of the uses authorized under section
+7002(b) and information identifying the requesting party,
+sharing party and information identifying the relevant case,
+investigation or other enforcement matter in connection with
+which the query is made.
+(c) Deletion of shared captured data.--Captured data shared
+under subsection (a)(1) shall be deleted within 72 hours of the
+completion of the investigation, prosecution or case. For
+purposes of this subsection, a prosecution or case is deemed to
+be completed if the time period for appeals has elapsed or if
+all appellate options have been exhausted.
+(D) METHODS FOR SHARING OF CAPTURED DATA.--THE SHARING OF
+DATA PERMITTED UNDER SUBSECTION (A)(1)(I) AND (II) SHALL UTILIZE
+MINIMUM REQUIREMENTS FOR THE SECURE SHARING OF CAPTURED DATA,
+INCLUDING END-TO-END ENCRYPTION.
+§ 7007. VENDOR MAINTENANCE ACCESS.
+(A) EXPRESS AUTHORIZATION REQUIRED.--A VENDOR MAY ACCESS AN
+AUTOMATED LICENSE PLATE READER SYSTEM OR AUTOMATED LICENSE PLATE+}
+<--
+{+READER DATA FOR MAINTENANCE, REPAIR, SOFTWARE UPDATES OR
+TECHNICAL SUPPORT ONLY UPON THE EXPRESS AUTHORIZATION OF A LAW
+ENFORCEMENT AGENCY OR GOVERNMENT ENTITY THAT ENTERED INTO AN
+AUTOMATED LICENSE PLATE READER SYSTEM CONTRACT WITH THE VENDOR.
+(B) LIMITATION ON ACCESS.--
+(1) ACCESS BY A VENDOR, AS PERMITTED UNDER SUBSECTION
+(A), SHALL BE LIMITED TO THE PERIOD REASONABLY NECESSARY TO
+COMPLETE THE AUTHORIZED WORK AND SHALL TERMINATE IMMEDIATELY
+UPON COMPLETION OF THE WORK.
+(2) A VENDOR MAY NOT HAVE PERMANENT, UNRESTRICTED OR
+CONTINUOUS REMOTE ACCESS TO AN AUTOMATED LICENSE PLATE READER
+SYSTEM OR AUTOMATED LICENSE PLATE READER DATA.
+(C) AUDIT TRAIL.--ACCESS BY A VENDOR TO AN AUTOMATED LICENSE
+PLATE READER SYSTEM OR AUTOMATED LICENSE PLATE READER DATA SHALL
+BE RECORDED IN AN AUDIT TRAIL.
+§+}
+[-7007-]
+{+7008. Admissibility of evidence.
+No captured data and no evidence derived therefrom shall be
+admissible in evidence in any trial, hearing or other proceeding
+before any court or grand jury in this Commonwealth as evidence
+in missing persons cases, felony or homicide cases or other
+matters of enforcement by a government entity or private entity
+authorized under this chapter if the collection or disclosure of
+that information was in violation of this chapter, unless the
+evidence is exculpatory in a criminal trial or proceeding or
+such evidence is necessary and relevant in a proceeding under
+section+}
+[-7008-]
+{+7009
+(relating to penalties).
+§+}
+[-7008-]
+{+7009. Penalties.
+(a) Prohibited use of automated license plate reader
+systems.--An individual who knowingly or intentionally violates
+section 7002(a) (relating to restrictions on the use of+}
+<--
+<--
+<--
+{+automated license plate reader systems) commits a misdemeanor of
+the second degree.
+(b) Other violations.--An individual who knowingly or
+intentionally violates section 7002(d), (e), (f) or (g) commits
+a misdemeanor of the third degree.+}
+[-(c) Liability.--Any government entity, private entity or-]
+{+(C) LIABILITY.--
+(1) ANY GOVERNMENT ENTITY, PRIVATE ENTITY OR
+other
+person who violates the provisions of this chapter shall
+be
+liable for civil damages to a person claiming that a
+violation of this chapter has injured the business, person or
+reputation of that person. A person so injured shall be
+entitled
+to actual damages, including mental pain and
+suffering endured
+on account of violation of the provisions
+of this act, or
+liquidated damages of $1,000, and a
+reasonable attorney fee and
+other costs of litigation,
+whichever is less.
+(2) IN ADDITION TO A PERSON INJURED BY A VIOLATION OF
+THIS CHAPTER, THE ATTORNEY GENERAL MAY BRING AN ACTION ON
+BEHALF OF THE COMMONWEALTH UNDER PARAGRAPH (1).
+§+}
+[-7009-]
+{+7010. Construction.
+(a) Construction.--Nothing in this chapter shall be
+construed to prevent a municipality from enacting or enforcing
+an ordinance that penalizes, prohibits, permits or regulates the
+operation of an automated license plate reader system within the
+municipality's borders provided the ordinance is more
+restrictive than this chapter.
+(b) Preemption.--This chapter supersedes and preempts any
+ordinance enacted before, on or after the effective date of this
+section to the extent that ordinance permits or authorizes+}
+<--
+<--
+<--
+<--
+{+conduct prohibited by this chapter or imposes requirements or
+penalties less restrictive than those imposed by this chapter.
+To the extent an ordinance is preempted under this subsection,
+this chapter shall govern.+}
+Section 2. Unless specifically provided in 75 Pa.C.S. Ch.
+70, nothing in 75 Pa.C.S. Ch. 70 shall be construed to apply to
+captured data obtained before the effective date of this
+section.
+Section 3. This act shall take effect in six months."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2771/PN4026"

@@ -1,0 +1,28 @@
+bill_id = "hb1950"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3005"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2308(b.1) of Title 34 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 2308. Unlawful devices and methods.
+* * *
+(b.1) Additional [exception.--A] {+exceptions.--
+(1) A+} semiautomatic rifle may be used to hunt game in
+accordance with regulations promulgated by the commission.
+{+(2) Notwithstanding subsection (a)(4), the commission
+may direct that persons may lawfully hunt or aid, abet,
+assist or conspire to hunt any snow goose during the snow
+goose conservation season through the use of a semiautomatic
+shotgun or magazine shotgun without regard to the restriction
+that the shotgun is plugged to a two-shell capacity in the
+magazine. If the commission so directs, the commission shall
+transmit notice of the direction to the Legislative Reference
+Bureau for publication in the next available issue of the
+Pennsylvania Bulletin.+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1950/PN3005"

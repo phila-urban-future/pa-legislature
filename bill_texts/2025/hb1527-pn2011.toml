@@ -1,0 +1,37 @@
+bill_id = "hb1527"
+n_additions = 2
+n_deletions = 2
+pages = 2
+pn = "2011"
+print_style = "amended"
+session_year = "2025"
+text = """
+[-Section 1. Section 7 of the act of July 7, 2017 (P.L.285,
+No.14), known as the Rare Disease Advisory Council Act, is
+amended to read:-]
+SECTION 1. SECTION 3(B) OF THE ACT OF JULY 7, 2017 (P.L.285,
+NO.14), KNOWN AS THE RARE DISEASE ADVISORY COUNCIL ACT, IS
+AMENDED BY ADDING PARAGRAPHS TO READ:
+SECTION 3. ESTABLISHMENT AND MEMBERSHIP.
+* * *
+(B) MEMBERS.--THE ADVISORY COUNCIL SHALL CONSIST OF THE
+FOLLOWING MEMBERS:
+<--
+<--
+<--
+* * *
+{+(5) AN INDIVIDUAL APPOINTED BY THE MAJORITY LEADER OF
+THE SENATE.
+(6) AN INDIVIDUAL APPOINTED BY THE MINORITY LEADER OF
+THE SENATE.
+(7) AN INDIVIDUAL APPOINTED BY THE MAJORITY LEADER OF
+THE HOUSE OF REPRESENTATIVES.
+(8) AN INDIVIDUAL APPOINTED BY THE MINORITY LEADER OF
+THE HOUSE OF REPRESENTATIVES.+}
+* * *
+SECTION 2. SECTION 7 OF THE ACT IS AMENDED TO READ:
+Section 7. Expiration.
+This act shall expire June 30, [2025] {+2028.+}
+Section [-2-] 3. This act shall take effect immediately.
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1527/PN2011"

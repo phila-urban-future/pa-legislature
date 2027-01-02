@@ -1,0 +1,35 @@
+bill_id = "sb887"
+n_additions = 0
+n_deletions = 0
+pages = 2
+pn = "0999"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Short title.
+This act shall be known and may be cited as the Ensuring
+Reproductive Freedom by Shielding Our Providers Act.
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Dispenser." A person lawfully authorized to dispense mail
+order and Internet sales of pharmaceuticals in this
+Commonwealth.
+"Pharmacy." As defined in the act of September 27, 1961
+(P.L.1700, No.699), known as the Pharmacy Act.
+"Prescriber." A person who is licensed, registered or
+otherwise lawfully authorized to distribute, dispense or
+administer mifepristone, misoprostol or their generic
+alternatives in the course of professional practice in this
+Commonwealth.
+Section 3. Prescription label.
+A prescriber may request that the prescription label for
+mifepristone, misoprostol or their generic alternatives include
+the name of the prescriber's health care practice instead of the
+name of the prescriber. A dispenser or pharmacy shall use the
+name of the prescriber's health care practice if requested by a
+prescriber.
+Section 4. Effective date.
+This act shall take effect in 30 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0887/PN0999"

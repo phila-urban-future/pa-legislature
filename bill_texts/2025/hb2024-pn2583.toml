@@ -1,0 +1,24 @@
+bill_id = "hb2024"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2583"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1731(d) of Title 51 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 1731. Accreditation.
+* * *
+(d) Office duties.--The Office of the Deputy Adjutant
+General for Veterans' Affairs shall establish a county director
+of veterans affairs training program, agreed upon with the State
+Association of County Directors of Veterans Affairs, which shall
+include the following:
+* * *
+{+(5) Training on a wide range of veteran-related topics,
+including trauma-informed care, military sexual trauma, post-
+traumatic stress disorder, traumatic brain injury and other
+forms of trauma-informed care.+}
+Section 2. This act shall take effect in 180 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2024/PN2583"

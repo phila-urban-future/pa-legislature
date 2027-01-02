@@ -1,0 +1,40 @@
+bill_id = "sb699"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1097"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definitions of "alternative energy sources"
+and "tier I alternative energy source" in section 2 of the act
+of November 30, 2004 (P.L.1672, No.213), known as the
+Alternative Energy Portfolio Standards Act, are amended by
+adding paragraphs to read:
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Alternative energy sources." The term shall include the
+following existing and new sources for the production of
+electricity:
+* * *
+{+(9.1) Linear generators, which shall mean an integrated
+system consisting of oscillators, cylinders, electricity
+conversion equipment and associated balance of plant
+components, that:
+(i) converts the linear motion of oscillators
+directly into electricity without the use of a flame or
+spark;
+(ii) is dispatchable with the ability to vary power
+output across all loads; and
+(iii) can operate on multiple fuel types, including
+renewable fuels such as hydrogen, ammonia and biogas.+}
+* * *
+"Tier I alternative energy source." Energy derived from:
+* * *
+{+(6.1) Linear generators.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0699/PN1097"

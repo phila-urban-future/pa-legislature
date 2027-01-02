@@ -1,0 +1,24 @@
+bill_id = "hb2755"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3856"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 66 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 2816. Membership in regional transmission organization.
+(a) Requirement.--An electric distribution company,
+organization or person owning or operating a facility for the
+jurisdictional transmission of electricity located in this
+Commonwealth shall participate as a member of a regional
+transmission organization.
+(b) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Regional transmission organization." An entity that
+qualifies as a regional transmission organization under 18 CFR
+35.34 (relating to regional transmission organizations).+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2755/PN3856"

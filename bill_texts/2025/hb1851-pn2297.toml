@@ -1,0 +1,47 @@
+bill_id = "hb1851"
+n_additions = 5
+n_deletions = 0
+pages = 3
+pn = "2297"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 502(2) and (3) of the act of June 29,
+1953 (P.L.304, No.66), known as the Vital Statistics Law of
+1953, are amended to read:
+Section 502. Death and Fetal Death Registration: Information
+for Certificates.--In preparing a certificate of death or fetal
+death, the person in charge of interment or of removal of a dead
+body or fetal remains from the registration district shall
+obtain the required information. The following persons shall
+supply the information certified by their respective signatures:
+* * *
+(2) Subject to the limitation contained in clause (3), the
+medical certification, except in the event of a referral to the
+coroner pursuant to section five hundred three of this act,
+shall be supplied (i) in the case of a death, by the physician,
+certified registered nurse practitioner or physician assistant
+or (ii) dentist who is a staff member of an approved hospital
+who attended the deceased during the last illness, provided the
+death occurs in the hospital and the deceased had been admitted
+on the dental service, and (iii) in the case of a fetal death,
+by the attending physician, certified registered nurse
+practitioner {+[or],+} physician assistant {+or certified nurse
+midwife.+}
+(3) In all cases where the physician, certified registered
+nurse practitioner, physician {+assistant, certified nurse midwife+}
+or dentist who would otherwise supply the medical certification
+is a member of the immediate family of the deceased, the case
+shall be referred to another physician, certified registered
+nurse practitioner, physician {+assistant, certified nurse midwife+}
+or dentist who qualifies under clause (2) for a medical
+certification. In the event a qualified alternate physician,
+certified registered nurse practitioner, physician {+assistant,
+certified nurse midwife+} or dentist is unavailable or unwilling
+to provide the medical certification required by law, the case
+shall be referred to the coroner of the county wherein the death
+occurred or to a coroner of an adjacent county. In no event
+shall a coroner sign a certificate of death or fetal death for a
+deceased who was a member of his immediate family.
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1851/PN2297"

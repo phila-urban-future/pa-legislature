@@ -1,0 +1,133 @@
+bill_id = "sb1218"
+n_additions = 5
+n_deletions = 0
+pages = 5
+pn = "1503"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "ready-to-drink cocktail" in
+section 102 of the act of April 12, 1951 (P.L.90, No.21), known
+as the Liquor Code, added July 17, 2024 (P.L.924, No.86), is
+amended to read:
+Section 102. Definitions.--The following words or phrases,
+unless the context clearly indicates otherwise, shall have the
+meanings ascribed to them in this section:
+* * *
+"Ready-to-drink cocktail" shall mean a beverage, composed in
+part of distilled liquor, combined with other nonalcoholic
+ingredients, carbonated or still, by whatever name the beverage
+may be called, premixed and packaged in original containers by
+the manufacturer, containing not more than [sixteen ounces] {+four
+hundred seventy-five milliliters+} that is not mixed or
+adulterated on the licensed premises of a licensee. The term
+shall include any beverage consisting of at least one-half of
+one per centum, but not greater than twelve and one-half per
+centum, alcohol by volume. The term shall not include any
+beverage composed, in part, of wine or malt or brewed beverages.
+A ready-to-drink cocktail shall be considered liquor unless the
+context clearly indicates otherwise.
+* * *
+Section 2. Section 408.12(a)(13) and (14) of the act are
+amended and the subsection is amended by adding a paragraph to
+read:
+Section 408.12. Wine and Spirits Auction Permits.--(a) Upon
+application of:
+* * *
+(13) any nonprofit organization as defined in section 501(c)
+(3) of the Internal Revenue Code of 1986 (Public Law 99-514, 26
+U.S.C. § 501(c)(3)) and that is registered with the Bureau of
+Corporations and Charitable Organizations of the Department of
+State, recognized as a community-based voluntary organization
+committed to fighting cancer and has been in existence for at
+least five years; [or]
+(14) any community-based voluntary health organization in a
+county of the second class which enriches the lives of children
+and young adults with disabilities and chronic illnesses;
+and upon payment of a fee of thirty dollars ($30) per day, the
+board shall issue a wine and spirits auction permit good for a
+period of not more than four consecutive or nonconsecutive days
+per calendar {+year[.]; or
+(15) any nonprofit organization as defined under section
+501(c)(3) or (6) of the Internal Revenue Code of 1986 that is
+organized for the purpose of connecting and advancing the
+hospitality industry through community involvement, educational
+programming and career development initiatives.+}
+* * *
+Section 3. The act is amended by adding a section to read:
+{+Section 408.17. Philadelphia 250 Permits.--(a) A
+restaurant, hotel, retail dispenser, brewery, distillery,
+limited distillery or limited winery licensee that is located in
+a city of the first class may apply to the board for a
+Philadelphia 250 permit subject to the fees, limitations and
+privileges provided for in this section.
+(b) An application for a permit under this section shall:
+(1) be filed with the board no less than fourteen days prior
+to the date on which the applicant intends to begin operating
+under subsection (e);
+(2) include an application fee of five hundred dollars
+($500), which shall be deposited by the board into The State
+Stores Fund; and
+(3) include confirmation that the licensee has completed a
+specialized program offered by a city of the first class to
+provide training for nighttime safety for patrons and employees.
+(c) The board may not issue a permit under this section if:
+(1) A protest is filed with the board by a city of the first
+class to the issuance of the permit.
+(2) The license of an applicant is:
+(i) subject to a pending objection by the Director of the
+Bureau of Licensing or the board under section 470(a.1), until
+the matter is decided;
+(ii) suspended under section 1799.6-E of the act of April 9,
+1929 (P.L.343, No.176), known as "The Fiscal Code";
+(iii) subject to a conditional licensing agreement resulting
+from renewal proceedings under section 470; or
+(iv) subject to a pending license suspension under section
+471.
+(d) A denial of a permit by the board under subsection (c)
+shall not be appealable. Any disputes between the city of the
+first class and an applicant or other interested parties
+regarding protests filed under subsection (c)(1) shall be
+resolved between those parties and shall not involve the board.
+(e) The following shall apply to a permit granted under this
+section:
+(1) A permit granted under this section shall be valid
+beginning June 11, 2026, and ending July 20, 2026.
+(2) Subject to paragraph (3), a permit holder under this
+section shall be granted a two-hour extension per day on the
+premises to the operating privileges provided by the underlying
+license.
+(3) Sales for off-premises consumption shall be confined to
+the times permitted by the underlying license and shall be
+subject to the same rights and restrictions that are imposed on
+the underlying license.
+(f) A copy of each approved permit shall be made available
+to the public on the board's publicly accessible Internet
+website and shall be conspicuously displayed at the place of
+business, including a display on the front door of the premises.
+(g) The board may immediately revoke a permit issued under
+this section if the licensee holding the permit operates outside
+the scope of the permit as set forth in this section or
+otherwise abuses the privileges granted by the permit. The
+enforcement bureau, a city of the first class or a local law
+enforcement agency may make a report to the board requesting the
+revocation of the permit.
+(h) This section and permits issued under this section shall
+expire July 20, 2026.+}
+Section 4. Section 412.1(c) of the act, added December 22,
+2025 (P.L.337, No.56), is amended and the section is amended by
+adding a subsection to read:
+Section 412.1. Special Sporting Event Permits for Public
+Venue Licensees.--* * *
+(c) [A] {+Except as provided for under subsection (c.1), a+}
+permit issued under this section shall be valid for a period of
+no more than six days associated with the special sporting
+event.
+{+(c.1) Notwithstanding subsection (c), a permit issued in
+2026 to a public venue licensee in a city of the first class for
+an international soccer tournament shall be valid for a period
+of no more than fifty days in association with the international
+soccer tournament.+}
+* * *
+Section 5. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1218/PN1503"

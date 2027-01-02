@@ -1,0 +1,20 @@
+bill_id = "hb2709"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "3786"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3205(a)(1) of Title 12 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 3205. Limitations.
+(a) Cap.--
+(1) The aggregate amount of tax credits awarded in a
+fiscal year under this chapter may not exceed [$24,000,000]
+{+$26,000,000.+}
+* * *
+Section 2. The amendment of 12 Pa.C.S. § 3205(a)(1) shall
+apply to fiscal years beginning on or after July 1, 2026.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2709/PN3786"

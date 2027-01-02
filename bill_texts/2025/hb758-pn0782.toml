@@ -1,0 +1,20 @@
+bill_id = "hb758"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "0782"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 13(g) of the act of April 14, 1972
+(P.L.233, No.64), known as The Controlled Substance, Drug,
+Device and Cosmetic Act, is amended to read:
+Section 13. Prohibited Acts; Penalties.--* * *
+(g) Any person who violates clause (31) of subsection (a) is
+guilty of a [misdemeanor] {+summary offense+} and upon conviction
+thereof shall be [sentenced to imprisonment not exceeding thirty
+days, or] {+ordered+} to pay a fine not exceeding [five hundred
+dollars ($500), or both] {+twenty-five dollars ($25).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0758/PN0782"

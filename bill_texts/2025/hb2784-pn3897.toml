@@ -1,0 +1,23 @@
+bill_id = "hb2784"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "3897"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8902(a) of Title 42 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 8902. Arrest without warrant.
+(a) General rule.--For any of the following offenses, a
+police officer shall, upon view, have the right of arrest
+without warrant upon probable cause when there is ongoing
+conduct that imperils the personal security of any person or
+endangers public or private property:
+* * *
+{+(3) Violation of a condition of a pretrial release of a
+defendant whether on bail or under another form of
+recognizance.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2784/PN3897"

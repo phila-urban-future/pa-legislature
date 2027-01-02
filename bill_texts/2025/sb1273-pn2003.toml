@@ -1,0 +1,44 @@
+bill_id = "sb1273"
+n_additions = 1
+n_deletions = 2
+pages = 2
+pn = "2003"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 8117(d)(2) of Title 74 of the
+Pennsylvania Consolidated Statutes is amended by adding a
+subparagraph to read:
+§ 8117. Electronic toll collection.
+* * *
+(d) Privacy of electronic toll collection information.--
+* * *
+(2) Paragraph (1) shall not be deemed to do any of the
+following:
+* * *
+[-(iv) Preclude the provision of information to law
+enforcement officials for the purpose of assisting in the-]
+<--
+[-recovery of abducted children and missing persons who are
+at a special risk of harm or injury as identified through
+the Pennsylvania Amber Alert System or Missing Endangered
+Person Advisory System established under the act of
+November 24, 2004 (P.L.1270, No.153), referred to as the
+Pennsylvania Amber Alert System Law, or any successor
+system established by law.-]
+{+(IV) PRECLUDE THE PROVISION OF VEHICLE MOVEMENT
+INFORMATION TO LAW ENFORCEMENT OFFICIALS FOR A VEHICLE
+THAT HAS BEEN IDENTIFIED IN AN ALERT ISSUED THROUGH THE
+PENNSYLVANIA AMBER ALERT SYSTEM OR THE MISSING ENDANGERED
+PERSON ADVISORY SYSTEM ESTABLISHED UNDER THE ACT OF
+NOVEMBER 24, 2004 (P.L.1270, NO.153), REFERRED TO AS THE
+PENNSYLVANIA AMBER ALERT SYSTEM LAW, OR ANY SUCCESSOR
+SYSTEM ESTABLISHED BY LAW, PROVIDED THAT THE PROVISION OF
+INFORMATION UNDER THIS SUBPARAGRAPH IS REASONABLY
+TAILORED AND PROVIDED SOLELY FOR THE PURPOSE OF ASSISTING
+IN THE RECOVERY OF ABDUCTED CHILDREN AND MISSING PERSONS
+WHO ARE AT A SPECIAL RISK OF HARM OR INJURY.+}
+* * *
+Section 2. This act shall take effect in 60 days.
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1273/PN2003"

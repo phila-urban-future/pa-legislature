@@ -1,0 +1,165 @@
+bill_id = "hb2429"
+n_additions = 11
+n_deletions = 7
+pages = 5
+pn = "3370"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Title 66 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§
+2807.1. Hosting capacity maps.
+(a) Duties of electric distribution companies.--
+(1) By July 1, 2027, each electric distribution company
+shall develop and make publicly available distribution system
+hosting capacity maps on the electric distribution company's
+publicly accessible Internet website for respective service
+territories, which shall be updated every two months and
+prioritize feeders or nodes that experienced significant
+changes since
+the electric distribution company's
+previous
+update.
+(2) The commission may require each electric
+distribution company to include additional data points to
+improve transparency and planning, as necessary.
+(3) AN ELECTRIC DISTRIBUTION COMPANY MAY ESTABLISH AN
+ONLINE PORTAL OR REGISTRATION PROCESS THAT ENABLES A PERSON
+TO VERIFY THE PERSON'S IDENTITY TO RECEIVE ACCESS TO THE
+HOSTING CAPACITY MAPS ON THE ELECTRIC DISTRIBUTION COMPANY'S
+PUBLICLY ACCESSIBLE INTERNET WEBSITE.
+(4) THE COMMISSION SHALL ENSURE THAT AN ELECTRIC
+DISTRIBUTION COMPANY DOES NOT DISCRIMINATE AGAINST, HINDER OR
+DENY A PERSON THAT PROPERLY REQUESTS ACCESS TO THE ELECTRIC
+DISTRIBUTION COMPANY'S DISTRIBUTION SYSTEM HOSTING CAPACITY
+MAPS. A PERSON MAY FILE A COMPLAINT WITH THE COMMISSION IF
+THE PERSON BELIEVES THE ELECTRIC DISTRIBUTION COMPANY HAS
+DENIED OR PREVENTED ACCESS TO AN ELECTRIC DISTRIBUTION
+COMPANY'S HOSTING CAPACITY MAP IN VIOLATION OF THIS SECTION.
+(b) Hosting capacity websites.--The commission shall publish
+a list of hyperlinks for each electric distribution company
+hosting capacity map website on the commission's publicly
+accessible Internet website.
+(c) Standards.--The commission+}
+[-may-]
+{+SHALL
+establish uniform
+reporting standards for consistency across each electric
+distribution company+}
+[-.-] {+WITHIN NINE MONTHS OF THE EFFECTIVE DATE
+OF THIS SUBSECTION, SUBJECT TO A STAKEHOLDER PROCEEDING. AT A
+MINIMUM, STANDARDS SHALL ADDRESS DATA FORMAT, METHODOLOGY FOR
+CALCULATING LOAD HOSTING CAPACITY, THRESHOLD CRITERIA FOR
+CONSTRAINT DISCLOSURE AND MAP USER INTERFACE REQUIREMENTS.
+(d) Preapplication period.--
+(1) Within 30 days of the effective date of this
+subsection, each electric distribution company shall develop+}
+<--
+<--
+<--
+{+a preapplication report that provides general locational
+information to+}
+[-an entity-]
+{+A PERSON
+that proposes to
+interconnect
+NEW LOAD OR GENERATION
+to the distribution
+system upon request, which shall include the proximity to
+distribution lines operating at a nominal voltage of at least+}
+[-4,000-]
+{+kV, existing interconnected generation+}
+[-,-] {+AND LOAD,
+DISTRIBUTION SYSTEM CAPACITY AND CONSTRAINTS RELEVANT TO
+interconnection viability and any other relevant information
+identified by the commission.
+(2) An electric distribution company shall provide the
+locational information to the+}
+[-entity-]
+{+PERSON
+that proposes to
+interconnect to the distribution system within seven business
+days after a request is submitted to the electric
+distribution company.
+(e) Requirements.--The hosting capacity maps under
+subsection (a) shall include, at a minimum, the following:
+(1) Total available distribution system hosting
+capacity, expressed in kilowatts, for new loads.
+(2) A unified interface which shall identify the
+following:
+(i) A single unified interface with filtering or
+toggling mechanisms designed to identify the following:
+(A) Available+}
+[-load-]
+{+hosting capacity
+FOR NEW LOAD
+INTERCONNECTIONS
+.
+(B) Available capacity for distributed energy
+resource interconnection.
+(C) A DISTRIBUTION SYSTEM CONSTRAINT OR
+CHARACTERISTIC IDENTIFIED BY THE COMMISSION AS
+RELEVANT TO SITING DECISIONS FOR NEW LARGE LOADS OR
+GENERATION.+}
+<--
+{+<--+}
+<--
+<--
+<--
+<--
+{+(ii) Existing and queued distributed energy
+resources.
+(iii) Distribution system constraints.
+(3) Display of circuit hosting capacity at circuit-level
+granularity, including feeder subsections.
+(4) Forecasts of approved system upgrades.
+(5) Geographic locations and voltage levels of circuits.
+(6) Available circuit capacity expressed in kilowatts.
+(7) Disclosure of constraints or limiting criteria
+identified by color coding system, which are evaluated by the
+hosting capacity analysis for thermal, anti-islanding and
+voltage, for the purpose of identifying capacity limits.
+(f) Reliability reports.--Each electric distribution company
+shall publish an annual reliability report which shall include
+the following metrics, identified per circuit:
+(1) System average interruption frequency index,
+representing the average number of interruptions per
+interrupted customer.
+(2) Customer average interruption duration index,
+representing the average interruption duration or average
+time to restore service per interrupted customer.
+(3) Customers experiencing multiple interruptions,
+identifying customers experiencing at least five
+interruptions annually divided by the total number of
+customers served.
+(4) Customers experiencing long interruption durations,
+identifying customers that have experienced outages of one or
+more hours in duration divided by the total number of
+customers served.
+(5) Average outage
+frequency
+and duration per circuit
+and substation.
+(6) Identification of circuits and substations with
+persistent reliability issues.
+(7) Planned and completed upgrades to enhance grid
+reliability.
+(8) OTHER RELIABILITY METRICS THAT THE COMMISSION DEEMS
+APPROPRIATE.
+(g) Commission review.--The commission shall hold an annual
+public input hearing to receive input from relevant stakeholders
+on hosting capacity map design, necessary updates, accuracy and
+usability.
+(H) COMPLAINT PROCESS.--THE COMMISSION SHALL PROMULGATE
+REGULATIONS TO ESTABLISH A CUSTOMER COMPLAINT PROCESS FOR ANY
+ALLEGED VIOLATIONS OF THE HOSTING CAPACITY MAP STANDARDS AND
+REQUIREMENTS ESTABLISHED IN THIS SECTION. A VIOLATION OF THIS
+SECTION SHALL BE SUBJECT TO ENFORCEMENT BY THE COMMISSION UNDER
+CHAPTER 33 (RELATING TO VIOLATIONS AND PENALTIES).
+(I) APPLICABILITY.--THIS SECTION SHALL NOT APPLY TO AN
+ELECTRIC DISTRIBUTION COMPANY WITH LESS THAN 100,000 CUSTOMERS.+}
+Section 2. This act shall take effect in 90 days.
+<--
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2429/PN3370"

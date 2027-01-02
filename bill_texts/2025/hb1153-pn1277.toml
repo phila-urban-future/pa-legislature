@@ -1,0 +1,22 @@
+bill_id = "hb1153"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1277"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 807 of the act of June 29, 1953 (P.L.304,
+No.66), known as the Vital Statistics Law of 1953, is amended by
+adding a subsection to read:
+Section 807. Records: Fees for Copies.--* * *
+{+(g.1) No fee shall be charged for certified copies of birth
+records or parts thereof furnished to individuals sixty-five
+(65) years of age and older seeking a revised certified copy of
+a birth record for the purpose of obtaining a REAL ID under the
+act of May 26, 2017 (P.L.6, No.3), known as the
+"Pennsylvania
+REAL ID Compliance Act."+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1153/PN1277"

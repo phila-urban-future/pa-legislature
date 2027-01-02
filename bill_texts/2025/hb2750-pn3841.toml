@@ -1,0 +1,148 @@
+bill_id = "hb2750"
+n_additions = 9
+n_deletions = 0
+pages = 6
+pn = "3841"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "retail food establishment" in
+section 5702 of Title 3 of the Pennsylvania Consolidated
+Statutes is amended and the section is amended by adding
+definitions:
+§ 5702. Definitions.
+The following words and phrases when used in this subchapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+{+"Home." The primary residence occupied by the residence's
+owner, which:
+(1) contains only one stove or oven used for cooking,
+which may be a double oven, designed for common residence
+usage and not for commercial usage; and
+(2) the stove or oven is operated in an ordinary kitchen
+within the residence.
+"Homemade food item." Food made at a home. The term does not
+include any of the following:
+(1) Low-acid canned foods.
+(2) Alcoholic beverages.
+(3) Foods prepared through smoking or curing as a
+preservation method.
+(4) Juices unless produced by a microenterprise home
+kitchen operation in accordance with 21 CFR Pt. 120 (relating
+to hazard analysis and critical control point (HACCP)
+systems).
+(5) Custom processed meats or poultry.
+(6) Shellfish from the operation of a molluscan
+shellfish life-support system display tank used to store or
+display shellfish that are offered for human consumption.
+(7) Potentially hazardous foods prepared using reduced
+oxygen methods.
+(8) Food containing any drug.+}
+* * *
+{+"Microenterprise home kitchen operation." A home that is
+registered with a licensor to sell and deliver directly to a
+consumer a homemade food item.+}
+* * *
+"Retail food establishment." An establishment which stores,
+prepares, packages, vends, offers for sale or otherwise provides
+food for human consumption and which relinquishes possession of
+food to a consumer directly, or indirectly, through a delivery
+service such as home delivery of grocery orders or delivery
+service provided by common carriers. {+The term includes a
+microenterprise home kitchen operation.+} The term does not
+include dining cars operated by a railroad company in interstate
+commerce or a bed and breakfast homestead or inn.
+* * *
+Section 2. Section 5703(e) and (j) of Title 3 are amended by
+adding paragraphs to read:
+§ 5703. License required.
+* * *
+(e) Inspection.--
+* * *
+{+(3) A licensor shall inspect the premises of a
+microenterprise home kitchen operation. Inspections shall be
+limited to the home kitchen, locations of the home where
+homemade food items and ingredients are stored and bathrooms
+in the home for the purpose of ensuring that there is a
+functioning hand washing sink and liquid soap.+}
+* * *
+(j) Fees.--The fees that may be charged under this
+subchapter are as established by the licensor, if the licensor
+is an entity other than the department, and shall be paid into
+the city, borough, incorporated town, township or county
+treasury. If the licensor is the department, the fees shall be
+paid to the State Treasury through the department and are as
+follows:
+* * *
+{+(1.1) For licensure of a retail food facility that is a
+microenterprise home kitchen operation, an amount not to
+exceed $50.+}
+* * *
+Section 3. Section 5712(2) of Title 3 is amended to read:
+§ 5712. Applicability.
+This subchapter shall not apply to food that meets all of the
+following requirements:
+* * *.
+(2) [The] {+Except for a microenterprise home kitchen
+operation, the+} food is prepared in a private home.
+* * *
+Section 4. Title 3 is amended by adding a section to read:
+{+§ 5713.1. Microenterprise home kitchen operation.
+(a) Requirements.--A microenterprise home kitchen operation
+shall:
+(1) Produce homemade food items only in a home kitchen.
+(2) Comply with Chapter 65 (relating to food employee
+certification).
+(3) Operate in accordance with this chapter.
+(4) Sell and deliver homemade food items in accordance
+with this section.
+(b) Prohibitions.--A licensor may not require a
+microenterprise home kitchen operation to do any of the
+following:
+(1) Use commercial kitchen equipment or other
+specialized kitchen equipment such as a three-compartment
+sink.
+(2) Alter the structure or design of the home kitchen.
+(3) Install or modify venting in the home kitchen.
+(4) Require a certain countertop be used in a home
+kitchen.
+(5) Prevent the presence of pets from parts of the home
+where food is not being stored or prepared, including the
+kitchen when homemade food items to be sold are not being
+prepared.
+(c) Sales and delivery.--A homemade food item may:
+(1) Not be offered or sold to a consumer from another
+retail food facility.
+(2) Be sold by a microenterprise home kitchen operation
+to a consumer in person or remotely, including by telephone
+or Internet, or by an agent of the microenterprise home
+kitchen operation or a third-party vendor, but must be
+delivered by the microenterprise home kitchen operation to
+the consumer in person.
+(d)
+Meats.--A microenterprise home kitchen operation may not
+slaughter or process meats.+}
+Section 5. The definition of "food establishment" in section
+5722 of Title 3 is amended and the section is amended by adding
+a definition to read:
+§ 5722. Definitions.
+The following words and phrases when used in this subchapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Food establishment." A room, building or place or portion
+thereof or vehicle maintained, used or operated for the purpose
+of commercially storing, packaging, making, cooking, mixing,
+processing, bottling, baking, canning, freezing, packing or
+otherwise preparing, transporting or handling food. The term
+excludes {+microenterprise home kitchen operations,+} retail food
+facilities, retail food establishments and public eating and
+drinking places and those portions of establishments operating
+exclusively under milk or milk products permits.
+* * *
+{+"Microenterprise home kitchen operation." As defined in
+section 5702 (relating to definitions).+}
+* * *
+Section 6. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2750/PN3841"

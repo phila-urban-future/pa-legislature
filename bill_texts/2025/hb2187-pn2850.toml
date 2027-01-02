@@ -1,0 +1,22 @@
+bill_id = "hb2187"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2850"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 226(e) of the act of April 9, 1929
+(P.L.177, No.175), known as The Administrative Code of 1929, is
+amended to read:
+Section 226. Criminal History Background Checks of Employes
+and Contractors with Access to Federal Tax Information.--* * *
+(e) An individual who has been determined suitable to access
+Federal tax information under this section shall resubmit to a
+criminal history background check under subsections (a) and (b)
+within [ten] {+five+} years of the individual's last check under
+this section, unless the agency participates in a program
+exempting employes from clearance.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2187/PN2850"

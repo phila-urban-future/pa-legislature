@@ -1,0 +1,74 @@
+bill_id = "sb1262"
+n_additions = 4
+n_deletions = 3
+pages = 3
+pn = "2004"
+print_style = "amended"
+session_year = "2025"
+text = """
+[-Section 1. Section 3804(c.3) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:-]
+SECTION 1. SECTIONS 3345.1(J) AND 3804(C.3) OF TITLE 75 OF
+THE PENNSYLVANIA CONSOLIDATED STATUTES ARE AMENDED TO READ:
+§ 3345.1. AUTOMATED ENFORCEMENT OF FAILURE TO STOP FOR SCHOOL
+BUS WITH FLASHING RED LIGHTS.
+* * *
+(J) DEPARTMENT APPROVAL.--
+(1) NO SIDE STOP SIGNAL ARM ENFORCEMENT SYSTEM MAY BE
+USED WITHOUT THE APPROVAL OF THE DEPARTMENT, WHICH SHALL HAVE
+THE AUTHORITY TO PROMULGATE REGULATIONS FOR THE CERTIFICATION
+AND USE OF SUCH SYSTEMS.
+[-<---]
+<--
+<--
+(2) ANY SYSTEM INSTALLED PRIOR TO THE EFFECTIVE DATE OF
+THIS PARAGRAPH SHALL OBTAIN DEPARTMENT APPROVAL WITHIN SIX
+MONTHS OF THE EFFECTIVE DATE OF THE TEMPORARY REGULATIONS
+PROMULGATED UNDER PARAGRAPH (3).
+(3) IN ORDER TO FACILITATE THE PROMPT IMPLEMENTATION OF
+THIS SECTION, REGULATIONS PROMULGATED BY THE DEPARTMENT UNDER
+THIS SECTION DURING THE THREE YEARS FOLLOWING THE EFFECTIVE
+DATE OF THIS SECTION SHALL BE DEEMED TEMPORARY REGULATIONS,
+WHICH SHALL EXPIRE UPON THE PROMPT PROMULGATION OF FINAL
+REGULATIONS. THE TEMPORARY REGULATIONS SHALL NOT BE SUBJECT
+TO:
+(I) SECTIONS 201, 202, 203, 204 AND 205 OF THE ACT
+OF JULY 31, 1968 (P.L.769, NO.240), REFERRED TO AS THE
+COMMONWEALTH DOCUMENTS LAW.
+(II) THE ACT OF JUNE 25, 1982 (P.L.633, NO.181),
+KNOWN AS THE REGULATORY REVIEW ACT.
+(III) SECTION 204(B) OF THE ACT OF OCTOBER 15, 1980
+(P.L.950, NO.164), KNOWN AS THE COMMONWEALTH ATTORNEYS
+ACT.
+{+(4) ANY SYSTEM SHALL VERIFY THAT THE SCHOOL BUS DRIVER
+COMPLIED WITH THE OBLIGATIONS OF SECTION 3345(C) AND (D).+}
+* * *
+§ 3804. Penalties.
+* * *
+(c.3) Sentencing enhancement.--The Pennsylvania Commission
+on Sentencing, under 42 Pa.C.S. § 2154 (relating to adoption of
+guidelines for sentencing), shall provide for a sentencing
+enhancement for {+[a]:
+(1) A+} violation of section 3802(a)(1) where the
+individual refused testing of breath or chemical testing
+pursuant to a valid search warrant, court order or any other
+basis permissible by the Constitution of the United States
+and the Constitution of Pennsylvania [or for {+a].
+(2) A+} violation of section 3802(c) or (d) and where the
+individual has four or more prior offenses.
+{+(3) A violation of section 3802(f) where the driver of a
+school bus or school vehicle was convicted for operating a
+school bus or school vehicle with an illegal amount of
+alcohol, controlled substance or both, in the course of
+official duties, including when the driver is in route
+without passengers on board.+}
+* * *
+Section 2. This act shall take effect [-in 60 days.-] AS
+FOLLOWS:
+(1) THE ADDITION OF 75 PA.C.S. § 3345.1(J)(4) SHALL TAKE
+EFFECT IN ONE YEAR.
+(2) THIS SECTION SHALL TAKE EFFECT IMMEDIATELY.
+(3) THE REMAINDER OF THIS ACT SHALL TAKE EFFECT IN 60
+DAYS.
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1262/PN2004"

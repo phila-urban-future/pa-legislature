@@ -1,0 +1,27 @@
+bill_id = "sb185"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0123"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4303 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 4303. General lighting requirements.
+* * *
+{+(b.1) Rear lighting retrofit.--A vehicle, other than a motor
+carrier vehicle, with a gross vehicle weight of 14,000 pounds or
+less may be operated on a highway with an ornamental lamp bar or
+auxiliary lighting strip in combination with the stop lamps of
+the vehicle's rear lighting system, to which the following shall
+apply:
+(1) The ornamental lamp bar or auxiliary lighting strip
+shall be the same color as the vehicle's stop lamps and may
+contain light-emitting diode bulbs.
+(2) The ornamental lamp bar or auxiliary lighting strip
+shall be in safe operating condition and in conformance with
+regulations of the department.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0185/PN0123"

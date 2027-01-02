@@ -1,0 +1,117 @@
+bill_id = "sb64"
+n_additions = 2
+n_deletions = 0
+pages = 5
+pn = "0025"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "veteran" in section 9601 of
+Title 51 of the Pennsylvania Consolidated Statutes is amended to
+read:
+§ 9601. Definitions.
+Subject to section 9602 (relating to regulations), the
+following words and phrases when used in this chapter shall have
+the meanings given to them in this section unless the context
+clearly indicates otherwise:
+* * *
+"Veteran." [An individual who served in the United States
+Armed Forces, including a reserve component or the National
+Guard, and who was discharged or released from service under
+conditions other than dishonorable.] {+Any of the following:
+(1) An individual who served on active duty in the
+United States Armed Forces, including the Reserve and
+National Guard, who was discharged or released from service
+under honorable conditions.
+(2) A reservist or member of the National Guard who
+completed an initial term of enlistment or qualifying period
+of service.
+(3) A reservist or member of the National Guard who was
+disabled in the line of duty during training.+}
+* * *
+Section 2. Chapter 96 of Title 51 is amended by adding a
+subchapter to read:
+{+SUBCHAPTER D
+MISCELLANEOUS PROVISIONS
+Sec.
+9621. Definitions.
+9622. Veteran-owned business logotype.
+9623. Nonprofit membership association.
+§ 9621. Definitions.
+As used in this subchapter, the following words and phrases
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Nonprofit membership association." A nonprofit organization
+whose mission is to support veterans, reservists, National Guard
+members, their spouses and families.
+"Veteran-owned business." A business owned or controlled by
+a veteran.
+§ 9622. Veteran-owned business logotype.
+(a) Logotype.--The department shall develop and design an
+official Commonwealth logotype to be used by a veteran-owned
+business.
+(b) Application.--The department shall develop an
+application, criteria and affirmation upon which an eligible
+business may apply for a license to use the logotype under this
+section.
+(c) Eligibility.--A veteran-owned business shall be eligible
+to be issued a license to use the logotype if:
+(1) the business is registered with the Department of
+State; and
+(2) at least 51% of the ownership interest in the
+business is held by a veteran.
+(d) Verification of military service status.--
+(1) The department shall verify the military service
+status of each business owner seeking status as a veteran-
+owned business without additional verification, by confirming
+that the business:
+(i) Possesses a valid verification issued by the
+Department of General Services as a veteran business
+enterprise, including a veteran-owned small business
+enterprise or a service-disabled veteran-owned small
+business enterprise.
+(ii) Possesses a valid verification issued by the
+United States Department of Veterans Affairs through
+VETBIZ or its successor.
+(2) Nothing under this subsection shall prohibit the
+department from working with another State agency or an
+additional third-party entity to establish veteran-owned
+business verification.
+(e) Notice.--Within 10 days of the creation of a logotype
+under this section and the establishment of the criteria
+necessary to use and display the logotype and the applications
+and instructions on how to complete and submit an application,
+the department shall post on a publicly accessible Internet
+website of the department a notice that:
+(1) The logotype under this section is available to an
+eligible business.
+(2) Includes the criteria necessary to receive a license
+to use and display the logotype and allows for access to the
+applications and instructions on how to complete and submit
+the applications.
+(f) Issuance.--The department shall issue a license to use
+and display the logotype to an applicant deemed eligible under
+subsection (c).
+(g) Penalty.--
+(1) An individual commits a misdemeanor of the third
+degree if the individual fraudulently holds the individual
+out to be a veteran for the purpose of obtaining a license or
+using a logotype under this subchapter.
+(2) Notwithstanding any other provision of law, the full
+amount of each fine collected for a violation of paragraph
+(1) shall be deposited into the Veterans' Trust Fund.
+(h) Report.--By March 31 of each year, the department shall
+prepare an annual report on the number of veteran-owned
+businesses issued a license to use the logotype and the annual
+applications and renewals of the license to use the logotype. A
+copy of the report shall be sent to the Veterans Affairs and
+Emergency Preparedness Committee of the Senate and the Veterans
+Affairs and Emergency Preparedness Committee of the House of
+Representatives.
+§ 9623. Nonprofit membership association.
+Except as provided under section 9622(d) (relating to
+veteran-owned business logotype), the department may contract
+with a nonprofit membership association to perform the duties
+and responsibilities under section 9622.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0064/PN0025"

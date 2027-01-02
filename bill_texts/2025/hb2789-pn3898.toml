@@ -1,0 +1,113 @@
+bill_id = "hb2789"
+n_additions = 1
+n_deletions = 0
+pages = 5
+pn = "3898"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Article XX-L of the act of March 10, 1949
+(P.L.30, No.14), known as the Public School Code of 1949, is
+amended by adding a subarticle to read:
+{+SUBARTICLE E
+MISCELLANEOUS PROVISIONS
+Section 2071-L. Notice for closure of branch or campus.
+(a) Notice.--No later than seven days after receipt of an
+application from an institution of higher education seeking
+approval to discontinue a branch or campus under 22 Pa. Code Ch.
+34 (relating to branch campuses for State-supported
+institutions) or, if the application was received prior to the
+effective date of this subsection, no later than seven days
+after the effective date of this subsection, the secretary
+shall:
+(1) transmit notice to the Legislative Reference Bureau
+for publication in the next available issue of the
+Pennsylvania Bulletin of:
+(i) the receipt of the application;
+(ii) the start of a 30-day public comment period on
+the application under subsection (b); and
+(iii) the period during which a person may request a
+hearing under subsection (c); and
+(2) post the application and all supporting analyses and
+documents submitted by the institution of higher education
+for public review on the department's publicly accessible
+Internet website.
+(b) Public comment.--
+(1) The secretary shall provide a period of not less
+than 30 days following the posting of the application under
+subsection (a)(2). The period shall begin no later than seven
+days after publication of the notice under subsection (a)(1).
+(2) During the period under paragraph (1), a person may
+submit written comments and documents relevant to the
+proposed application in physical or electronic form to the
+department. The department shall append the comments and
+documents to the application.
+(c) Public hearing.--
+(1) The department shall accept requests or petitions
+for a public hearing on the application.
+(2) The secretary shall hold a hearing if requested by:
+(i) a member of the General Assembly whose district
+includes the affected branch or campus;
+(ii) the governing body of a municipality in which
+the branch or campus is located; or
+(iii) a petition, received within the comment
+period, of the lesser of at least 250 individuals or a
+number of individuals equal to 10% of most recently
+reported enrollment of the affected branch or campus.
+(3) A person attending a public hearing under this
+section shall have a right to provide testimony or comment,
+for a period of not less than five minutes, upon the impact
+of the application.
+(4) The department shall append a written record of the
+hearing to the application.
+(5) If a hearing is scheduled, the department shall
+transmit notice to the Legislative Reference Bureau for
+publication in the next available issue of the Pennsylvania
+Bulletin of the hearing and shall publish the notice in a
+newspaper of general circulation within the relevant
+geographical area.
+(6) The secretary shall postpone the secretary's final
+determination under 22 Pa. Code § 34.13 (relating to process)
+until after a public hearing is held.
+(d) Final determination.--
+(1) At the end of the comment period under subsection
+(b) and any hearings under subsection (c), the secretary may
+make a determination on the application.
+(2) The determination shall include consideration of any
+material appended to the application under this section.
+(3) If determination is to discontinue a branch or
+campus, the secretary shall include a written response
+addressing substantive objections raised during the public
+comment period or at a public hearing under subsection (c).
+(4) The secretary shall post the determination on the
+department's publicly accessible Internet website.
+(e) Prohibition.--
+(1) Notwithstanding 22 Pa. Code § 34.13, an application
+submitted by an institution of higher education seeking
+approval to discontinue a branch or campus may not be deemed
+approved based on the secretary's failure to act within the
+six-month time period.
+(2) If the secretary fails to issue a decision within
+six months, the institution of higher education may petition
+Commonwealth Court for an order compelling the secretary to
+issue a decision within 30 days.
+(f) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Institution of higher education." An accredited entity
+which includes:
+(1) A university within the State System of Higher
+Education under Article XX-A.
+(2) The Pennsylvania State University, the University of
+Pittsburgh, Temple University, Lincoln University or any
+other institution designated as State-related by the
+Commonwealth.
+(3) The Thaddeus Stevens College of Technology.
+(4) A college established under Article XIX-G.
+(5) A community college operating under Article XIX-A.
+"Secretary." The Secretary of Education of the Commonwealth.+}
+Section 2. The regulation at 22 Pa. Code § 34.13 (relating
+to process) is abrogated insofar as it is inconsistent with this
+act.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2789/PN3898"

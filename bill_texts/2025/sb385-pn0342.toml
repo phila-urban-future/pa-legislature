@@ -1,0 +1,28 @@
+bill_id = "sb385"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0342"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3702(b) of Title 23 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 3702. Alimony pendente lite, counsel fees and expenses.
+* * *
+(b) Exception.--Except where the court finds that an order
+for alimony pendente lite or spousal support is necessary to
+prevent manifest injustice, a party who has been convicted of
+committing a personal injury crime against the other party shall
+not be entitled to spousal support or alimony pendente lite. {+In
+determining whether manifest injustice exists, the court shall
+review whether there is a history of harassment by a party or a
+history of any protection from abuse order against a party.+} Any
+amount paid by the injured party after the commission of the
+offense but before the conviction of the other party shall be
+recoverable by the injured party upon petition.
+Section 2. The amendment of 23 Pa.C.S. § 3702(b) shall apply
+to a proceeding commenced on or after the effective date of this
+section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0385/PN0342"

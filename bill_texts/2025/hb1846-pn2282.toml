@@ -1,0 +1,25 @@
+bill_id = "hb1846"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2282"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 303(a.7)(2)(i) of the act of March 4,
+1971 (P.L.6, No.2), known as the Tax Reform Code of 1971, is
+amended by adding a clause to read:
+Section 303. Classes of Income.--* * *
+(a.7) The following apply:
+* * *
+(2) (i) The following shall not be subject to tax under
+this article:
+* * *
+{+(F) Any compensation received by an individual taxpayer
+under eighteen years of age.+}
+* * *
+Section 2. The addition of section 303(a.7)(2)(i)(F) of the
+act shall apply to taxable years beginning after December 31,
+2025.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1846/PN2282"

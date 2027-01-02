@@ -1,0 +1,53 @@
+bill_id = "sb432"
+n_additions = 3
+n_deletions = 1
+pages = 2
+pn = "0935"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. The act of March 10, 1949 (P.L.30, No.14), known
+as the Public School Code of 1949, is amended by adding a
+section to read:
+{+Section 2023-A.
+Educational Opportunities for Foster and
+A dopted Children.--(a) An institution shall provide each
+eligible nonresident student who enrolls with a fostering
+independence waiver for undergraduate courses beginning with the
+semester starting in fall 2025.
+(b) To be eligible for a fostering independence waiver an
+individual must:
+(1)
+Be eligible for a Chafee Education and Training Grant
+under the Foster Care Independence Act of 1999 (Public Law 106-
+169, 113 Stat. 1822).
+(2)+}
+[-Identify as a youth who has-]
+{+HAVE
+experienced foster care
+at sixteen years of age or older or, after attaining sixteen
+years of age, exited foster care to adoption or permanent legal
+custodianship.
+(3)
+Apply for Federal and State grants.
+(c) The fostering independence waiver shall be available for
+up to five years, whether or not consecutive, or until the
+individual reaches twenty-six years of age, whichever occurs
+first.
+(d) An institution shall annually report the number of
+students who enroll and receive a fostering independence waiver
+under this section to the system, and the system shall report
+the information to the Governor, the Department of Education,
+the chairperson
+and minority chairperson of the Appropriations
+Committee of the Senate and the chairperson and minority
+chairperson of the Appropriations Committee of the House of
+Representatives.
+(e) For the purposes of this section, the term "fostering
+independence waiver" means an amount equal to the waiver of
+tuition and mandatory fees after the subtraction of the amount
+of any Federal grants, State grants and other scholarships or
+grants an individual receives.+}
+Section 2. This act shall take effect in 60 days.
+{+<--+}"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0432/PN0935"

@@ -1,0 +1,22 @@
+bill_id = "hb1001"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1088"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 303(a.7) of the act of March 4, 1971
+(P.L.6, No.2), known as the Tax Reform Code of 1971, is amended
+by adding a paragraph to read:
+Section 303. Classes of Income.--* * *
+(a.7) The following apply:
+* * *
+{+(8) An amount received from the Federal or State Government
+or Jet Rescue Air Ambulance, or an agent thereof, as a result of
+the Med Jets Flight 056 plane crash that occurred in
+Philadelphia, Pennsylvania, on January 31, 2025, shall not be
+considered income subject to the tax imposed by this article.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1001/PN1088"

@@ -1,0 +1,48 @@
+bill_id = "hb2719"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "3801"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 672.1(a) introductory paragraph of the
+act of March 10, 1949 (P.L.30, No.14), known as the Public
+School Code of 1949, is amended and the section is amended by
+adding subsections to read:
+Section 672.1. School Districts Lying in More Than One
+County or in More Than One Municipality; Limitation on Total Tax
+Revenues.--(a) Whenever a school district shall lie in more
+than one county, the total taxes levied on real estate within
+the school district in each county shall be subject to
+{+subsection (a.1) and the following:+}
+* * *
+{+(a.1) (1) Notwithstanding the act of June 27, 2006 (1st
+Sp.Sess., P.L.1873, No.1), known as the "Taxpayer Relief Act,"
+and except as provided under paragraph (2), a board of school
+directors may not set or adjust the actual millage rate to a
+rate above:
+(i) the actual millage rate applied to that portion of the
+school district for the prior year; plus
+(ii) the allowable index adjustment for that portion of the
+school district.
+(2) Paragraph (1) does not apply to a change in millage rate
+after a revision of assessed values under section 327 of the
+"Taxpayer Relief Act" or a successful referendum under section
+333 of the "Taxpayer Relief Act."+}
+* * *
+{+(d) As used in this section, the following words and phrases
+shall have the meanings given to them in this subsection unless
+the context clearly indicates otherwise:
+"Allowable index adjustment." The actual millage rate
+applied to that portion of the school district for the prior
+year multiplied by the index applicable to the school district
+for the school year.
+"Index." As defined in section 302 of the "Taxpayer Relief
+Act."+}
+Section 2. The amendment or addition of section 672.1(a)
+introductory paragraph, (a.1) and (d) of the act shall apply to
+tax rates established by a school district for a school year
+that begins after June 30, 2026.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2719/PN3801"

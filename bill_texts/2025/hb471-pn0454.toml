@@ -1,0 +1,18 @@
+bill_id = "hb471"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0454"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9304 of Title 51 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 9304. Grants to veterans' service officer programs.
+* * *
+{+(a.1) Transfer.--The sum of
+$1,000,000 is transferred from
+the General Fund to the department for use under this section.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0471/PN0454"

@@ -1,0 +1,47 @@
+bill_id = "hb2233"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2926"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1302(23) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended and the section is amended by
+adding a paragraph to read:
+§ 1302. Vehicles exempt from registration.
+The following types of vehicles are exempt from registration:
+* * *
+(23) Any all-terrain vehicle exempt from registration
+under Chapter 77 (relating to snowmobiles and all-terrain
+vehicles) and operated as an emergency vehicle by a police or
+fire department or emergency medical services agency when the
+vehicle does not travel on public highways in excess of [two]
+{+ten+} miles and is primarily for off-highway use and only
+operated incidentally upon the highway. An all-terrain
+vehicle so operated shall comply with section 4571 (visual
+and audible signals on emergency vehicles). {+Notwithstanding
+the requirements of section 4571, an all-terrain vehicle
+operated under this paragraph is not required to be equipped
+with an audible warning system. An operator of an all-terrain
+vehicle under this paragraph who acts in good faith and
+within the scope of the operator's official duties shall be
+entitled to the same protections from liability as apply to
+operators of authorized emergency vehicles under this title.
+(24) Any all-terrain vehicle exempt from registration
+under Chapter 77 and operated as an emergency vehicle by a
+police or fire department or emergency medical services
+agency on streets closed or restricted for special events as
+provided under section 6109(a)(15) (relating to specific
+powers of department and local authorities). An all-terrain
+vehicle operated under this paragraph shall comply with
+section 4571. Notwithstanding the requirements of section
+4571, an all-terrain vehicle operated under this paragraph is
+not required to be equipped with an audible warning system.
+An operator of an all-terrain vehicle under this paragraph
+who acts in good faith and within the scope of the operator's
+official duties shall be entitled to the same protections
+from liability as apply to operators of authorized emergency
+vehicles under this title.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2233/PN2926"

@@ -1,0 +1,103 @@
+bill_id = "hb2496"
+n_additions = 5
+n_deletions = 3
+pages = 4
+pn = "3682"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. The act of July 31, 1968 (P.L.805, No.247), known
+as the Pennsylvania Municipalities Planning Code, is amended by
+adding a section to read:
+{+Section
+111
+. Pause on Data Center Proposals.--(a) The
+governing body of a municipality may adopt a resolution at a
+public meeting to impose a pause on the
+consideration of
+applications for data
+center developments under a land use
+ordinance. During the
+pause, the number of days provided to
+satisfy time limits
+imposed by law in review, hearing and
+decision on an application
+received after the effective date of
+the pause shall be
+suspended and tolled as of the date received
+and shall resume
+upon the expiration of the pause.
+(b) The duration of the pause may not exceed 180 days and
+shall be retroactive to the time at which the governing body of
+the municipality gave public notice of the meeting as required
+under 65 Pa.C.S.
+§ 709(c.1)
+(relating to public notice).
+(c) A municipality may not consider an application for a
+data center development by changing the agenda under 65 Pa.C.S.
+§ 712.1(e) (relating to notification of agency business required
+and exceptions).
+(d)
+During the pause, the municipality may adopt, amend or
+repeal provisions of a
+land use
+ordinance relating to data
+center developments in accordance with law. An application for a
+data center development submitted during the pause shall be
+subject to the
+land use
+ordinance provisions as adopted, amended
+or repealed by the municipality under this subsection.
+An
+application that is submitted to the municipality
+during the
+pause shall be deemed received the day after the
+pause ends.
+(E) NOTHING IN THIS SECTION SHALL BE CONSTRUED TO:
+(1) PREEMPT, SUPERSEDE, LIMIT, IMPAIR OR RESTRICT THE
+AUTHORITY OF A MUNICIPALITY OTHERWISE GRANTED UNDER THIS ACT OR+}
+<--
+{+A HOME RULE CHARTER.
+(2) PROHIBIT A MUNICIPALITY FROM ADOPTING, AMENDING OR
+ENFORCING ZONING, SUBDIVISION, LAND DEVELOPMENT, STORM WATER,
+ENVIRONMENTAL, PUBLIC SAFETY, WATER CONSUMPTION, UTILITY
+INFRASTRUCTURE IMPACT, BUFFERING, LANDSCAPING, LIGHTING, NOISE,
+SCREENING, SETBACKS, BUILDING HEIGHT OR OTHER LAND USE
+REGULATIONS APPLICABLE TO DATA CENTERS.
+(3) REQUIRE A MUNICIPALITY TO APPROVE, OR DIMINISH THE
+AUTHORITY OF A MUNICIPALITY TO DENY, A DATA CENTER APPLICATION
+THAT DOES NOT COMPLY WITH APPLICABLE LOCAL ORDINANCES.
+(F) THE AUTHORIZATION TO IMPLEMENT A PAUSE UNDER THIS
+SECTION SHALL NOT BE CONSTRUED AS A LIMITATION ON THE POWERS OF
+A CITY OF THE FIRST CLASS OR SECOND CLASS UNDER ANY OTHER
+STATUTE OR HOME RULE CHARTER NOTWITHSTANDING THE APPLICABILITY
+OF THIS SECTION IN EVERY PART OF THIS COMMONWEALTH.
+(G) NOTHING IN THIS SECTION SHALL BE CONSTRUED TO PREVENT A
+MUNICIPALITY FROM UTILIZING THE PROCEDURES FOR MUNICIPAL
+CURATIVE AMENDMENTS BEFORE, DURING OR AFTER A PAUSE UNDER THIS
+SECTION.
+(H) THE INTENT OF THIS SECTION IS TO PRESERVE AND STRENGTHEN
+LOCAL DECISION-MAKING AUTHORITY REGARDING THE SITING AND
+REGULATION OF DATA CENTERS AND NOT TO CREATE ANY FORM OF STATE
+PREEMPTION OF MUNICIPAL LAND USE AUTHORITY.+}
+[-(E)-]
+{+(I)
+AS USED IN THIS SECTION, THE FOLLOWING WORDS AND
+PHRASES SHALL HAVE THE MEANINGS GIVEN TO THEM IN THIS SUBSECTION
+UNLESS THE CONTEXT CLEARLY INDICATES OTHERWISE:
+"DATA CENTER." ALL OR PART OF A FACILITY COMPOSED OF ONE OR
+MORE BUSINESSES, OWNERS OR TENANTS, AND THAT:
+(1) IS PREDOMINANTLY USED TO HOUSE WORKING SERVERS OR
+SIMILAR DATA STORAGE SYSTEMS;+}
+<--
+{+(2) HAS AN UNINTERRUPTIBLE ENERGY SUPPLY OR GENERATOR BACKUP
+POWER, OR BOTH, COOLING SYSTEMS, TOWERS OR OTHER TEMPERATURE
+CONTROL INFRASTRUCTURE; OR
+(3) HAS A PEAK DEMAND OF 25 MEGAWATTS OR GREATER.
+"Municipality."+}
+[-The term includes a city of the first class.-]
+{+A COUNTY, CITY, BOROUGH, INCORPORATED TOWN OR TOWNSHIP.+}
+Section 2. This act shall take effect immediately.
+[-<---]
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2496/PN3682"

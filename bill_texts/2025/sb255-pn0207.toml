@@ -1,0 +1,24 @@
+bill_id = "sb255"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0207"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9799.14(c) of Title 42 of the
+Pennsylvania Consolidated Statutes is amended by adding a
+paragraph to read:
+§ 9799.14. Sexual offenses and tier system.
+* * *
+(c) Tier II sexual offenses.--The following offenses, or an
+attempt, conspiracy or solicitation to commit any of the
+following offenses, shall be classified as Tier II sexual
+offenses:
+* * *
+{+(1.5) 18 Pa.C.S. § 3124.3 (relating to sexual assault by
+sports official, volunteer or employee of nonprofit
+association).+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0255/PN0207"

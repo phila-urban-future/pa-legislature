@@ -1,0 +1,58 @@
+bill_id = "sb1459"
+n_additions = 0
+n_deletions = 0
+pages = 3
+pn = "1947"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Short title.
+This act shall be known and may be cited as the Data Center
+Water Usage Study Act.
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Data center." A facility or group of facilities that is
+used to house and operate equipment that:
+(1) receives, stores, aggregates, manages, processes,
+transforms, retrieves, researches or transmits data; or
+(2) is necessary for the proper operation of equipment
+that receives, stores, aggregates, manages, processes,
+transforms, retrieves, researches or transmits data.
+"Data center developer." An entity that plans, entitles,
+sites, finances and equips data centers.
+"Department." The Department of Environmental Protection of
+the Commonwealth.
+Section 3. Study required.
+(a) Water usage study.--An entity, business or land owner
+proposing a data center must:
+(1) Submit a comprehensive water analysis and study to
+the host municipality no later than 30 days prior to a formal
+development application.
+(2) Use an independent, State-recognized third party,
+which may be an engineering firm, to prepare the water
+analysis and study.
+(3) Provide data on the following for the proposed data
+center, adjoining properties and the surrounding region
+within a 20-mile radius of the development:
+(i) Anticipated water usage, water quality and
+short-term and long-term sustainability of water supply.
+(ii) Other factors deemed necessary by the
+department.
+(4) Ensure that the water analysis and study calculates
+the proposed data center's total water footprint to capture
+the combined direct or onsite water use and indirect or
+offsite water use embedded in a site's demand for
+electricity.
+(5) Ensure that the water analysis and study is publicly
+available upon request.
+(b) Costs of study.--All costs for the water analysis and
+study shall be incurred by the data center developer.
+Section 4. Applicability.
+This act shall apply to data centers that have not been
+approved or completed or placed into service as of the effective
+date of this section.
+Section 5. Effective date.
+This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1459/PN1947"

@@ -1,0 +1,41 @@
+bill_id = "hb159"
+n_additions = 5
+n_deletions = 0
+pages = 2
+pn = "0117"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2508(c) of Title 30 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 2508. Restrictions on transport, sale, importation or release
+of nonnative injurious fish.
+* * *
+(c) Penalty.--[Any]
+{+(1) Except as otherwise provided in paragraph (2), a+}
+person who violates this section commits a misdemeanor of the
+third degree.
+{+(2) A person who negligently or intentionally violates
+this section commits a misdemeanor of the first degree.+}
+Section 2. Section 2163(c) of Title 34 is amended to read:
+§ 2163. Unlawful importation of game or wildlife.
+* * *
+(c) Penalties.--
+(1) Except for endangered or threatened species, a
+person importing, selling, releasing or possessing game or
+wildlife or the eggs of any bird contrary to any of the
+provisions of this section, or causing them to be released or
+imported, commits a summary offense of the fifth degree. Each
+bird, egg or animal involved in a violation constitutes a
+separate offense.
+(2) [A] {+Except as otherwise provided in paragraph (3), a+}
+violation of this section relating to any endangered or
+threatened species is a misdemeanor {+of the second degree.+}
+Each bird, egg or game or wildlife involved in the violation
+constitutes a separate offense.
+{+(3) A negligent or intentional violation of this section
+relating to any endangered or threatened species is a
+misdemeanor of the first degree.+}
+* * *
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0159/PN0117"

@@ -1,0 +1,28 @@
+bill_id = "hb256"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0202"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2111 of the act of March 4, 1971 (P.L.6,
+No.2), known as the Tax Reform Code of 1971, is amended by
+adding a subsection to read:
+Section 2111. Transfers Not Subject to Tax.--* * *
+{+(v) The transfer of ownership of amounts in a qualified
+tuition program to the designated beneficiary or, in the case of
+a designated beneficiary who is under 18 years of age, the
+parent or guardian of the designated beneficiary.
+For the
+purposes of this subsection:
+(1) The term "qualified tuition program" shall have the same
+meaning as provided in section 529(b)(1) of the Internal Revenue
+Code of 1986, as amended.
+(2) The term "designated beneficiary" shall have the same
+meaning as provided in section 529(e)(1) of the Internal Revenue
+Code of 1986, as amended.+}
+Section 2. This act shall apply to estates of decedents
+dying after November 6, 2023.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0256/PN0202"

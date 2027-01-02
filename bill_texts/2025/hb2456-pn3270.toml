@@ -1,0 +1,25 @@
+bill_id = "hb2456"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3270"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 13, 1967 (P.L.31, No.21), known
+as the Human Services Code, is amended by adding a section to
+read:
+{+Section
+443.17
+. Payments for Extraordinary Personal Care
+Services.--
+The department shall seek a waiver from the Centers
+for Medicare and Medicaid Services of the United States
+Department of Health and Human Services
+to permit payment for
+extraordinary personal care services provided by a legally
+responsible relative to a Medical Assistance recipient when the
+personal care service is a covered service. The department shall
+implement this section subject to Federal approval.+}
+Section 2. This act shall take effect in 180 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2456/PN3270"

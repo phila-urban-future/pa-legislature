@@ -1,0 +1,27 @@
+bill_id = "sb515"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0478"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of December 19, 1988 (P.L.1262, No.156),
+known as the Local Option Small Games of Chance Act, is amended
+by adding a section to read:
+{+Section 301.2. Payment.
+(a) Methods.--A licensed eligible organization:
+(1) Must accept cash as a payment method for the playing
+of games of chance.
+(2) May accept a debit card as a payment method for the
+playing of games of chance.
+(b) Policies.--A licensed eligible organization may
+establish its own policies concerning acceptance of checks,
+money orders and debit cards. A licensed eligible organization
+shall not be required to accept a check, money order or debit
+card.+}
+Section 2. The provisions of 61 Pa. Code § 901.506 are
+abrogated insofar as they are inconsistent with the addition of
+section 301.2 of the act.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0515/PN0478"

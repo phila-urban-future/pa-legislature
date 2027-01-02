@@ -1,0 +1,43 @@
+bill_id = "hb1505"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1760"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "eligible provider" in section
+1511-D of the act of March 10, 1949 (P.L.30, No.14), known as
+the Public School Code of 1949, is amended to read:
+Section 1511-D. Definitions.
+The following words and phrases when used in this subarticle
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Eligible provider." Any of the following entities if the
+entity complies with all quality program standards established
+by the Department of Education:
+(1) A school district.
+{+(1.1) An intermediate unit.+}
+(2) A Head Start program.
+(3) A nursery school licensed under the act of January
+28, 1988 (P.L.24, No.11), known as the Private Academic
+Schools Act.
+(4) One of the following:
+(i) Prior to July 1, 2009, a child day care center
+or a group day care home that has met or exceeded the
+standards of STAR 2 under the Keystone STARS quality
+rating system established by the Department of Public
+Welfare.
+(ii) After June 30, 2009, a child day care center or
+a group day care home that has met or exceeded the
+standards of STAR 3 under the Keystone STARS quality
+rating system established by the Department of Public
+Welfare. Any approved provider under this subparagraph
+which has applied for a STAR 3 rating and which
+application has not been approved or rejected by the
+department as of June 30, 2009, shall remain eligible for
+the program until such application is rejected.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1505/PN1760"

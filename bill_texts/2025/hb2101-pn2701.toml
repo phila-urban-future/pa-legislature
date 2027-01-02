@@ -1,0 +1,23 @@
+bill_id = "hb2101"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2701"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 75 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1541.1. Initiation of suspension of operating privilege.
+(a) Initiation.--Except as otherwise provided in this title,
+the department shall initiate a suspension of the operating
+privilege required under this title no later than six months
+after the date of sentencing for the offense giving rise to the
+suspension.
+(b) Unenforceable suspension.--If a suspension of the
+operating privilege is imposed more than six months after the
+date of sentencing for the offense giving rise to the
+suspension, the suspension shall be unenforceable by the
+department and in the courts of this Commonwealth.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2101/PN2701"

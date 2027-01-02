@@ -1,0 +1,30 @@
+bill_id = "hb2334"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3108"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1307(g) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 1307. Period of registration.
+* * *
+(g) Election.--Upon application on a form prescribed by the
+department, the owner or lessee of a motor vehicle, except a
+motor vehicle registered under the International Registration
+Plan and a motor vehicle with a seasonal registration or a
+circus or carnival plate, may elect to pay an annual
+registration fee for a two-year period. The fee shall be two
+times the amount of the registration fee otherwise payable for
+the motor vehicle under this title {+minus at least
+10%
+of the
+total registration fee excluding the fee for local use required
+by
+s ection 1935 (
+relating
+to fee for local use) as determined by
+the department.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2334/PN3108"

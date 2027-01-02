@@ -1,0 +1,19 @@
+bill_id = "sb77"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0033"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1329 of the act of March 10, 1949
+(P.L.30, No.14), known as the Public School Code of 1949, is
+amended by adding a subsection to read:
+Section 1329. Excuses from Attending School.--* * *
+{+(f) In addition to the excuses from attending school under
+this section, a
+school district may excuse a student from school
+attendance for a maximum of two (2) days each school year
+without an excuse.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0077/PN0033"

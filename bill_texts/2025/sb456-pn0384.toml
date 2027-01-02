@@ -1,0 +1,37 @@
+bill_id = "sb456"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0384"
+print_style = "introduced"
+session_year = "2025"
+text = """
+as follows:
+Section 1. The following amendment to the Constitution of
+Pennsylvania is proposed in accordance with Article XI:
+That section 11 of Article III be amended to read:
+§ 11. Appropriation bills.
+The general appropriation bill shall embrace nothing but
+appropriations {+for a single fiscal year+} for the executive,
+legislative and judicial departments of the Commonwealth, for
+the public debt and for public schools. All other
+{+appropriations, including supplemental appropriations for a
+prior fiscal year,+} shall be made by separate bills, each
+embracing but one subject.
+Section 2. The following procedure applies to the proposed
+constitutional amendment in this joint resolution:
+(1) Upon the first passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania.
+(2) Upon the second passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania. The Secretary of the Commonwealth shall
+submit the amendment to the qualified electors of this
+Commonwealth at the first general or municipal election which
+meets the requirements of section 1 of Article XI of the
+Constitution of Pennsylvania."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0456/PN0384"

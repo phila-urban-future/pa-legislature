@@ -1,0 +1,33 @@
+bill_id = "sb534"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0505"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Sections 7701(b) and 7702(a) of Title 51 of the
+Pennsylvania Consolidated Statutes are amended to read:
+§ 7701. Blind veteran's pension.
+* * *
+(b) Amount and eligibility.--In addition to any other
+assistance provided by the Commonwealth and in addition to any
+compensation provided by the Federal Government, every blind
+veteran shall be paid a pension of [$150] {+$180+} per month.
+Applications for such pensions shall be made to and in the form
+prescribed by the department. The Adjutant General shall have
+the power, and it shall be his duty to determine the eligibility
+of every applicant for a pension, and his decision in the matter
+shall be final.
+§ 7702. Amputee and paralyzed veteran's pension.
+(a) Amount and eligibility.--In addition to any other
+assistance provided by the Commonwealth and in addition to any
+compensation provided by the Federal Government, every amputee
+and paralyzed veteran shall be paid a pension of [$150] {+$180+} per
+month. Applications for the pensions shall be made to and in the
+form prescribed by the department. The Adjutant General shall
+determine the eligibility of every applicant for a pension, and
+his decision in the matter shall be final.
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0534/PN0505"

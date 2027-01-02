@@ -1,0 +1,22 @@
+bill_id = "hb1682"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2058"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.177, No.175), known
+as The Administrative Code of 1929, is amended by adding a
+section to read:
+{+Section 613.1. General Appropriation Bill Compensation
+Suspension.--(a) If a general appropriation bill is not enacted
+by June 30 of a fiscal year for the subsequent fiscal year,
+compensation for the Governor, Lieutenant Governor and members
+of the General Assembly shall be suspended until a general
+appropriation bill has been enacted.
+(b) Upon enactment of a general appropriation bill,
+compensation suspended under subsection (a) shall be paid
+retroactively to July 1.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1682/PN2058"

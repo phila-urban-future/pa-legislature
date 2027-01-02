@@ -1,0 +1,30 @@
+bill_id = "hb1717"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2113"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 35 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 7715. Exemption
+of records from access
+.
+Records of a
+volunteer EMS company, volunteer fire company or
+volunteer rescue company, as those terms are defined in section
+7802 (relating to definitions),
+and volunteer firefighters'
+relief association, as defined under section 7412 (relating to
+definitions),
+are exempt from access under
+the provisions of the
+act of February 14, 2008 (P.L.6, No.3), known as the Right-to-
+Know Law
+, except that section 506(d) of the Right-to-Know Law
+shall apply to a volunteer EMS company, volunteer fire company
+or a volunteer rescue company that contracts with a Commonwealth
+agency or local agency.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1717/PN2113"

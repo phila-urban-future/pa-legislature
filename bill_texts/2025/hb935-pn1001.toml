@@ -1,0 +1,26 @@
+bill_id = "hb935"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1001"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of July 7, 1980 (P.L.380, No.97), known
+as the Solid Waste Management Act, is amended by adding a
+section to read:
+{+Section 109. Areas where landfills are prohibited.
+A landfill
+designed, operated or maintained for the disposal
+of municipal waste, residual waste or hazardous waste
+may not be
+located within three miles of the border of a municipality
+having a population density of at least 1,000 residents per one
+square mile. This section shall apply to a landfill
+seeking a
+permit from the department to initially open, reopen or expand
+operations which has
+not been finally granted by the department
+and a court having final jurisdiction, as applicable.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0935/PN1001"

@@ -1,0 +1,48 @@
+bill_id = "hb1466"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1717"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6121 of Title 7 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 6121. General requirements.
+A licensee shall do all of the following:
+* * *
+{+(16) If the licensee accepts applications for reverse
+mortgage loans:
+(i) Provide in-person
+, face-to-face housing
+counseling to an applicant from a housing counseling
+agency that is approved by the United States Department
+of Housing and Urban Development in this Commonwealth.
+The housing counseling agency shall provide advice on a
+reverse mortgage loan and alternatives to a reverse
+mortgage loan.
+(ii) If an applicant is unable or chooses not to
+schedule an in-person, face-to-face visit with a housing
+counselor by either traveling to a housing counseling
+agency or having an in-home visit from a counselor,
+conduct
+the housing counseling over the telephone or
+through video teleconference.
+(iii) After completion of the housing counseling,
+issue
+to the applicant a certificate that contains the
+following information:
+(A) The signatures of the applicant and the
+housing counselor who provided the service.
+(B) The date on which the housing counseling
+services were provided.
+(C) The name, address and telephone number of
+both the applicant who received counseling and the
+organization that provided the counseling.
+(iv)
+Maintain
+the certificate issued under
+subparagraph (iii) for the duration of the term of the
+loan.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1466/PN1717"

@@ -1,0 +1,30 @@
+bill_id = "sb1043"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1231"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 910(a) of the act of March 20, 2002
+(P.L.154, No.13), known as the Medical Care Availability and
+Reduction of Error (Mcare) Act, is amended to read:
+Section 910. Continuing medical education.
+(a) Rules and regulations.--Each licensure board shall
+promulgate and enforce regulations consistent with the act of
+October 5, 1978 (P.L.1109, No.261), known as the Osteopathic
+Medical Practice Act, or the act of December 20, 1985 (P.L.457,
+No.112), known as the Medical Practice Act of 1985, as
+appropriate, in establishing requirements of continuing medical
+education for individuals licensed to practice medicine and
+surgery without restriction as a condition for renewal of their
+licenses. {+In addition to the requirements of this subsection,
+each licensure board shall require at least one hour of
+continuing medical education on nutrition for each biannual
+licensure renewal for individuals licensed to practice medicine
+and surgery.+} Such regulations shall include any fees necessary
+for the licensure board to carry out its responsibilities under
+this section.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1043/PN1231"

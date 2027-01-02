@@ -1,0 +1,39 @@
+bill_id = "hb631"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0641"
+print_style = "introduced"
+session_year = "2025"
+text = """
+as follows:
+Section 1. The following amendment to the Constitution of
+Pennsylvania is proposed in accordance with Article XI:
+That Article I be amended by adding a section to read:
+{+§ 30. Economic bill of rights.
+(a) The people shall have the right to a living wage to
+reasonably support one's self and their family.
+(b) The people shall have the right to affordable and
+accessible health care and the opportunity to achieve and enjoy
+good physical and mental health.
+(c) The people shall have the right to safe, efficient and
+reliable transportation infrastructure.
+(d) The people shall have the right to safe and healthy
+working conditions.+}
+Section 2. The following procedure applies to the proposed
+constitutional amendment in this joint resolution:
+(1) Upon the first passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania.
+(2) Upon the second passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania. The Secretary of the Commonwealth shall
+submit the amendment to the qualified electors of this
+Commonwealth at the first general or municipal election which
+meets the requirements of section 1 of Article XI of the
+Constitution of Pennsylvania."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0631/PN0641"

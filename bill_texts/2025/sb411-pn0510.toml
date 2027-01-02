@@ -1,0 +1,60 @@
+bill_id = "sb411"
+n_additions = 2
+n_deletions = 1
+pages = 3
+pn = "0510"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. The act of May 29, 2012 (P.L.549, No.54), known
+as the Stroke System of Care Act, is amended by adding a section
+to read:
+{+Section 5.1. Statewide stroke registry.
+(a) Registry formation.--The department shall ensure access
+to a Statewide stroke registry and may contract with a
+nationally recognized, evidence-based organization for the
+utilization of the organization's stroke care program data set
+in effect as of the effective date of this subsection for the
+formation of a Statewide stroke registry to be published on the
+department's publicly accessible Internet website that includes
+information and data on stroke care in this Commonwealth that
+align with the stroke consensus metrics developed and approved
+by a nationally recognized, evidence-based organization in
+effect as of the effective date of this subsection. The
+department shall update the registry on a biannual basis in
+accordance with the submission of data as required in subsection
+(b).
+(b) Data submission.--On and after January 1,+}
+[-2025,-]
+{+2026, OR
+180 DAYS AFTER THE EFFECTIVE DATE OF THIS SUBSECTION, WHICHEVER
+IS LATER,
+each comprehensive stroke center, thrombectomy-capable
+stroke center, primary stroke center and acute stroke-ready
+hospital shall, on a
+biannual
+basis, submit data to the
+department concerning stroke care for inclusion in the Statewide
+stroke registry, as determined by the Secretary of Health. Data
+under this subsection shall align with the stroke consensus
+metrics developed and approved by the American Heart Association
+in
+effect as of the effective date of this subsection
+.
+(c) Data access.--Each comprehensive stroke center,
+thrombectomy-capable stroke center, primary stroke center and
+acute stroke-ready hospital shall provide the department with
+access to records, as the department deems necessary to perform
+case findings or other quality improvement audits to ensure
+completeness of reporting and data accuracy consistent with the
+purposes of this section.
+(d) Contract and reporting.--The department may enter a
+contract with a nationally recognized, evidence-based
+organization for the receipt, storage, holding, updating or
+maintenance of the data or files under department control and
+management. The department may enter into reciprocal reporting
+agreements with the appropriate agencies of other states to
+<--
+exchange stroke care data.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0411/PN0510"

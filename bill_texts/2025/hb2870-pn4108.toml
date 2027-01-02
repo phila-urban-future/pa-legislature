@@ -1,0 +1,107 @@
+bill_id = "hb2870"
+n_additions = 3
+n_deletions = 0
+pages = 4
+pn = "4108"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 201 of the act of March 4, 1971 (P.L.6,
+No.2), known as the Tax Reform Code of 1971, is amended by
+adding a subsection to read:
+Section 201. Definitions.--The following words, terms and
+phrases when used in this Article II shall have the meaning
+ascribed to them in this section, except where the context
+clearly indicates a different meaning:
+* * *
+{+(vvv) "Exact tax amount." An amount computed by multiplying
+the purchase price by the tax rate imposed under section 202(a)
+and rounding the total to the nearest hundredth (0.01) using
+standard rounding procedures.+}
+Section 2. Section 203 of the act is amended to read:
+Section 203. Computation of Tax.--[The amount of tax imposed
+by section 202 of this article shall be computed as follows:
+(a) If the purchase price is ten cents (10¢) or less, no tax
+shall be collected.
+(b) If the purchase price is eleven cents (11¢) or more but
+less than eighteen cents (18¢), one cent (1¢) shall be
+collected.
+(c) If the purchase price is eighteen cents (18¢) or more
+but less than thirty-five cents (35¢), two cents (2¢) shall be
+collected.
+(d) If the purchase price is thirty-five cents (35¢) or more
+but less than fifty-one cents (51¢), three cents (3¢) shall be
+collected.
+(e) If the purchase price is fifty-one cents (51¢) or more
+but less than sixty-eight cents (68¢), four cents (4¢) shall be
+collected.
+(f) If the purchase price is sixty-eight cents (68¢) or more
+but less than eighty-five cents (85¢), five cents (5¢) shall be
+collected.
+(g) If the purchase price is eighty-five cents (85¢) or more
+but less than one dollar and one cent ($1.01), six cents (6¢)
+shall be collected.
+(h) If the purchase price is more than one dollar ($1.00),
+six per centum of each dollar of purchase price plus the above
+bracket charges upon any fractional part of a dollar in excess
+of even dollars shall be collected.] {+The amount of tax imposed
+by section 202 shall be computed as follows:
+(1) If the second decimal place of the exact tax amount is 1
+or 2, the amount shall be rounded down to the nearest tenth
+(0.1).
+(2) If the second decimal place of the exact tax amount is 3
+or 4, the amount shall be rounded up to the nearest five-
+hundredths (0.05).
+(3) If the second decimal place of the exact tax amount is 0
+or 5, the amount shall remain unchanged.
+(4) If the second decimal place of the exact tax amount is 6
+or 7, the amount shall be rounded down to the nearest five-
+hundredths (0.05).
+(5) If the second decimal place of the exact tax amount is 8
+or 9, the amount shall be rounded up to the nearest tenth (0.1).+}
+Section 3. The act is amended by adding a section to read:
+{+Section 203.1. Transfer to Public School Employees'
+Retirement Fund.--(a) Not more than one hundred twenty days
+after the effective date of this section, the department shall
+publish an analysis estimating the difference between the tax
+collected under section 203 and the amount that would be
+collected in the absence of the rounding rules under section
+203. The analysis shall utilize data from the most recent full
+fiscal year.
+(b) The State Treasurer shall annually transfer from the
+General Fund an amount equivalent to the total difference
+determined in the most recent analysis published under this
+section to the Public School Employees' Retirement Fund State
+accumulation account identified under 24 Pa.C.S. § 8524
+(relating to State accumulation account) if the amount is
+greater than zero. No transfer shall be made in any year in
+which the current accrued liability contribution rate under 24
+Pa.C.S. § 8328(c) (relating to actuarial cost method), as
+certified by the Public School Employees' Retirement Board
+pursuant to 24 Pa.C.S. § 8502(k) (relating to administrative
+duties of board), is less than or equal to zero.
+(c) Money transferred to the Public School Employees'
+Retirement Fund under subsection (b) shall be in addition to
+Commonwealth contributions required under 24 Pa.C.S. § 8326
+(relating to contributions by the Commonwealth) and employer
+contributions required under 24 Pa.C.S. § 8327 (relating to
+payments by employers) and may not be used to replace any
+portion of the annual employer contributions certified by the
+boards under 24 Pa.C.S. § 8502(k). The Public School Employees'
+Retirement Board shall apply the funds transferred to the board
+under subsection (b) to offset the current unfunded actuarial
+accrued liabilities of the Public School Employees' Retirement
+Fund.
+(d) The Public School Employees' Retirement Board may:
+(1) Accept payments under this section.
+(2) Consider the payments when making certifications under
+24 Pa.C.S. § 8502(k).
+(3) Place the payments in the annuity reserve account under
+24 Pa.C.S. § 8524.
+(e) Not more than five years after the publishing of the
+initial analysis and at an interval of every ten years
+thereafter, the department shall publish a new analysis to
+determine an estimate pursuant to the constraints provided under
+subsection (a).+}
+Section 4. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2870/PN4108"

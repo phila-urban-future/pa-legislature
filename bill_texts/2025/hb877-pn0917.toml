@@ -1,0 +1,59 @@
+bill_id = "hb877"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "0917"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2501 of the act of June 29, 1996
+(P.L.434, No.67), known as the Job Enhancement Act, is amended
+by adding a definition to read:
+Section 2501. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+{+"Air ambulance crash impacted business." A business
+materially impacted by the air ambulance crash in Philadelphia
+on January 31, 2025.+}
+* * *
+Section 2. The act is amended by adding a section to read:
+{+Section 2512. Financial assistance to air ambulance crash
+impacted businesses.
+(a) Air ambulance crash grant program.--From money
+appropriated to
+the authority for grants under this
+subsection,
+the authority shall
+issue grants to eligible institutions to
+provide technical assistance, training or other
+support to air
+ambulance crash impacted businesses.
+(b) Air ambulance crash loan program.--From money
+appropriated to
+the authority for loans under this
+subsection,
+the authority shall provide loans to eligible institutions for
+the purpose of providing funding to eligible institutions to
+make loans to
+air ambulance crash impacted businesses.
+(c) Report.--The authority shall prepare, in consultation
+with the committee, a report to the chairperson and minority
+chairperson of the Appropriations Committee of the Senate and
+the chairperson and minority chairperson of the Appropriations
+Committee of the House of Representatives. The report shall
+include the amount of money allocated to the
+air ambulance crash
+grant
+and loan programs under this section, the name and
+location of
+community development financial institutions
+accredited by the
+department and the number of grants and loans
+disbursed to
+air ambulance crash impacted businesses.
+(d) Prohibition on issuance.--The authority may not award a
+grant or loan under this section later than five years after the
+effective date of this section.+}
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0877/PN0917"

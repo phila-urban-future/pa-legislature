@@ -1,0 +1,22 @@
+bill_id = "sb639"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0650"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1511 of Title 15 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 1511. Additional powers of certain public utility
+corporations.
+* * *
+{+(b.1) Single customer or prospective customer.--The powers
+conferred by subsection (a) may be exercised to condemn property
+necessary to provide service to a single customer or prospective
+customer of a public utility or railroad if the service provided
+is consistent with one or more of the principal purposes
+specified in subsection (a).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0639/PN0650"

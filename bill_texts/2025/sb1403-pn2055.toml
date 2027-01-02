@@ -1,0 +1,114 @@
+bill_id = "sb1403"
+n_additions = 5
+n_deletions = 0
+pages = 5
+pn = "2055"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 8128 of Title 35 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 8128. Receiving facilities.
+(a) Purpose.--[A] {+As provided under this section, a+}
+receiving facility is a facility to which an ambulance may
+transport a patient who requires [prompt] medical [care]
+{+assessment and treatment+} in addition to that provided by the
+ambulance crew after the crew responds to an emergency.
+[(b) Requirements.--A receiving facility shall include, but
+need not be limited to, a fixed location having an organized
+emergency department, including a physician trained to manage
+cardiac, trauma, pediatric, medical, behavioral and all-hazards
+emergencies, who is present in the facility and available to the
+emergency department 24 hours per day and seven days per week.
+By regulation, the department may authorize other types of
+facilities to serve as receiving facilities for purposes of
+serving patients who have special medical needs.]
+{+(b.1) Regulations and protocol.--The department by
+regulation or protocol under section 8105(c) (relating to duties
+of department) or 8109(c)(8) (relating to regional emergency
+medical services councils) shall:
+(1) Authorize the types of facilities to serve as
+receiving facilities, including facilities to transport a
+patient during a suspected behavioral health crisis or
+substance use disorder issue.
+(2) Provide a procedure for emergency medical responders
+to contact a local co-responder program, mobile crisis team
+or medical mobile crisis team for assistance in crisis
+deescalation, assessment and referral prior to transport
+during a suspected behavioral health or substance use
+disorder patient contact.+}
+(c) Patient transports.--Unless directed otherwise by a
+medical command physician, the initial transport of a patient
+following an ambulance response to a reported emergency shall be
+to a receiving facility pursuant to a protocol under section
+8105(c) [(relating to duties of department)] or 8109(c)(8)
+[(relating to regional emergency medical services councils)] or
+such other location as the department designated by protocol.
+Section 2. Title 35 is amended by adding a section to read:
+{+§ 8143. Transportation coverage.
+(a) Ambulance transportation.--Medical assistance program
+coverage for ambulance transportation shall be limited to
+medically necessary treatment and, if necessary, transportation
+of eligible recipients to the recipient's home, nearest
+facility, nonhospital drug and alcohol detoxification or
+rehabilitation facility or receiving facility under section 8128
+(relating to receiving facilities).
+(b) Emergency services.--If an EMS agency provides patient
+treatment in response to an actual or reported emergency and, if
+necessary, transports the patient to a receiving facility under
+section 8128, an insurer, medical assistance managed care plan
+or Children's Health Insurance Program managed care plan shall
+pay the emergency services payment amount for the services
+provided. Payment under this subsection shall be subject to
+applicable copayments, coinsurances or deductibles.
+(c) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Emergency services payment amount." The amount payable
+under the medical assistance ambulance fee schedule for patient
+treatment and, if necessary, patient transport provided by an
+emergency medical services agency in response to an actual or
+reported emergency.
+"HEALTH INSURANCE POLICY." AN INDIVIDUAL OR GROUP INSURANCE
+POLICY, SUBSCRIBER CONTRACT, CERTIFICATE OR PLAN ISSUED BY AN
+INSURER THAT PROVIDES MEDICAL OR HEALTH CARE COVERAGE, INCLUDING
+EMERGENCY SERVICES. THE TERM DOES NOT INCLUDE:
+(1) AN ACCIDENT ONLY POLICY.
+(2) A CREDIT ONLY POLICY.
+(3) A LONG-TERM CARE OR DISABILITY INCOME POLICY.
+(4) A SPECIFIED DISEASE POLICY.
+(5) A MEDICARE SUPPLEMENT POLICY.
+(6) A TRICARE POLICY, INCLUDING A CIVILIAN HEALTH AND+}
+<--
+{+MEDICAL PROGRAM OF THE UNIFORMED SERVICES (CHAMPUS)
+SUPPLEMENT POLICY.
+(7) A FIXED INDEMNITY POLICY.
+(8) A HOSPITAL INDEMNITY POLICY.
+(9) A DENTAL ONLY POLICY.
+(10) A VISION ONLY POLICY.
+(11) A WORKERS' COMPENSATION POLICY.
+(12) AN AUTOMOBILE MEDICAL PAYMENT POLICY.
+(13) A HOMEOWNERS' INSURANCE POLICY.
+(14) A SHORT-TERM LIMITED DURATION POLICY.
+(15) ANY OTHER POLICY PROVIDING FOR LIMITED BENEFITS.
+"INSURER." AN ENTITY LICENSED BY THE INSURANCE DEPARTMENT
+THAT OFFERS, ISSUES OR RENEWS AN INDIVIDUAL OR GROUP HEALTH
+INSURANCE POLICY THAT IS OFFERED OR GOVERNED UNDER ANY OF THE
+FOLLOWING:
+(1) 40 PA.C.S. CH. 61 (RELATING TO HOSPITAL PLAN
+CORPORATIONS) OR 63 (RELATING TO PROFESSIONAL HEALTH SERVICES
+PLAN CORPORATIONS).
+(2) THE ACT OF MAY 17, 1921 (P.L.682, NO.284), KNOWN AS
+THE INSURANCE COMPANY LAW OF 1921.
+(3) THE ACT OF DECEMBER 29, 1972 (P.L.1701, NO.364),
+KNOWN AS THE HEALTH MAINTENANCE ORGANIZATION ACT.
+"Medical assistance ambulance fee schedule." The ambulance
+fees established and updated by the Department of Human Services
+for the medical assistance program, including the ambulance fees
+updated under Medical Assistance Bulletin 26-24-01, effective
+January 1, 2024, and any subsequent update to the ambulance fees
+made in accordance with State law.+}
+Section 3. The provisions of 55 Pa. Code § 1245.11 (relating
+to types of services covered) are abrogated.
+Section 4. This act shall take effect in 180 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1403/PN2055"

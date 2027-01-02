@@ -1,0 +1,35 @@
+bill_id = "hb2055"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2633"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 2167.1. Basic tactical operations course.
+(a) Development and implementation.--The commission shall
+develop and implement a basic tactical operations course as part
+of the mandatory basic training required under section 2167
+(relating to police training).
+(b) Course content.--The basic tactical operations course
+under this section shall include instruction and practical
+exercises in the following areas:
+(1) Safe building entry and room clearing procedures.
+(2) Team coordination and communication during tactical
+operations.
+(3) Threat identification and decision-making under
+stress.
+(4) Use of cover and concealment in dynamic
+environments.
+(5) Prevention of friendly fire and crossfire incidents.
+(6) Scenario-based training emphasizing
+police
+officer
+safety, civilian protection and lawful use of force.
+(c) Applicability.--Completion of the basic tactical
+operations course under this section shall be a prerequisite for
+certification as a police officer under this chapter.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2055/PN2633"

@@ -1,0 +1,16 @@
+bill_id = "sb710"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0746"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of July 23, 1970 (P.L.563, No.195), known
+as the Public Employe Relations Act, is amended by adding a
+section to read:
+{+Section 1006.1. A public employer may not discontinue a
+public employe's health care benefits during the period that the
+public employe is engaged in a strike.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0710/PN0746"

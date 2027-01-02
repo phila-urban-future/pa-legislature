@@ -1,0 +1,26 @@
+bill_id = "hb1118"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1239"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 470(a) of the act of April 12, 1951
+(P.L.90, No.21), known as the Liquor Code, is amended by adding
+a paragraph to read:
+Section 470. Renewal of Licenses; Temporary Provisions for
+Licensees in Armed Service.--(a) * * *
+{+(3) A club licensee that, for the preceding renewal period
+purchased less than two thousand dollars ($2,000) in liquor from
+the board, may apply for a refund of three hundred fifty dollars
+($350) for which the licensee paid in license and filing fees.
+The licensee must file a written application with the board on a
+form prescribed by the board. The board shall refund the amount
+of three hundred fifty dollars ($350) to a club licensee upon
+the receipt of the application and being satisfied of the truth
+of the statements in the application. The board may not impose a
+fee for the application.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1118/PN1239"

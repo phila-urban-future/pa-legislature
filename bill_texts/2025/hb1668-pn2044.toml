@@ -1,0 +1,20 @@
+bill_id = "hb1668"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2044"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.343, No.176), known
+as The Fiscal Code, is amended by adding a section to read:
+{+Section 103-G. Retrofitting residential high-rise buildings
+with automatic fire sprinkler systems.
+A city of the first class shall have the authority to
+determine the participation in a property tax abatement program
+or real property tax relief program for the purpose of
+incentivizing investment in retrofitting residential high-rise
+buildings with automatic fire sprinkler systems and associated
+monitoring or detection devices.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1668/PN2044"

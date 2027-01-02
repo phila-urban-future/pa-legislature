@@ -1,0 +1,58 @@
+bill_id = "hb664"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "0671"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 1, 1945 (P.L.1242, No.428), known
+as the State Highway Law, is amended by adding a section to
+read:
+{+Section
+912.
+Road Salt Management Best Practices Guide.--(a)
+Within one year of the effective date of this subsection, the
+department, in consultation with the Department of Environmental
+Protection, shall develop the Road Salt Management Best
+Practices Guide for use by local jurisdictions and the
+Commonwealth to minimize the adverse environmental impacts of
+road salt runoff.
+(b) The department shall annually update the guide required
+under subsection (a) and shall make the guide available to the
+public on the department's publicly accessible Internet website.
+(c) In the guide, the department may:
+(1)
+Establish best management practices that protect the
+environment from the negative impacts of road salt.
+(2) Identify all activities that may result in the release
+of road salt into the environment, including road salt storage,
+the application of road salt on highways and the disposal of
+snow that contains road salt.
+(3) Take into consideration highway safety to the greatest
+extent possible.
+(4) Establish standards and procedures for identifying:
+(i) areas that are particularly vulnerable to road salt
+runoff; and
+(ii) additional road salt management practices that need to
+be implemented in those areas.
+(5) Establish goals for achieving a reduction of the
+environmental impact of road salt released into the environment.
+(6) Include recommendations for a model training program for
+all State, local and contract personnel who perform winter
+maintenance activities involving the use of road salt.
+(7)
+Establish response procedures to address uncontrolled
+releases of road salt that may adversely impact the environment.
+(8) Establish recordkeeping and annual reporting procedures
+for the quantity of road salt used, the locations where the road
+salt is used and any training conducted.
+(d) As used in this section, the following words and phrases
+shall have the meanings given to them in this subsection unless
+the context clearly indicates otherwise:
+"Department." The Department of Transportation of the
+Commonwealth.
+"Guide." The Road Salt Management Best Practices Guide
+required under this section.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0664/PN0671"

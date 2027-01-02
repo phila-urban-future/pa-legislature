@@ -1,0 +1,24 @@
+bill_id = "hb368"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0324"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1340 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 1340. Antique, classic and collectible plates.
+* * *
+{+(b.1) Construction.--Nothing in this section shall be
+construed to prohibit a person from operating a vehicle with an
+antique, classic, vintage, collectible or historic military
+vehicle registration plate while transporting people or property
+or towing another vehicle to a location, activity or event
+permitted under subsection (b), provided that the person does
+not receive compensation or anything of value for the
+transportation of people or property or for the towing of
+another vehicle.+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0368/PN0324"

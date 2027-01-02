@@ -1,0 +1,32 @@
+bill_id = "hb2440"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3284"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2308(b)(2) of Title 34 of the
+Pennsylvania Consolidated Statutes is amended by adding a
+subparagraph to read:
+§ 2308. Unlawful devices and methods.
+* * *
+(b) Exceptions.--The provisions of subsection (a) shall not
+apply to:
+* * *
+(2) * * *
+{+(iv) Any licensed hunter, while on private property
+in an area designated by the commission and using bait to
+attract deer for removal as provided by commission
+regulations:
+(A) to address
+wildlife disease transmission or
+habitat degradation or
+for any other purpose
+established by commission regulations; or
+(B) through a special permit issued in
+accordance with 58 Pa. Code Ch. 147 (relating to
+special permits).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2440/PN3284"

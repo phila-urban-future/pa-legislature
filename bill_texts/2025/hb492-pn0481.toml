@@ -1,0 +1,48 @@
+bill_id = "hb492"
+n_additions = 0
+n_deletions = 0
+pages = 3
+pn = "0481"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8041 of the act of April 9, 1929
+(P.L.343, No.176), known as The Fiscal Code, is repealed:
+[Section 8041. Regulation of rodeos or rodeo-related events.
+(a) Prior regulation.--Any ordinance, rule or regulation
+adopted by a municipality before the effective date of this
+subsection that regulates the use of any practice, technique or
+device necessary for the purposes of holding a ticketed, public
+rodeo or rodeo-related event shall permit a rodeo hosting entity
+to conduct a rodeo or rodeo-related event on up to 12 days per
+calendar year. The rodeo hosting entity shall have sole
+discretion to select the 12 days per calendar year on which to
+hold a rodeo or rodeo-related event during which the ordinance,
+rule or regulation specified in this subsection shall not apply.
+(b) Continuing regulation.--Any ordinance, rule or
+regulation adopted by a municipality on or after the effective
+date of this subsection that regulates the use of any practice,
+technique or device necessary for the purposes of holding a
+ticketed, public rodeo or rodeo-related event shall permit a
+rodeo hosting entity to conduct a rodeo or rodeo-related event
+on up to 12 days per calendar year. The rodeo hosting entity
+shall have sole discretion to select the 12 days per calendar
+year on which to hold a rodeo or rodeo-related event, during
+which the ordinance, rule or regulation specified in this
+subsection shall not apply.
+(c) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Municipality." A county, city, borough, incorporated town,
+township, home rule charter, original charter, optional plan
+municipality or any similar purpose unit of government that may
+be created by the General Assembly.
+"Rodeo hosting entity." An entity that:
+(1) is a nationally recognized professional entity that
+produces or operates rodeo or rodeo-related events in at
+least 10 states annually; and
+(2) produces or operates a ticketed, public rodeo or
+rodeo-related event in a venue with a capacity of no less
+than 2,500 seats.]
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0492/PN0481"

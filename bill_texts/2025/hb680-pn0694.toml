@@ -1,0 +1,27 @@
+bill_id = "hb680"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0694"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 603 of the act of June 22, 1937
+(P.L.1987, No.394), known as The Clean Streams Law, is amended
+to read:
+Section 603. Summary Proceedings.--All summary proceedings
+under the provisions of this act may be {+commenced by the Office
+of Attorney General under the act of October 15, 1980 (P.L.950,
+No.164), known as the "Commonwealth Attorneys Act," or+} brought
+before any district justice of the county where the offense
+occurred or the unlawful discharge of sewage, industrial waste
+or pollution was maintained, or in the county where the public
+is affected, [and to that end jurisdiction is hereby conferred
+upon said district justices,] subject to appeal by either party
+in the manner provided by law. In the case of any appeal from
+any such conviction in the manner provided by law for appeals
+from summary conviction, it shall be the duty of the {+Office of
+Attorney General or the+} district attorney of the county to
+represent the interests of the Commonwealth.
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0680/PN0694"

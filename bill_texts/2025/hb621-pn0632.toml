@@ -1,0 +1,30 @@
+bill_id = "hb621"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0632"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 18 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 4122. Benefit transfer device fraud.
+(a) Offense defined.--A person commits an offense if the
+person is an unauthorized alien and possesses, uses or attempts
+to use a benefit transfer device.
+(b) Separate offenses.--Each time a person possesses or uses
+a benefit transfer device in violation of subsection (a)
+constitutes a separate offense under this section.
+(c) Grading.--A person who violates subsection (a) commits a
+felony of the third degree.
+(d) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Benefit transfer device." The Pennsylvania ACCESS card or
+electronic benefit transfer card.
+"Unauthorized alien." An alien who is not eligible for any
+State or local benefits under 8 U.S.C. § 1621(a) (relating to
+aliens who are not qualified aliens or nonimmigrants ineligible
+for State and local public benefits).+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0621/PN0632"

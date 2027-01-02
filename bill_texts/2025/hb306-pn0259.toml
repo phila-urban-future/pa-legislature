@@ -1,0 +1,42 @@
+bill_id = "hb306"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0259"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3 of the act of November 29, 2006
+(P.L.1435, No.156), known as the Public Utility Confidential
+Security Information Disclosure Protection Act, is amended by
+adding a subsection to read:
+Section 3. Procedures for submitting, challenging and
+protecting confidential security information.
+* * *
+{+(f) Exception for governmental agency.--
+(1) A public utility shall make available a public
+utility record or emergency response under 66 Pa.C.S. § 1512
+(relating to emergency response plans), regardless of whether
+the record or emergency response contains confidential
+security information if:
+(i) requested by a Federal or State agency or
+governmental body, including the National Transportation
+Safety Board; and
+(ii) there are reasonable grounds to believe that a
+public utility facility may cause or has resulted in a
+safety risk, including harm to any person or mass
+destruction.
+(2) A Federal or State agency or governmental body,
+including the National Transportation Safety Board, acquiring
+a public utility record or emergency response is not subject
+to subsection (a), (b), (c), (d) or (e). Release or
+disclosure of all or a portion of the utility record or
+emergency response does not:
+(i) constitute prohibited disclosure under section
+5(a); and
+(ii) cause the public utility record or emergency
+response to become a public record subject to inspection
+and duplication under the act of February 14, 2008
+(P.L.6, No.3), known as the Right-to-Know Law.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0306/PN0259"

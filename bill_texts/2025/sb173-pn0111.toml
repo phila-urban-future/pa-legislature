@@ -1,0 +1,31 @@
+bill_id = "sb173"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0111"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 51 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 105. Veteran of Korean Armed Forces.
+(a) Eligibility.--
+Any resident of this Commonwealth who is
+an eligible veteran of the Korean Armed Forces and a duly
+naturalized citizen of the United States shall be afforded the
+same rights, benefits, recognition and privileges as afforded to
+veterans of the Pennsylvania military forces.
+(b) Proof of service.--Any appropriate Commonwealth agency
+or department may request supporting documentation to determine
+that an individual applying for benefits or recognition is an
+eligible veteran of the Korean Armed Forces. A request may
+include discharge or separation papers or other documents of
+proof to establish military service.
+(c) Definition.--The term "eligible veteran of the Korean
+Armed Forces" shall mean any member of the Republic of Korea
+Armed Forces who served on active duty in the Vietnam War
+between January 9, 1962, and May 7, 1975, and received an
+honorable discharge or equivalent discharge from military
+service.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0173/PN0111"

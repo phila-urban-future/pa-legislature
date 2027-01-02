@@ -1,0 +1,25 @@
+bill_id = "hb391"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0356"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4552 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 4552. General requirements for school buses.
+* * *
+{+(c.1) Video monitoring system.--
+(1) By July 1, 2026, every school bus shall have a video
+monitoring system that, at a minimum, includes an internal
+camera positioned so that every seat is within the camera's
+field of vision and one of the following:
+(i) an internal camera positioned outward so that
+the road ahead is within the camera's field of vision; or
+(ii) an external camera.
+(2) The department shall promulgate regulations to
+implement this subsection.+}
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0391/PN0356"

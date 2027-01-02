@@ -1,0 +1,62 @@
+bill_id = "sb713"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "0777"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4307(g) of Title 75 of the Pennsylvania
+Consolidated Statutes is amended and the section is amended by
+adding a subsection to read:
+§ 4307. Use and display of illuminated signs.
+* * *
+{+(f.2) Public transportation vehicles.--A public
+transportation vehicle may carry on the rear or side of the
+vehicle illuminated signs, or surfaces designed to be
+illuminated signs, placed so as not to interfere with the vision
+of the driver through the rear window, if any, of the vehicle.
+Illuminated signs, or surfaces designed to be illuminated signs,
+so placed shall be of a size and type designed not to interfere
+with or unduly distract drivers of other vehicles on the
+highway. The sign or surface shall include features that enhance
+road safety, including enhanced turn signals and brake lights,
+by connecting the sign or surface to a vehicle operation
+indicator. The sign or surface shall be able to communicate with
+the public through real-time, geofenced and global positioning
+system enabled technology by providing information and
+advertising to the public, including public service
+announcements and emergency alerts. The size and placement of
+the sign or surface must receive approval of the department or
+be a type approved by the department prior to use on the
+vehicle.+}
+(g) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Food delivery vehicle." A vehicle engaged in the
+transportation or conveyance of food products or items from
+their place of origin or production to a place of delivery. The
+vehicle may make intermittent stops that are customary in the
+routine conduct of the business for which the transportation
+occurs.
+"Illuminated decal." A battery-powered device measuring no
+greater than six inches in width and six inches in height with
+an illumination source not designed to project light beyond the
+vehicle, but only to provide backlighting for a graphic.
+{+"Public transportation vehicle." A vehicle used for the
+purpose of p
+ublic passenger transportation
+or a transportation
+system under
+74 Pa.C.S. Chs. 15 (relating to sustainable
+mobility options) and 17 (relating to metropolitan
+transportation authorities) and operated by, or under an
+agreement with, a public entity, including an airport, a port
+authority, a public transit agency, a State-owned institution or
+a State-related institution or another Federal, State, county or
+local government entity or agency.
+The term includes a bus,
+light rail or a train. The term does not include a school bus or
+a vehicle used for charter or sightseeing services.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0713/PN0777"

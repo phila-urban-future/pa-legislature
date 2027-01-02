@@ -1,0 +1,66 @@
+bill_id = "hb865"
+n_additions = 5
+n_deletions = 1
+pages = 3
+pn = "1705"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. The definition of "eligible member" in section
+3210.1 of Title 51 of the Pennsylvania Consolidated Statutes is
+amended to read:
+§ 3210.1. Definitions.
+The following words and phrases when used in this subchapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Eligible member." A member of the Pennsylvania National
+Guard who [has completed an initial service obligation in the
+Pennsylvania National Guard and] is eligible to {+enlist or+}
+reenlist in the Pennsylvania National Guard for a period of six
+years or, if a commissioned officer, is eligible to serve in the
+Pennsylvania National Guard for [an additional] six years.
+* * *
+Section 2. Sections 3210.2(a)(2), 3210.4(a) and 3210.6 of
+Title 51 are amended to read:
+§ 3210.2. Eligibility.
+(a) General rule.--A family member is eligible to receive a
+Military Family Education Program grant under this subchapter if
+all of the following eligibility criteria are met:
+* * *
+(2) The eligible member accepted an obligation to serve
+in the Pennsylvania National Guard for a period of six years
+and has not accepted an obligation under Subchapter A
+(relating to Educational Assistance Program) [-or-]
+{+AND
+this
+subchapter+} for the same six-year period.
+* * *
+§ 3210.4. Military Family Education Program grants.
+(a) General rule.--From the funds appropriated for the
+purposes of this subchapter, Military Family Education Program
+grants shall be provided to eligible family members for the
+purpose of pursuing an approved program of education. A Military
+Family Education Program grant shall be treated as a benefit
+earned by an eligible member for honorable service to the
+country and this Commonwealth. {+A Military Family Education
+Program benefit shall
+ONLY
+be renewable with each
+SUBSEQUENT
+six-year service
+commitment in the Pennsylvania National Guard.+}
+* * *
+§ 3210.6. Limitations.
+<--
+<--
+(a) General rule.--No eligible member shall be permitted to
+assign more than five academic years or their equivalent, as
+determined by the agency {+for each benefit earned.+}
+(b) Assignment of benefit.--[An] {+For each benefit earned, an+}
+eligible member may assign a portion of the entire benefit or
+the entire benefit by the number of credit hours per semester or
+its equivalent, as determined by the agency, to one or more
+family members, as the case may be.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0865/PN1705"

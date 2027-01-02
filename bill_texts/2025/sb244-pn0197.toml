@@ -1,0 +1,29 @@
+bill_id = "sb244"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "0197"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6109(l)(2) of Title 18 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 6109. Licenses.
+* * *
+(l) Firearms License Validation System.--
+* * *
+(2) {+(i)+} Notwithstanding any other law regarding the
+confidentiality of information {+and subject to the
+provisions of subparagraph (ii),+} inquiries to the
+Firearms License Validation System regarding the validity
+of any Pennsylvania license to carry a firearm may only
+be made by law enforcement personnel acting within the
+scope of their official duties.
+{+(ii) Information from the Firearms License
+Validation System may not be provided to law enforcement
+personnel in a state that has not entered into a
+reciprocity agreement with the Commonwealth under
+subsection (k).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0244/PN0197"

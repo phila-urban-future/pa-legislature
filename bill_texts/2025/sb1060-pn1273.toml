@@ -1,0 +1,30 @@
+bill_id = "sb1060"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1273"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of July 19, 1979 (P.L.130, No.48), known
+as the Health Care Facilities Act, is amended by adding a
+section to read:
+{+Section 806.5. Veteran status screening of new patients.
+(a) Duty.--A health care provider and a health care
+practitioner shall screen a new patient for veteran status prior
+to formally consulting with or providing treatment to the new
+patient.
+(b) Inquiry.--The screening of veteran status shall be
+conducted by asking the new patient the following inquiry:
+Have you ever served in the United States military, armed
+forces or uniformed services, including the Air Force, Army,
+Coast Guard, Marines, Navy, Space Force, National Guard,
+Reserves, U.S. Public Health Service and National Oceanic and
+Atmospheric Association?
+(c) Prohibition.--A health care provider or health care
+practitioner may not deny care to a patient for refusal to share
+information solicited under this section.
+(d) Applicability.--This section shall not apply in an
+emergency or life-threatening situation.+}
+Section 2. This act shall take effect in 180 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1060/PN1273"

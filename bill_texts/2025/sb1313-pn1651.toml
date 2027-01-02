@@ -1,0 +1,60 @@
+bill_id = "sb1313"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "1651"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2702 of Title 34 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 2702. Residents.
+* * *
+{+(a.1) Native Pennsylvanian Annual License.--The commission
+shall issue annual Pennsylvania hunting licenses known as the
+Native Pennsylvanian Annual License. The license shall be in
+accordance with the following:
+(1) The license may be issued to either:
+(i) Nonresidents who were born in Pennsylvania and
+do not currently reside in this Commonwealth.
+(ii) Nonresidents who currently have a living parent
+or former guardian residing in this Commonwealth.
+(2) The license shall cost the same as a resident
+license under subsection (a).
+(3) Applicants must meet the following criteria:
+(i) An applicant must provide:
+(A) For an applicant born in Pennsylvania:
+(I) A certified copy of the original birth
+certificate showing the applicant was born in the
+Commonwealth of Pennsylvania or that the
+applicant's parent's address was in the
+Commonwealth of Pennsylvania at the time of the
+birth as shown on the birth certificate.
+(II) A valid current photo identification
+card.
+(B) For an applicant with a living parent or
+guardian residing in this Commonwealth:
+(I) Proof of the living parent or guardian's
+address within this Commonwealth.
+(II) A valid current photo identification
+card.
+(ii) The applicant may hold status as a service
+member, or a family member who resides in the household
+of the service member, domiciled in this Commonwealth who
+resides outside this Commonwealth while serving on active
+duty in the armed forces of the United States.
+(4) First-time applicants for the Native Pennsylvanian
+Annual License must submit the application to the commission.
+(5) The Native Pennsylvanian Annual License shall be
+identical to annual resident licenses sold by the commission
+and shall be properly designated "Native Pennsylvanian."
+(6) All regular annual licenses currently offered to
+residents shall be made available to applicants who qualify
+as Native Pennsylvanians. Lifetime licenses shall not be
+included in the Native Pennsylvanian license program.
+(7) Nothing in this subsection shall be construed to
+limit eligibility for a resident hunter's license under
+paragraph (3)(ii).+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1313/PN1651"

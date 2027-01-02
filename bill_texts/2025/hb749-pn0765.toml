@@ -1,0 +1,27 @@
+bill_id = "hb749"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0765"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 13, 1967 (P.L.31, No.21), known
+as the Human Services Code, is amended by adding a section to
+read:
+{+Section 476. Distribution of SNAP Benefits.--Within twelve
+months of the effective date of this section and every five
+years thereafter, the department shall analyze SNAP payment
+distribution schedules based on caseloads and census data,
+including data from other states and models that utilize more
+than ten payment issuance days, to determine if changes are
+needed to the payment distribution schedule.
+If changes are
+needed, the
+department shall develop and implement updates to
+the payment distribution schedule based on the analysis under
+this section after consultation with an advisory committee,
+which provides recommendations to the department on SNAP
+policies and procedures.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0749/PN0765"

@@ -1,0 +1,60 @@
+bill_id = "hb2752"
+n_additions = 4
+n_deletions = 0
+pages = 3
+pn = "3844"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3021(d) and (m) introductory paragraph of
+Title 18 of the Pennsylvania Consolidated Statutes are amended
+and the section is amended by adding subsections to read:
+§ 3021. Asset forfeiture.
+* * *
+{+(a.1) Mandatory forfeiture.--In addition to property subject
+to forfeiture under subsection (a), if a person is convicted of
+a violation of this chapter, the court, in imposing sentence,
+shall order the person to forfeit to the Commonwealth the
+person's interest in any of the following:
+(1) Real or personal property that was involved in, used
+or intended to be used to commit or facilitate the commission
+of the violation and property traceable to the property.
+(2) Real or personal property that constitutes or is
+derived from proceeds that the person obtained, directly or
+indirectly, as a result of the violation and property
+traceable to the property.+}
+* * *
+(d) Transfer of property.--If property is forfeited under
+this section, the property shall be transferred to the custody
+of the district attorney if the law enforcement authority
+seizing the property has county or local jurisdiction, or the
+Attorney General if the law enforcement authority seizing the
+property has Statewide jurisdiction. The Attorney General or
+district attorney, where appropriate, may sell the property. The
+proceeds from a sale shall first be used to pay all proper
+expenses of the proceedings for forfeiture and sale, including
+expenses of seizure, maintenance of custody, advertising and
+court costs. The balance of the proceeds shall be distributed
+under [subsection (m)] {+subsections (m) and (m.1).+}
+* * *
+(m) Disposition of proceeds.--Subject to subsection (d), all
+moneys forfeited and the proceeds from the sale of all property
+forfeited and seized under this section shall be paid as
+{+follows, except as provided under subsection (m.1):+}
+* * *
+{+(m.1) Restitution priority.--
+(1) The Attorney General or district attorney, where
+appropriate, shall transfer money, property or proceeds
+forfeited under this section to satisfy an order of
+restitution arising from a violation of this chapter.
+(2) A transfer under paragraph (1) shall have priority
+over a distribution under subsection (m) to a law enforcement
+agency, the office of the prosecuting attorney or the
+commission.
+(3) A transfer under this subsection shall not reduce or
+otherwise mitigate the obligation of a person convicted of a
+violation of this chapter to satisfy the full amount of an
+order of restitution through nonforfeited assets.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2752/PN3844"

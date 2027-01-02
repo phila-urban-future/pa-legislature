@@ -1,0 +1,42 @@
+bill_id = "hb2540"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3440"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of June 13, 1967 (P.L.31, No.21), known
+as the Human Services Code, is amended by adding a section to
+read:
+{+Section 414.2. Transition to Chip-Enabled Access Cards.--(a)
+Subject to appropriations by the General Assembly, the
+department shall transition all access cards for use in the
+Supplemental Nutrition Assistance Program to include chip-
+enabled technology no later than January 1, 2028.
+(b) The department shall implement the transition under
+subsection (a) in the most cost-effective and efficient manner,
+such as, but not limited to, transitioning access cards on a
+county-by-county basis or regional basis.
+(c) The department shall:
+(1) Within 180 days of the effective date of this section,
+issue an initial report evaluating the transition under
+subsection (a) on a county-by-county basis to:
+(i) The chairperson and minority chairperson of the Health
+and Human Services Committee of the Senate.
+(ii) The chairperson and minority chairperson of the Human
+Services Committee of the House of Representatives.
+(2) Following the initial report under paragraph (1), issue
+a report every 180 days until chip-enabled access cards have
+been made available in each county.
+(3) Perform outreach to vendors on the transition under
+subsection (a), including system upgrades that a vendor may need
+to implement.
+(4) Apply for any Federal grants or money made available to
+implement the transition in a manner that would result in
+receiving the maximum amount of money possible.
+(d) Nothing in this section shall be construed to limit the
+department's authority to implement future changes to access
+cards to enhance benefit security.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2540/PN3440"

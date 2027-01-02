@@ -1,0 +1,27 @@
+bill_id = "hb319"
+n_additions = 0
+n_deletions = 0
+pages = 2
+pn = "0276"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2706(e) of Title 34 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 2706. Resident license and fee exemptions.
+* * *
+(e) Military personnel hunting licenses.--Resident military
+personnel hunting licenses shall be issued by the commission,
+county treasurer or issuing agent to persons who satisfy all of
+the following requirements:
+(1) Are residents of this Commonwealth.
+(2) Are on active and full-time duty in the United
+States Armed Forces.
+[(3) Are assigned to a facility outside this
+Commonwealth.
+(4) Are on temporary leave in this Commonwealth.]
+Such persons shall comply with the regulations of the
+commission.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0319/PN0276"

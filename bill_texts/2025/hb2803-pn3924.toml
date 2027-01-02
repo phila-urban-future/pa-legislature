@@ -1,0 +1,22 @@
+bill_id = "hb2803"
+n_additions = 2
+n_deletions = 0
+pages = 1
+pn = "3924"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3502 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 3502. Penalty for violation of subchapter.
+[Any] {+(a) General violations.--Except as otherwise provided
+in this subchapter, any+} person violating any provision of this
+subchapter is guilty of a summary offense and shall, upon
+conviction, be sentenced to pay a fine of $10.
+{+(b) Lamps and other equipment.--Any person violating section
+3507 (relating to lamps and other equipment on pedalcycles) is
+guilty of a summary offense and shall, upon conviction, be
+sentenced to pay a fine of $100.+}
+Section 2. This act shall take effect July 1, 2027, or
+immediately, whichever is later."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2803/PN3924"

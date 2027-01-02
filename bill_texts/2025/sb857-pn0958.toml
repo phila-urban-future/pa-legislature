@@ -1,0 +1,27 @@
+bill_id = "sb857"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "0958"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 9, 1929 (P.L.177, No.175), known
+as The Administrative Code of 1929, is amended by adding a
+section to read:
+{+Section 514.1. Real Property Acquisition Limitations.--(a)
+The purchase or trade of land may not be made by or gift of land
+accepted by the Department of Conservation and Natural
+Resources, the Pennsylvania Game Commission or the Pennsylvania
+Fish and Boat Commission unless the governing body of the county
+in which the land is located approves the acquisition.
+(b) Prior to completion of purchase or trade of land or
+acceptance of a gift of land, municipalities in which the land
+to be acquired or traded is located and residents thereof shall
+be given thirty (30) days' notice and opportunity to comment on
+the acquisition.+}
+Section 2. All acts and parts of acts are repealed insofar
+as they are inconsistent with the addition of section 514.1 of
+the act.
+Section 3. This act shall take effect in 90 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0857/PN0958"

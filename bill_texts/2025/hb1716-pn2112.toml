@@ -1,0 +1,62 @@
+bill_id = "hb1716"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "2112"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5542 of Title 18 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 5542. Animal mutilation and related offenses.
+* * *
+{+(e.1) Declawing of cats.--
+(1) A person commits an offense under section 5533 if
+the person performs an onychectomy, a declawing, partial
+digital amputation, phalangectomy or tendonectomy procedure
+by any means unless the procedure is deemed necessary for a
+therapeutic purpose by a licensed doctor of veterinary
+medicine. The offense under this subsection shall include any
+procedure to alter a cat's toes, claws or paws to prevent the
+normal functioning of the cat's toes, claws or paws, but
+shall not include the trimming of a nonviable claw husk or
+placing a nonpermanent nail cap on a cat.
+(2) Notwithstanding the provisions of paragraph (1), if
+a licensed veterinarian determines that a phalangectomy
+procedure is necessary for a therapeutic purpose, the
+licensed veterinarian, on or before 10 business days after
+performing the procedure, shall file a written statement with
+the animal control agency with jurisdiction over the area in
+which the procedure was performed stating the purpose for the
+phalangectomy, onychectomy, partial digital amputation or
+tendonectomy procedure, including a laboratory pathology
+report confirming the pathology, identifying information of
+the cat, including its microchip number if applicable, age,
+gender, markings and a photo of the face and current address
+and telephone number of the owner or keeper of the cat. The
+licensed veterinarian shall provide a copy of the written
+statement to the owner or keeper of the cat.
+(3) As used in this subsection, the following words and
+phrases shall have the meanings given to them in this
+paragraph unless the context clearly indicates otherwise:
+"Onychectomy." A procedure in which a portion of the paw
+of a cat is amputated or removed or disables a claw,
+including procedures commonly referred to as declawing.
+"Partial digital amputation." A procedure for the
+excision of some or all of one or more of the phalanges of
+the paw of a cat.
+"Phalangectomy." A procedure for the excision of one or
+more of the phalanges of the paw of a cat.
+"Tendonectomy." A procedure in which the tendons to the
+limbs, paws or toes of a cat are cut or modified so that the
+cat's claws cannot function normally.
+"Therapeutic purpose." A purpose necessary to address
+the physical medical condition of the cat, such as an
+existing or recurring physical illness, infection, disease,
+injury or abnormal condition in a claw that compromises the
+cat's health. The term does not mean cosmetic or aesthetic
+reasons or reasons of convenience in keeping or handling the
+cat.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1716/PN2112"

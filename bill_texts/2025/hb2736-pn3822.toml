@@ -1,0 +1,213 @@
+bill_id = "hb2736"
+n_additions = 2
+n_deletions = 0
+pages = 8
+pn = "3822"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1301.1 of the act of April 9, 1929
+(P.L.343, No.176), known as The Fiscal Code, is amended by
+adding definitions to read:
+Section 1301.1. Definitions.--As used in this article,
+unless the context otherwise requires:
+* * *
+{+"Digital asset" shall include any digital representation of
+value that has established ownership and is recorded on a
+cryptographically secured distributed ledger, distributed ledger
+protocol or similar technology.
+"Digital asset holder" shall:
+(1) Include a person that, for compensation or profit,
+engages in the business of:
+(i) exchanging digital assets for monetary value;
+(ii) exchanging digital assets for other digital assets;
+(iii) transferring digital assets to a third party;
+(iv) acting as a digital asset custodian; or
+(v) participating in financial services relating to digital
+asset issuance.
+(2) Not include:
+(i) a distributed ledger protocol;
+(ii) developing, operating or engaging in the business of
+developing distributed ledger protocols or self-custodial
+software interfaces;
+(iii) an immutable and self-custodial software interface;
+(iv) developing, operating or engaging in the business of
+validating transactions or operating a distributed ledger; or
+(v) participating in a liquidity pool or other similar
+mechanism for the provisioning of liquidity for peer-to-peer
+transactions.
+"Digital
+asset
+owner" shall mean the owner of a digital
+asset.
+"Distributed ledger" shall mean technology in which data is
+shared across a network that creates a public digital ledger of
+verified transactions or information among network participants
+and cryptography is used to link the data to maintain the
+integrity of the public ledger and execute other functions.
+"Distributed ledger protocol" shall mean publicly available
+and accessible executable software deployed to a distributed
+ledger, including smart contracts or networks of smart
+contracts.+}
+* * *
+Section 2. The act is amended by adding sections to read:
+{+Section 1301.10c. Digital Assets.--(a) Digital assets held
+by a digital asset holder are presumed abandoned and unclaimed
+if the digital asset
+owner
+has expressed no interest in the
+digital asset for a period of three (3) uninterrupted years,
+unless within the preceding three (3) years, the digital asset
+owner has:
+1. increased or decreased the asset balance or otherwise
+transferred assets into or out of the account;
+2. received payments or made deposits into the account;
+3. communicated in writing, by first class mail or
+electronic mail, or accessed the owner's account online;
+4. communicated with the digital asset holder or otherwise
+indicated an interest in the digital asset; or
+5. expressed similar interest in a different financial
+account or property overseen and held by the same digital asset
+holder.
+(b) No later than one (1) year after a digital asset is
+presumed abandoned and unclaimed, the digital asset holder shall
+attempt to establish contact with the digital
+asset
+owner to
+provide notice as provided for under section 1301.10a, as
+follows:
+1. For
+digital asset owners
+who have elected to receive
+electronic communications from the digital asset holder, the
+digital asset holder shall attempt, within the one-year period,
+to contact and confirm the digital asset
+owner's
+interest in the
+digital asset by sending an electronic communication to the
+digital asset owner at the owner's electronic mail address. If
+the digital asset holder receives notification that the
+electronic mail communication was not received or if the digital
+asset owner does not respond to the electronic mail
+communication within thirty (30) days after the communication
+was sent, the digital asset holder shall attempt to contact the
+digital asset owner by first class mail as set forth in
+subsection (b)(2) below.
+2. For digital asset owners who have elected to receive
+first class mail communications from the digital asset holder or
+who have not responded to electronic communications from the
+digital asset holder, the digital asset holder shall attempt to
+contact and confirm the digital asset owner's interest in the
+digital asset by sending a letter, by first class mail to the
+digital asset owner. A second attempt to contact and confirm the
+digital asset owner's interest in the digital asset by sending a
+letter by first class mail, shall be made no later than thirty
+(30) days after the first communication is returned as
+undeliverable to the digital asset holder.
+(c) Subject to subsection (d), if, after a period of one (1)
+year after digital assets are presumed abandoned and unclaimed
+under subsection (a), the digital asset holder has completed and
+documented a good faith effort in establishing contact with the
+digital asset owner pursuant to subsection (b) and has been
+unsuccessful in establishing contact with the digital asset
+owner, the digital assets shall be reportable as unclaimed
+property.
+(d) If a digital asset holder has been unsuccessful in
+establishing contact with the digital asset owner pursuant to
+subsection (b), a digital asset holder shall:
+1. Complete a documented good faith effort to confirm the
+possible death of a digital asset owner against an available
+death master file, as defined in 40 Pa.C.S. § 3702 (relating to
+definitions), or other available records and information if the
+digital asset holder has been unsuccessful in contacting the
+digital asset owner through the documented actions required
+under subsection (b).
+2. If it is determined that the digital asset owner is
+deceased, identify any account beneficiary in accordance with
+existing policy or contract and conduct a documented good faith
+effort to locate the beneficiary and provide appropriate account
+claim forms or instructions to make a claim.
+3. If, after the digital asset holder has met the
+requirements under subsection (d)(2), report the digital assets
+to the State Treasurer pursuant to section 1301.10d as unclaimed
+property.
+Section 1301.10d. Digital Assets Subject to Custody and
+Control of the Commonwealth.--
+Digital assets presumed to be
+abandoned, unclaimed and reportable as unclaimed property under
+section 1301.10c shall be subject to the custody and control of
+the Commonwealth and shall be reported and delivered to the
+State Treasurer, as provided in section 1301.11, and as directed
+by the State Treasurer, in the following manner:
+1. The State Treasurer may direct a digital asset holder to
+liquidate digital assets abandoned, unclaimed and reportable as
+unclaimed property pursuant to section 1301.10c within thirty
+(30) days after filing a report under section 1301.11. A digital
+asset holder may transfer digital assets to a Treasury
+- owned and
+controlled account held by the digital asset holder prior to
+liquidation. If a digital asset holder has reason to believe it
+is unable to liquidate digital assets and cannot cause digital
+assets to be liquidated, the digital asset holder shall promptly
+notify the State Treasurer in writing and document why the
+digital assets cannot be liquidated pursuant to this section.
+The State Treasurer may direct the digital asset holder to use
+alternative means to liquidate the digital assets.
+2. If a digital asset holder controls or possesses private
+keys, credentials or other information necessary to effectuate a
+transfer of digital assets abandoned, unclaimed and reportable
+as unclaimed property under section 1301.10c, the State
+Treasurer may direct the digital asset holder to report and
+deliver the digital assets pursuant to section 1301.11 in native
+form into the custodial care of the State Treasurer, to be held
+in its native form for a period not less than two (2) years, in
+accordance with the directives of the State Treasurer. Within
+thirty (30) days of a delivery under this subclause, the digital
+asset holder shall provide the State Treasurer with a
+reconciliation of the delivered digital assets with respect to
+the report filed under section 1301.11.
+The State Treasurer may
+retain and contract with one or more qualified digital asset
+custodians as may be necessary, in the opinion of the State
+Treasurer, for the management, accounting and safekeeping of the
+digital assets delivered on behalf of the State Treasurer. A
+digital asset custodian shall be considered to be a
+financial
+expert under
+62 Pa.C.S. § 515(a)(9) (relating to sole source
+procurement).
+3. If a digital asset holder does not have sufficient
+information to effectuate delivery of the digital assets
+abandoned, unclaimed and reportable as unclaimed property in its
+native form, or as may otherwise be directed by the State
+Treasurer, the digital asset holder shall maintain possession of
+the digital assets in a Treasury-owned and controlled account
+maintained by the digital asset holder, for a period not to
+exceed two (2) years or until the digital asset holder acquires
+the information necessary to effectuate the delivery, whichever
+is earlier. A digital asset holder maintaining possession of
+digital assets under this clause shall annually attempt to
+locate and contact the digital asset owner as set forth in
+section 1301.10c and provide an annual account of all digital
+assets in the possession of the digital asset holder. Digital
+assets may not be deemed abandoned, unclaimed and reportable as
+unclaimed property if the digital asset holder successfully
+reestablishes contact with the digital asset owner. If the
+digital asset holder is unable to establish contact with the
+digital asset owner, the digital assets shall be reported into
+the custodial care of the State Treasurer, as may be directed by
+the State Treasurer.
+4. The State Treasurer may decline to accept any digital
+assets abandoned, unclaimed and reportable as unclaimed property
+if, in the sole opinion of the State Treasurer, the digital
+assets are not freely transferable, are of nominal value or have
+value less than the estimated expenses of maintenance, notice
+and liquidation of the assets. The State Treasury may also
+publish a list of classes or types of digital assets exempt from
+reporting as abandoned and unclaimed property.
+5. The State Treasurer or any digital asset holder shall not
+be liable for any loss or gain in the value that the digital
+asset would have obtained had the digital asset not been
+liquidated pursuant to this section.+}
+Section 3. This act shall take effect in 120 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2736/PN3822"

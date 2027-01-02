@@ -1,0 +1,23 @@
+bill_id = "hb61"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0050"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "esthetics" in section 1 of the
+act of May 3, 1933 (P.L.242, No.86), referred to as the
+Cosmetology Law, is amended to read:
+Section 1. Definitions.--The following words and phrases
+when used in this act shall have the meanings given to them in
+this section unless the context clearly indicates otherwise:
+* * *
+"Esthetics" means the practice of massaging the face,
+applying cosmetic preparations, antiseptics, tonics, lotions or
+creams to the face, removing superfluous hair by tweezers,
+{+blade,+} depilatories or waxes and the dyeing of eyelashes and
+eyebrows.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0061/PN0050"

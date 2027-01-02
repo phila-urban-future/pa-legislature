@@ -1,0 +1,20 @@
+bill_id = "hb309"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0262"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 13.6(a) introductory paragraph of the act
+of December 20, 1985 (P.L.457, No.112), known as the Medical
+Practice Act of 1985, is amended to read:
+Section 13.6. Visiting team physician.
+(a) Licensure exemption.--A physician who is licensed in
+good standing to practice in another state {+or country+} shall be
+exempt from the licensure requirements of this act while
+practicing in this Commonwealth if either of the following
+apply:
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0309/PN0262"

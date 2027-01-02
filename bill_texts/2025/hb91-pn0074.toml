@@ -1,0 +1,23 @@
+bill_id = "hb91"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0074"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 708(b)(17) introductory paragraph of the
+act of February 14, 2008 (P.L.6, No.3), known as the Right-to-
+Know Law, is amended to read:
+Section 708. Exceptions for public records.
+* * *
+(b) Exceptions.--Except as provided in subsections (c) and
+(d), the following are exempt from access by a requester under
+this act:
+* * *
+(17) A record of an {+agency, except for the Pennsylvania
+Fish and Boat Commission,+} relating to a noncriminal
+investigation, including:
+* * *
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0091/PN0074"

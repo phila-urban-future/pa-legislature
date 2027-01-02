@@ -1,0 +1,22 @@
+bill_id = "hb1494"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1748"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The act of April 14, 1972 (P.L.233, No.64), known
+as The Controlled Substance, Drug, Device and Cosmetic Act, is
+amended by adding a section to read:
+{+Section 13.10. Over-the-Counter Availability of
+Ivermectin.--(a) Ivermectin suitable for human use may be
+dispensed, sold or purchased in this Commonwealth as an over-
+the-counter medication without a prescription or consultation
+with a pharmacist, physician or other health care practitioner.
+(b) As used in this section, the term "over-the-counter
+medication" means a drug that may be legally dispensed, sold and
+purchased without a prescription in accordance with Federal and
+State law.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1494/PN1748"

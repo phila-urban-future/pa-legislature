@@ -1,0 +1,27 @@
+bill_id = "hb2016"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2570"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 7(e)(8) of the act of October 17, 2008
+(P.L.1645, No.132), known as the Home Improvement Consumer
+Protection Act, is amended to read:
+Section 7. Home improvement contracts.
+* * *
+(e) Voidable clauses.--If a home improvement contract
+contains any of the following clauses, the home improvement
+contract shall be voidable by the owner:
+* * *
+(8) A provision that [the contractor shall be awarded
+attorney fees and costs.] {+awards attorney fees and costs to a
+prevailing party in an action or arbitration unless the
+provision applies equally to both parties.+}
+* * *
+Section 2. The amendment of section 7(e)(8) of the act shall
+apply to home improvement contracts executed on or after the
+effective date of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2016/PN2570"

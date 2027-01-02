@@ -1,0 +1,19 @@
+bill_id = "sb434"
+n_additions = 0
+n_deletions = 0
+pages = 1
+pn = "0402"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1704 of Title 23 of the Pennsylvania
+Consolidated Statutes is repealed:
+[§ 1704. Marriage between persons of the same sex.
+It is hereby declared to be the strong and longstanding
+public policy of this Commonwealth that marriage shall be
+between one man and one woman. A marriage between persons of the
+same sex which was entered into in another state or foreign
+jurisdiction, even if valid where entered into, shall be void in
+this Commonwealth.]
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0434/PN0402"

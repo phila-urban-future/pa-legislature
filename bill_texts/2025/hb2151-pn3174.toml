@@ -1,0 +1,159 @@
+bill_id = "hb2151"
+n_additions = 10
+n_deletions = 8
+pages = 5
+pn = "3174"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a chapter to read:
+{+CHAPTER 63
+DATA CENTER ORDINANCE ASSISTANCE
+Sec.
+6301. Definitions.
+6302. Model zoning ordinance for data centers.
+§ 6301. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Authority." As defined in section 5602 (relating to
+definitions).
+"Center for Local Government Services." The Governor's
+Center for Local Government Services located within the
+Department of Community and Economic Development.
+"County." A county of the second class through eighth class.
+"Data center." A facility or group of facilities, including
+ancillary uses or associated structures located on the same
+tract or parcel of land, that are predominantly used to house
+working servers or similar data storage systems and that have an
+uninterruptible energy supply or generator backup power, or
+both, cooling systems, towers and other temperature control
+infrastructure.
+"Department." The Department of Environmental Protection of
+the Commonwealth.
+"Municipality." A city of the second class A or third class,
+borough, incorporated town, township of the first or second
+class, county, home rule municipality or a similar general
+purpose unit of government that is created by the General
+Assembly.
+"Public notice." Notice of the publication of the model
+zoning ordinance under section 6302 (relating to model zoning
+ordinance for data centers) and each annual update under section
+6302(e), including the beginning and ending date of the public
+comment period under section 6302(f).
+§ 6302. Model zoning ordinance for data centers.
+(a) Development and publication.--No later than+}
+[-six-]
+{+NINE
+months after the effective date of this subsection, the+}
+[-Center
+for
+Local Government Services-]
+{+LOCAL GOVERNMENT COMMISSION
+shall
+develop and publish a model zoning ordinance to assist a+}
+<--
+<--
+<--
+<--
+{+municipality in regulating a data center and mitigating
+community impacts within the boundaries of the municipality. The
+model zoning ordinance shall include options that a municipality
+may apply by zoning district.
+(b) Content.--The model zoning ordinance shall include
+provisions relating to all of the following:
+(1) Dimensional standards, including height and size
+limits.
+(2) Placement standards for data centers by zoning
+district based on compatible uses, including setback
+distances from residential zoning districts.
+(3) Landscape buffers, unless existing vegetation is
+sufficient.
+(4) Mechanical screening, fencing or other visual
+screening methods for data centers adjacent to residential
+areas.
+(5) Documentation of water and sewage system use and the
+means of receiving electric supply service.
+(6) A requirement to conduct a water feasibility study,
+if applicable, demonstrating that proposed water withdrawals
+and discharges will not adversely affect the quantity or
+quality of groundwater supplies or surface waters.
+(7) Documentation of permits for a data center's water
+supply.
+(8) Certification from the applicable electric utility
+that a data center's electric service will be provided and
+that the necessary electric capacity is available.
+(9) Noise and vibration limits.
+(10) Requirements for emergency response planning.
+(11) Aesthetics and parking.
+(12) COMMUNITY BENEFITS AGREEMENTS THAT PROMOTE LOCAL
+WORKFORCE PARTICIPATION IN THE SITE PREPARATION AND
+CONSTRUCTION OF DATA CENTERS, INCLUDING THE USE OF REGISTERED
+APPRENTICESHIP PROGRAMS AND SKILLED CONSTRUCTION LABOR.
+(c) Technical assistance.--Upon request, the+}
+[-Center for
+Local Government Services-]
+{+LOCAL GOVERNMENT COMMISSION
+shall
+assist a municipality in identifying policy goals and objectives
+during considerations to adopt, amend or repeal zoning ordinance
+provisions relating to data center developments.
+(d)
+Stakeholder input.--To inform the practicability of the
+model zoning ordinance and its implementation, the+}
+[-Center for
+Local Government Services-]
+{+LOCAL GOVERNMENT COMMISSION
+shall
+solicit comment and feedback
+from the department,
+THE CENTER FOR
+LOCAL GOVERNMENT SERVICES,
+the Department of Conservation and
+Natural
+Resources, environmental and natural resource
+conservation
+stakeholder groups and representative organizations
+acting on
+behalf of municipalities, counties or authorities.
+(e) Annual update.--Annually on or before April 1, the+}
+[-Center for Local Government Services-]
+{+LOCAL GOVERNMENT COMMISSION
+shall update and make necessary modifications to the model
+zoning ordinance.
+(f) Public notice and comment.--Upon publication of the
+model zoning ordinance and upon each annual update under
+subsection (e), the+}
+[-Center for Local Government Services-]
+{+LOCAL
+GOVERNMENT COMMISSION
+shall provide public notice and hold a 30-
+day public comment period on the content of the model zoning
+ordinance. During the public comment period, an interested party
+shall have an opportunity to be heard.+}
+[-(g) Access to executive agency resources.--Upon
+authorization of the Governor, the Center for Local Government-]
+<--
+<--
+<--
+{+<--
+<--
+<--+}
+<--
+<--
+<--
+<--
+<--
+[-Services may access information, services, functions and other
+resources in the possession of executive agencies under the
+Governor's jurisdiction to fulfill the obligations of the Center
+for Local Government Services under this section.
+(h)-]
+{+(G)
+Construction.--Nothing in this section shall be
+construed to require municipalities or counties to adopt the
+model zoning ordinance in whole or in part.+}
+Section 2. This act shall take effect immediately.
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2151/PN3174"

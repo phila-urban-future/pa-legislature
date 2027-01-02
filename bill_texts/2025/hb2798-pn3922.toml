@@ -1,0 +1,30 @@
+bill_id = "hb2798"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3922"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2605(b) of Title 66 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 2605. Transportation network company drivers.
+* * *
+(b) Requirements for transportation network company
+drivers.--A transportation network company driver must:
+* * *
+{+(10) If a transportation network company driver conducts
+audio or visual recording during a ride, display a sign
+notifying any passengers of the audio or visual recording.
+The sign must be:
+(i) displayed on the center console of the vehicle
+or on the back of the front passenger seat and be
+viewable by passengers;
+(ii) designed and distributed by a transportation
+network company and approved by the commission; and
+(iii) a minimum of five inches by seven inches in
+size and written in a font that is large enough to read
+from each rear passenger seat of the vehicle.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2798/PN3922"

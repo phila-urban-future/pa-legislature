@@ -1,0 +1,25 @@
+bill_id = "sb269"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0223"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3(a)(1) of the act of September 9, 1965
+(P.L.497, No.251), known as the Newborn Child Testing Act, is
+amended by adding a subparagraph to read:
+Section 3. Newborn Child Screening and Follow-up Program.--
+(a) In order to assist health care providers to determine
+whether treatment or other services are necessary to avert
+intellectual disability, physical disability or death, the
+department, with the approval of the Newborn Screening and
+Follow-up Technical Advisory Board, shall establish a program
+providing for:
+(1) The screening tests of newborn children and follow-up
+services for the following diseases:
+* * *
+{+(xi) Duchenne muscular dystrophy.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0269/PN0223"

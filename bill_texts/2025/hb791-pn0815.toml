@@ -1,0 +1,24 @@
+bill_id = "hb791"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0815"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 7384 of Title 35 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 7384. Pennsylvania State Fire Academy.
+* * *
+{+(d.1) Religious exemption.--An individual seeking
+firefighter certification shall be granted a religious exemption
+towards each training standard established under subsection (d)
+if the individual's religion prevents them from shaving or
+trimming their beard. The religious exemption shall only apply
+if the individual is able to pass a fit test to adequately seal
+a self-contained breathing apparatus mask on the individual's
+face with the seal meeting the standards set by the State Fire
+Commissioner under the Statewide firefighter training program.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0791/PN0815"

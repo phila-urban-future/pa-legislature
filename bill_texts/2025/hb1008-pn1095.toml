@@ -1,0 +1,31 @@
+bill_id = "hb1008"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1095"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1309 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 1309. Renewal of registration.
+At least 60 days prior to the expiration of each
+registration, the department shall send to the registrant an
+application for renewal of {+registration[.], along with a text
+message or email, if the department has the necessary
+information to enable that communication, notifying the
+registrant of the expiration date of the registration. The
+telephone number or email address shall be voluntarily provided
+to the department, and the department may not provide this
+information to third parties. The text message or email shall be
+sent once each week until the registration has been renewed.+}
+Upon return of the application, accompanied by self-
+certification of financial responsibility and the applicable fee
+or fees, the department shall send to the registrant a renewed
+registration card. An application for renewal of registration
+for a motor carrier vehicle shall also be accompanied by self-
+certification of current safety inspection. Failure to receive a
+renewal application shall not relieve a registrant from the
+responsibility to renew the registration.
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1008/PN1095"

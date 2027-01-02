@@ -1,0 +1,34 @@
+bill_id = "hb2691"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "3774"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 524(a) of Title 66 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph and the
+section is amended by adding a subsection to read:
+§ 524. Data to be supplied by electric utilities.
+(a) General rule.--Effective December 31, 1987, each public
+utility producing, generating, distributing or furnishing
+electricity shall submit annually to the commission information
+concerning its future plans to meet its customer demand,
+including, but not limited to, the following data:
+* * *
+{+(8) An assessment of the utility's use of energy storage
+resources through appropriate modeling that accounts for
+economic charge and discharge times and represents various
+economic scenarios.+}
+* * *
+{+(e) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Charge and discharge times." The time taken to charge
+energy storage resources with energy to be stored or discharge
+resources of energy to distribute that energy for use.
+"Energy storage resources." Equipment and technology that is
+capable of absorbing energy, storing energy for a period of time
+and redelivering energy after it has been stored.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2691/PN3774"

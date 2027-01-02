@@ -1,0 +1,112 @@
+bill_id = "hb2722"
+n_additions = 1
+n_deletions = 0
+pages = 4
+pn = "3804"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 40 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 5014. Dental insurance transparency.
+(a) Portal.--Every dental insurer in this Commonwealth shall
+maintain a secure electronic provider portal that is accessible
+to all licensed dental providers and authorized staff. The
+provider portal shall provide access to complete and accurate
+benefit information for covered patients, updated daily. All
+information on the portal shall be reflective of statements
+given by company representatives and prior dental provider-
+dental insurer agreements and provide complete treatment and
+claims history for at least the last three years, including:
+(1) Procedures billed.
+(2) Dates of service.
+(3) Benefits payments.
+(4) Denials.
+(5) Frequency of utilization.
+(6) Remaining limitations and eligibility data.
+(b) Use.--Information required under this section shall be
+available without additional contact with the dental insurer or
+a representative beyond the provider platform. Dental insurers
+shall update the portal no less frequently than once every 24-
+hour period. Any statement of a benefit qualified for or
+provided by a dental insurer, either verbally, electronically or
+in writing by a representative of the dental insurer or the
+dental insurer, shall be binding upon the insurer for purposes
+of claim adjudication and patient benefit determination, and any
+statement conveyed to the patient or provider regarding a dollar
+amount shall be construed to be the binding amount, with
+exceptions made for:
+(1) fraud;
+(2) material misrepresentation by the provider or
+patient; or
+(3) eligibility termination occurring after the
+information was provided.
+(c) Record retention and access.--Dental insurers shall
+maintain recordings or transcripts of benefit breakdown
+verification communications for a minimum of three years. Upon
+request, copies of the verification transcripts shall be made
+available to dental providers and authorized staff. Dental
+insurers shall permit secure electronic access to provider
+portal information through standardized application programming
+interfaces and may implement reasonable cybersecurity and
+authentication safeguards. An insurer under this section may not
+unreasonably restrict automated electronic access and shall
+comply with interoperability standards established by the
+department.
+(d) Enforcement and penalties.--The department shall enforce
+this section and may promulgate rules and regulations as
+necessary to enable compliance with this section. A dental
+insurer that violates this section shall be subject to any of
+the following, in accordance with sections 3510 (relating to
+failure to give notice) and 3803 (relating to retroactive denial
+of reimbursement):
+(1) Reimbursement of dental provider on office-specific
+service fees.
+(2) Corrective action plans.
+(3) Administrative fines not exceeding $10,000.
+(e) Failure to comply.--Dental insurers that fail to comply
+with this section shall pay the dental provider's specific
+office fees rather than the allotted amount agreed to in the
+agreed fee schedule within a 30-business-day period. If the
+dental insurer fails to reimburse dental providers within the
+allotted time, the provider may file suit in any court of
+competent jurisdiction to recover the specific office fees, in
+addition to reasonable attorney fees and court costs. Upon
+filing a case, all insurance-mandated deadlines pertaining to
+provider filings pertinent to that procedure shall be paused
+pending the resolution of the dispute.
+(f) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Benefit information." The term includes:
+(1) Eligibility status.
+(2) Plan effective dates.
+(3) Annual maximums.
+(4) Deductibles.
+(5) Frequency and limitations.
+(6) Waiting periods.
+(7) Missing tooth clauses.
+(8) Downgrades.
+(9) Exclusions.
+(10) Prior authorization requirements.
+(11) Coordination of benefits.
+(12) Remaining benefits.
+(13) Claim status.
+(14) Payment history.
+"Dental insurer." Any entity offering, administering or
+underwriting dental insurance benefits in this Commonwealth.
+"Fee schedule." A payment amount previously agreed upon
+between dental providers and dental insurers that outlines the
+amount the insurer will pay for each procedure billed by the
+provider.
+"Provider portal." Any Internet website, electronic platform
+or digital system used by a dental insurer to provide
+information to participating or nonparticipating dental
+providers.
+"Specific office fee." The original price for a procedure
+done by a provider, set by a provider, which is originally sent
+to the dental insurer for billing purposes. The term does not
+include the fee schedule agreed upon between the dental insurer
+and dental provider.+}
+Section 2. This act shall take effect in one year."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2722/PN3804"

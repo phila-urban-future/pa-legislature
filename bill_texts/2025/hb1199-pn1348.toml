@@ -1,0 +1,23 @@
+bill_id = "hb1199"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1348"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 1 of the Pennsylvania Consolidated Statutes
+is amended by adding a chapter to read:
+{+CHAPTER 10
+LEGISLATIVE PROCEDURE
+Sec.
+1001. (Reserved).
+1002. Legislation to include original purpose.
+§ 1001. (Reserved).
+§ 1002.
+Legislation to include original purpose.
+A bill or joint resolution introduced in the General Assembly
+shall contain a preamble which clearly and concisely states the
+original purpose of the legislation.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1199/PN1348"

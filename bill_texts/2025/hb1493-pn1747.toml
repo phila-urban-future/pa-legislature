@@ -1,0 +1,22 @@
+bill_id = "hb1493"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1747"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 42 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1909. Data collection on race and ethnicity in criminal
+cases.
+The Administrative Office of Pennsylvania Courts shall
+collect and compile data on the race and ethnicity of defendants
+in criminal cases. The data shall be published in an easily
+accessible and user-friendly format on the publicly accessible
+Internet website of the Administrative Office of Pennsylvania
+Courts. The Administrative Office of Pennsylvania Courts shall
+submit an annual report of the compiled data to the Pennsylvania
+Commission on Crime and Delinquency for analysis.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1493/PN1747"

@@ -1,0 +1,21 @@
+bill_id = "hb2356"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "3129"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9122(b)(1) of Title 18 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 9122. Expungement.
+* * *
+(b) Generally.--Criminal history record information may be
+expunged when:
+(1) An individual who is the subject of the information
+reaches [70] {+65+} years of age and has been free of arrest or
+prosecution for ten years following final release from
+confinement or supervision.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2356/PN3129"

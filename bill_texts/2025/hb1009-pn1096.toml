@@ -1,0 +1,23 @@
+bill_id = "hb1009"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "1096"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1786 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 1786. Required financial responsibility.
+* * *
+{+(e.1) Obligations upon issuance of new policy.--
+An insurer
+who has issued a contract of motor vehicle liability insurance
+and knows or has reason to believe that the contract is for the
+purpose of providing proof of financial responsibility shall
+immediately notify the department that the contract has been
+issued. The insurer shall notify the department not later than
+ten days after the effective date of the policy of insurance.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1009/PN1096"

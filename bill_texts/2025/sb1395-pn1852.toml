@@ -1,0 +1,21 @@
+bill_id = "sb1395"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "1852"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 14.1 of the act of January 17, 1968
+(P.L.11, No.5), known as The Minimum Wage Act of 1968, is
+amended to read:
+Section 14.1. Preemption.--(a) Except as set forth in
+subsection (b), this act shall preempt and supersede any local
+ordinance or rule concerning the subject matter of this act.
+(b) This section does not prohibit local regulation pursuant
+to an ordinance which was adopted {+by:
+(1)+} a municipality prior to January 1, 2006, and which
+remained in effect on January 1, {+2006[.]; or
+(2) a county after the effective date of this paragraph.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1395/PN1852"

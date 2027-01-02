@@ -1,0 +1,66 @@
+bill_id = "hb1541"
+n_additions = 5
+n_deletions = 2
+pages = 3
+pn = "3207"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. The title of the act of July 9, 1970 (P.L.484,
+No.164), entitled "An act relating to indemnification agreements
+between architects, engineers or surveyors and owners,
+contractors, subcontractors or suppliers and indemnification
+agreements relating to snow removal or ice control services," is
+amended to read:
+AN ACT
+Relating to indemnification agreements between architects,
+engineers or surveyors and owners, contractors,
+subcontractors or suppliers {+[and],+} indemnification agreements
+relating to snow removal or ice control services[.] {+and
+indemnification agreements relating to construction
+contracts.+}
+Section 2. The act is amended by adding a section to read:
+{+Section 1.2. The following apply to+}
+[-provisions or terms in a
+construction contract which are void and unenforceable-]
+{+CONSTRUCTION CONTRACTS
+:
+(1) A provision or term in a construction contract in which
+an indemnitee
+shall be indemnified, held harmless or insured for
+damages, claims, losses or expenses arising out of bodily injury
+to persons, damage to property or economic damage caused by or
+resulting from the
+indemnitee's
+negligence, in whole or in part,
+shall be void as against public policy and unenforceable.
+(2) As used in this section:
+(i) The term "construction contract" means a covenant,
+promise, agreement or understanding in, or in connection with or
+collateral to, a
+nonresidential
+contract, agreement or purchase
+order, relative to the
+design, observation, inspection,
+planning, surveying,
+construction, alteration, repair,
+maintenance, servicing or security of a building, structure,
+road,
+highway, railroad, appurtenance or appliance, including
+moving, demolition, excavating, grading, clearing, site
+preparation or development of real property connected therewith,
+purporting to indemnify or hold harmless the indemnitee against
+liability for damages arising out of bodily injury to persons
+,
+damage to property
+or economic damages
+caused by or resulting
+from the negligence, in whole or in part, of the indemnitee.
+(ii) The term "indemnitee" means an owner, general
+contractor or agent or employe of an owner or general contractor
+that presents a provision or term in a construction contract for+}
+[-<---]
+<--
+{+indemnification.+}
+Section 3. This act shall take effect in 180 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1541/PN3207"

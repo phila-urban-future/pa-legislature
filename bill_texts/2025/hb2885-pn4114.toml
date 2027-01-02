@@ -1,0 +1,65 @@
+bill_id = "hb2885"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "4114"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 14970(a) of Title 16 of the Pennsylvania
+Consolidated Statutes is amended by adding paragraphs to read:
+§ 14970. Tax levies.
+(a) Rate.--The county commissioners shall fix, by
+resolution, the rate of taxation for each year. A tax may not be
+levied under this subsection on personal property taxable for
+county purposes if the rate of taxation is fixed by law other
+than at the rate fixed under this subsection. The following
+shall apply:
+* * *
+{+(4) Notwithstanding any other provision of law, the
+county commissioners in a county of the second class A,
+third, fourth, fifth, sixth, seventh or eighth class may not
+increase the rate of taxation for general county purposes in
+any fiscal year by a percentage exceeding the lesser of:
+(i) four percent of the rate of taxation imposed in
+the preceding year; or
+(ii) the percentage increase in the Consumer Price
+Index for All Urban Consumers for the applicable region
+during the preceding calendar year, as published by the
+United States Bureau of Labor Statistics, unless
+inflation is negative, in which case the percentage
+increase shall be zero.
+(5) A county may increase the rate of taxation in excess
+of the limitation under paragraph (4) upon approval by a
+majority of the electors voting on a referendum question
+authorizing the increase, to which the following shall apply:
+(i) The referendum shall be conducted at the
+election immediately preceding the fiscal year in which
+the proposed increase would take effect.
+(ii) The county commissioner shall adopt a
+resolution authorizing the referendum no later than 60
+days before the election. The county board of elections
+shall place the question on the ballot.
+(iii) The referendum question shall specify:
+(A) the proposed percentage increase; and
+(B) the resulting millage rate.
+(iv) The county commissioners shall prepare a
+nonlegal interpretative statement to accompany the
+referendum question in accordance with section 201.1 of
+the act of June 3, 1937 (P.L.1333, No.320), known as the
+Pennsylvania Election Code. The statement shall identify:
+(A) The purposes for which the additional
+revenue would be used.
+(B) The consequences of disapproval by the
+electorate.
+(v) If the referendum is not approved, the county
+may not increase the rate of taxation beyond the
+limitation established under paragraph (4).
+(vi) The referendum shall otherwise be conducted in
+accordance with the Pennsylvania Election Code.+}
+* * *
+Section 2. The addition of 16 Pa.C.S. § 14970(a)(4) shall
+apply to taxes levied for fiscal years beginning on or after
+January 1, 2028.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2885/PN4114"

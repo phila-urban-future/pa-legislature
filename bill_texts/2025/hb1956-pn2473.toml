@@ -1,0 +1,20 @@
+bill_id = "hb1956"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2473"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4 of the act of October 27, 1955
+(P.L.744, No.222), known as the Pennsylvania Human Relations
+Act, is amended by adding a clause to read:
+Section 4. Definitions.--As used in this act unless a
+different meaning clearly appears from the context:
+* * *
+{+(bb) The term "sex" means only the sexes of male and female,
+as determined by an individual's biological sex at birth, and
+does not include any concept of gender that is distinguishable
+from biological sex.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1956/PN2473"

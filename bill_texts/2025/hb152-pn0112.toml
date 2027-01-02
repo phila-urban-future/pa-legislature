@@ -1,0 +1,28 @@
+bill_id = "hb152"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0112"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 303 of the act of March 4, 1971 (P.L.6,
+No.2), known as the Tax Reform Code of 1971, is amended by
+adding a subsection to read:
+Section 303. Classes of Income.--* * *
+{+( a.13
+) Any amount of an allowance that is provided by a
+church or religious organization to an individual who is duly
+ordained, commissioned or licensed by a religious body
+constituting a church or church denomination and has the
+authority to conduct religious worship, perform sacerdotal
+functions and administer ordinances or sacraments according to
+the prescribed tenets and practices of that church or
+denomination, for housing, regardless of whether the housing is
+located on property that is owned by the church or denomination,
+shall be excluded from income under this article.+}
+* * *
+Section 2. The addition of section 303(a.13) of the act
+shall apply to taxable years beginning after December 31, 2023.
+Section 3. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0152/PN0112"

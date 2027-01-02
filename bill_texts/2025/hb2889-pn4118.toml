@@ -1,0 +1,83 @@
+bill_id = "hb2889"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "4118"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a chapter to read:
+{+CHAPTER 87A
+LIMITATIONS ON MUNICIPAL REAL PROPERTY
+TAX RATE INCREASES
+Sec.
+87A01. Definitions.
+87A02. Limitation on municipal real property tax increases.
+§ 87A01. Definitions.
+As used in this chapter, the following words and phrases
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Municipality." A city, borough, incorporated town or
+township, including a municipality operating under a home rule
+charter or optional plan. The term does not include a city of
+the first class or second class, a county or school district.
+§ 87A02. Limitation on municipal real property tax increases.
+(a) Limitation.--Notwithstanding any other provision of law,
+including sections 2962(b) and (i) (relating to limitation on
+municipal powers) and 8823 (relating to limitation on tax
+increase after countywide reassessment), a municipality may not
+increase the aggregate rate of real property taxation for
+municipal purposes, or the rate of a separate real property tax
+levy for municipal purposes, in a fiscal year by a percentage
+exceeding the lesser of:
+(1) four percent of the rate of taxation imposed in the
+preceding year;
+(2) the percentage increase in the Consumer Price Index
+for All Urban Consumers for the applicable region during the
+preceding calendar year, as published by the United States
+Bureau of Labor Statistics; or
+(3) zero percent where the percentage increase in the
+Consumer Price Index identified under paragraph (2) is
+negative.
+(b) Referendum.--A municipality may only increase the rate
+of taxation in excess of the limitation under subsection (a)
+upon approval by a majority of the electors voting on a
+referendum question authorizing the increase, to which the
+following shall apply:
+(1) The governing body of the municipality shall adopt a
+resolution authorizing the referendum no later than 60 days
+before the election. The referendum shall be placed on the
+ballot by the county board of elections.
+(2) The referendum shall be conducted at the election
+immediately preceding the fiscal year in which the proposed
+increase would take effect.
+(3) The referendum question shall specify:
+(i) the proposed percentage increase; and
+(ii) the resulting millage rate.
+(4) The governing body shall prepare a nonlegal
+interpretive statement to accompany the referendum question
+in accordance with section 201.1 of the act of June 3, 1937
+(P.L.1333, No.320), known as the Pennsylvania Election Code.
+The statement shall identify:
+(i) The purposes for which the additional revenue
+would be used.
+(ii) The consequences of disapproval by the
+electorate.
+(5) The referendum shall otherwise be conducted in
+accordance with the Pennsylvania Election Code.
+(c) Reassessment.--For the first fiscal year in which taxes
+are levied following a countywide reassessment, the limitation
+under subsection (a) shall be measured against the revenue-
+neutral rate that would produce the same aggregate tax from
+properties on the
+preceding-year tax duplicate
+rather than the
+rate imposed prior to reassessment. This subsection shall apply
+notwithstanding section 8823(c) or (e) or any other law
+permitting a greater increase.+}
+Section 2. The addition of 53 Pa.C.S. § 87A02(a) shall apply
+to taxes levied for fiscal years beginning on or after January
+1, 2028.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2889/PN4118"

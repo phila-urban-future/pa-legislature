@@ -1,0 +1,181 @@
+bill_id = "hb911"
+n_additions = 17
+n_deletions = 11
+pages = 5
+pn = "3962"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 2182. Law enforcement officer benefits for surviving family
+members.
+(a) Death
+IN LINE OF DUTY
+.--Except as otherwise provided in
+this section, if a+}
+[-full-time-]
+{+law enforcement officer dies in the
+line of duty:
+(1) The surviving spouse of the law enforcement officer
+shall be entitled to receive full health benefits for the
+remainder of the life of the spouse+}
+[-.-] {+, UNLESS SUBSECTION (D)
+OR (E) APPLIES.
+(2) Each eligible dependent of the law enforcement+}
+<--
+{+<--+}
+<--
+{+officer shall be entitled to receive full health benefits
+until reaching 26 years of age if the dependent is not
+eligible for coverage under another eligible employer-
+sponsored health plan.+}
+[-(b) Disability.--If a full-time law enforcement officer is
+disabled
+and unable to perform any police duty for which the
+officer is reasonably suited by education, training or
+experience
+from an accident occurring as a result of the
+performance of duties while employed:
+(1) The law enforcement officer and the law enforcement
+officer's spouse shall be entitled to receive full health
+benefits for the remainder of the life of the law enforcement
+officer.
+(2) Each eligible dependent of the law enforcement
+officer shall be entitled to receive full health benefits
+until reaching 26 years of age if the dependent is not
+eligible for coverage under another eligible employer-
+sponsored health plan.
+(c)-]
+{+(B)
+Line-of-duty death investigation and
+determination.--
+(1) If an investigation is needed prior to making a
+line-of-duty death determination regarding a law enforcement
+officer for the purposes of this section, existing health
+benefits of the law enforcement officer shall be
+uninterrupted for the duration of the investigation.
+(2) The
+following may make a line-of-duty death
+determination regarding a law enforcement officer for the
+purposes of this section:
+(i) The police department or regional police
+department that employed the law enforcement officer.+}
+<--
+<--
+{+(ii) The Department of General Services in
+accordance with the act of June 24, 1976 (P.L.424,
+No.101), referred to as the Emergency and Law Enforcement
+Personnel Death Benefits Act.
+(iii) The Bureau of Justice Assistance within the
+United States Department of Justice in accordance with 34
+U.S.C. Ch. 101 Subch. XI Pt. A (relating to death
+benefits).+}
+[-(d)-]
+{+(C)
+Assistance.--A municipality
+or regional police
+department
+shall assist a surviving spouse with navigating the
+process of claims and payments under this section.+}
+[-(e)-]
+{+(D)
+Termination of benefits.--A municipality may
+terminate health benefits under this section if:
+(1) a surviving spouse of a deceased law enforcement
+officer remarries; or
+(2) a surviving spouse receives equivalent health
+benefits from the surviving spouse's employer.+}
+[-(f)-]
+{+(E)
+Medicare eligibility.--When a recipient of health
+benefits under this section is entitled to or enrolled in
+Medicare:
+(1) The recipient shall utilize the Federal Medicare
+program as the recipient's primary health benefit.
+(2) In the case of a surviving spouse of a deceased law
+enforcement officer who served a municipality, the
+municipality shall provide
+OR REIMBURSE THE SURVIVING SPOUSE
+FOR
+supplemental Medicare program coverage
+.+} [-through the
+carrier providing coverage at the time
+of the law enforcement
+officer's death.-]
+{+(3) In the case of a surviving spouse of a deceased law
+enforcement officer who served a regional police department,+}
+<--
+<--
+<--
+<--
+<--
+<--
+<--
+<--
+{+the regional police department shall provide
+OR REIMBURSE THE
+SURVIVING SPOUSE FOR
+supplemental Medicare program coverage
+.+}
+[-through the carrier providing
+coverage at the time of the law
+enforcement officer's death.
+(g) Applicability.--In addition to law enforcement officers
+who died in the line of duty:
+(1) Subsection (a) shall apply to a surviving spouse of
+a law enforcement officer who died in the line of duty, if
+the surviving spouse was widowed before the effective date of
+this subsection.
+(2) Subsection (b) shall apply to a law enforcement
+officer who became disabled and the spouse of a law
+enforcement officer who became disabled, if the disability
+occurred before the effective date of this subsection.-]
+{+(F) APPLICABILITY.--THIS SECTION SHALL APPLY TO A SURVIVING
+SPOUSE OR DEPENDENT OF A LAW ENFORCEMENT OFFICER WHO DIED IN THE
+LINE OF DUTY BEFORE, ON OR AFTER THE EFFECTIVE DATE OF THIS
+SECTION.
+(G) CONSTRUCTION.--NOTHING IN THIS SECTION SHALL BE
+CONSTRUED TO REQUIRE A MUNICIPALITY OR REGIONAL POLICE
+DEPARTMENT TO REIMBURSE THE SURVIVING SPOUSE OR DEPENDENT'S
+COSTS OF HEALTH BENEFITS OR HEALTH CARE SERVICES INCURRED PRIOR
+TO THE EFFECTIVE DATE OF THIS SECTION.
+(h) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Full health benefits." The same level of health insurance
+coverage from the+}
+[-same carrier that a surviving spouse or
+dependent received at the time of the law enforcement officer's
+death.-]
+{+CARRIER UTILIZED BY A LAW ENFORCEMENT OFFICER CURRENTLY+}
+<--
+<--
+[-<---]
+<--
+<--
+{+<--
+EMPLOYED BY A MUNICIPALITY OR REGIONAL POLICE DEPARTMENT.
+"HEALTH CARE SERVICES." ANY TREATMENT, ADMISSION, PROCEDURE,
+MEDICAL SUPPLIES AND EQUIPMENT OR OTHER SERVICES, INCLUDING
+BEHAVIORAL HEALTH, PRESCRIBED OR OTHERWISE PROVIDED OR PROPOSED
+TO BE PROVIDED BY A HEALTH CARE PROVIDER TO A PATIENT FOR THE
+DIAGNOSIS, PREVENTION, TREATMENT, CURE OR RELIEF OF A HEALTH
+CONDITION, ILLNESS, INJURY OR DISEASE.
+"Law enforcement officer." A full-time+}
+[-or part-time-]
+{+employee
+assigned to criminal or traffic law enforcement duties of:
+(1) a police department of a municipality; or
+(2) a regional police department.
+"Medicare." Health benefits provided under 42 U.S.C. Ch. 7
+Subch. XVIII (relating to health insurance for aged and
+disabled).
+"Municipality." A county, city, borough, incorporated town
+or township.
+"Regional police department." A police department formed by
+two or more municipalities under Subchapter A of Chapter 23
+(relating to intergovernmental cooperation).+}
+Section 2. This act shall take effect in 60 days.
+{+<--+}"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0911/PN3962"

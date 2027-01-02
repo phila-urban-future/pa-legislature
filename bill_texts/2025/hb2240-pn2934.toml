@@ -1,0 +1,29 @@
+bill_id = "hb2240"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2934"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1719-A(11) of the act of March 10, 1949
+(P.L.30, No.14), known as the Public School Code of 1949, is
+amended to read:
+Section 1719-A. Contents of Application.--An application to
+establish a charter school shall include all of the following
+information:
+* * *
+(11) A description of and address of [the] {+any+} physical
+facility in which the charter school will be located [and the
+ownership thereof and any lease {+arrangements.], provided that
+each physical facility shall be located within the boundaries of
+a single school district. The charter school shall:
+(i) Provide the school district with the address and
+information on ownership or lease arrangements for each physical
+facility.
+(ii) Notify the school district of any change in the
+information under this paragraph within ten (10) days of the
+change.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2240/PN2934"

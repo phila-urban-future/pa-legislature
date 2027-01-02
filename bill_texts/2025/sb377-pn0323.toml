@@ -1,0 +1,36 @@
+bill_id = "sb377"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0323"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 62 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 3914. Contracts for information technology commodities and
+services.
+A contract for the procurement of end point devices shall
+require that those devices, services and solutions
+be capable of
+being configured, secured and maintained in a manner that meets
+the National Institute of Standards and Technology
+guidelines
+in
+the National Institute of Standards and Technology Special
+Publication 800-series that are in effect at the time of the
+effective date of this section
+or industry
+best practices for
+computer security
+to the extent that the guidelines or industry
+best practices are applicable to the end point devices, services
+and solutions being procured.
+As used in this section, the term
+"end point device" shall mean any Internet capable computer
+hardware device on a transmission control protocol or Internet
+protocol network.+}
+Section 2. This act shall only apply to a contract entered
+into on or after the effective date of this section.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0377/PN0323"

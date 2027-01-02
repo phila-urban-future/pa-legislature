@@ -1,0 +1,78 @@
+bill_id = "hb2219"
+n_additions = 5
+n_deletions = 0
+pages = 3
+pn = "2913"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1332(b)(5) and (c) of Title 75 of the
+Pennsylvania Consolidated Statutes are amended and the section
+is amended by adding a subsection to read:
+§ 1332. Display of registration plate.
+* * *
+(b) Obscuring plate.--It is unlawful to display on any
+vehicle a registration plate which:
+* * *
+(5) has a [tinted] plate cover.
+* * *
+(c) Penalty for obscured plate.--Any person who violates
+subsection (b)(2) or (4) commits a summary offense and shall,
+upon conviction, be sentenced to pay a fine of [$100] {+$2,000.
+(c.1) Prohibition on similar citations.--A person may not be
+charged with a violation of section 3724 (relating to use of
+registration plate obscuring device) concurrently with a
+violation of subsection (b) for an offense committed at the same
+time and place.+}
+* * *
+Section 2. Section 3724 of Title 75 is amended to read:
+§ 3724. Use of registration plate [flipping] {+obscuring+} device.
+(a) Prohibition.--A person may not [possess,] operate a
+motor vehicle with[, purchase, install, possess for the purpose
+of installing, manufacture, sell, offer to sell or otherwise
+distribute] a registration plate [flipping] {+obscuring+} device.
+(b) Penalty.--A person who violates subsection (a) commits a
+summary offense and shall, upon conviction, pay a fine of
+$2,000.
+{+(b.1) Prohibition on similar citations.--A person may not be
+charged with a violation of section 1332(b) (relating to display
+of registration plate) concurrently with a violation of this
+section for an offense committed at the same time and place.+}
+(c) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+["Registration plate flipping device." A manual, electric or
+mechanical device designed or adapted to be installed on a motor
+vehicle and:
+(1) switch between two or more registration plates for
+the purpose of allowing a motor vehicle operator to change
+the registration plate displayed on the operator's motor
+vehicle; or
+(2) hide a registration plate from view by flipping the
+registration plate so that the registration plate number is
+not visible.]
+{+"Registration plate obscuring device." As follows:
+(1) A device or product that enables a registration
+plate on a motor vehicle to be intentionally obscured either
+manually or electronically.
+(2) The term includes technology that:
+(i) is capable of hiding a registration plate from
+view;
+(ii) is capable of changing the appearance of a
+registration plate to appear as a different registration
+plate; or
+(iii) does not change the appearance of a
+registration plate but is capable of inhibiting the
+proper operation of:
+(A) an automated red light enforcement system in
+place in accordance with section 3116 (relating to
+automated red light enforcement systems in first
+class cities) or 3117 (relating to automated red
+light enforcement systems in certain municipalities);
+(B) another automated enforcement system
+authorized by this title; or
+(C) an electronic toll collection system
+authorized under 74 Pa.C.S. § 8117 (relating to
+electronic toll collection).+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2219/PN2913"

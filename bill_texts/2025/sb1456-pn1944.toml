@@ -1,0 +1,71 @@
+bill_id = "sb1456"
+n_additions = 3
+n_deletions = 0
+pages = 3
+pn = "1944"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6304(f)(2)(i) of Title 23 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 6304. Exclusions from child abuse.
+* * *
+(f) Child-on-child contact.--
+* * *
+(2) Notwithstanding paragraph (1), the following shall
+apply:
+(i) Acts constituting any of the following crimes
+against a child shall be subject to the reporting
+requirements of this chapter:
+(A) rape as defined in 18 Pa.C.S. § 3121
+(relating to rape);
+(B) involuntary deviate sexual intercourse as
+defined in 18 Pa.C.S. § 3123 (relating to involuntary
+deviate sexual intercourse);
+(C) sexual assault as defined in 18 Pa.C.S. §
+3124.1 (relating to sexual assault);
+(D) aggravated indecent assault as defined in 18
+Pa.C.S. § 3125 (relating to aggravated indecent
+assault);
+(E) indecent assault as defined in 18 Pa.C.S. §
+3126 (relating to indecent assault); [and]
+(F) indecent exposure as defined in 18 Pa.C.S. §
+3127 (relating to indecent {+exposure)[.]; and
+(G) hazing as defined in 18 Pa.C.S. § 2802
+(relating to hazing) or 2803 (relating to aggravated
+hazing).+}
+* * *
+Section 2. Section 6311(c) of Title 23 is amended and the
+section is amended by adding a subsection to read:
+§ 6311. Persons required to report suspected child abuse.
+* * *
+(c) Staff members of institutions, etc.--Whenever a person
+is required to report under subsection (b) {+or (e)+} in the
+capacity as a member of the staff of a medical or other public
+or private institution, school, facility or agency, that person
+shall report immediately in accordance with section 6313 and
+shall immediately thereafter notify the person in charge of the
+institution, school, facility or agency or the designated agent
+of the person in charge. Upon notification, the person in charge
+or the designated agent, if any, shall facilitate the
+cooperation of the institution, school, facility or agency with
+the investigation of the report. Any intimidation, retaliation
+or obstruction in the investigation of the report is subject to
+the provisions of 18 Pa.C.S. § 4958 (relating to intimidation,
+retaliation or obstruction in child abuse cases). This chapter
+does not require more than one report from any such institution,
+school, facility or agency.
+* * *
+{+(e) Additional reporting.--A mandated reporter under
+subsection (a) shall make a report using the Statewide toll-free
+telephone number under section 6332 (relating to establishment
+of Statewide toll-free telephone number) or by electronic
+submission under section 6305 (relating to electronic reporting)
+if the mandated reporter has reasonable cause to suspect hazing
+has occurred as defined under 18 Pa.C.S. § 2802 (relating to
+hazing) or 2803 (relating to aggravated hazing). The department
+shall transmit a copy of the report to the appropriate law
+enforcement agency and may transmit a copy of the report to the
+appropriate county agency.+}
+Section 3. This act shall take effect in one year."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1456/PN1944"

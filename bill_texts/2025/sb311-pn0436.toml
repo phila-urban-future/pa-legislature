@@ -1,0 +1,74 @@
+bill_id = "sb311"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "0436"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 307
+. Restrictions on utility services prohibited.
+(a) Prohibitions.--
+(1) A municipality may not:
+(i) Adopt a policy that restricts or prohibits, or
+has the effect of restricting or prohibiting, the
+connection or reconnection of a utility service based
+upon the type of source of energy to be delivered to an
+individual
+or entity
+within the municipality.
+(ii) Discriminate against a utility service provider
+based in whole or in part on the nature or source of the
+utility service provided for an individual
+or entity
+within the municipality.
+(2) A policy, or part of a policy, that is adopted by a
+municipality may not restrict or prohibit, or have the effect
+of restricting or prohibiting, the ability of an individual
+or entity within the municipality to use the services of a
+utility service provider that is capable and authorized to
+provide utility service for the property of the individual or
+entity.
+(b) Construction.--
+(1) Nothing in this section shall be construed to affect
+the authority of a municipality to:
+(i) manage or operate a publicly owned utility; or
+(ii)
+take steps designed to reduce greenhouse gas
+emissions from municipal facilities and operations,
+including purchasing renewable energy.
+(2) A municipality's exercise of its land use authority
+in accordance with the act of July 31, 1968 (P.L.805,
+No.247), known as the Pennsylvania Municipalities Planning
+Code, shall not be construed as restricting or prohibiting an
+individual or entity from choosing a utility service
+provider.
+(c)
+Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Municipality." Any of the following:
+(1)
+A county, city, borough, incorporated town or
+township.
+(2) A home rule, optional plan or optional charter
+municipality.
+(3) Any other general purpose unit of government
+established by the General Assembly.
+(4) A municipal authority.
+(5) An entity formed under Subchapter A of Chapter 23
+(relating to intergovernmental cooperation).
+"Policy." A requirement, including a zoning or building code
+requirement or restriction, which is imposed by ordinance,
+resolution, rule, code, land use regulation, general or specific
+plan provision or otherwise.
+"Utility service." Service from a utility service provider,
+which includes electric, manufactured gas, liquefied petroleum
+gas, natural gas, hydrogen, fuel oil, a renewable source or any
+other source, and which is capable of providing and authorized
+to provide the service for the property of an individual or
+entity.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0311/PN0436"

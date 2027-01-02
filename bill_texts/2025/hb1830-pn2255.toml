@@ -1,0 +1,64 @@
+bill_id = "hb1830"
+n_additions = 15
+n_deletions = 0
+pages = 3
+pn = "2255"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4572.1 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended to read:
+§ 4572.1. Flashing or revolving lights on tow trucks.
+(a) Colored lights.--
+(1) Subject to subsection (b), [tow trucks] {+a tow truck+}
+may be equipped with one or more flashing or revolving yellow
+lights and one or more flashing or revolving white lights.
+The manner in which the light or lights [shall be] {+are+}
+displayed shall be determined by regulation of the
+department.
+(2) [Subject to subsection (b.1), tow trucks] {+A tow
+truck+} may be equipped with one or more flashing or revolving
+yellow lights {+[and]. Subject to subsection (b.1), a tow truck
+or emergency roadside service vehicle may be equipped with+}
+one or more flashing or revolving blue lights. The blue
+lights [shall] {+may+} only be equipped in the rear of the
+vehicle.
+(b) Limitations on white lights.--The flashing or revolving
+yellow and white lights under subsection (a)(1) on [tow trucks
+shall] {+a tow truck may+} be activated only when the vehicle is
+actively performing the type of work which is the basis of the
+designation of the vehicle as an authorized vehicle or is within
+the vicinity of an emergency response area. [Tow trucks shall
+not operate] {+A tow truck may not be operated+} with activated
+flashing or revolving yellow and white lights under subsection
+(a)(1) when:
+(1) Not engaged in the act of towing a vehicle.
+(2) Brake lights, turn signals and operating lights are
+visible from the rear and not obstructed.
+(3) The vehicle being towed does not trail behind the
+tow truck and is securely positioned on the flatbed of the
+tow truck with no parts of the towed vehicle overhanging.
+(b.1) Limitations on blue lights.--A tow truck {+or emergency
+roadside service vehicle+} may only [operate] {+be operated+} with
+blue lights under subsection (a)(2) while the [tow truck]
+{+vehicle+} is stationary on the side of the road or highway [while]
+{+and+} responding to a disabled vehicle. A tow truck [shall not
+operate] {+or emergency roadside service vehicle may not be
+operated+} with blue lights under subsection (a)(2) at any time
+while the [tow truck] {+vehicle+} is in motion.
+(c) Penalty.--Unauthorized use of the lights specified in
+this [subsection] {+section+} shall be a summary offense punishable
+by a fine of $50.
+{+(d) Definition.--As used in this section, the term
+"emergency roadside service vehicle" means a vehicle used to
+assist or service a disabled vehicle in any of the following
+activities, excluding transport of the disabled vehicle:
+(1) tire change;
+(2) lockout assistance;
+(3) fuel delivery;
+(4) battery jump start;
+(5) vehicle extraction; or
+(6) minor mechanical servicing at or near the vicinity
+of the disabled vehicle.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1830/PN2255"

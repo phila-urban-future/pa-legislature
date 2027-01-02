@@ -1,0 +1,25 @@
+bill_id = "hb2759"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3858"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 75 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1799.8. Dealership plate frame or logo.
+(a) Consent required.--A vehicle dealership shall obtain the
+verbal or written permission of a customer who has agreed to
+purchase a vehicle from the vehicle dealership before attaching
+a plate frame or logo of the vehicle dealership on the front
+bumper of the vehicle.
+(b) Removal.--A vehicle dealership that violates subsection
+(a) shall, upon the request of the customer and without charge
+to the customer:
+(1) remove the plate frame or logo; and
+(2) return any plugs to the front bumper or otherwise
+restore the front bumper to the condition that existed before
+the attachment of the plate frame or logo.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2759/PN3858"

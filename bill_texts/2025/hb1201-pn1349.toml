@@ -1,0 +1,23 @@
+bill_id = "hb1201"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1349"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 8 of the act of July 2, 1935 (P.L.589,
+No.210), referred to as the Milk Sanitation Law, is amended by
+adding a subsection to read:
+Section 8. "Raw Milk" shall be produced and handled in the
+following manner:
+* * *
+{+(f) Notwithstanding any other provision of law to the
+contrary, the "secretary" shall allow every holder of a permit
+to sell raw milk to sell milk products containing "Raw Milk" and
+manufactured dairy products containing "Raw Milk."+}
+Section 2. The provisions of 7 Pa. Code § 59a.402(b) are
+abrogated insofar as they are inconsistent with the addition of
+section 8(f) of the act.
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1201/PN1349"

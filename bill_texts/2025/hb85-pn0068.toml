@@ -1,0 +1,37 @@
+bill_id = "hb85"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0068"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 5 introductory paragraph of the act of
+October 27, 1955 (P.L.744, No.222), known as the Pennsylvania
+Human Relations Act, is amended to read:
+Section 5. Unlawful Discriminatory Practices.--[It] {+Subject
+to section 5.4, it+} shall be an unlawful discriminatory practice,
+unless based upon a bona fide occupational qualification, or in
+the case of a fraternal corporation or association, unless based
+upon membership in such association or corporation, or except
+where based upon applicable security regulations established by
+the United States or the Commonwealth of Pennsylvania:
+* * *
+Section 2. The act is amended by adding a section to read:
+{+Section 5.4.
+Unlawful Discriminatory Practices
+Against
+Certain Religions.--For purposes of section 5, with regard to
+the Jewish faith, unlawful discriminatory practices based on
+religious creed:
+(a) Shall include:
+(1) The definition of "antisemitism" adopted on May 26,
+2016, by the International Holocaust Remembrance Alliance and
+used by the United States Department of State.
+(2) Contemporary examples of antisemitism identified by the
+International Holocaust Remembrance Alliance on the effective
+date of this paragraph.
+(b) Do not include criticism of Israel similar to that
+leveled against any other country.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0085/PN0068"

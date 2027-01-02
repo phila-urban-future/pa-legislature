@@ -1,0 +1,145 @@
+bill_id = "hb2083"
+n_additions = 11
+n_deletions = 4
+pages = 5
+pn = "3964"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Sections 17507(k) and 17509(h) of Title 16 of the
+Pennsylvania Consolidated Statutes are amended by adding
+definitions and the sections are amended by adding subsections
+to read:
+§ 17507. Hotel room rental tax in third through eighth class
+counties.
+* * *
+{+(c.1) Information accompanying return.--A county may
+require, by ordinance, an operator, hotel or booking agent
+,
+WHETHER OR NOT THE OPERATOR, HOTEL OR BOOKING AGENT IS ACTING
+DIRECTLY OR INDIRECTLY THROUGH AN AGREEMENT OR CONTRACT WITH A+}
+<--
+{+THIRD PARTY,
+to remit any of the following information related
+to each hotel rental transaction on an information return on a
+quarterly basis:
+(1) The address of each hotel or operator on behalf of
+which+}
+[-rents were-]
+{+CONSIDERATION WAS
+collected.
+(2) The amount of+}
+[-rent-]
+{+CONSIDERATION
+, including any
+accommodation fee, discount room charge or other taxable
+receipt and the amount of taxes remitted for each hotel or
+operator.
+(c.2) Records.--Any records received by the county under
+subsection (c.1) shall be for the purpose of administering and
+auditing the collection of taxes under this section only, and
+shall be exempt from public access under the act of February 14,
+2008 (P.L.6, No.3), known as the Right-to-Know Law.
+(c.3) Penalty.--In addition to any penalty under subsection
+(j), a county may impose a penalty not to exceed $250 per
+violation, per day, for failing to comply with this section.
+Penalties collected under this subsection shall be deposited
+into the special fund under subsection (c) to be used for the
+purposes provided for in this section.
+(c.4) Posting.--A county that enacts an ordinance shall post
+the ordinance and
+the
+accompanying regulations or forms, if any,
+on the publicly accessible Internet website of
+the
+county.
+(c.5) Confidentiality.--Information reported under this
+section shall be considered confidential taxpayer information
+and subject to 53 Pa.C.S. § 8437 (relating to confidentiality of
+tax information).+}
+* * *
+(k) Definitions.--The following words and phrases when used
+in this section shall have the meanings given to them in this
+<--
+<--
+<--
+<--
+subsection unless the context clearly indicates otherwise:
+* * *
+{+"Booking agent." A person or entity that facilitates or
+collects payment for hotel accommodations on behalf of or for an
+operator. The term shall not include a person who merely
+publishes advertisements for accommodations.+}
+* * *
+§ 17509. Hotel room rental tax in second class and second class
+A counties.
+* * *
+{+(c.1) Information accompanying return.--A county may
+require, by ordinance, an operator, hotel or booking agent
+,
+WHETHER OR NOT THE OPERATOR, HOTEL OR BOOKING AGENT IS ACTING
+DIRECTLY OR INDIRECTLY THROUGH AN AGREEMENT OR CONTRACT WITH A
+THIRD PARTY,
+to remit any of the following information related
+to each hotel rental transaction on an information return on a
+quarterly basis:
+(1) The address of each hotel or operator on behalf of
+which+}
+[-rents were-]
+{+CONSIDERATION WAS
+collected.
+(2) The amount of+}
+[-rent-]
+{+CONSIDERATION
+, including any
+accommodation fee, discount room charge or other taxable
+receipt and the amount of taxes remitted for each hotel or
+operator.
+(c.2) Records.--Any records received by the county under
+subsection (c.1) shall be for the purpose of administering and
+auditing the collection of taxes under this section only and
+shall be exempt from public access under the act of February 14,
+2008 (P.L.6, No.3), known as the Right-to-Know Law.
+(c.3) Penalty.--In addition to any other penalty under this
+section, a county may impose a penalty not to exceed $250 per+}
+<--
+<--
+<--
+<--
+<--
+{+violation, per day, for failing to comply with this section.
+Penalties collected under this subsection shall be deposited
+into the special fund under subsection (b) or (c), as
+applicable, to be used for the purposes provided for in this
+section.
+(c.4) Posting.--A county that enacts an ordinance shall post
+the ordinance and the accompanying regulations or forms, if any,
+on the publicly accessible Internet website of the county.
+(c.5) Confidentiality.--Information reported under this
+section shall be considered confidential taxpayer information
+and subject to 53 Pa.C.S. § 8437 (relating to confidentiality of
+tax information).+}
+* * *
+(h) Definitions.--The following words and phrases when used
+in this section shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+{+"Booking agent." A person or entity that facilitates or
+collects payment for hotel accommodations on behalf of or for an
+operator. The term does not include a person who merely
+publishes advertisements for accommodations.+}
+* * *
+Section 2. Title 16 is amended by adding a section to read:
+{+§ 17510. Uniform hotel tax report and forms.
+The Department of Community and Economic Development shall
+develop, in consultation with representatives from the County
+Commissioners Association of Pennsylvania, the Pennsylvania
+State Association of County Auditors, the Pennsylvania State
+Association of County Controllers and the County Treasurers'
+Association
+of
+Pennsylvania
+, uniform forms which may be adopted
+by a county, in whole or in part, for the remittance of tax and
+information accompanying a return.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2083/PN3964"

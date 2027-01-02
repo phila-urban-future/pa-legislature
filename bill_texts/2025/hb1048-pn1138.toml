@@ -1,0 +1,60 @@
+bill_id = "hb1048"
+n_additions = 1
+n_deletions = 0
+pages = 3
+pn = "1138"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 53 of the Pennsylvania Consolidated
+Statutes is amended by adding a chapter to read:
+{+CHAPTER 62
+WATER AND SEWER PROJECTS
+Sec.
+6201. Definitions.
+6202. Private sewer lateral and private water lateral projects.
+§ 6201. Definitions.
+The following words and phrases when used in this chapter
+shall have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+"Municipality." A city, borough, incorporated town or
+township in this Commonwealth.
+"Private sewer lateral."
+A line on a property upon which a
+building or structure is located that connects to a public sewer
+system.
+"Private water lateral."
+A line on a property upon which a
+building or structure is located that connects to a public water
+supply system.
+§ 6202. Private sewer lateral and private water lateral
+projects.
+(a) Replacement or remediation.--A municipality may perform
+the replacement or remediation of a private sewer lateral or
+private water lateral for residents of the municipality if the
+municipality determines that the replacement or remediation will
+benefit the public health, public water supply system or public
+sewer system. A municipality that has performed a replacement or
+remediation authorized under this subsection may not be deemed
+to be the owner of a private sewer lateral or private water
+lateral and may not be required to perform any other duties
+unless determined necessary by the municipality.
+(b) Public money and municipal employees.--
+A municipality
+may use public money or municipal employees for the replacement
+or remediation of a private sewer lateral or private water
+lateral if the municipality determines that the replacement or
+remediation will benefit the public health, public water supply
+system or public sewer system. Before using public money or
+municipal employees as authorized under this subsection, the
+municipality shall consider the availability of public money,
+equipment, municipal employees and facilities and the competing
+demands of the municipality for the public funds, equipment,
+municipal employees and facilities.
+(c) Construction and maintenance.--A municipality may
+construct and maintain water or sanitary sewer pump stations,
+public water distribution systems, public sewer collection
+systems or similar general construction services within the
+municipality.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1048/PN1138"

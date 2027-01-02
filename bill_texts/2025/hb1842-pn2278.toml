@@ -1,0 +1,40 @@
+bill_id = "hb1842"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "2278"
+print_style = "introduced"
+session_year = "2025"
+text = """
+as follows:
+Section 1. The following amendment to the Constitution of
+Pennsylvania is proposed in accordance with Article XI:
+That section 2 of Article II be amended to read:
+§ 2. Election of members; vacancies.
+Members of the General Assembly shall be chosen at the
+general election every second year. Their term of service shall
+begin on the first day of December next after their election.
+Whenever a vacancy shall occur in either House, the presiding
+officer thereof shall issue a writ of {+election, to only be held
+at the next primary or municipal election date,+} to fill such
+vacancy for the remainder of the term. {+Whenever a vacancy shall
+occur later than 60 days before the primary election in an even-
+numbered year, the vacancy shall remain unfilled for the
+remainder of the term.+}
+Section 2. The following procedure applies to the proposed
+constitutional amendment in this joint resolution:
+(1) Upon the first passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania.
+(2) Upon the second passage by the General Assembly of
+the amendment, the Secretary of the Commonwealth shall
+proceed immediately to comply with the advertising
+requirements of section 1 of Article XI of the Constitution
+of Pennsylvania. The Secretary of the Commonwealth shall
+submit the amendment to the qualified electors of this
+Commonwealth at the first general or municipal election which
+meets the requirements of section 1 of Article XI of the
+Constitution of Pennsylvania."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1842/PN2278"

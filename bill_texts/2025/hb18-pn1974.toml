@@ -1,0 +1,69 @@
+bill_id = "hb18"
+n_additions = 4
+n_deletions = 3
+pages = 3
+pn = "1974"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 5512.2(a.1) of Title 20 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 5512.2. Review hearing.
+* * *
+[-(a.1) Petition for review.--At any time following the-]
+(A.1) PETITION FOR REVIEW.--
+{+(1)+} AT ANY TIME FOLLOWING THE issuance of the order
+establishing guardianship, any interested person may file a
+petition with the court to terminate or modify the
+guardianship. [The court shall promptly schedule a hearing or
+hold a review hearing at any time it shall direct.] [-The court
+shall, within 30 days of the filing of the petition to
+terminate
+or modify the guardianship, schedule a hearing or
+<---]
+<--
+<--
+[-hold a review
+hearing.
+The-]
+{+(2)
+THE COURT SHALL SCHEDULE THE REVIEW HEARING
+W
+ITHIN
+30 DAYS OF THE FILING OF THE PETITION TO TERMINATE OR MODIFY
+THE GUARDIANSHIP AND THE REVIEW HEARING SHALL OCCUR NO LATER
+THAN 60 DAYS AFTER THE FILING OF THE PETITION.
+(3) THE COURT MAY CONTINUE THE DATE OF THE REVIEW
+HEARING TO A DATE MORE THAN 60 DAYS FROM THE FILING OF THE
+PETITION IF THE COURT MAKES A WRITTEN FINDING THAT
+RESCHEDULING THE HEARING IS NECESSARY TO:
+(I) PERMIT AN INTERESTED PARTY TO PARTICIPATE;
+(II) PERMIT COUNSEL FOR THE INCAPACITATED PERSON TO
+PARTICIPATE AND TO BE PREPARED;
+(III) ALLOW FOR A CAPACITY EVALUATION OR A MEDICAL
+REPORT TO BE COMPLETED OR OTHER MEDICAL PROCEDURE TO
+OCCUR; OR
+(IV) OTHERWISE ALLOW FOR ALL INTERESTED PARTIES TO
+BE PREPARED FOR THE REVIEW HEARING.
+(4)+} THE hearing shall be held in the presence of the
+incapacitated person and the incapacitated person's attorney,
+and the court shall adhere to the procedures and standards as
+outlined in section 5512.1(a). If, following the presentation
+of evidence and testimony from all parties, the court finds
+that guardianship continues to be necessary and that no less
+restrictive alternatives exist, the court may order that the
+guardianship continue. If the court finds that guardianship
+is no longer necessary or a less restrictive alternative
+exists, the court shall discharge the guardianship.
+{+(5) IN THE CASE OF A REQUEST FOR A REVIEW HEARING, IF
+THE SAME INTERESTED PARTY HAS PREVIOUSLY REQUESTED A REVIEW
+HEARING AND A HEARING HAS BEEN HELD UPON THE REQUEST WITHIN+}
+<--
+<--
+{+THE PAST 180 DAYS, AND THE NEW REQUEST FOR A REVIEW HEARING
+DOES NOT RAISE ANY NEW ISSUES OR FACTS, THE COURT MAY DECLINE
+TO SCHEDULE AN ADDITIONAL REVIEW HEARING FOR A PERIOD OF 180
+DAYS.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0018/PN1974"

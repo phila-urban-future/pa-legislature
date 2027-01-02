@@ -1,0 +1,24 @@
+bill_id = "hb2312"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3071"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4 of the act of January 17, 1968 (P.L.11,
+No.5), known as The Minimum Wage Act of 1968, is amended by
+adding a subsection to read:
+Section 4. Minimum Wages.--Except as may otherwise be
+provided under this act:
+* * *
+{+(a.2) Beginning December 1, 2026, and each December 1
+thereafter, the minimum wage required under this section shall
+be increased by the same percentage calculated for the annual
+cost-of-living adjustment to the salary of members of the
+General Assembly under section 4(d)(1) of the act of September
+30, 1983 (P.L.160, No.39), known as the Public Official
+Compensation Law.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2312/PN3071"

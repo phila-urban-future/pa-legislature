@@ -1,0 +1,26 @@
+bill_id = "hb1093"
+n_additions = 4
+n_deletions = 0
+pages = 2
+pn = "1210"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 4581(a)(2)(i) of Title 75 of the
+Pennsylvania Consolidated Statutes is amended to read:
+§ 4581. Restraint systems.
+(a) Occupant protection.--
+* * *
+(2) (i) The driver of a passenger car, Class I truck,
+Class II truck or motor home operated in this
+Commonwealth shall {+have the following duties:+}
+(A) [if] {+If+} under 18 years of age, be secured in
+a properly adjusted and fastened safety seat belt
+system[; {+and].+}
+(B) [secure] {+Secure+} or cause to be secured in a
+properly adjusted and fastened safety seat belt every
+vehicle occupant eight years of age or older but
+under 18 years of age.
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1093/PN1210"

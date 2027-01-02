@@ -1,0 +1,55 @@
+bill_id = "hb1898"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "2368"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 912.1(13) and (14) of the act of June 3,
+1937 (P.L.1333, No.320), known as the Pennsylvania Election
+Code, are amended to read:
+Section 912.1. Number of Signers Required for Nomination
+Petitions of Candidates at Primaries.--Candidates for nomination
+of offices as listed below shall present a nominating petition
+containing at least as many valid signatures of registered and
+enrolled members of the proper party as listed below:
+* * *
+(13) Senator in the General Assembly: Five {+hundred[.],
+except a sitting Senator in the General Assembly who currently
+holds the office for that district may instead file a
+certificate of nomination, on a form prescribed by the Secretary
+of the Commonwealth, on which the Senator informs the Secretary
+of the Commonwealth of the intent to seek reelection with their
+current party. If a Senator in the General Assembly files a
+certificate of nomination, the Senator may not challenge the
+nomination petition or nomination papers filed for that office
+and district. A person may not file a certificate of nomination
+under this paragraph for the office of Senator in the General
+Assembly in the election immediately following the redistricting
+of the Commonwealth. A certificate of nomination may not be
+posted on the Department of State's publicly accessible Internet
+website and may only be made available to a person who makes a
+request to the Secretary of the Commonwealth to examine the
+certificate of nomination.+}
+(14) Representative in the General Assembly: Three
+{+hundred[.], except a sitting Representative in the General
+Assembly who currently holds the office for that district may
+instead file a certificate of nomination, on a form prescribed
+by the Secretary of the Commonwealth, on which the
+Representative informs the Secretary of the Commonwealth of the
+intent to seek reelection with their current party. If a
+Representative in the General Assembly files a certificate of
+nomination, the Representative may not challenge the nomination
+petition or nomination papers filed for that office and
+district. A person may not file a certificate of nomination
+under this paragraph for the office of Representative in the
+General Assembly in the election immediately following the
+redistricting of the Commonwealth. A certificate of nomination
+shall not be posted on the Department of State's publicly
+accessible Internet website and may only be made available to a
+person who makes a request to the Secretary of the Commonwealth
+to examine the certificate of nomination.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1898/PN2368"

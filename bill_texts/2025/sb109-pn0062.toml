@@ -1,0 +1,33 @@
+bill_id = "sb109"
+n_additions = 2
+n_deletions = 0
+pages = 2
+pn = "0062"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3 of the act of November 26, 1978
+(P.L.1375, No.325), known as the Dam Safety and Encroachments
+Act, is amended by adding a definition to read:
+Section 3. Definitions.
+The following words and phrases when used in this act shall
+have, unless the context clearly indicates otherwise, the
+meanings given to them in this section:
+* * *
+{+"Groin structure." A shore structure that may affect shore
+erosion, wave action or inundation.+}
+* * *
+Section 2. Section 15 of the act is amended by adding a
+subsection to read:
+Section 15. Projects affecting submerged lands of the
+Commonwealth.
+* * *
+{+(f) The department
+may
+charge a license fee
+not to exceed
+$250
+for a person to construct, repair, replace, operate,
+maintain or remove a groin structure at the licensed premises.+}
+Section 3. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0109/PN0062"

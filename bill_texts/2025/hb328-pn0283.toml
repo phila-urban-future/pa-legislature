@@ -1,0 +1,24 @@
+bill_id = "hb328"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0283"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 9 of the act of November 26, 1978
+(P.L.1375, No.325), known as the Dam Safety and Encroachments
+Act, is amended by adding a subsection to read:
+Section 9. Permit issuance and conditions.
+* * *
+{+(c) If the department issues an emergency permit, approval
+or authorization for stream clearing or maintenance activities
+around a water obstruction under this act or any other State
+law, the department shall authorize clearing activities for not
+less than 250 feet from the water obstruction if the emergency
+permit, approval or authorization is requested by a Commonwealth
+agency or political subdivision and there is a declaration of
+disaster emergency for the area at the Federal, State or county
+level.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0328/PN0283"

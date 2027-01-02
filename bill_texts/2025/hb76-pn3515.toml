@@ -1,0 +1,36 @@
+bill_id = "hb76"
+n_additions = 2
+n_deletions = 1
+pages = 2
+pn = "3515"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. The definitions of "doctor of osteopathy or
+osteopathic doctor" and "primary supervising physician" in
+section 2 of the act of December 20, 1985 (P.L.457, No.112),
+known as the Medical Practice Act of 1985, are amended to read:
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Doctor of osteopathy or osteopathic doctor." An individual
+licensed to practice osteopathic medicine and surgery by the
+State Board of Osteopathic [Medical Examiners.] {+Medicine under
+the
+act of October 5, 1978 (P.L.1109, No.261), known as the
+Osteopathic Medical Practice Act
+.+}
+* * *
+"Primary supervising physician." A medical doctor who is
+[registered with the board and] {+licensed by the board or a
+doctor of osteopathy or osteopathic doctor who is licensed by
+the State Board of Osteopathic Medicine and is+} designated in a
+written agreement with a physician assistant under section 13(e)
+as having primary responsibility for supervising the physician
+assistant.
+* * *
+Section 2. This act shall take effect in [-60-] 180 days.
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0076/PN3515"

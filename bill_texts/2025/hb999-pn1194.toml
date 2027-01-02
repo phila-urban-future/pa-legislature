@@ -1,0 +1,43 @@
+bill_id = "hb999"
+n_additions = 0
+n_deletions = 0
+pages = 2
+pn = "1194"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Findings.
+The General Assembly finds and declares that:
+(1) The Pennsylvania Commission for the United States
+Semiquincentennial, commonly known as the America250PA
+Commission, was established to plan, encourage, develop and
+coordinate the commemoration of the 250th anniversary of the
+founding of the United States, Pennsylvania's integral role
+in that event and the impact of its people on the nation's
+past, present and future.
+(2) The America250PA Semiquincentennial Celebration Bell
+monument was designed by the America250PA Commission.
+(3) The America250PA Commission has accepted
+responsibility to coordinate the preparation, acquisition of
+supplies necessary to erect the monument and construction of
+the monument.
+Section 2. Location of the monument.
+The area outside the East Wing of the Capitol Complex on the
+concourse level, between the fountain and the entrance to the
+East Wing on the grounds of the State Capitol, shall be the
+location for the Semiquincentennial Celebration Bell monument.
+Section 3. The Department of General Services.
+(a) Ownership.--The Department of General Services shall
+prepare the designated location of the monument, and, upon the
+disbanding of the America250PA Commission, the ownership of the
+monument shall transition to the Department of General Services
+and be considered the property of the Commonwealth. The
+Department of General Services shall be responsible for the
+appropriate maintenance of the monument in perpetuity.
+(b) Cooperation.--The Department of General Services shall
+cooperate with the America250PA Commission regarding the
+construction and placement of the Semiquincentennial Celebration
+Bell monument.
+Section 4. Effective date.
+This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0999/PN1194"

@@ -1,0 +1,37 @@
+bill_id = "hb1434"
+n_additions = 4
+n_deletions = 1
+pages = 2
+pn = "3716"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Section 6305(b)(2) introductory paragraph of
+Title 18 of the Pennsylvania Consolidated Statutes is amended,
+subsection (b) is amended by adding a paragraph and subsection
+(h) is amended by adding an introductory paragraph to read:
+§ 6305. Sale of tobacco products.
+* * *
+(b) Penalty.--
+* * *
+(2) [A] {+Except as provided in paragraph (4), a+} retailer
+that violates subsection (a) shall be sentenced as follows:
+* * *
+{+(4) A retailer that violates subsection (a) by selling
+an electronic nicotine delivery system shall be sentenced as
+follows:
+(i) for a first or second offense, to pay a fine of
+$5,000; or
+(ii) for a third offense, to pay a fine of $5,000
+and permanent revocation of the+}
+[-cigarette-]
+{+TOBACCO
+PRODUCTS TAX
+license.+}
+* * *
+(h) Administrative {+action.--Except as provided in subsection
+(b)(4):+}
+* * *
+Section 2. This act shall take effect in 60 days.
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1434/PN3716"

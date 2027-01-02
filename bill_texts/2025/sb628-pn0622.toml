@@ -1,0 +1,49 @@
+bill_id = "sb628"
+n_additions = 2
+n_deletions = 0
+pages = 3
+pn = "0622"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 2(b) of the act of April 14, 1972
+(P.L.233, No.64), known as The Controlled Substance, Drug,
+Device and Cosmetic Act, is amended by adding definitions to
+read:
+Section 2. Definitions.--* * *
+(b) As used in this act:
+* * *
+{+"Food allergen" means any of the following:
+(1) Milk.
+(2) Eggs.
+(3) Fish.
+(4) Shellfish.
+(5) Tree nuts.
+(6) Peanuts.
+(7) Wheat.
+(8) Soybeans.
+(9) Sesame.
+"Gluten-containing grain" means any of the following grains
+or a crossbred hybrid of any of the following grains:
+(1) wheat, including any species belonging to the genus
+Triticum;
+(2) rye, including any species belonging to the genus
+Secale;
+(3) barley, including any species belonging to the genus
+Hordeum; or
+(4) oat, including any species belonging to the genus Avena
+sativa.+}
+* * *
+Section 2. Section 8 of the act is amended by adding a
+clause to read:
+Section 8. Misbranding.--A controlled substance, other drug
+or device or cosmetic shall be deemed to be misbranded:
+* * *
+{+(13) If it is an oral controlled substance or other oral
+drug containing an ingredient derived directly or indirectly
+from a gluten-containing grain or food allergen, unless its
+label bears a statement that the drug contains the ingredient
+and identifies the ingredient and type of gluten-containing
+grain from which the ingredient is derived.+}
+Section 3. This act shall take effect in two years."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0628/PN0622"

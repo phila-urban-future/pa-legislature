@@ -1,0 +1,24 @@
+bill_id = "sb278"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0231"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. The definition of "public body" in section 2 of
+the act of December 12, 1986 (P.L.1559, No.169), known as the
+Whistleblower Law, is amended by adding a paragraph to read:
+Section 2. Definitions.
+The following words and phrases when used in this act shall
+have the meanings given to them in this section unless the
+context clearly indicates otherwise:
+* * *
+"Public body." All of the following:
+* * *
+{+(2.1) The Supreme Court, Superior Court, Commonwealth
+Court, court of common pleas, minor judiciary or other body
+in the judicial branch of State government.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0278/PN0231"

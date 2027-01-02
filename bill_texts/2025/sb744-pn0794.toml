@@ -1,0 +1,26 @@
+bill_id = "sb744"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0794"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Title 61 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 5912. Overwatch towers.
+(a) Staffing of overwatch towers.--At a correctional
+institution with an overwatch tower, an overwatch tower shall be
+manned by corrections officers during any outdoor inmate
+movement.
+(b) Exceptions.--Subsection (a) shall not apply to an
+overwatch tower from which inmates cannot be supervised during
+outdoor inmate movement.
+(c) Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Overwatch tower." A tall building, freestanding or as part
+of another structure, from which corrections officers can
+supervise inmates.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0744/PN0794"

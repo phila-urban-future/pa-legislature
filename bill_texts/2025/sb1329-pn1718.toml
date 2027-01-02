@@ -1,0 +1,24 @@
+bill_id = "sb1329"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "1718"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 19 of the act of May 3, 1933 (P.L.242,
+No.86), referred to as the Cosmetology Law, is amended by adding
+a subsection to read:
+Section 19. Duration and Renewal of Licenses.--* * *
+{+(d) Renewal of the professional and teaching licenses under
+this act shall require ten hours of continuing education per
+biannual renewal period, with a minimum of eight hours in
+professional skills and techniques, one hour in health and
+sanitation and one hour in legal matters, regulatory matters or
+ethics. Hours shall be submitted upon application for renewal.
+The subject matter of the continuing education course shall
+match the scope of practice of the license held. A provider of
+continuing education under this act must be approved by the
+board.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1329/PN1718"

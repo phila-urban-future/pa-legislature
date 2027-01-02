@@ -1,0 +1,76 @@
+bill_id = "hb2540"
+n_additions = 8
+n_deletions = 7
+pages = 3
+pn = "3513"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. The act of June 13, 1967 (P.L.31, No.21), known
+as the Human Services Code, is amended by adding a section to
+read:
+{+Section 414.2. Transition to Chip-Enabled Access Cards.--(a)+}
+[-Subject to appropriations by the General Assembly-]
+{+TO THE EXTENT
+MONEY IS APPROPRIATED FOR THE PURPOSES UNDER THIS SECTION
+, the
+department shall transition all access cards for use in the
+Supplemental Nutrition Assistance Program to include chip-
+enabled technology no later than January 1, 2028.
+(b) The department shall implement the transition under
+subsection (a) in+}
+[-the most cost-effective and efficient manner,-]
+<--
+<--
+[-such as, but not limited to, transitioning access cards on a
+county-by-county basis or regional basis.-]
+{+A MANNER THAT BALANCES
+EFFICIENCY AND COST-EFFECTIVENESS AND PROVIDES ENHANCED SECURITY
+FEATURES SUCH AS TAP-TO-PAY TECHNOLOGY OR OTHER TECHNOLOGY TO
+PREVENT BENEFIT THEFT.
+(C) THE DEPARTMENT SHALL PROVIDE ONE CHIP-ENABLED ACCESS
+CARD PER ELIGIBLE RECIPIENT AT NO COST TO THE RECIPIENT.+}
+[-(c)-]
+{+(D)
+The department shall:
+(1) Within 180 days of the effective date of this section,
+issue an initial report evaluating the transition under
+subsection (a)+}
+[-on a county-by-county basis-]
+{+to:
+(i) The chairperson and minority chairperson of the Health
+and Human Services Committee of the Senate.
+(ii) The chairperson and minority chairperson of the Human
+Services Committee of the House of Representatives.
+(2) Following the initial report under paragraph (1), issue
+a report every 180 days until chip-enabled access cards have
+been made available in each county.
+(3) Perform outreach to vendors on the transition under
+subsection (a), including system upgrades that a vendor may need
+to implement.+}
+[-(4) Apply for any Federal grants or money made available to
+implement the transition in a manner that would result in
+receiving the maximum amount of money possible.-]
+{+(4) PERFORM OUTREACH TO RECIPIENTS ON THE TRANSITION,
+INCLUDING POSTING ON THE DEPARTMENT'S PUBLICLY ACCESSIBLE
+INTERNET WEBSITE, IN A SHAREABLE FORMAT, RESOURCES AND
+FREQUENTLY ASKED QUESTIONS REGARDING THE USE OF ACCESS CARDS
+WITH CHIP-ENABLED TECHNOLOGY.
+(5) ESTABLISH A PROCEDURE TO DISTRIBUTE ACCESS CARDS TO+}
+<--
+<--
+<--
+<--
+{+<--
+ELIGIBLE RECIPIENTS IN EMERGENCY SITUATIONS.
+(6) TAKE NECESSARY STEPS, WHERE POSSIBLE, TO MAXIMIZE
+FUNDING WITH FEDERAL OR OTHER FUNDING SOURCES BY OCTOBER 1,
+2026.+}
+[-(d)-]
+{+(E)
+Nothing in this section shall be construed to limit
+the department's authority to implement future changes to access
+cards to enhance benefit security.+}
+Section 2. This act shall take effect immediately.
+<--"""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2540/PN3513"

@@ -1,0 +1,33 @@
+bill_id = "hb1076"
+n_additions = 3
+n_deletions = 0
+pages = 2
+pn = "1175"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 3003.23(a)(1) of the act of March 4, 1971
+(P.L.6, No.2), known as the Tax Reform Code of 1971, is amended
+to read:
+Section 3003.23. Collection of Assessed Taxes.--(a) The
+following shall apply:
+(1) For a tax administered by the Department of Revenue,
+except under Article XXI, the Department of Revenue may collect
+the tax owed if collection commences within [ten] {+seven+} years of
+the date the settlement, determination or assessment of the tax
+becomes final. For nonfiled returns, the Department of Revenue
+shall induce the filing of a return or settle, determine or
+assess the tax liability of a nonfiled tax period within [ten]
+{+seven+} years of the tax return due date. The filing of a tax lien
+shall not extend the [ten-year] {+seven-year+} period to collect a
+tax.
+* * *
+Section 2. This act shall apply to:
+(1) Taxes for which settlement, determination or
+assessment becomes final after the effective date of this
+section.
+(2) For nonfiled returns, taxes that have a tax return
+due date after the effective date of this section.
+Section 3. This act shall take effect January 1, 2026, or
+immediately, whichever is later."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1076/PN1175"

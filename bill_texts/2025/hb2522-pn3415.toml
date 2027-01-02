@@ -1,0 +1,40 @@
+bill_id = "hb2522"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3415"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 204 of the act of March 4, 1971 (P.L.6,
+No.2), known as the Tax Reform Code of 1971, is amended by
+adding a clause to read:
+Section 204. Exclusions from Tax.--The tax imposed by
+section 202 shall not be imposed upon any of the following:
+* * *
+{+(77) The sale at retail or use of items associated with
+homecoming and prom during the exclusion period to an individual
+purchaser for nonbusiness use. The department shall publish a
+notice on the publicly accessible Internet website of the
+department to provide guidance on the implementation of the
+exclusion under this clause. For the purposes of this clause,
+the following words and phrases shall have the following
+meanings:
+"Exclusion period" shall mean the six months immediately
+following the effective date of this clause.
+"Homecoming" shall mean a formal dance, usually held at the
+beginning of the high school or college academic year, involving
+formal attire, dinner and dancing.
+"Items associated with homecoming and prom" shall mean all
+dresses, suits, tuxedos, shoes, flowers and other accessories
+associated with attending homecoming or prom.
+"Prom" shall mean a formal dance, usually held at the end of
+the high school or college academic year, involving formal
+attire, dinner and dancing.
+"Purchaser" shall mean an individual who places an order and
+pays the purchase price by cash or credit during the exclusion
+period, regardless of delivery occurring after the exclusion
+period.+}
+Section 2. This act shall take effect July 1, 2026, or
+immediately, whichever is later."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2522/PN3415"

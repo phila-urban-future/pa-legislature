@@ -1,0 +1,24 @@
+bill_id = "hb1838"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "2274"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 6122 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 6122. Authority to erect traffic-control devices.
+* * *
+{+(e) Payment of costs to install and maintain traffic-control
+signals.--The department shall pay for the costs associated with
+the installation and maintenance of traffic-control signals on
+State-designated highways. If a State-designated highway
+intersects with a highway under the jurisdiction of a local
+authority, the department shall pay for the cost of installing
+and maintaining a traffic-control signal at the intersection in
+proportion to the number of State-designated highways at the
+intersection and the local authority shall pay for the balance
+of the cost.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB1838/PN2274"

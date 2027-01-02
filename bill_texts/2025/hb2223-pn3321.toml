@@ -1,0 +1,134 @@
+bill_id = "hb2223"
+n_additions = 10
+n_deletions = 6
+pages = 4
+pn = "3321"
+print_style = "amended"
+session_year = "2025"
+text = """
+Section 1. Title 66 of the Pennsylvania Consolidated
+Statutes is amended by adding a section to read:
+{+§ 1504.1. Advanced transmission technologies.
+(a) Applicability.--This section shall apply to each
+transmission siting application filed with the commission under
+52 Pa. Code Ch. 57 Subch. G (relating to commission review of
+siting and construction of electric transmission lines) and each
+letter of notification in lieu of application filed with the
+commission under 52 Pa. Code Ch. 57 (relating to electric
+service).
+(b)+}
+[-Evidence-]
+{+REPORT
+of evaluation.--An applicant shall
+provide to the commission+}
+[-evidence-]
+{+A REPORT DOCUMENTING
+that the
+<--
+<--+}
+<--
+<--
+{+applicant evaluated and assessed the use of advanced
+transmission technologies for any of the following:
+(1) Existing transmission infrastructure.
+(2) Proposed transmission infrastructure and upgrades
+identified in the application or letter of notification,
+including infrastructure for which the proposed voltage would
+be increased above existing levels and infrastructure that
+would be reconductored or reconstructed within the
+jurisdiction of the commission.+}
+[-(c)
+Commission determination.--The commission may not grant
+an application or approve a letter of notification under
+subsection (a), either as proposed or as modified, unless the
+commission determines, in addition to any other applicable
+requirements under State law, that the proposed transmission
+infrastructure incorporates all technically feasible and cost-
+effective advanced transmission technologies.-]
+{+(C) REBUTTABLE PRESUMPTION.--WHERE AN APPLICANT INCLUDES AN
+ANALYSIS OF ADVANCED TRANSMISSION TECHNOLOGIES, THERE SHALL BE A
+REBUTTABLE PRESUMPTION THAT THE ELECTRIC DISTRIBUTION COMPANY
+HAS CONSIDERED APPROPRIATE ADVANCED TRANSMISSION TECHNOLOGIES
+FOR THE PROPOSED TRANSMISSION INFRASTRUCTURE.
+(D) CONDITIONAL APPROVAL.--IF, UPON CONSIDERATION OF RECORD
+EVIDENCE, THE COMMISSION DETERMINES IT IS IN THE PUBLIC
+INTEREST, THE COMMISSION MAY, AS A CONDITION OF APPROVING AN
+APPLICATION, AND IN ADDITION TO ANY OTHER RELIEF GRANTED, ORDER
+THE APPLICANT TO INTEGRATE ADVANCED TRANSMISSION TECHNOLOGIES TO
+HELP FULLY OR PARTIALLY RESOLVE THE NEED IDENTIFIED IN THE
+APPLICATION.
+(E) COMPETITIVE BIDS.--FOR EACH TRANSMISSION SITING
+APPLICATION SUBJECT TO A COMPETITIVE BID PROCESS, THE COMMISSION+}
+<--
+<--
+{+SHALL GIVE FULL CONSIDERATION FOR THE REGIONAL BENEFITS
+IDENTIFIED IN THE APPLICATION.+}
+[-(d)-]
+{+(F)
+Commission requirements.--No later than one year
+after the effective date of this subsection, the commission
+shall adopt regulations, orders or statements of policy
+specifying the advanced transmission technology assessment
+requirements and methods that an applicant shall use to satisfy
+subsection (b).+}
+[-(e)-]
+{+(G)
+Construction.--Nothing in this section shall be
+construed to limit the commission's authority under any other
+provision of
+State
+law to regulate a public utility service or
+facility.+}
+[-(f)-]
+{+(H)
+Definitions.--As used in this section, the following
+words and phrases shall have the meanings given to them in this
+subsection unless the context clearly indicates otherwise:
+"Advanced power flow controller." A hardware or software
+technology that modulates circuit impedance or other electrical
+properties to reroute power flows.
+"Advanced transmission technologies." Any of the following:
+(1) Grid-enhancing technologies, including dynamic line
+rating, advanced power flow controller and topology
+optimization software.
+(2) High-performance conductors.
+(3) Any other technology identified by the commission
+that may avoid the construction of new transmission
+infrastructure, increase the capacity, efficiency or
+reliability of the transmission system, reduce transmission
+system congestion, reduce environmental impacts or provide
+other benefits to the transmission system.
+"Aluminum conductor steel reinforced conductor." A stranded
+<--
+<--+}
+<--
+<--
+<--
+<--
+{+overhead electrical conductor composed of one or more layers of
+hard-drawn aluminum wire helically laid around a central core of
+galvanized or otherwise coated steel strands, designed to
+provide enhanced tensile strength and electrical conductivity
+for transmission or distribution applications.
+"Dynamic line rating." A system that uses real-time
+and
+forecasted weather and operating conditions, including wind
+speed and direction, to determine the transfer capacity of a
+transmission line.
+"High-performance conductor." A conductor used in an
+electric transmission system, including a carbon fiber
+conductor, composite core conductor or superconductor, that has
+all of the following:
+(1) A similar diameter and weight as a traditional
+aluminum conductor steel reinforced conductor.
+(2) A direct electrical resistance that is at least 10%
+lower than a traditional aluminum conductor steel reinforced
+conductor of a similar diameter and weight.
+(3) An energy-carrying capacity that is at least 75%
+greater than a traditional aluminum conductor steel
+reinforced conductor of a similar diameter and weight.
+"Topology optimization software." Software that identifies
+switching configurations to reroute electricity and alleviate
+transmission constraints.+}
+Section 2. This act shall take effect immediately."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2223/PN3321"

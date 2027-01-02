@@ -1,0 +1,21 @@
+bill_id = "hb893"
+n_additions = 1
+n_deletions = 0
+pages = 1
+pn = "0933"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1799.7 of Title 75 of the Pennsylvania
+Consolidated Statutes is amended by adding a subsection to read:
+§ 1799.7. Rates.
+* * *
+{+(i) Widowed persons.--For any financial responsibility
+policy written, delivered or renewed on or after the effective
+date of this subsection, in establishing or maintaining an
+insured's private passenger motor vehicle rate or classification
+respecting the operation of a private passenger motor vehicle, a
+widowed person shall not be treated differently than a person
+who is married.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0893/PN0933"

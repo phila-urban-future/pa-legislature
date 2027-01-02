@@ -1,0 +1,25 @@
+bill_id = "hb2352"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "3121"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1203-B(e) of the act of March 10, 1949
+(P.L.30, No.14), known as the Public School Code of 1949, is
+amended by adding a paragraph to read:
+Section 1203-B. Program establishment and duties of agency.
+* * *
+(e) Grant amount.--
+* * *
+{+(2.1) An eligible student teacher who completes required
+student teaching in a school entity in a subject shortage
+area in this Commonwealth shall, in addition to the amount
+awarded under paragraph (1), receive a minimum grant amount
+of $5,000. The agency, in consultation with the department,
+shall utilize data from the department to determine the
+subject shortage areas.+}
+* * *
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2352/PN3121"

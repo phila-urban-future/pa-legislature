@@ -1,0 +1,40 @@
+bill_id = "hb694"
+n_additions = 1
+n_deletions = 0
+pages = 2
+pn = "0710"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 15(a) of the act of April 23, 1956 (1955
+P.L.1510, No.500), known as the Disease Prevention and Control
+Law of 1955, is amended by adding a clause to read:
+Section 15. Confidentiality of Reports and Records.--
+(a) Except as provided under section 15.1, State and local
+health authorities may not disclose reports of diseases, any
+records maintained as a result of any action taken in
+consequence of such reports, or any other records maintained
+pursuant to this act or any regulations, to any person who is
+not a member of the department or of a local board or department
+of health, except as follows:
+* * *
+{+(3) Where the department receives a resolution from the
+governing body of a county without a local board or department
+of health that authorizes the governing body of the county to
+receive communicable disease or reportable disease information
+that occurs within its jurisdiction. Upon receipt of the
+resolution under this clause, the department shall release to
+the governing body of the county de-identifying communicable
+disease or reportable disease information, including the
+municipality where there has been a confirmed case of a
+communicable disease or reportable disease within the past
+twenty-four (24) hours. The governing body of the county shall
+comply with all applicable Federal and State laws, regulations
+and confidentiality standards regarding the use of communicable
+disease or reportable disease information under this clause.
+This clause shall not apply to the release of communicable
+disease or reportable disease information of a municipality with
+a local board or department of health.+}
+* * *
+Section 2. This act shall take effect in 90 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0694/PN0710"

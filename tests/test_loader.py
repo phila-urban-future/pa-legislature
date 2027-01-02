@@ -46,7 +46,7 @@ class Scope(unittest.TestCase):
         self.assertIn("2 records", problem)
 
     def test_only_this_repositorys_sheets_are_loaded(self):
-        self.assertEqual(L.SHEETS, ["members", "bills", "districts", "committees", "memos", "leadership", "meetings"])
+        self.assertEqual(L.SHEETS, ["members", "bills", "districts", "committees", "memos", "leadership", "meetings", "bill_texts"])
 
 
 if __name__ == "__main__":

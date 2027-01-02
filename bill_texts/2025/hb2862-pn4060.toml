@@ -1,0 +1,169 @@
+bill_id = "hb2862"
+n_additions = 4
+n_deletions = 0
+pages = 6
+pn = "4060"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 311(b) of Title 4 of the Pennsylvania
+Consolidated Statutes is amended by adding paragraphs to read:
+§ 311. General and specific powers of board.
+* * *
+(b) Specific powers.--The board shall have the following
+specific powers:
+* * *
+{+(13) To require each licensed operator to provide to
+each participant located in this Commonwealth a monthly
+account activity statement that includes:
+(i) The total amount of funds deposited and
+withdrawn during the reporting period.
+(ii) The total amount wagered during the reporting
+period.
+(iii) The total amount of winnings and losses during
+the reporting period.
+(iv) The total amount of winnings and losses during
+the last 12 months.
+(v) The net gain or loss incurred by the
+participant.
+(vi) The total number of wagers placed.
+(vii) A prominent and clear disclosure of
+responsible gaming resources, including information
+regarding and hyperlinks to the Commonwealth's voluntary
+self-exclusion program, problem gambling assistance
+services, suicide prevention and counseling resources.
+(viii) Access to the participant's lifetime wagering
+history.
+(ix) A columnar graph illustrating wagering activity
+that compares the amount that the participant spent to
+the participant's net result over time for the prior 12
+months.
+(14) To deliver the monthly account activity statement
+under paragraph (13) through both email and mail, with an
+option for the participant to opt out of the mail delivery
+method. The statement shall be provided no later than 15 days
+following the end of each calendar month, and the board shall
+promulgate regulations establishing standardized formatting,
+clarity requirements and any additional disclosure necessary
+to ensure that the statement is readily understandable to a
+participant located in this Commonwealth.+}
+* * *
+Section 2. Sections 13B02(a)(15) and 13C02(8) of Title 4 are
+amended by adding subparagraphs to read:
+§ 13B02. Regulatory authority.
+(a) Authority.--The board shall promulgate and adopt rules
+and regulations to govern the conduct of interactive gaming in
+order to ensure that it will be implemented in a manner that
+provides for the security and effective management,
+administration and control of interactive gaming, including, but
+not limited to, regulations:
+* * *
+(15) Requiring each interactive gaming certificate
+holder to:
+* * *
+{+(x) Provide to each registered player a monthly
+account activity statement that includes:
+(A) The total amount of funds deposited and
+withdrawn during the reporting period.
+(B) The total amount wagered during the
+reporting period.
+(C) The total amount of winnings and losses
+during the reporting period.
+(D) The total amount of winnings and losses
+during the last 12 months.
+(E) The net gain or loss incurred by the
+registered player.
+(F) The total number of wagers placed.
+(G) A prominent and clear disclosure of
+responsible gaming resources, including information
+regarding and hyperlinks to the Commonwealth's
+voluntary self-exclusion program, problem gambling
+assistance services, suicide prevention and
+counseling resources.
+(H) Access to the registered player's lifetime
+wagering history.
+(I) A columnar graph illustrating wagering
+activity that compares the amount that the registered
+player spent to the registered player's net result
+over time for the prior 12 months.
+(xi) Deliver the monthly account activity statement
+under subparagraph (x) through both email and mail, with
+an option for the registered player to opt out of the
+mail delivery method. The statement shall be provided no
+later than 15 days following the end of each calendar
+month and the board shall promulgate regulations
+establishing standardized formatting, clarity
+requirements and any additional disclosure necessary to
+ensure that the statement is readily understandable to
+the registered player.+}
+* * *
+§ 13C02. Regulatory authority.
+The board shall promulgate regulations:
+* * *
+(8) Requiring each sports wagering certificate holder
+to:
+* * *
+{+(viii) Provide to each player of sports wagering
+conducted by the wagering certificate holder a monthly
+account activity statement that includes:
+(A) The total amount of funds deposited and
+withdrawn during the reporting period.
+(B) The total amount wagered during the
+reporting period.
+(C) The total amount of winnings and losses
+during the reporting period.
+(D) The total amount of winnings and losses
+during the last 12 months.
+(E) The net gain or loss incurred by the player.
+(F) The total number of wagers placed.
+(G) A prominent and clear disclosure of
+responsible gaming resources, including information
+regarding and hyperlinks to the Commonwealth's
+voluntary self-exclusion program, problem gambling
+assistance services, suicide prevention and
+counseling resources.
+(H) Access to the player's lifetime wagering
+history.
+(I) A columnar graph illustrating wagering
+activity that compares the amount that the player
+spent to the player's net result over time for the
+prior 12 months.
+(ix) Deliver the monthly account activity statement
+under subparagraph (viii) through both email and mail,
+with an option for the player to opt out of the mail
+delivery method. The statement shall be provided no later
+than 15 days following the end of each calendar month and
+the board shall promulgate regulations establishing
+standardized formatting, clarity requirements and any
+additional disclosure necessary to ensure that the
+statement is readily understandable to the player.+}
+Section 3. Section 1518(c) of Title 4 is amended by adding
+paragraphs to read:
+§ 1518. Prohibited acts; penalties.
+* * *
+(c) Board-imposed administrative sanctions.--
+* * *
+{+(4) In addition to any other fine or penalty under this
+part or regulation promulgated under this part, if a licensed
+operator violates section 311(b)(13) (relating to general and
+specific powers of board), the board shall impose an
+administrative penalty of no more than $100,000 and may
+suspend or revoke the fantasy contest license of the licensed
+operator.
+(5) In addition to any other fine or penalty under this
+part or regulation promulgated under this part, if an
+interactive gaming certificate holder violates section
+13B02(a)(15)(x) (relating to regulatory authority), the board
+shall impose an administrative penalty of no more than
+$100,000 and may suspend or revoke the license of the
+interactive gaming certificate holder.
+(6) In addition to any other fine or penalty under this
+part or regulation promulgated under this part, if a sports
+wagering certificate holder violates section 13C02(8)(viii)
+(relating to regulatory authority), the board shall impose an
+administrative penalty of no more than $100,000 and may
+suspend or revoke the license of the sports wagering
+certificate holder.+}
+* * *
+Section 4. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB2862/PN4060"

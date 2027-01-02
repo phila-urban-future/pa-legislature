@@ -1,0 +1,38 @@
+bill_id = "sb1121"
+n_additions = 5
+n_deletions = 0
+pages = 2
+pn = "1367"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 615 of the act of July 7, 1980 (P.L.380,
+No.97), known as the Solid Waste Management Act, is amended to
+read:
+Section 615. [Right] {+Rights+} of citizen to {+compel compliance and+}
+intervene in proceedings.
+[Any] {+(a) In addition to seeking any other remedy available
+at law or in equity to a citizen of this Commonwealth against
+the department, or a person alleged to be in violation of this
+act, any rule or regulation of the department or order of the
+department or any term or condition of any permit issued by the
+department, if the department fails to carry out a duty of the
+department under this act or any regulation, rule, order or
+permit issued under this act, a citizen of this Commonwealth
+having an interest that is or may be adversely affected has a
+right to commence a civil action to compel compliance with this
+act or any regulation, rule, order or permit issued under this
+act.
+(b) An action under subsection (a) may not be commenced if
+the department has commenced and is diligently prosecuting a
+directly related civil action in a court of the United States or
+the Commonwealth to require compliance with this act or any
+regulation, rule or order adopted or issued under this act or
+permit issued according to this act.
+(c) In any action brought under section 604 or 605, any+}
+citizen of this Commonwealth having an interest which is or may
+be adversely affected shall have the right on [his] {+the
+citizen's+} own behalf, without posting bond, to intervene in [any
+action brought pursuant to section 604 or 605] {+the action.+}
+Section 2. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB1121/PN1367"

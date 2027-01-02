@@ -1,0 +1,69 @@
+bill_id = "sb993"
+n_additions = 4
+n_deletions = 0
+pages = 3
+pn = "1156"
+print_style = "introduced"
+session_year = "2025"
+text = """
+Section 1. Section 1202 of Title 8 of the Pennsylvania
+Consolidated Statutes is amended by adding a paragraph to read:
+§ 1202. Specific powers.
+The powers of the borough shall be vested in the council. In
+the exercise of any specific powers involving the enactment of
+an ordinance or the making of any regulation, restriction or
+prohibition, the borough may provide for enforcement and
+penalties for violations. The specific powers of the borough
+shall include the following:
+* * *
+{+(66) To maintain, repair, establish or contribute to the
+maintenance, repair or establishment of any memorial and may
+receive funds from persons or organizations for those
+purposes. For purposes of this paragraph, the term "memorial"
+shall mean any monument or memorial erected or existing
+within the borough and commemorating or honoring first
+responders, including firefighters, emergency medical
+technicians, paramedics, emergency vehicle drivers and
+borough police officers.+}
+Section 2. Section 29A14(a) introductory paragraph of Title
+8 is amended and the section is amended by adding a subsection
+to read:
+§ 29A14. Care and erection of memorials.
+(a) Authority.--The council may control and maintain a
+[soldier's] memorial which is:
+* * *
+{+(d) Definition.--For purposes of this section, the term
+"memorial" shall mean a monument, gun or carriage, memorial or
+memorial hall erected or existing within the borough and
+commemorating or honoring the services of any individual who has
+served in the Pennsylvania National Guard or any of the armed
+forces of the United States or their reserve components.+}
+Section 3. Title 11 is amended by adding a section to read:
+{+§ 12449. Control, maintenance and repair of memorials.
+(a) Authority.--Council may maintain, repair, establish or
+contribute to the maintenance, repair or establishment of any
+memorial and may receive funds from persons or organizations for
+those purposes.
+(b) Definition.--For purposes of this section, the term
+"memorial" shall mean any monument or memorial erected or
+existing within the township and commemorating or honoring first
+responders, including firefighters, emergency medical
+technicians, paramedics, emergency vehicle drivers and city
+police officers.+}
+Section 4. Section 144A22(a) introductory paragraph of Title
+11 is amended and the section is amended by adding a subsection
+to read:
+§ 144A22. Care of memorials.
+(a) Council authority.--Council may take charge of, care
+for, maintain and keep in good order and repair, at the expense
+of the city, any [soldier's monument, gun or carriage or
+similar] memorial, if the memorial:
+* * *
+{+(c) Definitions.--For purposes of this section, the term
+"memorial" shall mean a monument, gun or carriage, memorial or
+memorial hall erected or existing within the city and
+commemorating or honoring the services of any individual who has
+served in the Pennsylvania National Guard or any of the armed
+forces of the United States or their reserve components.+}
+Section 5. This act shall take effect in 60 days."""
+url = "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0993/PN1156"
