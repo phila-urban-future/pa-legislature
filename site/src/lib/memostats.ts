@@ -12,6 +12,8 @@ const HOUSING = [["supply", "Supply: zoning and building rules"], ["stability", 
 
 const mixOf = (m: Memo) => { const s = new Set(m.sponsors.map((x) => x.party)); return s.has("D") && s.has("R") ? "both" : s.has("R") ? "R" : "D"; };
 const tally = (ms: Memo[]) => (["D", "both", "R"] as const).map((k) => ({ key: k, n: ms.filter((m) => mixOf(m) === k).length }));
+/** The same memos split by chamber, for the share cards. */
+const byChamber = (ms: Memo[]) => ({ house: ms.filter((m) => m.chamber !== "senate").length, senate: ms.filter((m) => m.chamber === "senate").length });
 
 export async function memoStats(memos: Memo[], base: string) {
   const topics = await memoLabels();
@@ -39,7 +41,7 @@ export async function memoStats(memos: Memo[], base: string) {
   }
   const areaRows = [...byArea.entries()].filter(([id]) => id !== "ceremonial" && id !== "other")
     .sort((a, b) => b[1].ms.length - a[1].ms.length)
-    .map(([id, a]) => ({ label: a.name, href: `${base}/memos/?topic=area:${id}`, segs: tally(a.ms) }));
+    .map(([id, a]) => ({ label: a.name, href: `${base}/memos/?topic=area:${id}`, segs: tally(a.ms), chambers: byChamber(a.ms) }));
   const housingRows = HOUSING.map(([k, label]) => ({ label, href: `${base}/memos/?topic=housing:${k}`, segs: tally(memos.filter((m) => topics.get(m.memo_id)?.housing === k)) }));
   const transportRows = ([["transit", "Transit"], ["street_safety", "Street safety"], ["roads_pricing_ev", "Roads, pricing and EVs"]] as const)
     .map(([k, label]) => ({ label, href: `${base}/memos/?topic=urbanism:${k}`, segs: tally(memos.filter((m) => topics.get(m.memo_id)?.urb === k)) }));
@@ -49,7 +51,7 @@ export async function memoStats(memos: Memo[], base: string) {
     const g = regionGroup(m.chamber, lead?.district); if (!g) continue;
     byRegion.set(g, [...(byRegion.get(g) ?? []), m]);
   }
-  const regionRows = [...byRegion.entries()].sort((a, b) => b[1].length - a[1].length).map(([g, ms]) => ({ label: g, segs: tally(ms) }));
+  const regionRows = [...byRegion.entries()].sort((a, b) => b[1].length - a[1].length).map(([g, ms]) => ({ label: g, segs: tally(ms), chambers: byChamber(ms) }));
   const perDay = days.map((d) => ({ d, house: memos.filter((m) => m.circulated_date === d && m.chamber === "house").length, senate: memos.filter((m) => m.circulated_date === d && m.chamber === "senate").length }));
   const topCirc = [...circulators.values()].sort((a, b) => b.n - a.n).slice(0, 12);
   return {

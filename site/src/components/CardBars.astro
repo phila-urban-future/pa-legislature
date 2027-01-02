@@ -1,0 +1,25 @@
+---
+// Horizontal bars for a ChartCard: one row per label, each bar split into coloured parts, the total in bold.
+// A row with an href links to the memos or bills behind it; hover shows the parts.
+interface Part { name: string; n: number; color: string }
+interface Row { label: string; href?: string; parts: Part[] }
+interface Props { rows: Row[]; legend?: boolean }
+const { rows, legend = true } = Astro.props;
+const max = Math.max(1, ...rows.map((r) => r.parts.reduce((a, p) => a + p.n, 0)));
+const keys = [...new Map(rows.flatMap((r) => r.parts.map((p) => [p.name, p.color] as const))).entries()];
+---
+{legend && keys.length > 1 && <p class="cc-legend">{keys.map(([name, color]) => <span><i style={`background:${color}`}></i>{name}</span>)}</p>}
+<div class="cc-bars">
+  {rows.map((r) => {
+    const total = r.parts.reduce((a, p) => a + p.n, 0);
+    const tip = `${r.label}: ${r.parts.length > 1 ? r.parts.map((p) => `${p.n.toLocaleString()} ${p.name}`).join(", ") : total.toLocaleString()}`;
+    const Tag = r.href ? "a" : "div";
+    return (
+      <Tag class="cc-bar" href={r.href} title={tip}>
+        <span class="cc-bar__label">{r.label}</span>
+        <span class="cc-bar__track">{r.parts.filter((p) => p.n > 0).map((p) => <span style={`width:${(p.n / max) * 100}%;background:${p.color}`}></span>)}</span>
+        <span class="cc-bar__n">{total.toLocaleString()}</span>
+      </Tag>
+    );
+  })}
+</div>

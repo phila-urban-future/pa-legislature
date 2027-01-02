@@ -58,7 +58,7 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
 
   <h2 id="live">Live: the session so far</h2>
   <p class="small muted">The same subject, drawn from the site&rsquo;s own labels every time the site updates. {post.date < latest ? <>It counts memos through {fmtDate(latest)}, so it has moved since the chart above.</> : <>No new memos since the chart above.</>}</p>
-  <LiveChart chart={live} through={latest} />
+  <LiveChart chart={live} through={latest} file={`cpuf-memos-live-${card.slug}`} />
 
   {card.match ? <>
     <h2>The memos in the chart above <span class="muted small">{matched.length.toLocaleString()}</span></h2>
