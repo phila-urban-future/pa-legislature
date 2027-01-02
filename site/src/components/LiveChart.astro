@@ -25,14 +25,14 @@ const side = (ms: Memo[], chamber: string) => order(ms.filter((m) => (chamber ==
       <div class="lc__cols lc__colhead"><div><b>Senate</b><span class="small muted">Signers ↓</span></div><div><b>House</b><span class="small muted">Signers ↓</span></div></div>
       {chart.lanes.map((l, i) => (
         <section class="lc__lane" style={`--lane:${LANE_COLORS[i % LANE_COLORS.length]}`}>
-          <h3 class="lc__lanehead">{l.href ? <a href={`${base}${l.href}`}>{l.label}</a> : l.label} <span class="muted small">{l.memos.length}</span></h3>
+          <h3 class="lc__lanehead">{l.href ? <a href={`${base}${l.href}`}>{l.label}</a> : l.label} <span class="muted small lc__count">{l.memos.length}</span></h3>
           <div class="lc__cols">
             {["senate", "house"].map((c) => (
               <ol class="lc__list">
                 {side(l.memos, c).map((m) => (
-                  <li><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}>{m.title}</a>{both(m) && <span class="lc__both" title="Signed by both Democrats and Republicans">D+R</span>}<span class="lc__n">{m.sponsors.length}</span></li>
+                  <li data-d={m.circulated_date}><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}>{m.title}</a>{both(m) && <span class="lc__both" title="Signed by both Democrats and Republicans">D+R</span>}<span class="lc__n">{m.sponsors.length}</span></li>
                 ))}
-                {!side(l.memos, c).length && <li class="lc__none muted small">None yet</li>}
+                <li class="lc__none muted small" style={side(l.memos, c).length ? "display:none" : undefined}>None yet</li>
               </ol>
             ))}
           </div>
@@ -54,7 +54,7 @@ const side = (ms: Memo[], chamber: string) => order(ms.filter((m) => (chamber ==
   .lc__list li a { color: inherit; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .lc__list li a:hover { color: var(--accent); text-decoration: underline; }
   .lc__list li > :nth-child(2):not(.lc__both) { grid-column: 3; }
-  .lc__none { display: block !important; border: 0 !important; }
+  .lc__list li.lc__none { display: block; border: 0; }
   .lc__both { padding: 0 6px; background: #FFE587; border: 1px solid #DAB51A; border-radius: 4px; color: #000; font-size: 0.68rem; font-weight: 700; }
   @media (max-width: 640px) {
     .lc__cols { grid-template-columns: 1fr; }
