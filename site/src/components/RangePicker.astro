@@ -1,0 +1,43 @@
+---
+// A time range for memo charts: the latest update, the past 7 or 30 days, or the whole session. Ranges count back from
+// the latest memo in the record, not from today, because memos come in batches (a Monday can have none yet). The value
+// is the number of days, as the memo list's "since" filter takes it; "" is the session. Put it inside a <form> to read it
+// as form.elements.range, or listen for "rangechange" on the fieldset. The page keeps it in the address as ?range=.
+import { fmtDate } from "../lib/data";
+interface Props { latest: string; session: string }
+const { latest, session } = Astro.props;
+const short = new Date(latest + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const OPTS: [string, string, string][] = [["1", short, `Memos circulated ${fmtDate(latest)}, the latest update`], ["7", "Past 7 days", ""], ["30", "Past 30 days", ""], ["", `${session} session`, "The session so far"]];
+---
+<fieldset class="range" data-latest={latest}>
+  <legend class="small muted">Time range</legend>
+  {OPTS.map(([v, label, title]) => <label title={title || undefined}><input type="radio" name="range" value={v} checked={v === ""} /><span>{label}</span></label>)}
+</fieldset>
+<script>
+  // Restore ?range= on load, keep the address in step, and announce changes.
+  for (const fs of document.querySelectorAll<HTMLFieldSetElement>("fieldset.range")) {
+    const want = new URLSearchParams(location.search).get("range") ?? "";
+    const pick = fs.querySelector<HTMLInputElement>(`input[value="${CSS.escape(want)}"]`);
+    if (pick) pick.checked = true;
+    const fire = () => fs.dispatchEvent(new CustomEvent("rangechange", { bubbles: true, detail: fs.querySelector<HTMLInputElement>("input:checked")?.value ?? "" }));
+    fs.addEventListener("change", () => {
+      const v = fs.querySelector<HTMLInputElement>("input:checked")?.value ?? "";
+      const u = new URLSearchParams(location.search);
+      v ? u.set("range", v) : u.delete("range");
+      history.replaceState(null, "", u.size ? `?${u}` : location.pathname);
+      fire();
+    });
+    if (want) queueMicrotask(fire);
+  }
+</script>
+<style>
+  .range { display: inline-flex; flex-wrap: wrap; gap: 0; border: 0; padding: 0; margin: 0 0 10px; align-items: center; }
+  .range legend { float: left; margin-right: 10px; padding: 0; }
+  .range label { cursor: pointer; }
+  .range input { position: absolute; opacity: 0; pointer-events: none; }
+  .range span { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); margin-left: -1px; background: var(--card); font-size: 0.9rem; }
+  .range label:first-of-type span { border-radius: 6px 0 0 6px; margin-left: 0; }
+  .range label:last-of-type span { border-radius: 0 6px 6px 0; }
+  .range input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .range input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

@@ -4,7 +4,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import { posts, weekday } from "../../../lib/blog";
 import { cardsFor } from "../../../lib/blogcards";
-import LiveChart from "../../../components/LiveChart.astro";
+import { cpufIssue, cpufMemo } from "../../../lib/cpuf";
 import { cap, fmtDate, getStore, memos as allMemos } from "../../../lib/data";
 import { memoTopics } from "../../../lib/topics";
 
@@ -27,6 +27,12 @@ const LIST_MAX = 150;
 const sessionMemos = allMemos().filter((m) => m.session_year === session);
 const latest = sessionMemos.map((m) => m.circulated_date).sort().at(-1) ?? post.date;
 const live = card.chart(sessionMemos, (id) => topics.get(id));
+// The live breakdowns now sit on the issue pages: send readers to the issues most of this card's memos fall under.
+const liveMemos = live.kind === "lanes" ? live.lanes.flatMap((l) => l.memos) : [];
+const issueCount = new Map<string, number>();
+for (const m of liveMemos) for (const id of cpufMemo(m.session_year, m.memo_id).issues) issueCount.set(id, (issueCount.get(id) ?? 0) + 1);
+const issueLinks = [...issueCount].filter(([, n]) => n >= Math.max(2, liveMemos.length * 0.1)).sort((a, b) => b[1] - a[1]).slice(0, 6)
+  .map(([id, n]) => ({ id, name: cpufIssue(id)?.name ?? id, n })).filter((x) => cpufIssue(x.id));
 const lead = (m: (typeof through)[number]) => m.sponsors.find((s) => s.seq === 0) ?? m.sponsors[0];
 const who = (m: (typeof through)[number]) => { const l = lead(m); return (l?.member_id && members.get(l.member_id)?.full_name) || l?.palegis_name || ""; };
 const both = (m: (typeof through)[number]) => { const p = new Set(m.sponsors.map((s) => s.party)); return p.has("D") && p.has("R"); };
@@ -46,7 +52,7 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
 
     <div class="chartpage__side">
       <h2>See it live</h2>
-      <p class="small muted">This chart is a snapshot. <a href="#live">The live version below</a> and these views keep counting as new memos come in.</p>
+      <p class="small muted">This chart is a snapshot. <a href="#live">The issue pages</a> and these views keep counting as new memos come in.</p>
       <ul class="live">{card.live.map((l) => <li><a href={`${base}${l.href}`}>{l.label}&nbsp;→</a></li>)}</ul>
 
       {prev || next ? <nav class="cardnav small">
@@ -57,8 +63,10 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
   </div>
 
   <h2 id="live">Live: the session so far</h2>
-  <p class="small muted">The same subject, drawn from the site&rsquo;s own labels every time the site updates. {post.date < latest ? <>It counts memos through {fmtDate(latest)}, so it has moved since the chart above.</> : <>No new memos since the chart above.</>}</p>
-  <LiveChart chart={live} through={latest} file={`cpuf-memos-live-${card.slug}`} />
+  {issueLinks.length > 0 ? <>
+    <p class="small muted">The live breakdowns, with every memo this session, Senate beside House, and a PNG download, are on the issue pages:</p>
+    <ul class="issuelinks">{issueLinks.map((x) => <li><a href={`${base}/issues/cpuf/${x.id}/#memos`}>{x.name}&nbsp;→</a> <span class="small muted">{x.n} of this chart&rsquo;s {liveMemos.length} memos so far</span></li>)}</ul>
+  </> : <p class="small muted">The live numbers for this subject are in the <a href={`${base}/memos/stats/`}>session stats</a>, and the issue-by-issue breakdowns are on the <a href={`${base}/issues/#cpuf`}>issue pages</a>.</p>}
 
   {card.match ? <>
     <h2>The memos in the chart above <span class="muted small">{matched.length.toLocaleString()}</span></h2>
@@ -75,7 +83,7 @@ const fileBase = `cpuf-pa-memos-${card.slug}-${post.date}`;
           </tbody></table></div>}
   </> : <>
     <h2>The memos in the chart above</h2>
-    <p class="small muted">CPUF picked the memos on this chart by hand, and the site has no label that matches them exactly. The live chart shows the nearest subject the site does label.</p>
+    <p class="small muted">CPUF picked the memos on this chart by hand, and the site has no label that matches them exactly. The issue pages linked above show the nearest subjects the site does label.</p>
   </>}
 
   <h2 class="dl-h">Download</h2>

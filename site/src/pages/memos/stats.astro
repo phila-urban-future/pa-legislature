@@ -4,6 +4,7 @@
 // the script below does the counting. Issue labels come from lib/topics.ts, regions from taxonomy/district_regions.csv.
 import Layout from "../../layouts/Layout.astro";
 import MemoNav from "../../components/MemoNav.astro";
+import RangePicker from "../../components/RangePicker.astro";
 import { fmtDate, getStore, memos, sessionLabel } from "../../lib/data";
 import { regionGroup } from "../../lib/regions";
 import { HOUSING, URBANISM, memoLabels } from "../../lib/topics";
@@ -45,6 +46,7 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
   {session ? <>
     <p class="lede">What&rsquo;s being proposed for the {sessionLabel(session)} session so far: {list.length.toLocaleString()} memos, {fmtDate(days[0])} to {fmtDate(days[days.length - 1])}. Pick an issue or a region to see who is driving it. Every chart and the leaderboard recount to match.</p>
     <form class="filters" id="sf" onsubmit="return false">
+      <RangePicker latest={days[days.length - 1]} session={sessionLabel(session)} />
       {hasTopics && <select name="topic" aria-label="Issue">
         <option value="">All issues</option>
         <optgroup label="Housing">
@@ -113,7 +115,9 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
     if (!src || !f) return;
     const D = JSON.parse(src.textContent);
     const { base, session, rows, people, areaNames, housing, colors, mixLegend } = D;
-    const names = ["topic", "region", "chamber", "party"];
+    const names = ["range", "topic", "region", "chamber", "party"];
+    const latestMs = new Date(rows.map((r) => r.d).sort().at(-1) + "T12:00:00").getTime();
+    const inRange = (d) => { const n = Number(val("range")) || 0; return !n || latestMs - new Date(d + "T12:00:00").getTime() < n * 86400000; };
     const el = (n) => f.elements[n];
     const val = (n) => (el(n) ? el(n).value : "");
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -131,7 +135,7 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
     // Every filter but `skip`, so a chart of issues can still show the other issues while one is picked.
     const pass = (r, skip) => {
       const tp = val("topic"), rg = val("region"), c = val("chamber"), p = val("party");
-      return (skip === "topic" || !tp || r.t.includes(tp)) && (skip === "region" || !rg || r.r === rg)
+      return inRange(r.d) && (skip === "topic" || !tp || r.t.includes(tp)) && (skip === "region" || !rg || r.r === rg)
         && (!c || r.c === c) && (!p || people[r.k].party === p);
     };
     const tally = (ms) => MIX.map((k) => ({ key: k, n: ms.filter((m) => m.x === k).length }));
@@ -168,6 +172,7 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
       ].map(([n, l]) => `<div class="stat"><div class="stat__n">${n}</div><div class="stat__l">${l}</div></div>`).join("");
 
       const parts = [];
+      if (val("range")) parts.push(f.querySelector("fieldset.range input:checked + span").textContent);
       if (tp) parts.push(el("topic").selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, ""));
       if (rg) parts.push(rg);
       if (val("chamber")) parts.push(val("chamber") === "house" ? "House" : "Senate");
@@ -193,6 +198,7 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
         const p = people[c.k];
         const q = new URLSearchParams({ by: p.name });
         for (const k of ["topic", "region", "chamber", "party"]) if (val(k)) q.set(k, val(k));
+        if (val("range")) q.set("since", val("range"));
         const who = p.id ? `<a href="${base}/members/${esc(p.id)}/">${esc(p.name)}</a>` : esc(p.name);
         const seat = `${p.chamber === "senate" ? "Sen." : "Rep."} ${esc(p.district)}`;
         return `<tr><td class="muted">${c.rank}</td>
@@ -220,7 +226,8 @@ const payload = { base, session, rows, people, areaNames, housing: HOUSING, urba
         .sort((a, b) => b.segs.reduce((x, s) => x + s.n, 0) - a.segs.reduce((x, s) => x + s.n, 0)), "region", rg);
 
       // By day, every calendar day from the session's first memo to its last
-      const ds = rows.map((r) => r.d).sort();
+      const ds = rows.filter((r) => inRange(r.d)).map((r) => r.d).sort();
+      if (!ds.length) ds.push(rows.map((r) => r.d).sort().at(-1));
       const days = [];
       for (let d = new Date(ds[0] + "T12:00:00Z"); d <= new Date(ds[ds.length - 1] + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 1)) days.push(d.toISOString().slice(0, 10));
       const per = days.map((d) => ({ d, h: sel.filter((r) => r.d === d && r.c === "house").length, s: sel.filter((r) => r.d === d && r.c === "senate").length }));

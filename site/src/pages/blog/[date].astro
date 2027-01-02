@@ -80,7 +80,7 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
   </>}
 
   <h2>Charts from the day</h2>
-  <p class="small muted">Drawn from the memo record at every update. Hover for numbers, select a bar for the memos behind it, or download any chart as a PNG. Free to share with credit to CPUF.</p>
+  <p class="small muted">Drawn from the memo record at every update. Hover for numbers, select a bar for the memos behind it, or download any chart as a PNG. Free to share with credit to CPUF. For every memo on housing and transportation, session to date, see the <a href={`${base}/issues/#cpuf`}>issue pages</a>.</p>
   <div class="ccgrid">
   {S.areaRows.length > 0 && (
     <ChartCard file={`cpuf-memos-${post.date}-by-issue`} head={tiedTop(S.areaRows.map((r) => r.chambers.house + r.chambers.senate)) ? `${dayName}’s ${plural(day.length, "memo")}, by subject` : `${S.areaRows[0].label} led ${dayName}’s ${plural(day.length, "memo")}`}

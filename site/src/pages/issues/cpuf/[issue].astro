@@ -6,6 +6,11 @@ import { fmtDate, getStore, lastAction, sessionLabel, sortName, termFor } from "
 import { stageOf } from "../../../lib/stage";
 import { type CpufIssue, CPUF_GROUPS, cpufBills, cpufIssues, cpufMemos } from "../../../lib/cpuf";
 import { KIND_NAMES, issueEvents } from "../../../lib/alerts";
+import LiveChart from "../../../components/LiveChart.astro";
+import ChartCard from "../../../components/ChartCard.astro";
+import CardBars from "../../../components/CardBars.astro";
+import RangePicker from "../../../components/RangePicker.astro";
+import { memos as everyMemo } from "../../../lib/data";
 
 export function getStaticPaths() {
   return cpufIssues().map((issue) => ({ params: { issue: issue.id }, props: { issue } }));
@@ -41,6 +46,17 @@ const topSponsors = [...spons.entries()].sort((a, b) => b[1].n - a[1].n || b[1].
   return { id, name: m?.full_name ?? id, party: t?.party ?? "", chamber: t?.chamber ?? "", ...r };
 });
 const memoList = cpufMemos(issue.id).sort((a, b) => b.circulated_date.localeCompare(a.circulated_date));
+// This session's memos for the share card, Senate beside House as on the hand-made blog cards.
+const memoSession = memoList.map((m) => m.session_year).sort().at(-1) ?? current;
+// Ranges count back from the latest memo anywhere in the record, so "past 7 days" means the same on every page.
+const siteLatest = everyMemo().map((m) => m.circulated_date).sort().at(-1) ?? "";
+const memosNow = memoList.filter((m) => m.session_year === memoSession);
+const lastMemo = memosNow.map((m) => m.circulated_date).sort().at(-1) ?? "";
+const memoChart = { kind: "lanes" as const, head: `${memosNow.length.toLocaleString()} ${memosNow.length === 1 ? "memo" : "memos"} on ${issue.name.toLowerCase()} this session`,
+  sub: `Co-sponsorship memos on ${issue.name.toLowerCase()} in the ${sessionLabel(memoSession)} session. The number is how many legislators are on the memo; D+R means both parties.`,
+  lanes: [{ label: issue.name, memos: memosNow }], note: "Issues are CPUF\u2019s, matched from each memo\u2019s title and text, so some are missed and some are wrong." };
+const sessionRows = bySession.filter((r) => r.n > 0).map((r) => ({ label: sessionLabel(r.s), href: `${base}/bills/?session=${r.s}&cpuf=${issue.id}`,
+  parts: [{ name: "Passed a chamber", n: r.passed, color: "#6A1A49" }, { name: "Did not", n: r.n - r.passed, color: "#D9C6D1" }] }));
 const others = cpufIssues().filter((i) => i.id !== issue.id);
 const partnerArea = issue.group === "housing" ? "housing_land" : "transport";
 const activity = issueEvents(issue.id).slice(0, 12);
@@ -65,6 +81,10 @@ const feed = `${base}/alerts/${issue.id}.xml`;
   </>}
 
   <h2>By session</h2>
+  <ChartCard file={`cpuf-pa-${issue.id}-bills-by-session`} head={`Bills on ${issue.name.toLowerCase()}, session by session`} sub={`Bills on ${issue.name.toLowerCase()} introduced each session, and how many passed at least one chamber. Resolutions are left out.`} note={`Issues are CPUF\u2019s, matched from each bill\u2019s title, so some are missed and some are wrong.${now.some((x) => x.b.outcome === "pending") ? " The current session is still under way." : ""}`}>
+    <CardBars rows={sessionRows} />
+  </ChartCard>
+  <details class="tablebox"><summary>The numbers, with bills that became law</summary>
   <table class="list sortable sessions">
     <thead><tr><th aria-sort="descending">Session</th><th>Bills</th><th></th><th>Passed a chamber</th><th>Became law</th></tr></thead>
     <tbody>
@@ -80,6 +100,7 @@ const feed = `${base}/alerts/${issue.id}.xml`;
     </tbody>
   </table>
   <p class="small muted">Bills only; resolutions are left out. The darker part of each bar passed at least one chamber.{now.some((x) => x.b.outcome === "pending") && " The current session is still under way."}</p>
+  </details>
 
   {furthest.length > 0 && <>
     <h2>Furthest along this session</h2>
@@ -102,16 +123,52 @@ const feed = `${base}/alerts/${issue.id}.xml`;
   </>}
 
   {memoList.length > 0 && <>
-    <h2>Co-sponsorship memos</h2>
-    <p class="small muted">Bills legislators plan to introduce. <a href={`${base}/memos/?topic=cpuf:${issue.id}`}>Filter the memo list</a>.</p>
-    <ul class="memos">{memoList.slice(0, 15).map((m) => <li><a href={`${base}/memos/${m.session_year}/${m.memo_id}/`}>{m.title}</a> <span class="muted small">· {fmtDate(m.circulated_date)}</span></li>)}</ul>
-    {memoList.length > 15 && <p class="small"><a href={`${base}/memos/?topic=cpuf:${issue.id}`}>All {memoList.length} memos&nbsp;→</a></p>}
+    <h2 id="memos">Co-sponsorship memos</h2>
+    <p class="small muted">Bills legislators plan to introduce, drawn live from the memo record. <a href={`${base}/memos/?topic=cpuf:${issue.id}`}>Filter the memo list</a>{memoList.length > memosNow.length && <>, including {(memoList.length - memosNow.length).toLocaleString()} from earlier sessions</>}.</p>
+    {memosNow.length > 0
+      ? <div class="ranged" data-issue={issue.name.toLowerCase()} data-session={sessionLabel(memoSession)} data-latest={siteLatest} data-file={`cpuf-pa-${issue.id}-memos-${memoSession}`}>
+          <RangePicker latest={siteLatest} session={sessionLabel(memoSession)} />
+          <LiveChart chart={memoChart} through={lastMemo} file={`cpuf-pa-${issue.id}-memos-${memoSession}`} />
+        </div>
+      : <p>No memos on this issue yet this session.</p>}
   </>}
 
   <h2>Other issues</h2>
   <p class="small">{others.map((i, n) => <>{n > 0 && " · "}<a href={`${base}/issues/cpuf/${i.id}/`}>{i.name}</a></>)}</p>
   <p class="small muted">A bill gets an issue from phrases in its title, so some are missed and some are wrong. <a href={`${base}/data/#methodology`}>How the issues are matched</a>.</p>
 </Layout>
+<script>
+  // The time range redraws the memo card: rows outside it are hidden, and the headline, counts and file name follow,
+  // so "Download PNG" saves the chart as shown.
+  const fmt = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  for (const box of document.querySelectorAll<HTMLElement>(".ranged")) {
+    const { issue, session, latest, file } = box.dataset as Record<string, string>;
+    const latestMs = new Date(latest + "T12:00:00").getTime();
+    const fig = box.querySelector<HTMLElement>(".cc")!, head = fig.querySelector<HTMLElement>(".cc__head")!, sub = fig.querySelector<HTMLElement>(".cc__sub");
+    const subAll = sub?.textContent ?? "";
+    const subTail = subAll.replace(/^.*? session\. /, "").replace(/\s*Through [^.]*\.\s*$/, "");
+    const apply = (v: string) => {
+      const days = Number(v) || 0;
+      let n = 0;
+      for (const li of fig.querySelectorAll<HTMLElement>("li[data-d]")) {
+        const on = !days || latestMs - new Date(li.dataset.d + "T12:00:00").getTime() < days * 86400000;
+        li.style.display = on ? "" : "none"; if (on) n++;
+      }
+      for (const ol of fig.querySelectorAll<HTMLElement>(".lc__list")) {
+        const none = ol.querySelector<HTMLElement>(".lc__none"); if (!none) continue;
+        none.style.display = [...ol.querySelectorAll<HTMLElement>("li[data-d]")].some((li) => li.style.display !== "none") ? "none" : "";
+      }
+      for (const c of fig.querySelectorAll<HTMLElement>(".lc__count")) c.textContent = String(n);
+      const when = days === 1 ? `on ${fmt(latest)}` : days ? `in the past ${days} days` : "this session";
+      head.textContent = `${n.toLocaleString()} ${n === 1 ? "memo" : "memos"} on ${issue} ${when}`;
+      if (sub) sub.textContent = days ? `Co-sponsorship memos on ${issue}, ${days === 1 ? `circulated ${fmt(latest)}` : `the ${days} days through ${fmt(latest)}`}. ${subTail}` : subAll;
+      fig.dataset.file = days ? `${file}-${days === 1 ? latest : `past-${days}-days`}` : file;
+    };
+    box.addEventListener("rangechange", (e) => apply((e as CustomEvent<string>).detail));
+    const start = new URLSearchParams(location.search).get("range");
+    if (start) apply(start);
+  }
+</script>
 <style>
   .lede { font-size: 1.05rem; max-width: 760px; }
   .sessions { max-width: 720px; }
@@ -122,6 +179,6 @@ const feed = `${base}/alerts/${issue.id}.xml`;
   .follow p { margin: 0; }
   .activity { list-style: none; padding: 0; max-width: 860px; }
   .activity li { margin: 0 0 10px; }
-  .memos { padding-left: 18px; }
-  .memos li { margin: 4px 0; }
+  .tablebox { margin: 0 0 8px; max-width: 720px; }
+  .tablebox summary { cursor: pointer; }
 </style>

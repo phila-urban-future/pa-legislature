@@ -72,7 +72,7 @@ const leads = [...leadN.entries()].sort((a, b) => a[0].localeCompare(b[0]));
       <select name="chamber" aria-label="Chamber"><option value="">Both chambers</option><option value="house">House</option><option value="senate">Senate</option></select>
       <select name="party" aria-label="Party of the circulating member"><option value="">Any party</option><option value="D">Democrat</option><option value="R">Republican</option></select>
       <select name="mix" aria-label="Signers"><option value="">Any signers</option><option value="both">Both parties</option><option value="R">Republicans only</option><option value="D">Democrats only</option></select>
-      <select name="since" aria-label="Circulated"><option value="">Any time</option><option value="1">Last day</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option></select>
+      <select name="since" aria-label="Circulated"><option value="">Any time</option><option value="1">Last day</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
     </form>
     <div class="mbar">
       <p class="small muted" id="mcount"></p>
