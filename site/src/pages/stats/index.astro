@@ -1,0 +1,128 @@
+---
+// How bills fare, across every complete session in the record: co-sponsors and passage, how long passage takes,
+// and when in a session bills become law. Numbers come from lib/billstats.ts; the charts are drawn at build time.
+import Layout from "../../layouts/Layout.astro";
+import { sessionLabel } from "../../lib/data";
+import { billStats } from "../../lib/billstats";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const s = billStats();
+const span = s.sessions.length ? `${sessionLabel(s.sessions[0])} through ${sessionLabel(s.sessions[s.sessions.length - 1])}` : "";
+const pct = (x: number, d = 0) => `${(100 * x).toFixed(d)}%`;
+const num = (n: number) => n.toLocaleString();
+const Ch = (c: string) => (c === "house" ? "House" : "Senate");
+
+// Passed vs. didn't, by co-sponsor range: grouped bars on one scale for both chambers.
+const W = 460, H = 220, T = 18, B = 40, barW = 20, pairGap = 3;
+const top = Math.max(0.1, ...s.chambers.flatMap((c) => c.ranges.flatMap((r) => [r.shareOfPassed, r.shareOfNot])));
+const yMax = Math.ceil(top * 10) / 10;
+const y = (v: number) => T + (H - T - B) * (1 - v / yMax);
+const ticks = Array.from({ length: Math.round(yMax * 10) + 1 }, (_, i) => i / 10).filter((_, i, a) => a.length <= 6 || i % 2 === 0);
+const groupX = (i: number, n: number) => 36 + i * ((W - 44) / n);
+
+// When bills become law, by month of the two-year session.
+const MON = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const peak = Math.max(1, ...s.byMonth.map((m) => m.n));
+const dayPeak = Math.max(1, ...s.days.map((d) => d.n));
+---
+<Layout title="Stats: how bills fare" description="How Pennsylvania bills fare: co-sponsors and passage, how long passage takes, and when in a session bills become law.">
+  <h1>Stats</h1>
+  <p class="lede">How bills fare in the General Assembly, across every complete session in the record ({span}). These count bills only, not resolutions, and leave out budget bills, which leadership writes, which rarely have co-sponsors and which nearly always pass.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat__n">{num(s.totals.bills)}</div><div class="stat__l">bills introduced</div></div>
+    <div class="stat"><div class="stat__n">{pct(s.totals.passedBoth / s.totals.bills, 1)}</div><div class="stat__l">passed both chambers</div></div>
+    <div class="stat"><div class="stat__n">{pct(s.totals.laws / s.totals.bills, 1)}</div><div class="stat__l">became law</div></div>
+    <div class="stat"><div class="stat__n">{Math.round(s.totals.medianDays)} days</div><div class="stat__l">median time from introduction to law</div></div>
+  </div>
+
+  <section class="bs">
+    <h2 id="cosponsors">Co-sponsors and passage</h2>
+    <p>Bills that pass have only slightly more co-sponsors than bills that don&rsquo;t. Each chart compares the bills that passed both chambers with the ones that didn&rsquo;t: of each group, the share in each co-sponsor range. If co-sponsors drove passage, the dark bars would sit well to the right of the light ones.</p>
+    <p class="dlegend small"><span><i class="k-yes"></i>Passed both chambers</span><span><i class="k-no"></i>Didn&rsquo;t pass</span></p>
+    <div class="bs__pair">
+      {s.chambers.map((c) => (
+        <figure>
+          <figcaption><strong>{Ch(c.chamber)}</strong> <span class="small muted">Median: {c.medianPassed} co-sponsors if passed, {c.medianNot} if not</span></figcaption>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Ch(c.chamber)}: share of passed and not-passed bills in each co-sponsor range`}>
+            {ticks.map((t) => <g><line x1="36" x2={W - 8} y1={y(t)} y2={y(t)} class={t ? "grid" : "axis"} /><text x="30" y={y(t) + 4} text-anchor="end" class="tick">{pct(t)}</text></g>)}
+            {c.ranges.map((r, i) => {
+              const gx = groupX(i, c.ranges.length) + ((W - 44) / c.ranges.length - (2 * barW + pairGap)) / 2;
+              return <g>
+                <rect x={gx} y={y(r.shareOfPassed)} width={barW} height={Math.max(0.5, y(0) - y(r.shareOfPassed))} rx="2" class="yes"><title>{`${r.label} co-sponsors: ${pct(r.shareOfPassed, 1)} of passed bills (${num(r.passed)})`}</title></rect>
+                <rect x={gx + barW + pairGap} y={y(r.shareOfNot)} width={barW} height={Math.max(0.5, y(0) - y(r.shareOfNot))} rx="2" class="no"><title>{`${r.label} co-sponsors: ${pct(r.shareOfNot, 1)} of bills that didn't pass (${num(r.notPassed)})`}</title></rect>
+                <text x={gx + barW + pairGap / 2} y={H - B + 18} text-anchor="middle" class="lab">{r.label}</text>
+              </g>;
+            })}
+            <text x={(W + 28) / 2} y={H - 4} text-anchor="middle" class="tick">Number of co-sponsors</text>
+          </svg>
+        </figure>
+      ))}
+    </div>
+    <details>
+      <summary>Pass rates by co-sponsor range</summary>
+      <div class="table-scroll">
+        <table class="list">
+          <thead><tr><th>Co-sponsors</th>{s.chambers.map((c) => <><th class="num">{Ch(c.chamber)} bills</th><th class="num">Passed</th></>)}</tr></thead>
+          <tbody>
+            {s.chambers[0].ranges.map((r, i) => <tr><td>{r.label}</td>{s.chambers.map((c) => { const x = c.ranges.find((z) => z.label === r.label); return x ? <><td class="num">{num(x.passed + x.notPassed)}</td><td class="num">{pct(x.rate, 1)}</td></> : <><td class="num muted">–</td><td class="num muted">–</td></>; })}</tr>)}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <h2 id="timing">How long it takes</h2>
+    <p>Of the {num(s.totals.laws)} bills that became law, the median took {Math.round(s.totals.medianDays)} days from introduction to the governor&rsquo;s signature.</p>
+    <div class="dbars">
+      {s.days.map((d) => <div class="dbar"><span class="dbar__label">{d.label}</span><span class="dbar__track"><span style={`width:${(d.n / dayPeak) * 100}%`}></span></span><span class="dbar__n">{num(d.n)}</span></div>)}
+    </div>
+
+    <h2 id="when">When bills become law</h2>
+    <p>Bills pile up at two points in a session: around the budget each June and July ({pct(s.summerShare)} of new laws), and in the last months of the second year, from October on ({pct(s.lateShare)}).</p>
+    <figure class="bs__months">
+      <svg viewBox="0 0 720 170" role="img" aria-label="Bills becoming law in each month of a two-year session">
+        {s.byMonth.map((m) => {
+          const bw = 720 / 24, h = (m.n / peak) * 120;
+          return <g>
+            <rect x={m.i * bw + 3} y={130 - h} width={bw - 6} height={Math.max(0.5, h)} rx="2" class="yes"><title>{`${["January","February","March","April","May","June","July","August","September","October","November","December"][m.month]}, year ${m.year}: ${num(m.n)} bills`}</title></rect>
+            <text x={m.i * bw + bw / 2} y="146" text-anchor="middle" class="tick">{MON[m.month]}</text>
+          </g>;
+        })}
+        <line x1="0" x2="720" y1="130" y2="130" class="axis" />
+        <text x="180" y="166" text-anchor="middle" class="lab">First year</text>
+        <text x="540" y="166" text-anchor="middle" class="lab">Second year</text>
+      </svg>
+    </figure>
+
+    <p class="small muted">Download <a href={`${base}/stats/bills.csv`}>every bill behind these numbers</a> (CSV). Counts are as palegis.us lists them; co-sponsor lists can change after a bill is introduced. Read the <a href="https://github.com/phila-urban-future/pa-legislature/blob/main/docs/DATA_NOTES.md">data notes</a> before drawing conclusions.</p>
+
+    <h2 id="memos">Co-sponsorship memos</h2>
+    <p>For the session under way, the <a href={`${base}/memos/stats/`}>memo dashboard</a> breaks down what&rsquo;s being proposed by issue, region and the members circulating memos.</p>
+  </section>
+</Layout>
+<style>
+  .lede { font-size: 1.05rem; max-width: 760px; }
+  .bs h2 { margin: 34px 0 6px; }
+  .bs p { max-width: 760px; }
+  .bs__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 28px; }
+  .bs figure { margin: 0; }
+  .bs figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; margin-bottom: 4px; }
+  .bs svg { width: 100%; height: auto; display: block; }
+  .bs .yes, .dlegend .k-yes { fill: var(--accent); background: var(--accent); }
+  .bs .no, .dlegend .k-no { fill: #b9aeb3; background: #b9aeb3; }
+  .bs .grid { stroke: var(--line); stroke-width: 1; }
+  .bs .axis { stroke: var(--muted); stroke-width: 1; }
+  .bs .tick { font-size: 11px; fill: var(--muted); }
+  .bs .lab { font-size: 12px; font-weight: 600; fill: var(--ink, currentColor); }
+  .dlegend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 8px; color: var(--muted); }
+  .dlegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+  .bs details { margin: 10px 0; }
+  .bs .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .dbars { max-width: 640px; }
+  .dbar { display: grid; grid-template-columns: 130px 1fr 52px; gap: 10px; align-items: center; padding: 3px 0; font-size: 0.9rem; }
+  .dbar__label { text-align: right; }
+  .dbar__track { display: flex; height: 16px; }
+  .dbar__track span { display: block; height: 100%; background: var(--accent); border-radius: 0 2px 2px 0; }
+  .dbar__n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; }
+  .bs__months { max-width: 760px; }
+</style>
