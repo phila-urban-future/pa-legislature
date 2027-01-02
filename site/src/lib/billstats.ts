@@ -74,7 +74,7 @@ function compute() {
 
   return {
     sessions, rows, chambers,
-    totals: { bills: rows.length, passedBoth: rows.filter((r) => r.passedBoth).length, laws: laws.length, medianDays: median(laws.map((r) => r.days!)) },
+    totals: { bills: rows.length, passedBoth: rows.filter((r) => r.passedBoth).length, enacted: rows.filter((r) => r.outcome === "passed").length, laws: laws.length, medianDays: median(laws.map((r) => r.days!)) },
     days, byMonth,
     summerShare: share((x) => x.month === 5 || x.month === 6),
     lateShare: share((x) => x.year === 2 && x.month >= 9),

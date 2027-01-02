@@ -32,7 +32,7 @@ const dayPeak = Math.max(1, ...s.days.map((d) => d.n));
   <div class="stats">
     <div class="stat"><div class="stat__n">{num(s.totals.bills)}</div><div class="stat__l">bills introduced</div></div>
     <div class="stat"><div class="stat__n">{pct(s.totals.passedBoth / s.totals.bills, 1)}</div><div class="stat__l">passed both chambers</div></div>
-    <div class="stat"><div class="stat__n">{pct(s.totals.laws / s.totals.bills, 1)}</div><div class="stat__l">became law</div></div>
+    <div class="stat"><div class="stat__n">{pct(s.totals.enacted / s.totals.bills, 1)}</div><div class="stat__l">became law</div></div>
     <div class="stat"><div class="stat__n">{Math.round(s.totals.medianDays)} days</div><div class="stat__l">median time from introduction to law</div></div>
   </div>
 
@@ -72,7 +72,7 @@ const dayPeak = Math.max(1, ...s.days.map((d) => d.n));
     </details>
 
     <h2 id="timing">How long it takes</h2>
-    <p>Of the {num(s.totals.laws)} bills that became law, the median took {Math.round(s.totals.medianDays)} days from introduction to the governor&rsquo;s signature.</p>
+    <p>Of the {num(s.totals.laws)} bills that became law with a signing date in the record, the median took {Math.round(s.totals.medianDays)} days from introduction to the governor&rsquo;s signature.</p>
     <div class="dbars">
       {s.days.map((d) => <div class="dbar"><span class="dbar__label">{d.label}</span><span class="dbar__track"><span style={`width:${(d.n / dayPeak) * 100}%`}></span></span><span class="dbar__n">{num(d.n)}</span></div>)}
     </div>
