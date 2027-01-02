@@ -48,6 +48,8 @@ const topPeople = S.topCirc.slice(0, 5);
 const CARD_COLORS = { house: "#6A1A49", senate: "#528F6C" };
 const chamberParts = (c: { house: number; senate: number }) => [{ name: "House", n: c.house, color: CARD_COLORS.house }, { name: "Senate", n: c.senate, color: CARD_COLORS.senate }];
 const plural = (n: number, one: string) => `${n.toLocaleString()} ${n === 1 ? one : `${one}s`}`;
+// A headline names the top row only when it is alone at the top.
+const tiedTop = (ns: number[]) => ns.length > 1 && ns[0] === ns[1];
 const dayName = new Date(`${post.date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
 const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/${c.slug}.png`, href: `${base}/blog/${post.date}/${c.slug}/`, label: c.label }));
 ---
@@ -81,7 +83,7 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
   <p class="small muted">Drawn from the memo record at every update. Hover for numbers, select a bar for the memos behind it, or download any chart as a PNG. Free to share with credit to CPUF.</p>
   <div class="ccgrid">
   {S.areaRows.length > 0 && (
-    <ChartCard file={`cpuf-memos-${post.date}-by-issue`} head={`${S.areaRows[0].label} led ${dayName}’s ${plural(day.length, "memo")}`}
+    <ChartCard file={`cpuf-memos-${post.date}-by-issue`} head={tiedTop(S.areaRows.map((r) => r.chambers.house + r.chambers.senate)) ? `${dayName}’s ${plural(day.length, "memo")}, by subject` : `${S.areaRows[0].label} led ${dayName}’s ${plural(day.length, "memo")}`}
       sub={`Co-sponsorship memos circulated ${weekday(post.date)}, ${post.date.slice(0, 4)}, by subject.`} note="Subjects come from CPUF’s rules applied to each memo’s title and text, so some are wrong.">
       <CardBars rows={S.areaRows.map((r) => ({ label: r.label, href: r.href, parts: chamberParts(r.chambers) }))} />
     </ChartCard>
@@ -93,9 +95,9 @@ const cards = cardsFor(post.date).map((c) => ({ src: `${base}/blog/${post.date}/
     </ChartCard>
   )}
   {topPeople.length > 0 && (
-    <ChartCard file={`cpuf-memos-${post.date}-by-member`} head={`${topPeople[0].name} circulated ${topPeople[0].n} of ${dayName}’s memos`}
+    <ChartCard file={`cpuf-memos-${post.date}-by-member`} head={tiedTop(topPeople.map((c) => c.n)) ? `Who circulated the most memos on ${dayName}` : `${topPeople[0].name} circulated ${topPeople[0].n} of ${dayName}’s memos`}
       sub={`The members who circulated the most co-sponsorship memos on ${weekday(post.date)}.`}>
-      <CardBars legend={false} rows={topPeople.map((c) => ({ label: `${c.name} (${c.party})`, parts: [{ name: "memos", n: c.n, color: CARD_COLORS.house }] }))} />
+      <CardBars legend={false} rows={topPeople.map((c) => ({ label: /^[DR]$/.test(c.party) ? `${c.name} (${c.party})` : c.name, parts: [{ name: "memos", n: c.n, color: CARD_COLORS.house }] }))} />
     </ChartCard>
   )}
   <ChartCard file={`cpuf-memos-${post.date}-session`} head={`${plural(T.total, "memo")} so far in the ${sessionLabel(day[0].session_year)} session`}
